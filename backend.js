@@ -27,7 +27,7 @@ const S=()=>{
   async myHomework(cid){if(!cid)return[];return ok(await sb.from('homework').select('*').eq('class_id',cid).order('created_at',{ascending:false}));},
   async mySubmissions(){return ok(await sb.from('submissions').select('*').eq('user_id',uid));},
   async submit(hid,score,total){ok(await sb.from('submissions').insert({homework_id:hid,user_id:uid,score,total}));},
-  async hwAttemptsMine(hid){return ok(await sb.from('attempts').select('question_id,got,out_of').eq('homework_id',hid).eq('user_id',uid));},
+  async hwAttemptsMine(hid){return ok(await sb.from('attempts').select('chapter,question_id,got,out_of').eq('homework_id',hid).eq('user_id',uid));},
   /* teacher */
   async classes(){return ok(await sb.from('classes').select('*').eq('teacher_id',uid).order('created_at'));},
   async createClass(name){return ok(await sb.from('classes').insert({name,join_code:code(),teacher_id:uid}).select().single());},
@@ -38,7 +38,7 @@ const S=()=>{
   async createHomework(h){return ok(await sb.from('homework').insert({...h,created_by:uid}).select().single());},
   async deleteHomework(id){ok(await sb.from('homework').delete().eq('id',id));},
   async submissionsFor(hid){return ok(await sb.from('submissions').select('*').eq('homework_id',hid));},
-  async hwAttempts(hid){return all(()=>sb.from('attempts').select('id,user_id,question_id,got,out_of,answer,teacher_got,created_at').eq('homework_id',hid));},
+  async hwAttempts(hid){return all(()=>sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,answer,teacher_got,created_at').eq('homework_id',hid));},
   async writtenToReview(ids,since){if(!ids.length)return[];return ok(await sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,answer,teacher_got,created_at').in('user_id',ids).gte('created_at',since.toISOString()).not('answer->text','is',null).order('created_at',{ascending:false}).limit(200));},
   async setMark(id,m){ok(await sb.rpc('set_teacher_mark',{attempt_id:id,mark:m}));},
   async studentAttempts(uid){return all(()=>sb.from('attempts').select('chapter,question_id,got,out_of,first_try,mode,homework_id,teacher_got,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},

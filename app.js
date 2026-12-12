@@ -2,6 +2,19 @@
 (()=>{
 const B=window.Backend,E=window.Engine,esc=E.esc,$=id=>document.getElementById(id);
 const CHS=window.CHAPTERS||[],CHM=Object.fromEntries(CHS.map(c=>[c.id,c]));
+const SUBJ=[['Biology','bio','🧬','Cells, nutrition, transport, disease, reproduction, inheritance, ecology'],['Chemistry','chem','⚗️','Atoms, bonding, reactions, acids, metals, organic chemistry'],['Physics','phys','⚡','Motion, energy, waves, electricity, magnetism, space']];
+const subjOf=c=>c.subject||'Biology';
+const chCard=(c,extra)=>{const done=c.questions.filter(q=>att.some(a=>a.chapter===c.id&&a.question_id===q.id&&a.got===a.out_of)).length;return`<a class="chc ${SUBJ.find(x=>x[0]===subjOf(c))?.[1]||''}" href="#ch-${c.id}"><span class="cc">${esc(c.code)}</span><b>${esc(c.title)}</b><span>${c.questions.length} questions${extra||''}</span>${me&&me.role!=='teacher'?`<div class="wbar"><i style="width:${done/c.questions.length*100}%"></i></div><small>${done} solved with full marks</small>`:''}</a>`;};
+const subjTiles=()=>`<div class="subg">${SUBJ.map(([n,k,ic,d])=>{const cs=CHS.filter(c=>subjOf(c)===n),qn=cs.reduce((a,c)=>a+c.questions.length,0);return cs.length?`<a class="subt ${k}" href="#sub-${n}"><span class="si">${ic}</span><b>${n}</b><span>${cs.length} chapter${cs.length>1?'s':''} · ${qn} questions</span><small>${d}</small></a>`:`<div class="subt ${k} soon"><span class="si">${ic}</span><b>${n}</b><span>Coming soon</span><small>${d}</small></div>`}).join('')}</div>`;
+const subjectView=n=>{const S=SUBJ.find(x=>x[0]===n);if(!S){location.hash='#home';return;}const cs=CHS.filter(c=>subjOf(c)===n);
+ app.innerHTML=`<section class="hero sm ${S[1]}"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${S[2]} ${n}</h1><p>${cs.length} chapters · pick one to practise</p></div>${me.role!=='teacher'?`<div id="strip">${statsStrip()}</div>`:''}</div></section><section class="band"><div class="wrap"><div class="chg">${cs.map(c=>chCard(c,me.role==='teacher'?' · shows picture prompts for you':'')).join('')}</div>${adSlot()}</div></section>`;};
+const ADS=(window.TRIAD_CONFIG||{}).ads||{};
+const adsOn=()=>!!(ADS.client&&/^ca-pub-\d+$/.test(ADS.client)&&ADS.slot&&me&&(me.role==='teacher'?ADS.showToTeachers!==false:ADS.showToStudents!==false));
+let adsLoaded=false;
+const adSlot=()=>{if(!adsOn())return'';if(!adsLoaded){adsLoaded=true;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;document.head.appendChild(sc);(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;}
+ setTimeout(()=>{document.querySelectorAll('ins.adsbygoogle:not([data-done])').forEach(i=>{i.dataset.done=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});},50);
+ return`<aside class="adbox" aria-label="Advertisement"><small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.client}" data-ad-slot="${String(ADS.slot).replace(/\D/g,'')}" data-ad-format="horizontal" data-full-width-responsive="true"></ins></aside>`;};
+window.ionauraAdSlot=adSlot;
 const QM={};CHS.forEach(c=>c.questions.forEach(q=>QM[c.id+'/'+q.id]=q));
 const RULE={short:20,long:10,drillCap:10};
 const LV=[[0,'NPC'],[100,'Aura Rookie'],[300,'Aura Farmer'],[700,'Main Character'],[1300,'Aura Legend'],[2200,'Beast Mode'],[3500,'Infinite Aura']];
@@ -84,17 +97,16 @@ const statsStrip=()=>{const xp=xpOf(att),L=level(xp),a=LV[L][0],b=LV[L+1]?LV[L+1
 const studentHome=async()=>{engineOpen=false;busy(app);
  let lb=[];try{[att,hw,subs]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions()]);cls=await B.myClass(me.class_id);if(me.class_id)lb=await B.leaderboard().catch(()=>[]);}catch(e){app.innerHTML=errBox(e);return;}
  const sub=Object.fromEntries(subs.map(s=>[s.homework_id,s]));
- const hwHtml=hw.length?hw.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(CHM[h.chapter]?.code||'')} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
- const chHtml=CHS.map(c=>{const done=c.questions.filter(q=>att.some(a=>a.chapter===c.id&&a.question_id===q.id&&a.got===a.out_of)).length;return`<a class="chc" href="#ch-${c.id}"><span class="cc">${esc(c.code)}</span><b>${esc(c.title)}</b><span>${c.questions.length} questions</span><div class="wbar"><i style="width:${done/c.questions.length*100}%"></i></div><small>${done} solved with full marks</small></a>`}).join('')+`<div class="chc soon"><span class="cc">Next</span><b>More chapters coming</b><span>Chemistry and physics too</span></div>`;
+ const hwHtml=hw.length?hw.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')}</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:'You have not joined a class yet.'}</p></div>${statsStrip()}</div></section>
  <section class="band"><div class="wrap">${me.class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
- ${lbHtml(lb,'Class aura this week')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2><div class="chg">${chHtml}</div>
+ ${lbHtml(lb,'Class aura this week')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}${adSlot()}
  <p class="note" style="margin-top:20px">House points: complete ${RULE.short} short-answer or multiple-choice questions and ${RULE.long} long-answer questions in a week (each with at least half marks on your first try) to earn one.</p></div></section>`;
  if($('jf'))$('jf').onsubmit=async e=>{e.preventDefault();try{const n=await B.joinClass($('jc').value);me=await B.profile();E.toast('Joined '+n);studentHome();}catch(x){$('jm').innerHTML=errBox(x);}};};
 
 const onResultFactory=(chId,mode,hid)=>({q,got,of,answer})=>{
  const before=weekly(att),lv0=level(xpOf(att));
- const rec={chapter:chId,question_id:q.id,got,out_of:of,first_try:true,mode,homework_id:hid||null,answer:(answer&&(q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
+ const rec={chapter:q._ch||chId,question_id:q._id||q.id,got,out_of:of,first_try:true,mode,homework_id:hid||null,answer:(answer&&(q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
  att.push({...rec,created_at:new Date().toISOString()});saveAttempt(rec);
  const after=weekly(att),lv1=level(xpOf(att)),gain=got*5+(got===of?5:0);
  const strip=$('strip');if(strip)strip.innerHTML=statsStrip();
@@ -104,24 +116,33 @@ const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.questio
 const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
  if(!att.length){try{att=await B.myAttempts()}catch(e){}}
  engineOpen=true;
- app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
  const images=await B.images(chId).catch(()=>({}));const T=me.role==='teacher';
  E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
 const homeworkView=async hid=>{busy(app);
  let h,mine,s;try{const list=me.role==='teacher'?[]:await B.myHomework(me.class_id);h=list.find(x=>x.id===hid);if(!h)throw new Error('Homework not found.');[mine,s]=await Promise.all([B.hwAttemptsMine(hid),B.mySubmissions()]);if(!att.length)att=await B.myAttempts();}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}<a class="btn g" href="#home">Back</a></div></section>`;return;}
- const ch=CHM[h.chapter],pool=h.question_ids.map(id=>ch.questions.find(q=>q.id===id)).filter(Boolean);
+ const items=hwItems(h),ch=virtCh(items),pool=ch.questions;
+ const key=a=>a.chapter+'/'+a.question_id;
  const done=s.find(x=>x.homework_id===hid);
- if(done){const run=Object.fromEntries(mine.map(a=>[a.question_id,a]));
+ if(done){const run=Object.fromEntries(mine.map(a=>[key(a),a]));
   app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>Handed in ${when(done.submitted_at)}</p></div><div class="bigscore">${done.score}<span>/${done.total}</span></div></div></section>
-  <section class="band"><div class="wrap"><table class="rt"><thead><tr><th>Question</th><th>Mark</th></tr></thead><tbody>${pool.map(q=>`<tr><td>${esc(plain(q.p)).slice(0,120)}</td><td>${run[q.id]?`${run[q.id].got}/${run[q.id].out_of}`:'0'}</td></tr>`).join('')}</tbody></table><p class="note">Your teacher may adjust marks for written answers.</p></div></section>`;return;}
- const run={};mine.forEach(a=>run[a.question_id]={got:a.got,of:a.out_of,fb:`<div class="f-info">Already answered: ${a.got}/${a.out_of} marks.</div>`});
+  <section class="band"><div class="wrap"><table class="rt"><thead><tr><th>Question</th><th>Mark</th></tr></thead><tbody>${pool.map(q=>`<tr><td><small>${esc(CHM[q._ch].code)}</small> ${esc(plain(q.p)).slice(0,120)}</td><td>${run[q.id]?`${run[q.id].got}/${run[q.id].out_of}`:'0'}</td></tr>`).join('')}</tbody></table><p class="note">Your teacher may adjust marks for written answers.</p></div></section>`;return;}
+ const run={};mine.forEach(a=>run[key(a)]={got:a.got,of:a.out_of,fb:`<div class="f-info">Already answered: ${a.got}/${a.out_of} marks.</div>`});
  engineOpen=true;
- app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>${dueText(h.due_at)} · ${pool.length} questions</p></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
- const images=await B.images(h.chapter).catch(()=>({}));
- E.mount($('eng'),{ch,pool,mode:'homework',images,run,best:best(h.chapter),onResult:onResultFactory(h.chapter,'homework',hid),
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>${esc(hwLabel(h))} · ${dueText(h.due_at)} · ${pool.length} questions</p></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
+ const images=await imagesFor(items);
+ E.mount($('eng'),{ch,pool,mode:'homework',images,run,onResult:onResultFactory(null,'homework',hid),
   onDone:async({got,of})=>{try{await flush();await B.submit(hid,got,of);E.confetti();E.play('lvl');E.toast('Homework handed in: '+got+'/'+of);location.hash='#home';}catch(e){E.toast(e.message);}}});};
+
+/* ---------- homework items (single chapter or mixed 'mix' with "ch/id" keys) ---------- */
+const hwItems=h=>(h.chapter==='mix'?h.question_ids.map(k=>{const i=k.indexOf('/');return{c:k.slice(0,i),id:k.slice(i+1)};}):h.question_ids.map(id=>({c:h.chapter,id}))).map(x=>({...x,q:QM[x.c+'/'+x.id]})).filter(x=>x.q);
+const hwLabel=h=>{if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;const cs=[...new Set(hwItems(h).map(x=>CHM[x.c].code))];return'Mixed: '+cs.join(', ');};
+const virtCh=items=>{const used=[...new Set(items.map(x=>x.c))];return{id:'mix',code:'Mix',title:'Mixed',subject:'Mixed',
+ sections:used.flatMap(c=>CHM[c].sections.map(([k,n])=>[c+':'+k,CHM[c].code+' · '+n])),special:Object.assign({},...used.map(c=>CHM[c].special||{})),
+ questions:items.map(x=>({...x.q,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
+const imagesFor=async items=>{const out={};for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
 
 /* ---------- teacher ---------- */
 let tState={cid:null,tab:'students'};
@@ -129,7 +150,7 @@ const teacherHome=async()=>{engineOpen=false;busy(app);let cs;try{cs=await B.cla
  if(!tState.cid&&cs.length)tState.cid=cs[0].id;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><h1>Teacher dashboard</h1><p>Hello ${esc(me.full_name||'teacher')}</p></div><form class="join" id="ncf"><label>New class name<input id="cn" maxlength="60" placeholder="e.g. Year 10 Science" required></label><button class="btn p">Create class</button></form></div></section>
  <section class="band"><div class="wrap">${cs.length?`<div class="secs" id="ctabs">${cs.map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===tState.cid}">${esc(c.name)}</button>`).join('')}</div><div id="cbody"></div>`:'<p class="lede">Create your first class above. You will get a code to give your students.</p>'}
- <details class="prev"><summary>Preview the student practice pages</summary><div class="chg" style="margin-top:12px">${CHS.map(c=>`<a class="chc" href="#ch-${c.id}"><span class="cc">${esc(c.code)}</span><b>${esc(c.title)}</b><span>${c.questions.length} questions · shows image prompts for you</span></a>`).join('')}</div></details></div></section>`;
+ <details class="prev"><summary>Preview the student practice pages</summary><div style="margin-top:12px">${subjTiles()}</div></details></div></section>`;
  $('ncf').onsubmit=async e=>{e.preventDefault();try{const c=await B.createClass($('cn').value.trim());tState.cid=c.id;teacherHome();}catch(x){E.toast(x.message);}};
  if(cs.length){$('ctabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){tState.cid=b.dataset.c;teacherHome();}};classView(cs.find(c=>c.id===tState.cid));}};
 
@@ -149,7 +170,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
   if($('csv'))$('csv').onclick=()=>copyTSV([['Student','Short this week','Long this week','House points this week','Total aura','Questions answered','Last active'],...rows.map(r=>[r.name,r.short,r.long,r.hp,r.xp,r.ans,r.last?new Date(r.last).toLocaleString():''])]);}
  if(tState.tab==='homework'){
   const subsAll=await Promise.all(hws.map(h=>B.submissionsFor(h.id)));
-  tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button></div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(CHM[h.chapter]?.code||h.chapter)} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;
+  tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button></div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;
   $('nh').onclick=()=>hwForm(c,$('hf'));}
  if(tState.tab==='progress'){busy(tb,'Working out class progress…');let ca;try{ca=await B.classAttempts(st.map(s=>s.id));}catch(e){tb.innerHTML=errBox(e);return;}tb.innerHTML=classProgress(ca,st);}
  if(tState.tab==='written'){
@@ -165,35 +186,83 @@ const answerCard=(a,name)=>{const q=QM[a.chapter+'/'+a.question_id];const ans=a.
 const bindMarks=el=>el.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const inp=el.querySelector(`[data-a="${b.dataset.save}"]`);const v=parseInt(inp.value,10);if(isNaN(v))return E.toast('Enter a mark first');try{await B.setMark(+b.dataset.save,v);E.toast('Mark saved');b.insertAdjacentHTML('afterend','<span class="okmsg">Saved</span>');b.remove();}catch(x){E.toast(x.message);}});
 const copyTSV=async rows=>{const t=rows.map(r=>r.map(v=>String(v).replace(/\t|\n/g,' ')).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);E.toast('Copied. Paste into Excel or Google Sheets.');}catch(e){E.toast('Copy failed: select the table and copy it instead.');}};
 
-const hwForm=(c,el)=>{const ch=CHS[0];
+const hwForm=(c,el)=>{
  const d=new Date(Date.now()+7*864e5);d.setHours(20,0,0,0);const local=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
- el.innerHTML=`<form class="hwf" id="hwf"><h3>New homework</h3><label>Title<input id="ht" maxlength="100" required value="${esc(ch.code)} practice"></label><label>Chapter<select id="hc">${CHS.map(x=>`<option value="${x.id}">${esc(x.code+' '+x.title)}</option>`).join('')}</select></label><label>Due<input id="hd" type="datetime-local" value="${local}"></label>
- <div class="acts"><button type="button" class="btn g sm" data-r="10">Pick 10 at random</button><button type="button" class="btn g sm" data-r="20">Pick 20 at random</button><button type="button" class="btn g sm" data-r="0">Clear</button></div>
- <div id="qp"></div><p id="hs" class="mlabel"></p><div class="acts"><button class="btn p">Set homework</button><button type="button" class="btn g" id="hx">Cancel</button></div><div id="hm"></div></form>`;
- const pick=()=>{const cc=CHM[$('hc').value];$('qp').innerHTML=cc.sections.map(([k,n])=>{const qs=cc.questions.filter(q=>q.s===k&&q.ty!=='drill');if(!qs.length)return'';return`<fieldset><legend><label><input type="checkbox" data-sec="${k}"> ${esc(n)}</label></legend>${qs.map(q=>`<label class="qpick"><input type="checkbox" value="${q.id}" data-s="${k}"><span>${esc(plain(q.p)).slice(0,110)} <small>[${E.N(q)}] ${isLong(q)?'long':'short'}</small></span></label>`).join('')}</fieldset>`}).join('');sum();};
- const sum=()=>{const cc=CHM[$('hc').value],sel=[...el.querySelectorAll('.qpick input:checked')].map(i=>cc.questions.find(q=>q.id===i.value));$('hs').textContent=`${sel.length} questions selected · ${sel.reduce((a,q)=>a+E.N(q),0)} marks`;};
- pick();$('hc').onchange=pick;$('hx').onclick=()=>el.innerHTML='';
- el.addEventListener('change',e=>{if(e.target.dataset.sec)el.querySelectorAll(`[data-s="${e.target.dataset.sec}"]`).forEach(i=>i.checked=e.target.checked);sum();});
- el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const n=+b.dataset.r,all=[...el.querySelectorAll('.qpick input')];all.forEach(i=>i.checked=false);all.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).slice(0,n).forEach(([,i])=>i.checked=true);sum();});
- $('hwf').onsubmit=async e=>{e.preventDefault();const ids=[...el.querySelectorAll('.qpick input:checked')].map(i=>i.value);if(!ids.length)return $('hm').innerHTML=errBox('Choose at least one question.');
-  const ordered=CHM[$('hc').value].questions.map(q=>q.id).filter(id=>ids.includes(id));
-  try{await B.createHomework({class_id:c.id,title:$('ht').value.trim(),chapter:$('hc').value,question_ids:ordered,due_at:$('hd').value?new Date($('hd').value).toISOString():null});E.toast('Homework set');classView(c);}catch(x){$('hm').innerHTML=errBox(x);}};};
+ const W={};CHS.forEach(ch=>ch.sections.forEach(([k])=>W[ch.id+':'+k]=0));
+ let picked=[],mode='mix';const hand=new Set();
+ const unitsOf=(ch,k,core)=>{const qs=ch.questions.filter(q=>q.s===k&&q.ty!=='drill'&&!(core&&q.x));const u=[],seen={};qs.forEach(q=>{if(q.grp){if(!seen[q.grp]){seen[q.grp]={keys:[],long:false,sec:ch.id+':'+k};u.push(seen[q.grp]);}seen[q.grp].keys.push(ch.id+'/'+q.id);seen[q.grp].long=seen[q.grp].long||isLong(q);}else u.push({keys:[ch.id+'/'+q.id],long:isLong(q),sec:ch.id+':'+k});});return u;};
+ const ORD={};let oi=0;CHS.forEach(ch=>ch.questions.forEach(q=>ORD[ch.id+'/'+q.id]=oi++));
+ const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+ const chapterRows=()=>SUBJ.map(([n,k])=>{const cs=CHS.filter(ch=>subjOf(ch)===n);if(!cs.length)return'';return`<div class="wsub ${k}"><h4>${n}</h4>${cs.map(ch=>`<details class="wch"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-wch="${ch.id}"> <b>${esc(ch.code)}</b> ${esc(ch.title)}</label><span class="wsum" data-wsum="${ch.id}"></span></summary><div class="wsecs">${ch.sections.map(([sk,sn])=>{const id=ch.id+':'+sk,cnt=ch.questions.filter(q=>q.s===sk&&q.ty!=='drill').length;return cnt?`<label class="wrow"><span>${esc(sn)} <small>${cnt} q</small></span><input type="range" min="0" max="5" step="1" value="${W[id]}" data-w="${id}" aria-label="Weight for ${esc(sn)}"><output data-wo="${id}">${W[id]?W[id]+'×':'off'}</output></label>`:''}).join('')}</div></details>`).join('')}</div>`}).join('');
+ el.innerHTML=`<form class="hwf" id="hwf"><h3>New homework</h3>
+ <div class="grid2"><label>Title<input id="ht" maxlength="100" required value="Homework"></label><label>Due<input id="hd" type="datetime-local" value="${local}"></label></div>
+ <div class="seg" role="tablist"><button type="button" data-mode="mix" aria-pressed="true">Mix topics with weighting</button><button type="button" data-mode="hand" aria-pressed="false">Pick questions by hand</button></div>
+ <div id="mixp"><p class="note">Tick the chapters to include, then open a chapter to set how much each topic counts (0 = leave out, 5 = lots).</p>${chapterRows()}
+  <div class="opts"><label>Number of questions <input id="hn" type="number" min="3" max="60" value="15" style="width:5em"></label>
+  <label>Long answers <input id="hl" type="range" min="0" max="100" step="10" value="30"> <output id="hlo">30%</output></label>
+  <label><input type="checkbox" id="hcore"> Core only (leave out Extended questions)</label></div>
+  <div class="acts"><button type="button" class="btn g sm" id="weak">Weight towards my class's weak topics</button><button type="button" class="btn p sm" id="gen">Build homework</button></div></div>
+ <div id="handp" hidden><label>Chapter<select id="hc">${SUBJ.map(([n])=>{const cs=CHS.filter(ch=>subjOf(ch)===n);return cs.length?`<optgroup label="${n}">${cs.map(x=>`<option value="${x.id}">${esc(x.code+' '+x.title)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label><p class="note">You can switch chapters: your ticks are kept, so one homework can cover several chapters.</p>
+  <div class="acts"><button type="button" class="btn g sm" data-r="10">Tick 10 at random in this chapter</button><button type="button" class="btn g sm" data-r="0">Clear this chapter</button></div><div id="qp"></div></div>
+ <div id="prev"></div><p id="hs" class="mlabel"></p><div class="acts"><button class="btn p">Set homework</button><button type="button" class="btn g" id="hx">Cancel</button></div><div id="hm"></div></form>`;
+ const chosen=()=>mode==='mix'?picked:[...hand].sort((x,y)=>ORD[x]-ORD[y]);
+ const sum=()=>{const ks=chosen(),qs=ks.map(k=>QM[k]);const lg=qs.filter(isLong).length,mk=qs.reduce((a,q)=>a+E.N(q),0);$('hs').textContent=ks.length?`${ks.length} questions · ${mk} marks · ${lg} long, ${ks.length-lg} short`:'No questions chosen yet';
+  CHS.forEach(ch=>{const sp=el.querySelector(`[data-wsum="${ch.id}"]`);if(sp){const on=ch.sections.filter(([k])=>W[ch.id+':'+k]>0).length;sp.textContent=on?`${on} topic${on>1?'s':''} on`:'';}});};
+ const setW=(id,v)=>{W[id]=v;const r=el.querySelector(`[data-w="${id}"]`),o=el.querySelector(`[data-wo="${id}"]`);if(r)r.value=v;if(o)o.textContent=v?v+'×':'off';};
+ const syncCh=chId=>{const cb=el.querySelector(`[data-wch="${chId}"]`);const ch=CHM[chId];const on=ch.sections.some(([k])=>W[chId+':'+k]>0);cb.checked=on;cb.indeterminate=on&&ch.sections.some(([k])=>W[chId+':'+k]===0&&ch.questions.some(q=>q.s===k&&q.ty!=='drill'));};
+ const build=()=>{const N=Math.max(1,Math.min(60,+$('hn').value||15)),LP=+$('hl').value/100,core=$('hcore').checked;
+  const secs=Object.keys(W).filter(id=>W[id]>0);if(!secs.length){$('prev').innerHTML=errBox('Tick at least one chapter (or turn up a topic) first.');return;}
+  const U={};secs.forEach(id=>{const [c,k]=id.split(':');U[id]=shuffle(unitsOf(CHM[c],k,core));});
+  const tot=secs.reduce((a,id)=>a+W[id],0);let tg=secs.map(id=>({id,t:N*W[id]/tot}));tg.forEach(x=>{x.n=Math.floor(x.t);x.r=x.t-x.n;});let left=N-tg.reduce((a,x)=>a+x.n,0);tg.sort((a,b)=>b.r-a.r).forEach(x=>{if(left>0){x.n++;left--;}});
+  const out=[];let spare=0;
+  const take=(id,n)=>{const us=U[id];let got=0;const wantL=Math.round(n*LP);let gl=0;const pick=u=>{us.splice(us.indexOf(u),1);out.push(...u.keys);got+=u.keys.length;if(u.long)gl++;};
+   while(got<n&&us.length){const needL=gl<wantL,room=n-got,fit=us.filter(x=>x.keys.length<=room);let u=fit.find(x=>x.long===needL)||fit[0];if(!u){if(got>0||room<2)break;u=us.slice().sort((x,y)=>x.keys.length-y.keys.length)[0];if(u.keys.length>room+2)break;}pick(u);}return n-got;};
+  tg.forEach(x=>spare+=Math.max(0,take(x.id,x.n)));
+  for(const id of shuffle(secs)){if(spare<=0)break;spare=take(id,spare);}
+  picked=[...new Set(out)].sort((x,y)=>ORD[x]-ORD[y]);showPrev();};
+ const showPrev=()=>{if(mode!=='mix'){$('prev').innerHTML='';sum();return;}if(!picked.length){$('prev').innerHTML='';sum();return;}
+  const bySec={};picked.forEach(k=>{const [c]=k.split('/'),q=QM[k];const id=c+':'+q.s;(bySec[id]=bySec[id]||[]).push(k);});
+  const total=picked.length;
+  $('prev').innerHTML=`<h4>Preview</h4><div class="dist">${Object.entries(bySec).map(([id,ks])=>{const [c,k]=id.split(':');const sn=CHM[c].sections.find(x=>x[0]===k)[1];return`<div class="brow"><span>${esc(CHM[c].code)} · ${esc(sn)}</span><div class="t"><i style="width:${ks.length/total*100}%"></i></div><b>${ks.length}</b></div>`}).join('')}</div>
+  <ol class="pvl">${picked.map(k=>{const q=QM[k],c=k.split('/')[0];return`<li><span class="tag">${esc(CHM[c].code)}</span> ${q.part?`<b>${esc(q.part)}</b> `:''}${esc(plain(q.p)).slice(0,120)} <small>[${E.N(q)}] ${isLong(q)?'long':'short'}${q.x?' · Extended':''}</small> <button type="button" class="lnk" data-swap="${k}">Swap</button> <button type="button" class="lnk" data-rm="${k}">Remove</button></li>`}).join('')}</ol>
+  <div class="acts"><button type="button" class="btn g sm" id="again">Reshuffle</button></div>`;
+  $('again').onclick=build;sum();};
+ const handPick=()=>{const cc=CHM[$('hc').value];$('qp').innerHTML=cc.sections.map(([k,n])=>{const qs=cc.questions.filter(q=>q.s===k&&q.ty!=='drill');if(!qs.length)return'';return`<fieldset><legend><label><input type="checkbox" data-sec="${k}"> ${esc(n)}</label></legend>${qs.map(q=>{const key=cc.id+'/'+q.id;return`<label class="qpick"><input type="checkbox" value="${key}" data-s="${k}" ${hand.has(key)?'checked':''}><span>${q.part?`<b>${esc(q.part)}</b> `:''}${esc(plain(q.p)).slice(0,110)} <small>[${E.N(q)}] ${isLong(q)?'long':'short'}${q.x?' · Extended':''}</small></span></label>`}).join('')}</fieldset>`}).join('');sum();};
+ handPick();$('hc').onchange=handPick;$('hx').onclick=()=>el.innerHTML='';
+ el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;el.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('mixp').hidden=mode!=='mix';$('handp').hidden=mode!=='hand';showPrev();});
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.w){setW(t.dataset.w,+t.value);syncCh(t.dataset.w.split(':')[0]);sum();}if(t.id==='hl')$('hlo').textContent=t.value+'%';});
+ el.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.wch){const ch=CHM[t.dataset.wch];ch.sections.forEach(([k])=>setW(ch.id+':'+k,t.checked&&ch.questions.some(q=>q.s===k&&q.ty!=='drill')?(W[ch.id+':'+k]||1):0));sum();}
+  if(t.dataset.sec){el.querySelectorAll(`[data-s="${t.dataset.sec}"]`).forEach(i=>{i.checked=t.checked;t.checked?hand.add(i.value):hand.delete(i.value);});sum();}
+  else if(t.closest('.qpick')){t.checked?hand.add(t.value):hand.delete(t.value);sum();}});
+ el.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.rm){picked=picked.filter(k=>k!==t.dataset.rm);showPrev();}
+  if(t.dataset.swap){const k=t.dataset.swap,q=QM[k],c=k.split('/')[0];const cand=shuffle(CHM[c].questions.filter(x=>x.s===q.s&&x.ty!=='drill'&&!x.grp&&isLong(x)===isLong(q)&&!picked.includes(c+'/'+x.id)));if(!cand.length)return E.toast('No other question of that kind in this topic');picked=picked.map(x=>x===k?c+'/'+cand[0].id:x);showPrev();}});
+ el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const n=+b.dataset.r,all=[...el.querySelectorAll('.qpick input')];all.forEach(i=>{i.checked=false;hand.delete(i.value);});shuffle(all).slice(0,n).forEach(i=>{i.checked=true;hand.add(i.value);});sum();});
+ $('gen').onclick=build;
+ $('weak').onclick=async()=>{$('weak').disabled=true;try{const st=await B.students(c.id);const ca=await B.classAttempts(st.map(x=>x.id));const m=sectionStats(ca);
+  let chs=CHS.filter(ch=>ch.sections.some(([k])=>W[ch.id+':'+k]>0));if(!chs.length)chs=CHS.filter(ch=>ch.sections.some(([k])=>m[ch.id+'|'+k]));if(!chs.length){E.toast('No class answers yet: tick the chapters you want instead.');return;}
+  chs.forEach(ch=>{ch.sections.forEach(([k])=>{if(!ch.questions.some(q=>q.s===k&&q.ty!=='drill'))return;const v=m[ch.id+'|'+k];setW(ch.id+':'+k,v&&v.n>=3?Math.max(1,Math.min(5,Math.round(1+4*(1-v.s/v.n)))):2);});syncCh(ch.id);});sum();E.toast('Weights set: weaker topics get more questions');}catch(x){E.toast(x.message);}finally{$('weak').disabled=false;}};
+ sum();
+ $('hwf').onsubmit=async e=>{e.preventDefault();const ks=chosen();if(!ks.length)return $('hm').innerHTML=errBox(mode==='mix'?'Press "Build homework" first.':'Choose at least one question.');
+  const cs=[...new Set(ks.map(k=>k.split('/')[0]))];const single=cs.length===1;
+  try{await B.createHomework({class_id:c.id,title:$('ht').value.trim()||'Homework',chapter:single?cs[0]:'mix',question_ids:single?ks.map(k=>k.slice(cs[0].length+1)):ks,due_at:$('hd').value?new Date($('hd').value).toISOString():null});E.toast('Homework set');classView(c);}catch(x){$('hm').innerHTML=errBox(x);}};};
 
 const hwResults=async hid=>{busy(app);let cs,h,c,st,ss,as;
  try{cs=await B.classes();for(const x of cs){const l=await B.classHomework(x.id);h=l.find(y=>y.id===hid);if(h){c=x;break;}}if(!h)throw new Error('Homework not found.');[st,ss,as]=await Promise.all([B.students(c.id),B.submissionsFor(hid),B.hwAttempts(hid)]);}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}</div></section>`;return;}
- const ch=CHM[h.chapter],qs=h.question_ids.map(id=>ch.questions.find(q=>q.id===id)).filter(Boolean),S=Object.fromEntries(ss.map(s=>[s.user_id,s]));
+ const items=hwItems(h),qs=virtCh(items).questions,S=Object.fromEntries(ss.map(s=>[s.user_id,s]));
  const total=qs.reduce((a,q)=>a+E.N(q),0);
  const score=u=>as.filter(a=>a.user_id===u).reduce((t,a)=>t+(a.teacher_got??a.got),0);
  const rows=st.map(s=>{const sub=S[s.id],late=sub&&h.due_at&&new Date(sub.submitted_at)>new Date(h.due_at);return{s,sub,late,sc:score(s.id)};});
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Dashboard</a><h1>${esc(h.title)}</h1><p>${esc(c.name)} · ${dueText(h.due_at)} · ${qs.length} questions, ${total} marks</p></div><div class="bigscore">${ss.length}<span>/${st.length} handed in</span></div></div></section>
  <section class="band"><div class="wrap"><div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button><button class="btn g sm" id="del">Delete homework</button></div>
  <div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>Status</th><th>Score</th><th>%</th><th>Handed in</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" data-u="${esc(r.s.id)}" tabindex="0"><td><b>${esc(r.s.full_name||'(no name)')}</b></td><td>${r.sub?(r.late?'<span class="tag late">Late</span>':'<span class="tag ok">Done</span>'):as.some(a=>a.user_id===r.s.id)?'<span class="tag">Started</span>':'<span class="tag no">Not started</span>'}</td><td>${r.sub||as.some(a=>a.user_id===r.s.id)?`${r.sc}/${total}`:''}</td><td>${r.sub?Math.round(r.sc/total*100)+'%':''}</td><td>${r.sub?when(r.sub.submitted_at):''}</td></tr>`).join('')}</tbody></table></div>
- <h3 style="margin-top:28px">Question by question</h3><div class="qbars">${qs.map(q=>{const a=as.filter(x=>x.question_id===q.id),of=E.N(q),avg=a.length?a.reduce((t,x)=>t+(x.teacher_got??x.got),0)/(a.length*of):0;return`<div class="brow"><span>${esc(plain(q.p)).slice(0,70)}</span><div class="t"><i style="width:${avg*100}%"></i></div><b>${a.length?Math.round(avg*100)+'%':'–'}</b></div>`}).join('')}</div>
+ <h3 style="margin-top:28px">Question by question</h3><div class="qbars">${qs.map(q=>{const a=as.filter(x=>x.chapter===q._ch&&x.question_id===q._id),of=E.N(q),avg=a.length?a.reduce((t,x)=>t+(x.teacher_got??x.got),0)/(a.length*of):0;return`<div class="brow"><span>${esc(plain(q.p)).slice(0,70)}</span><div class="t"><i style="width:${avg*100}%"></i></div><b>${a.length?Math.round(avg*100)+'%':'–'}</b></div>`}).join('')}</div>
  <div id="det"></div></div></section>`;
  $('csv').onclick=()=>copyTSV([['Student','Status','Score','Out of','Percent','Handed in'],...rows.map(r=>[r.s.full_name,r.sub?(r.late?'Late':'Done'):'Not handed in',r.sc,total,r.sub?Math.round(r.sc/total*100):'',r.sub?new Date(r.sub.submitted_at).toLocaleString():''])]);
  $('del').onclick=async()=>{if($('del').dataset.sure){await B.deleteHomework(hid);location.hash='#home';}else{$('del').dataset.sure=1;$('del').textContent='Click again to delete for everyone';}};
- const show=u=>{const s=st.find(x=>x.id===u),mine=as.filter(a=>a.user_id===u);$('det').innerHTML=`<h3 style="margin-top:28px">${esc(s.full_name)}'s answers</h3>${qs.map(q=>{const a=mine.find(x=>x.question_id===q.id);if(!a)return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p class="note">Not answered</p></div>`;
-  if(a.answer&&(a.answer.text||a.answer.img))return answerCard({...a,chapter:h.chapter},s.full_name);
+ const show=u=>{const s=st.find(x=>x.id===u),mine=as.filter(a=>a.user_id===u);$('det').innerHTML=`<h3 style="margin-top:28px">${esc(s.full_name)}'s answers</h3>${qs.map(q=>{const a=mine.find(x=>x.chapter===q._ch&&x.question_id===q._id);if(!a)return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p class="note">Not answered</p></div>`;
+  if(a.answer&&(a.answer.text||a.answer.img))return answerCard(a,s.full_name);
   return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p>Answer: ${esc(JSON.stringify(a.answer??'')).slice(0,200)}</p><div class="mk">Mark: <b>${a.got}/${a.out_of}</b></div></div>`}).join('')}`;bindMarks($('det'));$('det').scrollIntoView({behavior:'smooth'});};
  app.querySelectorAll('.clk').forEach(r=>{r.onclick=()=>show(r.dataset.u);r.onkeydown=e=>{if(e.key==='Enter')show(r.dataset.u);};});};
 
@@ -229,6 +298,7 @@ const studentReport=async uid=>{busy(app);let cs,stu,c,list,subsS,hws=[];
 /* ---------- routing ---------- */
 const route=async()=>{if(!me)return;const h=location.hash.slice(1);topbar();
  if(h.startsWith('ch-'))return practiceView(h.slice(3));
+ if(h.startsWith('sub-'))return subjectView(decodeURIComponent(h.slice(4)));
  if(h.startsWith('hw-')&&me.role!=='teacher')return homeworkView(h.slice(3));
  if(h.startsWith('hwr-')&&me.role==='teacher')return hwResults(h.slice(4));
  if(h.startsWith('st-')&&me.role==='teacher')return studentReport(h.slice(3));
