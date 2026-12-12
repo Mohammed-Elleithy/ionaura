@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://ionaura.app/sitemap.xml
