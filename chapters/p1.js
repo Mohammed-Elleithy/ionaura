@@ -169,6 +169,11 @@ const Q=[
 ];
 const IMG=['f1','f3','f4','f10','f11','f12','f13','f15','p1','p2','p3','m2','m3','m8','v2','v14','v12','w1','w3','w4','w5'];
 Q.forEach(q=>{if(IMG.includes(q.id))q.pic='img/p1/'+q.id+'.jpg';});
-const SECS=[['meas','P1.1 Measurement, scalars and vectors'],['mot','P1.2 Motion'],['mw','P1.3 Mass and weight'],['den','P1.4 Density'],['force','P1.5 Forces and moments'],['energy','P1.6 Energy, work and power'],['press','P1.7 Pressure']];
-(window.CHAPTERS=window.CHAPTERS||[]).push({id:'p1',code:'P1',title:'Motion, forces and energy',subject:'Physics',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{MOTION,MOM,SPRING,ENERGY},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
+const SECS=[['meas','Measurement, scalars and vectors'],['mot','Motion'],['mw','Mass and weight'],['den','Density'],['force','Forces and moments'],['press','Pressure']];
+(window.CHAPTERS=window.CHAPTERS||[]).push({id:'p1',code:'P1',title:'Motion',subject:'Physics',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{MOTION,MOM,SPRING},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
+/* P2 Energy, work and power (textbook chapter P2) */
+const P2S={e1:'stores',e6:'stores',e12:'stores',e2:'calc',e3:'calc',e4:'calc',e5:'calc',e9:'res',e10:'res',e11:'res',e8:'work',e7:'power'};
+const SECS2=[['stores','Energy stores and transfers'],['calc','Energy calculations'],['res','Energy resources'],['work','Doing work'],['power','Power']];
+const Q2=Q.filter(q=>q.s==='energy').map(q=>({...q,s:P2S[q.id]}));
+window.CHAPTERS.push({id:'p2',code:'P2',title:'Energy, work and power',subject:'Physics',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS2,special:{ENERGY},questions:SECS2.flatMap(([k])=>Q2.filter(q=>q.s===k))});
 }
