@@ -10,7 +10,7 @@ const subjectView=n=>{const S=SUBJ.find(x=>x[0]===n);if(!S){location.hash='#home
  app.innerHTML=`<section class="hero sm ${S[1]}"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${S[2]} ${n}</h1><p>${cs.length} chapters · pick one to practise</p></div>${me.role!=='teacher'?`<div id="strip">${statsStrip()}</div>`:''}</div></section><section class="band"><div class="wrap"><div class="chg">${cs.map(c=>chCard(c,me.role==='teacher'?' · shows picture prompts for you':'')).join('')}</div>${adSlot()}</div></section>`;};
 const ADS=(window.TRIAD_CONFIG||{}).ads||{};
 const adsOn=()=>!!(ADS.client&&/^ca-pub-\d+$/.test(ADS.client)&&ADS.slot&&me&&(me.role==='teacher'?ADS.showToTeachers!==false:ADS.showToStudents!==false));
-let adsLoaded=false;
+let adsLoaded=!!document.querySelector('script[src*="adsbygoogle.js"]');
 const adSlot=()=>{if(!adsOn())return'';if(!adsLoaded){adsLoaded=true;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;document.head.appendChild(sc);(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;}
  setTimeout(()=>{document.querySelectorAll('ins.adsbygoogle:not([data-done])').forEach(i=>{i.dataset.done=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});},50);
  return`<aside class="adbox" aria-label="Advertisement"><small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.client}" data-ad-slot="${String(ADS.slot).replace(/\D/g,'')}" data-ad-format="horizontal" data-full-width-responsive="true"></ins></aside>`;};
