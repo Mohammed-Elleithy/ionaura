@@ -4,7 +4,7 @@ const B=window.Backend,E=window.Engine,esc=E.esc,$=id=>document.getElementById(i
 const CHS=window.CHAPTERS||[],CHM=Object.fromEntries(CHS.map(c=>[c.id,c]));
 const QM={};CHS.forEach(c=>c.questions.forEach(q=>QM[c.id+'/'+q.id]=q));
 const RULE={short:20,long:10,drillCap:10};
-const LV=[[0,'Cell'],[150,'Tissue'],[400,'Organ'],[800,'Organ system'],[1400,'Organism'],[2200,'Ecosystem'],[3200,'Biosphere']];
+const LV=[[0,'Spark'],[150,'Glow'],[400,'Bright'],[800,'Radiant'],[1400,'Luminous'],[2200,'Legendary'],[3200,'Max aura']];
 const app=$('app');
 let me=null,cls=null,att=[],hw=[],subs=[],engineOpen=false;
 
@@ -74,7 +74,7 @@ const heroArt=()=>`<svg viewBox="0 0 420 300"><g class="f1"><path d="M60 140C90 
 
 /* ---------- student ---------- */
 const statsStrip=()=>{const xp=xpOf(att),L=level(xp),a=LV[L][0],b=LV[L+1]?LV[L+1][0]:a+1000,w=weekly(att);
- return`<div class="strip"><div class="sx"><span class="stat"><b>${LV[L][1]}</b>level</span><span class="stat"><b>${xp}</b>XP</span><span class="stat"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#ff8a3d"/></svg><b>${streakOf(att)}</b>streak</span></div><div class="lv"><i style="width:${Math.min(100,(xp-a)/(b-a)*100)}%"></i></div>
+ return`<div class="strip"><div class="sx"><span class="stat"><b>${LV[L][1]}</b>rank</span><span class="stat"><b>${xp}</b>aura</span><span class="stat"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#ff8a3d"/></svg><b>${streakOf(att)}</b>streak</span></div><div class="lv"><i style="width:${Math.min(100,(xp-a)/(b-a)*100)}%"></i></div>
  <div class="wk"><b>House points this week</b><div class="wr"><span>Short answers</span><div class="wbar"><i style="width:${Math.min(100,(w.short%RULE.short||(w.short&&w.hp?RULE.short:0))/RULE.short*100)}%"></i></div><b>${Math.min(w.short-w.hp*RULE.short,RULE.short)}/${RULE.short}</b></div><div class="wr"><span>Long answers</span><div class="wbar"><i style="width:${Math.min(100,(w.long-w.hp*RULE.long)/RULE.long*100)}%"></i></div><b>${Math.min(w.long-w.hp*RULE.long,RULE.long)}/${RULE.long}</b></div><div class="hp">${Array.from({length:Math.max(2,w.hp+1)},(_,k)=>`<span class="${k<w.hp?'on':''}">${k<w.hp?'HP':''}</span>`).join('')}<small>${w.hp} earned</small></div></div></div>`;};
 const studentHome=async()=>{engineOpen=false;busy(app);
  try{[att,hw,subs]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions()]);cls=await B.myClass(me.class_id);}catch(e){app.innerHTML=errBox(e);return;}
@@ -136,8 +136,8 @@ const classView=async c=>{const el=$('cbody');busy(el);
  const tb=$('tb');
  if(tState.tab==='students'){
   const rows=st.map(s=>{const w=weekly(wk.filter(a=>a.user_id===s.id)),t=T[s.id]||{};return{name:s.full_name||'(no name)',short:w.short,long:w.long,hp:w.hp,xp:t.xp||0,ans:t.answered||0,last:t.last_active};});
-  tb.innerHTML=st.length?`<div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button></div><div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>Short this week</th><th>Long this week</th><th>House points this week</th><th>Total XP</th><th>Questions answered</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${r.short}/${RULE.short}</td><td>${r.long}/${RULE.long}</td><td>${r.hp?`<span class="hpb">${r.hp}</span>`:'0'}</td><td>${r.xp}</td><td>${r.ans}</td><td>${when(r.last)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="lede">No students yet. Give them the code above: they enter it when they create their account, or on their home page.</p>`;
-  if($('csv'))$('csv').onclick=()=>copyTSV([['Student','Short this week','Long this week','House points this week','Total XP','Questions answered','Last active'],...rows.map(r=>[r.name,r.short,r.long,r.hp,r.xp,r.ans,r.last?new Date(r.last).toLocaleString():''])]);}
+  tb.innerHTML=st.length?`<div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button></div><div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>Short this week</th><th>Long this week</th><th>House points this week</th><th>Total aura</th><th>Questions answered</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${r.short}/${RULE.short}</td><td>${r.long}/${RULE.long}</td><td>${r.hp?`<span class="hpb">${r.hp}</span>`:'0'}</td><td>${r.xp}</td><td>${r.ans}</td><td>${when(r.last)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="lede">No students yet. Give them the code above: they enter it when they create their account, or on their home page.</p>`;
+  if($('csv'))$('csv').onclick=()=>copyTSV([['Student','Short this week','Long this week','House points this week','Total aura','Questions answered','Last active'],...rows.map(r=>[r.name,r.short,r.long,r.hp,r.xp,r.ans,r.last?new Date(r.last).toLocaleString():''])]);}
  if(tState.tab==='homework'){
   const subsAll=await Promise.all(hws.map(h=>B.submissionsFor(h.id)));
   tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button></div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(CHM[h.chapter]?.code||h.chapter)} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;

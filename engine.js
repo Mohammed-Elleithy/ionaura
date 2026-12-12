@@ -29,7 +29,7 @@ const confetti=()=>{if(RM)return;if(!cf){cf=document.createElement('canvas');cf.
  for(let n=0;n<90;n++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*0.45,vx:(Math.random()-.5)*11,vy:-Math.random()*11-4,r:Math.random()*6+4,c:cols[n%5],a:Math.random()*6,life:0});
  const step=()=>{cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.35;p.a+=0.2;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();});parts=parts.filter(p=>p.life<90&&p.y<cf.height+20);if(parts.length)cfRaf=requestAnimationFrame(step);else cx.clearRect(0,0,cf.width,cf.height);};
  cancelAnimationFrame(cfRaf);cfRaf=requestAnimationFrame(step);};
-const popXP=(n,el)=>{if(!n||!el)return;const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+n+' XP';s.style.left=r.left+r.width/2-30+'px';s.style.top=r.top-10+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950);};
+const popXP=(n,el)=>{if(!n||!el)return;const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+n+' aura';s.style.left=r.left+r.width/2-30+'px';s.style.top=r.top-10+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950);};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800);};
 
 /* ---------- marks per question ---------- */
@@ -156,11 +156,11 @@ const mount=(root,o)=>{
   const firstFull=got===of;
   if(firstFull){play('ok');flash('gl');if(info.streak&&info.streak%5===0)confetti();}else if(got){play('part');}else play('bad');
   popXP(info.gain,$('chk'));
-  if(info.levelUp)setTimeout(()=>{toast('Level up: '+info.levelUp+'!');play('lvl');confetti();},500);
+  if(info.levelUp)setTimeout(()=>{toast('Aura rank up: '+info.levelUp+'!');play('lvl');confetti();},500);
   if(info.housePoint)setTimeout(()=>{toast('House point earned! Show your teacher.');play('lvl');confetti();},800);
   const ex=q.ty==='drill'?cur.d.ex:q.ex;
   const head=firstFull?(cur.tries>1?'Correct now.':'Full marks!'):full?'Correct now.':got?'Part marks.':'Here is the answer.';
-  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no XP)':info.gain?' · +'+info.gain+' XP':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?'':ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
+  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?'':ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
   if(!rt&&q.ty!=='drill')run[q.id].fb=$('fb').innerHTML;
   if(q.ty==='plot'){$('fit').innerHTML=`<polyline points="${q.data.map(([x,y])=>(PG.x0+x*PG.dx)+','+(PG.y0-y*PG.dy)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="2.5" opacity=".8"/>`+q.data.map(([x,y])=>`<circle cx="${PG.x0+x*PG.dx}" cy="${PG.y0-y*PG.dy}" r="6" fill="none" stroke="var(--bio)" stroke-width="2"/>`).join('');}
   const b=$('chk');b.hidden=false;
