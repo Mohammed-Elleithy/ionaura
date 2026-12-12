@@ -114,7 +114,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);
  const hwHtml=hw.length?hw.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')}</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:'You have not joined a class yet.'}</p></div>${statsStrip()}</div></section>
  <section class="band"><div class="wrap">${me.class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
- ${lbHtml(lb,'Class aura this week')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}${adSlot()}
+ ${lbHtml(lb,'Class aura this week')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>Random exam-style papers from any chapters you choose: multiple choice, structured or mixed, with a timer.</small></div><em>Start ›</em></a>${adSlot()}
  <p class="note" style="margin-top:20px">House points: every ${RULE.short} short-answer or multiple-choice questions plus ${RULE.long} long-answer questions (each with at least half marks on your first try) earns one. Progress carries over from week to week through the term, and homework counts. House points pause during school holidays.</p></div></section>`;
  if($('jf'))$('jf').onsubmit=async e=>{e.preventDefault();try{const n=await B.joinClass($('jc').value);me=await B.profile();E.toast('Joined '+n);studentHome();}catch(x){$('jm').innerHTML=errBox(x);}};};
 
@@ -159,13 +159,59 @@ const virtCh=items=>{const used=[...new Set(items.map(x=>x.c))];return{id:'mix',
  questions:items.map(x=>({...x.q,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
 const imagesFor=async items=>{const out={};items.forEach(x=>{if(x.q.pic)out[x.c+'/'+x.id]=x.q.pic;});for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
 
+/* ---------- exam practice: random paper from chosen chapters ---------- */
+const PAPERS={mcq:{name:'Multiple choice',like:'like Paper 2',desc:'Four-option multiple-choice questions only.',sizes:[[10,'10 questions'],[20,'20 questions'],[40,'40 questions (full paper)']],min:q=>1.125},
+ theory:{name:'Structured theory',like:'like Paper 4',desc:'Structured multi-part questions, calculations, graphs and long answers.',sizes:[[20,'about 20 marks'],[40,'about 40 marks'],[60,'about 60 marks']],min:()=>1},
+ mixed:{name:'Mixed',like:'all question types',desc:'A mix of multiple-choice and structured questions.',sizes:[[20,'about 20 marks'],[40,'about 40 marks'],[80,'about 80 marks']],min:()=>1}};
+let examSel=null;
+const examSetup=()=>{const sel=examSel||{chs:new Set(),paper:'mcq',size:20,core:false,timer:true};examSel=sel;
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>📝 Exam practice</h1><p>Pick the chapters and the type of paper. You get a fresh random paper every time: one try per question, no hints, marked at the end.</p></div></div></section>
+ <section class="band"><div class="wrap"><div class="exs">
+ <h3>1. Choose chapters</h3><div class="acts"><button type="button" class="btn g sm" id="xall">Everything (all chapters)</button><button type="button" class="btn g sm" id="xnone">Clear</button></div>
+ ${SUBJ.map(([n,k,ic])=>{const cs=CHS.filter(c=>subjOf(c)===n);return cs.length?`<div class="xsub ${k}"><label class="xsh"><input type="checkbox" data-xs="${n}"> <b>${ic} All ${n}</b></label><div class="xchs">${cs.map(c=>`<label class="xch"><input type="checkbox" data-xc="${c.id}" ${sel.chs.has(c.id)?'checked':''}> <b>${esc(c.code)}</b> ${esc(c.title)}</label>`).join('')}</div></div>`:''}).join('')}
+ <h3>2. Choose the paper</h3><div class="xpapers">${Object.entries(PAPERS).map(([k,v])=>`<button type="button" class="xpap" data-xp="${k}" aria-pressed="${sel.paper===k}"><b>${v.name}</b><small>${v.like}</small><span>${v.desc}</span></button>`).join('')}</div>
+ <h3>3. Length and options</h3><div class="opts"><select id="xsize"></select><label><input type="checkbox" id="xtimer" ${sel.timer?'checked':''}> Timed (about 1 minute per mark)</label><label><input type="checkbox" id="xcore" ${sel.core?'checked':''}> Core only (leave out Extended)</label></div>
+ <p id="xinfo" class="mlabel"></p><div class="acts"><button class="btn p" id="xgo">Start my paper</button></div><div id="xm"></div></div></div></section>`;
+ const sync=()=>{$('xsize').innerHTML=PAPERS[sel.paper].sizes.map(([v,t])=>`<option value="${v}" ${+sel.size===v?'selected':''}>${t}</option>`).join('');if(!PAPERS[sel.paper].sizes.some(([v])=>v===+sel.size)){sel.size=PAPERS[sel.paper].sizes[1][0];$('xsize').value=sel.size;}
+  SUBJ.forEach(([n])=>{const b=app.querySelector(`[data-xs="${n}"]`);if(!b)return;const cs=CHS.filter(c=>subjOf(c)===n);b.checked=cs.every(c=>sel.chs.has(c.id));b.indeterminate=!b.checked&&cs.some(c=>sel.chs.has(c.id));});
+  app.querySelectorAll('[data-xc]').forEach(i=>i.checked=sel.chs.has(i.dataset.xc));
+  const n=[...sel.chs].reduce((a,c)=>a+CHM[c].questions.length,0);$('xinfo').textContent=sel.chs.size?`${sel.chs.size} chapter${sel.chs.size>1?'s':''} chosen · ${n} questions to draw from`:'No chapters chosen yet';};
+ app.onchange=e=>{const t=e.target;if(t.dataset.xc){t.checked?sel.chs.add(t.dataset.xc):sel.chs.delete(t.dataset.xc);sync();}
+  if(t.dataset.xs){CHS.filter(c=>subjOf(c)===t.dataset.xs).forEach(c=>t.checked?sel.chs.add(c.id):sel.chs.delete(c.id));sync();}
+  if(t.id==='xsize')sel.size=+t.value;if(t.id==='xtimer')sel.timer=t.checked;if(t.id==='xcore')sel.core=t.checked;};
+ app.querySelectorAll('[data-xp]').forEach(b=>b.onclick=()=>{sel.paper=b.dataset.xp;app.querySelectorAll('[data-xp]').forEach(x=>x.setAttribute('aria-pressed',x===b));sync();});
+ $('xall').onclick=()=>{CHS.forEach(c=>sel.chs.add(c.id));sync();};$('xnone').onclick=()=>{sel.chs.clear();sync();};
+ $('xgo').onclick=()=>{if(!sel.chs.size){$('xm').innerHTML=errBox('Choose at least one chapter.');return;}const items=buildPaper(sel);if(!items.length){$('xm').innerHTML=errBox('Not enough questions of that type in those chapters yet. Try another paper type or add chapters.');return;}examRun(items,sel);};
+ sync();};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const buildPaper=sel=>{const okQ=q=>q.ty!=='quick'&&!q.xt&&!(sel.core&&q.x);
+ const units=[];[...sel.chs].forEach(cid=>{const c=CHM[cid],seen={};c.questions.forEach(q=>{if(!okQ(q))return;
+  if(q.grp){const key=cid+'/'+q.grp;if(!seen[key]){seen[key]={c:cid,qs:[]};units.push(seen[key]);}seen[key].qs.push(q);}else units.push({c:cid,qs:[q]});});});
+ let pick=[];
+ if(sel.paper==='mcq'){pick=shuf(units.flatMap(u=>u.qs.filter(q=>q.ty==='mcq').map(q=>({c:u.c,qs:[q]})))).slice(0,sel.size);}
+ else{const pool=shuf(units.filter(u=>sel.paper==='mixed'||u.qs.some(q=>q.ty!=='mcq')).map(u=>sel.paper==='theory'?{...u,qs:u.qs.filter(q=>q.ty!=='mcq'||u.qs.length>1)}:u).filter(u=>u.qs.length));
+  let marks=0;const big=pool.filter(u=>u.qs.length>1),small=pool.filter(u=>u.qs.length===1);
+  const order=sel.paper==='theory'?[...big,...small]:pool;
+  for(const u of order){const m=u.qs.reduce((a,q)=>a+E.N(q),0);if(marks>=sel.size)break;if(marks+m>sel.size+6&&marks>0)continue;pick.push(u);marks+=m;}
+  pick=shuf(pick);}
+ return pick.flatMap(u=>u.qs.map(q=>({c:u.c,id:q.id,q})));};
+let examTimer=0;
+const examRun=async(items,sel)=>{const ch=virtCh(items),pool=ch.questions,marks=pool.reduce((a,q)=>a+E.N(q),0);
+ const mins=Math.max(5,Math.round(sel.paper==='mcq'?pool.length*1.125:marks*1));
+ engineOpen=true;clearInterval(examTimer);try{history.pushState(null,'','#exam-paper');}catch(e){}
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#exam" class="back">← Exam practice</a><h1>${esc(PAPERS[sel.paper].name)} paper</h1><p>${pool.length} questions · ${marks} marks · ${[...new Set(items.map(x=>CHM[x.c].code))].join(', ')}</p></div>${sel.timer?`<div class="xclock" id="xclk" role="timer" aria-live="off">${mins}:00</div>`:''}</div></section><main class="eng" id="eng"></main>`;
+ if(sel.timer){const end=Date.now()+mins*6e4;let warned=false;examTimer=setInterval(()=>{const el=$('xclk');if(!el){clearInterval(examTimer);return;}const left=Math.max(0,end-Date.now()),m=Math.floor(left/6e4),s=Math.floor(left%6e4/1e3);el.textContent=`${m}:${String(s).padStart(2,'0')}`;
+  if(left<5*6e4)el.classList.add('low');if(!left&&!warned){warned=true;el.textContent="Time's up";E.toast("Time's up! Finish the question you're on, then see your results.");clearInterval(examTimer);}},1000);}
+ const images=await imagesFor(items);
+ E.mount($('eng'),{ch,pool,mode:'exam',paper:true,images,onResult:me.role==='teacher'?null:onResultFactory(null,'exam')});};
+
 /* ---------- teacher ---------- */
 let tState={cid:null,tab:'students'};
 const teacherHome=async()=>{engineOpen=false;busy(app);let cs;try{cs=await B.classes();}catch(e){app.innerHTML=errBox(e);return;}
  if(!tState.cid&&cs.length)tState.cid=cs[0].id;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><h1>Teacher dashboard</h1><p>Hello ${esc(me.full_name||'teacher')}</p></div><form class="join" id="ncf"><label>New class name<input id="cn" maxlength="60" placeholder="e.g. Year 10 Science" required></label><button class="btn p">Create class</button></form></div></section>
  <section class="band"><div class="wrap">${cs.length?`<div class="secs" id="ctabs">${cs.map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===tState.cid}">${esc(c.name)}</button>`).join('')}</div><div id="cbody"></div>`:'<p class="lede">Create your first class above. You will get a code to give your students.</p>'}
- <details class="prev"><summary>Preview the student practice pages</summary><div style="margin-top:12px">${subjTiles()}</div></details></div></section>`;
+ <details class="prev"><summary>Preview the student practice pages</summary><div style="margin-top:12px">${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>What students see: random exam-style papers from chapters they choose.</small></div><em>Open ›</em></a></div></details></div></section>`;
  $('ncf').onsubmit=async e=>{e.preventDefault();try{const c=await B.createClass($('cn').value.trim());tState.cid=c.id;teacherHome();}catch(x){E.toast(x.message);}};
  if(cs.length){$('ctabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){tState.cid=b.dataset.c;teacherHome();}};classView(cs.find(c=>c.id===tState.cid));}};
 
@@ -315,9 +361,10 @@ const studentReport=async uid=>{busy(app);let cs,stu,c,list,subsS,hws=[];
  </div></section>`;};
 
 /* ---------- routing ---------- */
-const route=async()=>{if(!me)return;const h=location.hash.slice(1);topbar();
+const route=async()=>{if(!me)return;const h=location.hash.slice(1);topbar();app.onchange=null;
  if(h.startsWith('ch-'))return practiceView(h.slice(3));
  if(h.startsWith('sub-'))return subjectView(decodeURIComponent(h.slice(4)));
+ if(h==='exam'||h==='exam-paper'){clearInterval(examTimer);return examSetup();}
  if(h.startsWith('hw-')&&me.role!=='teacher')return homeworkView(h.slice(3));
  if(h.startsWith('hwr-')&&me.role==='teacher')return hwResults(h.slice(4));
  if(h.startsWith('st-')&&me.role==='teacher')return studentReport(h.slice(3));
