@@ -1,0 +1,101 @@
+/* Data layer. Uses Supabase when config.js has keys; otherwise a demo that saves in this browser. */
+window.Backend=(()=>{
+const C=window.TRIAD_CONFIG||{};
+const live=!!(C.supabaseUrl&&C.supabaseAnonKey&&!/YOUR-/.test(C.supabaseUrl)&&window.supabase);
+const ok=(r)=>{if(r.error)throw new Error(r.error.message);return r.data;};
+const code=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const b=new Uint32Array(6);crypto.getRandomValues(b);b.forEach(x=>s+=a[x%a.length]);return s;};
+
+/* ---------- Supabase ---------- */
+const S=()=>{
+ const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+ const all=async(q)=>{let out=[],from=0;for(;;){const r=ok(await q().range(from,from+999));out=out.concat(r);if(r.length<1000)break;from+=1000;}return out;};
+ let uid=null;
+ return{live:true,
+  async session(){const {data}=await sb.auth.getSession();uid=data.session?.user?.id||null;return data.session?{id:uid,email:data.session.user.email}:null;},
+  onAuth(cb){sb.auth.onAuthStateChange((ev,s)=>{uid=s?.user?.id||null;cb(ev,s);});},
+  async signUp(email,password,name){const r=ok(await sb.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}}));return{needsConfirm:!r.session};},
+  async signIn(email,password){ok(await sb.auth.signInWithPassword({email,password}));},
+  async signOut(){await sb.auth.signOut();uid=null;},
+  async reset(email){ok(await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'?reset=1'}));},
+  async newPassword(p){ok(await sb.auth.updateUser({password:p}));},
+  async profile(){return ok(await sb.from('profiles').select('id,full_name,role,class_id').eq('id',uid).single());},
+  async setName(n){ok(await sb.from('profiles').update({full_name:n}).eq('id',uid));},
+  async joinClass(c){return ok(await sb.rpc('join_class',{code:c}));},
+  async myClass(cid){if(!cid)return null;return ok(await sb.from('classes').select('id,name').eq('id',cid).maybeSingle());},
+  async myAttempts(){return all(()=>sb.from('attempts').select('id,chapter,question_id,got,out_of,first_try,mode,homework_id,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},
+  async addAttempt(a){return ok(await sb.from('attempts').insert({...a,user_id:uid}).select('id,created_at').single());},
+  async myHomework(cid){if(!cid)return[];return ok(await sb.from('homework').select('*').eq('class_id',cid).order('created_at',{ascending:false}));},
+  async mySubmissions(){return ok(await sb.from('submissions').select('*').eq('user_id',uid));},
+  async submit(hid,score,total){ok(await sb.from('submissions').insert({homework_id:hid,user_id:uid,score,total}));},
+  async hwAttemptsMine(hid){return ok(await sb.from('attempts').select('question_id,got,out_of').eq('homework_id',hid).eq('user_id',uid));},
+  /* teacher */
+  async classes(){return ok(await sb.from('classes').select('*').eq('teacher_id',uid).order('created_at'));},
+  async createClass(name){return ok(await sb.from('classes').insert({name,join_code:code(),teacher_id:uid}).select().single());},
+  async students(cid){return ok(await sb.from('profiles').select('id,full_name,class_id').eq('class_id',cid).eq('role','student').order('full_name'));},
+  async totals(ids){if(!ids.length)return[];return ok(await sb.from('student_totals').select('*').in('user_id',ids));},
+  async attemptsSince(ids,since){if(!ids.length)return[];return all(()=>sb.from('attempts').select('user_id,chapter,question_id,got,out_of,first_try,created_at').in('user_id',ids).gte('created_at',since.toISOString()));},
+  async classHomework(cid){return ok(await sb.from('homework').select('*').eq('class_id',cid).order('created_at',{ascending:false}));},
+  async createHomework(h){return ok(await sb.from('homework').insert({...h,created_by:uid}).select().single());},
+  async deleteHomework(id){ok(await sb.from('homework').delete().eq('id',id));},
+  async submissionsFor(hid){return ok(await sb.from('submissions').select('*').eq('homework_id',hid));},
+  async hwAttempts(hid){return all(()=>sb.from('attempts').select('id,user_id,question_id,got,out_of,answer,teacher_got,created_at').eq('homework_id',hid));},
+  async writtenToReview(ids,since){if(!ids.length)return[];return ok(await sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,answer,teacher_got,created_at').in('user_id',ids).gte('created_at',since.toISOString()).not('answer->text','is',null).order('created_at',{ascending:false}).limit(200));},
+  async setMark(id,m){ok(await sb.rpc('set_teacher_mark',{attempt_id:id,mark:m}));}
+ };};
+
+/* ---------- Demo (this browser only) ---------- */
+const D=()=>{
+ const K='triad-demo-db';
+ let db;try{db=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
+ const id=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+ const seed=()=>{const t='demo-teacher',cid='demo-class',now=Date.now();
+  const names=['Aisha K.','Ben T.','Carla M.','Dev P.','Elena R.'];
+  db={users:{[t]:{email:'teacher@demo',name:'Demo Teacher',role:'teacher',class_id:null}},classes:[{id:cid,name:'Year 10 Science (demo)',join_code:'DEMO10',teacher_id:t}],attempts:[],homework:[],submissions:[],me:null,n:1};
+  const qs=(window.CHAPTERS||[])[0]?.questions||[];
+  names.forEach((n,k)=>{const u='demo-s'+k;db.users[u]={email:`student${k+1}@demo`,name:n,role:'student',class_id:cid};
+   const cnt=[34,12,25,6,19][k];for(let j=0;j<cnt;j++){const q=qs[j%qs.length];const of=window.Engine.N(q)||1;const got=Math.random()<0.6+k*0.05?of:Math.floor(of/2);
+    db.attempts.push({id:db.n++,user_id:u,chapter:'b1',question_id:q.id,got,out_of:of,first_try:true,mode:'practice',homework_id:null,answer:q.ty==='self'?{text:'Sample answer written by a demo student.',ticks:[true,false]}:null,teacher_got:null,created_at:new Date(now-(cnt-j)*36e5).toISOString()});}});
+  const h={id:'demo-hw',class_id:cid,title:'B1 characteristics and cells (demo)',chapter:'b1',question_ids:qs.slice(0,8).map(q=>q.id),due_at:new Date(now+3*864e5).toISOString(),created_by:t,created_at:new Date(now-864e5).toISOString()};db.homework.push(h);
+  ['demo-s0','demo-s2'].forEach((u,k)=>{let sc=0,tot=0;h.question_ids.forEach(qid=>{const q=qs.find(x=>x.id===qid),of=window.Engine.N(q),got=k?Math.floor(of/2):of;sc+=got;tot+=of;db.attempts.push({id:db.n++,user_id:u,chapter:'b1',question_id:qid,got,out_of:of,first_try:true,mode:'homework',homework_id:h.id,answer:q.ty==='self'?{text:'My answer: it needs energy for respiration.',ticks:[true]}:null,teacher_got:null,created_at:new Date(now-5e6).toISOString()});});db.submissions.push({id:db.n++,homework_id:h.id,user_id:u,score:sc,total:tot,submitted_at:new Date(now-5e6).toISOString()});});
+  save();};
+ if(!db)seed();
+ const me=()=>db.me;const U=()=>db.users[db.me];
+ const delay=v=>new Promise(r=>setTimeout(()=>r(v),60));
+ let cb=null;
+ const teachesStudent=u=>{const s=db.users[u];return s&&db.classes.some(c=>c.id===s.class_id&&c.teacher_id===me());};
+ return{live:false,
+  async session(){return me()?{id:me(),email:U().email}:null;},
+  onAuth(f){cb=f;},
+  async demoLogin(role){if(role==='teacher')db.me='demo-teacher';else{if(!db.users['demo-you'])db.users['demo-you']={email:'you@demo',name:'You (demo student)',role:'student',class_id:'demo-class'};db.me='demo-you';}save();cb&&cb('SIGNED_IN');},
+  async signUp(email,password,name){const u='u-'+id();db.users[u]={email,name,role:'student',class_id:null};db.me=u;save();cb&&cb('SIGNED_IN');return{needsConfirm:false};},
+  async signIn(email){const e=Object.entries(db.users).find(([,v])=>v.email===email);if(!e)throw new Error('In the demo, use the demo buttons or create an account.');db.me=e[0];save();cb&&cb('SIGNED_IN');},
+  async signOut(){db.me=null;save();cb&&cb('SIGNED_OUT');},
+  async reset(){throw new Error('Password reset works on the real site.');},
+  async newPassword(){},
+  async profile(){const u=U();return delay({id:me(),full_name:u.name,role:u.role,class_id:u.class_id});},
+  async setName(n){U().name=n;save();},
+  async joinClass(c){const k=db.classes.find(x=>x.join_code.toUpperCase()===c.trim().toUpperCase());if(!k)throw new Error('That class code was not found');U().class_id=k.id;save();return k.name;},
+  async myClass(cid){return db.classes.find(c=>c.id===cid)||null;},
+  async myAttempts(){return delay(db.attempts.filter(a=>a.user_id===me()));},
+  async addAttempt(a){const r={...a,id:db.n++,user_id:me(),teacher_got:null,created_at:new Date().toISOString()};db.attempts.push(r);save();return r;},
+  async myHomework(cid){return delay(db.homework.filter(h=>h.class_id===cid));},
+  async mySubmissions(){return delay(db.submissions.filter(s=>s.user_id===me()));},
+  async submit(hid,score,total){if(db.submissions.some(s=>s.homework_id===hid&&s.user_id===me()))throw new Error('Already handed in');db.submissions.push({id:db.n++,homework_id:hid,user_id:me(),score,total,submitted_at:new Date().toISOString()});save();},
+  async hwAttemptsMine(hid){return db.attempts.filter(a=>a.homework_id===hid&&a.user_id===me());},
+  async classes(){return delay(db.classes.filter(c=>c.teacher_id===me()));},
+  async createClass(name){const c={id:id(),name,join_code:code(),teacher_id:me()};db.classes.push(c);save();return c;},
+  async students(cid){return delay(Object.entries(db.users).filter(([,v])=>v.class_id===cid&&v.role==='student').map(([k,v])=>({id:k,full_name:v.name,class_id:cid})).sort((a,b)=>a.full_name.localeCompare(b.full_name)));},
+  async totals(ids){return ids.map(u=>{const as=db.attempts.filter(a=>a.user_id===u);return{user_id:u,answered:as.length,xp:as.reduce((s,a)=>s+(a.first_try?a.got*5+(a.got===a.out_of?5:0):0),0),last_active:as.length?as[as.length-1].created_at:null};});},
+  async attemptsSince(ids,since){return db.attempts.filter(a=>ids.includes(a.user_id)&&new Date(a.created_at)>=since);},
+  async classHomework(cid){return delay(db.homework.filter(h=>h.class_id===cid).sort((a,b)=>b.created_at.localeCompare(a.created_at)));},
+  async createHomework(h){const r={...h,id:id(),created_by:me(),created_at:new Date().toISOString()};db.homework.push(r);save();return r;},
+  async deleteHomework(i){db.homework=db.homework.filter(h=>h.id!==i);save();},
+  async submissionsFor(hid){return db.submissions.filter(s=>s.homework_id===hid);},
+  async hwAttempts(hid){return db.attempts.filter(a=>a.homework_id===hid);},
+  async writtenToReview(ids,since){return db.attempts.filter(a=>ids.includes(a.user_id)&&new Date(a.created_at)>=since&&a.answer&&a.answer.text).reverse().slice(0,200);},
+  async setMark(i,m){const a=db.attempts.find(x=>x.id===i);if(!a||!teachesStudent(a.user_id))throw new Error('Not allowed');a.teacher_got=Math.max(0,Math.min(m,a.out_of));save();},
+  async resetDemo(){localStorage.removeItem(K);seed();}
+ };};
+return live?S():D();
+})();
