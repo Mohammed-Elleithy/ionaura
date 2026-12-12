@@ -121,7 +121,7 @@ const mount=(root,o)=>{
   const showPic=both?(mode!=='e'&&!sp):!!pic;
   const tabs=both?`<div class="vt" role="group" aria-label="Choose view"><button data-vt="p" aria-pressed="${showPic}">3D picture</button><button data-vt="d" aria-pressed="${!showPic}">Exam diagram</button></div>`:'';
   const inner=both?`${tabs}<div class="vpic" ${showPic?'':'hidden'}>${pic}</div><div class="vdia" ${showPic?'hidden':''}>${art}</div>`:(art?((q.ty==='plot'||q.graph)&&pic?pic+art:art):pic);
-  const vis=inner?`<div class="vis">${inner}${prm}${up}</div>`:`<div class="vis"><svg viewBox="0 0 320 110" aria-hidden="true">${['#3d7bff','#ff6b3d','#23a565'].map((c,k)=>`<circle cx="${110+k*50}" cy="55" r="32" fill="${c}" opacity=".85"/>`).join('')}</svg><p class="note" style="text-align:center;margin:0">Picture coming soon</p>${prm}${up}</div>`;
+  const vis=inner?`<div class="vis">${inner}${prm}${up}</div>`:`<div class="vis"><div class="tcard ${({Biology:'bio',Chemistry:'chem',Physics:'phys'})[CH.subject]||''}"><span class="tg" aria-hidden="true">${({Biology:'🧬',Chemistry:'⚗️',Physics:'⚡'})[CH.subject]||'✨'}</span><b>${esc((SEC.find(s=>s[0]===q.s)||['',''])[1])}</b><small>${esc(CH.code)} ${esc(CH.title)}</small><em>${q.cw?esc(q.cw)+': '+esc(CW[q.cw]||''):''}</em></div>${prm}${up}</div>`;
   const part=q.grp?`<span class="chip">Question ${grpNo(q.grp)} ${q.part}</span>`:'';
   const stem=q.stem?`<div class="stem"><b class="qn">${grpNo(q.grp)}</b>${q.stem}</div>`:'';
   const hint=mode==='p'&&q.h&&!HW;
