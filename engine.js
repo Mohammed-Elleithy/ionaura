@@ -111,7 +111,7 @@ const mount=(root,o)=>{
  const save=()=>{if(!SK)return;try{localStorage.setItem(SK,JSON.stringify({sec,mode,qid:pool[i]?pool[i].id:null,done:i>=pool.length,run:HW?undefined:run,t:Date.now()}));}catch(e){}};
  const render=(retry)=>{prog();save();
   if(i>=pool.length)return summary();
-  const q=pool[i];cur={tries:0,done:false,sel:-1,retry:!!retry};if(q.ty==='drill')cur.d=q.gen();const m=N(q);
+  const q=pool[i];cur={tries:0,done:false,sel:-1,retry:!!retry,t0:Date.now(),a0:window.ionAway||0,p0:window.ionPaste||0};if(q.ty==='drill')cur.d=q.gen();const m=N(q);
   const sp=SP[q.art];const art=q.ty==='plot'&&q.ax?plotHtml(q):q.graph?readHtml(q):q.img?`<img src="${esc(q.img)}" alt="">`:sp?sp.html(q):(typeof q.art==='function'?q.art(q):q.art);
   const prm=teacherView&&q.pr?`<div class="prompt"><b>Image prompt:</b> ${q.pr}</div>`:'';
   const im=o.images&&o.images[q.id];
@@ -187,7 +187,7 @@ const mount=(root,o)=>{
   finish(q,got,q.max,got===q.max,ans);};
  const finish=(q,got,of,full,ans)=>{cur.done=true;cur.lockUntil=Date.now()+700;const rt=cur.retry;
   let info={gain:0};
-  if(!rt){run[q.id]={got,of};info=o.onResult?o.onResult({q,got,of,answer:ans,mode:HW?'homework':mode==='e'?'exam':'practice'})||{gain:0}:{gain:0};}
+  if(!rt){run[q.id]={got,of};info=o.onResult?o.onResult({q,got,of,answer:ans,mode:HW?'homework':mode==='e'?'exam':'practice',ms:Date.now()-cur.t0,away:(window.ionAway||0)-cur.a0,paste:(window.ionPaste||0)-cur.p0})||{gain:0}:{gain:0};}
   const firstFull=got===of;
   if(firstFull){play('ok');flash('gl');if(info.streak&&info.streak%5===0)confetti();}else if(got){play('part');}else play('bad');
   popXP(info.gain,$('chk'));
@@ -195,7 +195,7 @@ const mount=(root,o)=>{
   if(info.housePoint)setTimeout(()=>{toast('House point earned! Show your teacher.');play('lvl');confetti();},800);
   const ex=q.ty==='drill'?cur.d.ex:q.ex;
   const head=firstFull?(cur.tries>1?'Correct now.':'Full marks!'):full?'Correct now.':got?'Part marks.':'Here is the answer.';
-  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.repeat?' · answered before: only your first try earns aura and house points':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?(q.ty==='self'?ex:''):ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
+  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.fast?' · answered too fast to count: take your time to read and think':info.repeat?' · answered before: only your first try earns aura and house points':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?(q.ty==='self'?ex:''):ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
   if(!rt&&q.ty!=='drill')run[q.id].fb=$('fb').innerHTML;
   if(q.ty==='plot'){const ax=q.ax;$('fit').innerHTML=(q.noline?'':`<polyline points="${q.data.map(([x,y])=>gx(ax,x)+','+gy(ax,y)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="2.5" opacity=".8"/>`)+q.data.map(([x,y])=>`<circle cx="${gx(ax,x)}" cy="${gy(ax,y)}" r="6" fill="none" stroke="var(--bio)" stroke-width="2"/>`).join('');}
   const b=$('chk');b.hidden=false;
@@ -239,4 +239,15 @@ return{mount,N,play,setSound,isSoundOn:()=>soundOn,toast,confetti,esc,CW};
   rec.onend=()=>stop();
   try{rec.start();b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Listening… tap to stop';}catch(err){stop();}});
  window.addEventListener('hashchange',stop);
+})();
+
+/* fair-play guards: no copying question text, no pasting into written answers, count leaving the page */
+(()=>{window.ionAway=0;window.ionPaste=0;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&document.getElementById('qbox'))window.ionAway++;});
+ const inQ=n=>n&&n.closest&&n.closest('#qbox');
+ const isField=n=>n&&(n.tagName==='TEXTAREA'||n.tagName==='INPUT');
+ document.addEventListener('copy',e=>{const sel=document.getSelection();const n=sel&&sel.anchorNode&&(sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentElement);if(inQ(n)&&!isField(document.activeElement)){e.preventDefault();window.Engine&&Engine.toast&&Engine.toast('Copying questions is turned off. Work it out yourself: that is how you learn it!');}});
+ document.addEventListener('cut',e=>{if(inQ(e.target)&&!isField(e.target))e.preventDefault();});
+ const noPaste=e=>{if(e.target&&e.target.id==='ta'){e.preventDefault();window.ionPaste++;window.Engine&&Engine.toast&&Engine.toast('Pasting is turned off for written answers. Type or speak your own answer.');}};
+ document.addEventListener('paste',noPaste,true);document.addEventListener('drop',noPaste,true);
 })();

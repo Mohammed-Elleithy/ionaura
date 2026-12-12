@@ -17,7 +17,8 @@ const adSlot=()=>{if(!adsOn())return'';if(!adsLoaded){adsLoaded=true;const sc=do
 window.ionauraAdSlot=adSlot;
 const QM={};CHS.forEach(c=>c.questions.forEach(q=>QM[c.id+'/'+q.id]=q));
 const RULE={short:20,long:10,drillCap:10};
-const LV=[[0,'NPC'],[100,'Aura Rookie'],[300,'Aura Farmer'],[700,'Main Character'],[1300,'Aura Legend'],[2200,'Beast Mode'],[3500,'Infinite Aura']];
+const LV=[[0,'NPC','🙂'],[250,'Aura Rookie','🌱'],[1000,'Aura Farmer','🌾'],[2500,'Main Character','🎬'],[5000,'Aura Legend','⚡'],[10000,'Beast Mode','🦁'],[20000,'Infinite Aura','🌌']];
+const ladderHtml=xp=>{const L=level(xp),nx=LV[L+1];return`<details class="ladder"><summary>🏅 Aura ranks: how to level up${nx?` <span class="note">· ${nx[0]-xp} aura to ${nx[1]}</span>`:''}</summary><ol>${LV.map((l,k)=>`<li class="${k===L?'now':k<L?'got':''}"><span>${l[2]}</span><b>${l[1]}</b><em>${l[0].toLocaleString()} aura</em><small>${k?`about ${Math.round(l[0]/10).toLocaleString()} questions`:'everyone starts here'}</small></li>`).join('')}</ol><p class="note">You earn 5 aura for every mark plus 5 bonus for full marks, on your <b>first try</b> only. Repeats, skipped questions and answers that are too fast earn nothing. Reaching Beast Mode is a big deal: your teacher may award bonus house points, confirmed by how well you do in class tests.</p></details>`;};
 const app=$('app');
 let me=null,cls=null,att=[],hw=[],subs=[],engineOpen=false;
 
@@ -36,7 +37,7 @@ const wkKey=d=>{const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((
 const housePts=(list,now=new Date())=>{const T=termOf(now),seen={},dr={},weeks={};let s=0,l=0,hp=0;
  const thisWk=wkKey(now);weeks[thisWk]=weeks[thisWk]||{hp:0,short:0,long:0};
  list.slice().sort((x,y)=>new Date(x.created_at)-new Date(y.created_at)).forEach(a=>{const d=new Date(a.created_at);if(d<T.start||d>=T.end||d>now||breakAt(d))return;
-  if(!a.first_try||a.got*2<a.out_of)return;const q=QM[a.chapter+'/'+a.question_id];if(!q)return;const k=a.chapter+'/'+a.question_id;let kind=null;
+  if(!a.first_try||a.kind==='f'||a.got*2<a.out_of)return;const q=QM[a.chapter+'/'+a.question_id];if(!q)return;const k=a.chapter+'/'+a.question_id;let kind=null;
   if(isDrill(q)){const dk=k+'@'+wkKey(d);dr[dk]=(dr[dk]||0)+1;if(dr[dk]<=RULE.drillCap)kind='s';}
   else if(!seen[k]){seen[k]=1;kind=isLong(q)?'l':'s';}
   if(!kind)return;kind==='s'?s++:l++;const w=weeks[wkKey(d)]=weeks[wkKey(d)]||{hp:0,short:0,long:0};kind==='s'?w.short++:w.long++;
@@ -44,7 +45,7 @@ const housePts=(list,now=new Date())=>{const T=termOf(now),seen={},dr={},weeks={
  return{short:s,long:l,hp,ps:Math.min(s-hp*RULE.short,RULE.short),pl:Math.min(l-hp*RULE.long,RULE.long),week:weeks[thisWk],weeks,term:T};};
 const weekly=housePts;
 const fmtD=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
-const xpOf=list=>{const seen={};return list.reduce((t,a)=>{if(!a.first_try)return t;const k=a.chapter+'/'+a.question_id,q=QM[k];if(!(q&&isDrill(q))){if(seen[k])return t;seen[k]=1;}return t+a.got*5+(a.got===a.out_of?5:0);},0);};
+const xpOf=list=>{const seen={};return list.reduce((t,a)=>{if(!a.first_try||a.kind==='f')return t;const k=a.chapter+'/'+a.question_id,q=QM[k];if(!(q&&isDrill(q))){if(seen[k])return t;seen[k]=1;}return t+a.got*5+(a.got===a.out_of?5:0);},0);};
 const streakOf=list=>{let n=0;for(let k=list.length-1;k>=0;k--){if(list[k].got===list[k].out_of)n++;else break;}return n;};
 const level=xp=>{let k=0;LV.forEach((l,n)=>{if(xp>=l[0])k=n;});return k;};
 const when=d=>{if(!d)return'never';const t=new Date(d),diff=(Date.now()-t)/864e5;return diff<1?'today':diff<2?'yesterday':Math.floor(diff)+' days ago';};
@@ -118,18 +119,21 @@ const studentHome=async()=>{engineOpen=false;busy(app);
  const hwHtml=hw.length?hw.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')}</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:'You have not joined a class yet.'}</p></div>${statsStrip()}</div></section>
  <section class="band"><div class="wrap">${me.class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
- ${chs.length?`<h2 style="margin-top:0">Challenges</h2><p class="note">Only your first try at each question counts. Questions done during the holiday count here even though house points are paused.</p>${chs.map(h=>chlCard(h,att)).join('')}`:''}${lbHtml(lb,'Class leaderboard')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>Random exam-style papers from any chapters you choose: multiple choice, structured or mixed, with a timer.</small></div><em>Start ›</em></a>${adSlot()}
+ ${chs.length?`<h2 style="margin-top:0">Challenges</h2><p class="note">Only your first try at each question counts. Questions done during the holiday count here even though house points are paused.</p>${chs.map(h=>chlCard(h,att)).join('')}`:''}${ladderHtml(xpOf(att))}${lbHtml(lb,'Class leaderboard')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>Random exam-style papers from any chapters you choose: multiple choice, structured or mixed, with a timer.</small></div><em>Start ›</em></a>${adSlot()}
  <p class="note" style="margin-top:20px">House points: every ${RULE.short} short-answer or multiple-choice questions plus ${RULE.long} long-answer questions (each with at least half marks on your first try) earns one. Progress carries over from week to week through the term, and homework counts. House points pause during school holidays.</p></div></section>`;
  if($('jf'))$('jf').onsubmit=async e=>{e.preventDefault();try{const n=await B.joinClass($('jc').value);me=await B.profile();E.toast('Joined '+n);studentHome();}catch(x){$('jm').innerHTML=errBox(x);}};};
 
-const onResultFactory=(chId,mode,hid)=>({q,got,of,answer})=>{
+const minMs=q=>isDrill(q)?2500:q.ty==='mcq'?2500:q.ty==='quick'?3000:(q.ty==='self'||q.ty==='draw')?(E.N(q)>=2?15000:6000):4000;
+const onResultFactory=(chId,mode,hid)=>({q,got,of,answer,ms,away,paste})=>{
  const before=weekly(att),lv0=level(xpOf(att));
  const ch0=q._ch||chId,qid0=q._id||q.id,first=isDrill(q)||!att.some(a=>a.chapter===ch0&&a.question_id===qid0);
- const rec={kind:isDrill(q)?'d':isLong(q)?'l':'s',chapter:ch0,question_id:qid0,got,out_of:of,first_try:first,mode,homework_id:hid||null,answer:(answer&&(q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
+ const fast=typeof ms==='number'&&ms<minMs(q);
+ if(answer&&typeof answer==='object'&&!Array.isArray(answer)&&(q.ty==='self'||q.ty==='draw'))answer={...answer,ms:Math.round(ms||0),away:away||0,paste:paste||0};
+ const rec={kind:fast?'f':isDrill(q)?'d':isLong(q)?'l':'s',chapter:ch0,question_id:qid0,got,out_of:of,first_try:first,mode,homework_id:hid||null,answer:(answer&&(q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
  att.push({...rec,created_at:new Date().toISOString()});saveAttempt(rec);
- const after=weekly(att),lv1=level(xpOf(att)),gain=first?got*5+(got===of?5:0):0;
+ const after=weekly(att),lv1=level(xpOf(att)),gain=first&&!fast?got*5+(got===of?5:0):0;
  const strip=$('strip');if(strip)strip.innerHTML=statsStrip();
- return{gain,repeat:!first,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp&&!after.term.holiday};};
+ return{gain,fast,repeat:!first,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp&&!after.term.holiday};};
 const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.question_id===qid&&(!b||a.got/a.out_of>b.got/b.of))b={got:a.got,of:a.out_of};});return b;};
 
 const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
@@ -166,7 +170,7 @@ const imagesFor=async items=>{const out={};items.forEach(x=>{if(x.q.pic)out[x.c+
 /* ---------- challenges (stored as homework rows with chapter '__challenge': question_ids=[target,startISO]) ---------- */
 const isCh=h=>h&&h.chapter==='__challenge';
 const chInfo=h=>({target:+h.question_ids[0]||100,start:new Date(h.question_ids[1]||h.created_at),end:h.due_at?new Date(h.due_at):new Date(8.64e15)});
-const chCount=(list,h)=>{const I=chInfo(h),seen={},dr={};let n=0;list.forEach(a=>{const d=new Date(a.created_at);if(d<I.start||d>I.end||!a.first_try)return;const k=a.chapter+'/'+a.question_id,q=QM[k];if(!q)return;
+const chCount=(list,h)=>{const I=chInfo(h),seen={},dr={};let n=0;list.forEach(a=>{const d=new Date(a.created_at);if(d<I.start||d>I.end||!a.first_try||a.kind==='f')return;const k=a.chapter+'/'+a.question_id,q=QM[k];if(!q)return;
  if(isDrill(q)){dr[k]=(dr[k]||0)+1;if(dr[k]<=RULE.drillCap)n++;}else if(!seen[k]){seen[k]=1;n++;}});return n;};
 const dOnly=d=>d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 const chlCard=(h,list)=>{const I=chInfo(h),n=chCount(list,h),done=n>=I.target,now=new Date(),live=now>=I.start&&now<=I.end;
@@ -250,9 +254,9 @@ const classView=async c=>{const el=$('cbody');busy(el);
   tb.querySelectorAll('[data-chcsv]').forEach(b=>b.onclick=()=>{const k=+b.dataset.chcsv,I=chInfo(chls[k]);copyTSV([['Student','Questions','Target','Completed'],...res[k].map(x=>[x.name,x.n,I.target,x.n>=I.target?'yes':'no'])]);});
   return;}
  if(tState.tab==='students'){const T0=termOf();const lbt=await B.board(c.id,T0.start,T0.end).catch(()=>[]);
-  const TM=termOf();const rows=st.map(s=>{const w=housePts(wk.filter(a=>a.user_id===s.id)),t=T[s.id]||{};return{id:s.id,name:s.full_name||'(no name)',ps:w.ps,pl:w.pl,hp:w.hp,hpw:w.week.hp,weeks:w.weeks,xp:t.xp||0,ans:t.answered||0,last:t.last_active};});
+  const TM=termOf();const rows=st.map(s=>{const w=housePts(wk.filter(a=>a.user_id===s.id)),t=T[s.id]||{};return{id:s.id,name:s.full_name||'(no name)',ps:w.ps,pl:w.pl,hp:w.hp,hpw:w.week.hp,weeks:w.weeks,fast:wk.filter(a=>a.user_id===s.id&&a.kind==='f').length,xp:t.xp||0,ans:t.answered||0,last:t.last_active};});
   const wks=[];{const last=wkKey(TM.holiday?new Date(TM.holiday.from-1):new Date());for(const dt=new Date(wkKey(TM.start));dt.getTime()<=last;dt.setDate(dt.getDate()+7)){const d=dt.getTime(),fri=new Date(dt);fri.setDate(fri.getDate()+4);if(!(breakAt(dt)&&breakAt(fri)))wks.unshift(d);}}
-  tb.innerHTML=st.length?`${lbHtml(lbt,'Class leaderboard (what students see)')}<div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button></div><div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>House points this term</th><th>This week</th><th>Towards next point</th><th>Total aura</th><th>Questions answered</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" data-st="${esc(r.id)}" tabindex="0" title="Open report"><td><b>${esc(r.name)}</b> <span class="note">Report ›</span></td><td>${r.hp?`<span class="hpb">${r.hp}</span>`:'0'}</td><td>${r.hpw?'+'+r.hpw:'0'}</td><td>${r.ps}/${RULE.short} short · ${r.pl}/${RULE.long} long</td><td>${r.xp}</td><td>${r.ans}</td><td>${when(r.last)}</td></tr>`).join('')}</tbody></table></div>
+  tb.innerHTML=st.length?`${lbHtml(lbt,'Class leaderboard (what students see)')}<div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button></div><div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>House points this term</th><th>This week</th><th>Towards next point</th><th>Total aura</th><th>Questions answered</th><th title="Answers this term that were too fast to be genuine; they earn nothing">Too fast</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" data-st="${esc(r.id)}" tabindex="0" title="Open report"><td><b>${esc(r.name)}</b> <span class="note">Report ›</span></td><td>${r.hp?`<span class="hpb">${r.hp}</span>`:'0'}</td><td>${r.hpw?'+'+r.hpw:'0'}</td><td>${r.ps}/${RULE.short} short · ${r.pl}/${RULE.long} long</td><td>${r.xp}</td><td>${r.ans}</td><td>${r.fast?`<span class="warnb">${r.fast}</span>`:'0'}</td><td>${when(r.last)}</td></tr>`).join('')}</tbody></table></div>
   <h3 style="margin-top:28px">House points by week: Term ${TM.n}</h3>${TM.holiday?`<p class="note">${esc(TM.holiday.name)}: house points are paused until ${fmtD(TM.holiday.to)}.</p>`:''}<div class="acts"><button class="btn g sm" id="csvw">Copy weekly house points as spreadsheet</button></div>
   <div class="tw"><table class="rt"><thead><tr><th>Student</th>${wks.map(d=>`<th>w/c ${fmtD(new Date(d))}</th>`).join('')}<th>Term total</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td>${wks.map(d=>`<td>${r.weeks[d]?.hp||0}</td>`).join('')}<td><b>${r.hp}</b></td></tr>`).join('')}</tbody></table></div>`:`<p class="lede">No students yet. Give them the code above: they enter it when they create their account, or on their home page.</p>`;
   tb.querySelectorAll('[data-st]').forEach(r=>{const go=()=>{location.hash='#st-'+r.dataset.st;};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go();};});
@@ -270,7 +274,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
   bindMarks(tb);}};
 
 const answerCard=(a,name)=>{const q=QM[a.chapter+'/'+a.question_id];const ans=a.answer||{};
- return`<div class="ansc"><div class="ah"><b>${esc(name||'Student')}</b><span class="note">${when(a.created_at)} · ${esc(CHM[a.chapter]?.code||'')}</span></div><p class="aq">${esc(q?plain(q.p):a.question_id)}</p>${ans.text?`<blockquote>${esc(ans.text)}</blockquote>`:''}${ans.img&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(ans.img)?`<img class="draw" src="${ans.img}" alt="Student drawing">`:''}
+ return`<div class="ansc"><div class="ah"><b>${esc(name||'Student')}</b><span class="note">${when(a.created_at)} · ${esc(CHM[a.chapter]?.code||'')}</span></div><p class="aq">${esc(q?plain(q.p):a.question_id)}</p>${ans.text?`<blockquote>${esc(ans.text)}</blockquote>`:''}${(ans.ms!=null||a.kind==='f')?`<p class="flags">${ans.ms!=null?`⏱ ${Math.round(ans.ms/1000)} s to answer`:''}${a.kind==='f'?' · <b>too fast: not counted</b>':''}${ans.away?` · left the page ${ans.away}×`:''}${ans.paste?` · tried to paste ${ans.paste}×`:''}</p>`:''}${ans.img&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(ans.img)?`<img class="draw" src="${ans.img}" alt="Student drawing">`:''}
  ${q&&q.scheme&&ans.ticks?`<ul class="ticks">${q.scheme.map((p,k)=>`<li class="${ans.ticks[k]?'y':'n'}">${esc(p[0])}</li>`).join('')}</ul>`:''}
  <div class="mk">Student's mark: <b>${a.got}/${a.out_of}</b> <label>Your mark <input type="number" min="0" max="${a.out_of}" value="${a.teacher_got??''}" data-a="${a.id}" style="width:5em"></label><button class="btn g sm" data-save="${a.id}">Save</button>${a.teacher_got!=null?'<span class="okmsg">Teacher mark saved</span>':''}</div></div>`;};
 const bindMarks=el=>el.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const inp=el.querySelector(`[data-a="${b.dataset.save}"]`);const v=parseInt(inp.value,10);if(isNaN(v))return E.toast('Enter a mark first');try{await B.setMark(+b.dataset.save,v);E.toast('Mark saved');b.insertAdjacentHTML('afterend','<span class="okmsg">Saved</span>');b.remove();}catch(x){E.toast(x.message);}});

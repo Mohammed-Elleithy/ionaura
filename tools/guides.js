@@ -23,7 +23,7 @@ const adSlot=CLIENT&&SLOT?`<div class="adbox"><small>Advertisement</small><ins c
 fs.mkdirSync(path.join(R,'guides'),{recursive:true});
 const urls=['','guides/','about.html','privacy.html'];
 for(const c of CH){
- const secs=c.sections.map(([k,n])=>{const qs=c.questions.filter(q=>q.s===k&&q.ty!=='drill');if(!qs.length)return'';
+ const secs=c.sections.map(([k,n])=>{const qs=c.questions.filter(q=>q.s===k&&q.ty!=='drill'&&!q.xt);if(!qs.length)return'';
   const facts=[...new Set(qs.map(q=>clean(q.ex)).filter(t=>t.length>30))].slice(0,10);
   const tips=[...new Set(qs.map(q=>strip(q.tip)).filter(Boolean))].slice(0,5);
   const mcq=qs.filter(q=>q.ty==='mcq'&&q.o&&!q.grp).slice(0,2);
