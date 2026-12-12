@@ -81,19 +81,22 @@ const mount=(root,o)=>{
  const near=(v,s)=>Math.abs(v/s-Math.round(v/s))<1e-6;
  const fmt=v=>String(+v.toFixed(4));
  const gridSvg=(ax,inner,id)=>{let s='';const nx=Math.round((ax.x1-ax.x0)/ax.xs),ny=Math.round((ax.y1-ax.y0)/ax.ys);
-  for(let k=0;k<=nx;k++){const v=ax.x0+k*ax.xs,X=gx(ax,v);s+=`<line x1="${X}" y1="${GY0}" x2="${X}" y2="${GY1}" stroke="var(--line)" stroke-width="${near(v-ax.x0,ax.xl)?1.2:0.6}"/>`;if(near(v-ax.x0,ax.xl))s+=`<text x="${X}" y="${GY0+16}" text-anchor="middle" font-size="11" fill="currentColor">${fmt(v)}</text>`;}
-  for(let k=0;k<=ny;k++){const v=ax.y0+k*ax.ys,Y=gy(ax,v);s+=`<line x1="${GX0}" y1="${Y}" x2="${GX1}" y2="${Y}" stroke="var(--line)" stroke-width="${near(v-ax.y0,ax.yl)?1.2:0.6}"/>`;if(near(v-ax.y0,ax.yl))s+=`<text x="${GX0-7}" y="${Y+4}" text-anchor="end" font-size="11" fill="currentColor">${fmt(v)}</text>`;}
+  for(let k=0;k<=nx;k++){const v=ax.x0+k*ax.xs,X=gx(ax,v);s+=`<line x1="${X}" y1="${GY0}" x2="${X}" y2="${GY1}" stroke="${near(v-ax.x0,ax.xl)?'#7f9c92':'#c3d4cd'}" stroke-width="${near(v-ax.x0,ax.xl)?1.1:0.7}"/>`;if(near(v-ax.x0,ax.xl))s+=`<text x="${X}" y="${GY0+16}" text-anchor="middle" font-size="11" fill="currentColor">${fmt(v)}</text>`;}
+  for(let k=0;k<=ny;k++){const v=ax.y0+k*ax.ys,Y=gy(ax,v);s+=`<line x1="${GX0}" y1="${Y}" x2="${GX1}" y2="${Y}" stroke="${near(v-ax.y0,ax.yl)?'#7f9c92':'#c3d4cd'}" stroke-width="${near(v-ax.y0,ax.yl)?1.1:0.7}"/>`;if(near(v-ax.y0,ax.yl))s+=`<text x="${GX0-7}" y="${Y+4}" text-anchor="end" font-size="11" fill="currentColor">${fmt(v)}</text>`;}
   const zy=ax.y0<0&&ax.y1>0?gy(ax,0):GY0;
   s+=`<line x1="${GX0}" y1="${zy}" x2="${GX1}" y2="${zy}" stroke="currentColor" stroke-width="2"/><line x1="${GX0}" y1="${GY0}" x2="${GX0}" y2="${GY1}" stroke="currentColor" stroke-width="2"/>`;
   s+=`<text x="${(GX0+GX1)/2}" y="256" text-anchor="middle" font-size="12.5" fill="currentColor">${ax.xt||''}</text><text x="13" y="${(GY0+GY1)/2}" text-anchor="middle" font-size="12.5" fill="currentColor" transform="rotate(-90 13 ${(GY0+GY1)/2})">${ax.yt||''}</text>`;
   return`<svg ${id?`id="${id}"`:''} viewBox="0 0 340 264" role="img" aria-label="Graph grid of ${ax.yt||'y'} against ${ax.xt||'x'}">${s}${inner||''}</svg>`;};
  const cross=(ax,x,y,c)=>{const X=gx(ax,x),Y=gy(ax,y);return`<path d="M${X-5} ${Y-5}l10 10M${X+5} ${Y-5}l-10 10" stroke="${c}" stroke-width="2.5"/>`;};
- const plotHtml=q=>`${gridSvg(q.ax,'<g id="pts"></g><g id="fit"></g>','pl')}<p class="note" style="margin:0">Tap the grid to plot a cross. Tap a cross again to remove it.</p>`;
+ const plotHtml=q=>`${gridSvg(q.ax,'<g id="gh" opacity=".45" pointer-events="none"></g><g id="pts"></g><g id="fit"></g>','pl')}<p class="note pxy" id="pxy" style="margin:0">Move over the grid to see where your cross will go, then tap to plot it. Tap a cross again to remove it.</p>`;
  const readHtml=q=>{const g=q.graph,ax=g.ax,mx=(ax.x0+ax.x1)/2,my=(ax.y0+ax.y1)/2;
   const line=g.bars?'':`<polyline points="${g.data.map(([x,y])=>gx(ax,x)+','+gy(ax,y)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="3"/>`;
   return`${gridSvg(ax,line+g.data.map(([x,y])=>cross(ax,x,y,'currentColor')).join('')+`<line id="vl" x1="${gx(ax,mx)}" x2="${gx(ax,mx)}" y1="${GY0}" y2="${GY1}" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/><line id="hl" x1="${GX0}" x2="${GX1}" y1="${gy(ax,my)}" y2="${gy(ax,my)}" stroke="#3d7bff" stroke-width="2" stroke-dasharray="6 4"/>`)}<label>${ax.xt||'x'} line <input id="vs" type="range" min="${ax.x0}" max="${ax.x1}" step="${ax.sx||ax.xs/2}" value="${mx}" aria-label="Move the vertical line"></label><label>${ax.yt||'y'} line <input id="hs" type="range" min="${ax.y0}" max="${ax.y1}" step="${ax.sy||ax.ys/2}" value="${my}" aria-label="Move the horizontal line"></label>`;};
  const readSetup=q=>{const ax=q.graph.ax,v=$('vs'),h=$('hs');v.oninput=()=>{const X=gx(ax,+v.value);$('vl').setAttribute('x1',X);$('vl').setAttribute('x2',X);};h.oninput=()=>{const Y=gy(ax,+h.value);$('hl').setAttribute('y1',Y);$('hl').setAttribute('y2',Y);};};
- const plotSetup=q=>{const ax=q.ax,svg=$('pl'),g=$('pts'),sx=ax.sx||ax.xs,sy=ax.sy||ax.ys;
+ const plotSetup=q=>{const ax=q.ax,svg=$('pl'),g=$('pts'),sx=ax.xs/2,sy=ax.ys/2;
+  const snapAt=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=pt.matrixTransform(svg.getScreenCTM().inverse());const xv=ax.x0+(m.x-GX0)/(GX1-GX0)*(ax.x1-ax.x0),yv=ax.y0+(GY0-m.y)/(GY0-GY1)*(ax.y1-ax.y0);const x=+(Math.round(xv/sx)*sx).toFixed(6),y=+(Math.round(yv/sy)*sy).toFixed(6);return{m,x,y,inside:!(x<ax.x0-1e-9||x>ax.x1+1e-9||y<ax.y0-1e-9||y>ax.y1+1e-9)};};
+  svg.addEventListener('pointermove',e=>{if(cur.done)return;const s=snapAt(e);$('gh').innerHTML=s.inside?cross(ax,s.x,s.y,'#3d7bff'):'';if(s.inside)$('pxy').innerHTML=`Cross will go at <b>${fmt(s.x)}</b>, <b>${fmt(s.y)}</b>. Tap to plot it.`;});
+  svg.addEventListener('pointerleave',()=>{$('gh').innerHTML='';});
   const draw=()=>{g.innerHTML=cur.pts.map(p=>cross(ax,p.x,p.y,'#3d7bff')).join('');$('pc').textContent=cur.pts.length;};
   svg.addEventListener('click',e=>{if(cur.done)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=pt.matrixTransform(svg.getScreenCTM().inverse());
    const xv=ax.x0+(m.x-GX0)/(GX1-GX0)*(ax.x1-ax.x0),yv=ax.y0+(GY0-m.y)/(GY0-GY1)*(ax.y1-ax.y0);
@@ -162,7 +165,7 @@ const mount=(root,o)=>{
   if(q.ty==='order'){const p=c.o.map((x,k)=>x===k),r=p.filter(Boolean).length,m=q.m||2;return{ready:true,items:p,got:r===p.length?m:r>=p.length-2?m-1:0,ans:c.o.map(k=>q.steps[k])};}
   if(q.ty==='num'||q.ty==='drill'){const d=q.ty==='drill'?c.d:q,x=parseFloat($('nv').value);return{ready:!isNaN(x),items:[Math.abs(x-d.a)<=d.tol],all:1,ans:q.ty==='drill'?{q:d.p,a:x}:x};}
   if(q.ty==='table'){const a=q.rows.map((_,k)=>parseFloat($('t'+k).value));return{ready:a.every(x=>!isNaN(x)),items:a.map((x,k)=>Math.abs(x-q.rows[k][1])<=q.rows[k][2]),ans:a};}
-  if(q.ty==='plot'){const T=q.ax.tol||q.ax.ys/2,TX=(q.ax.sx||q.ax.xs)/2,ok=(p,x,y)=>Math.abs(p.x-x)<=TX+1e-9&&Math.abs(p.y-y)<=T+1e-9;const hit=q.data.map(([x,y])=>c.pts.some(p=>ok(p,x,y))),extra=c.pts.filter(p=>!q.data.some(([x,y])=>ok(p,x,y))).length,h=hit.filter(Boolean).length,m=q.m||2;
+  if(q.ty==='plot'){const T=Math.max(q.ax.tol||q.ax.ys/2,q.ax.ys/4),TX=Math.max((q.ax.sx||q.ax.xs)/2,q.ax.xs/4),ok=(p,x,y)=>Math.abs(p.x-x)<=TX+1e-9&&Math.abs(p.y-y)<=T+1e-9;const hit=q.data.map(([x,y])=>c.pts.some(p=>ok(p,x,y))),extra=c.pts.filter(p=>!q.data.some(([x,y])=>ok(p,x,y))).length,h=hit.filter(Boolean).length,m=q.m||2;
    return{ready:c.pts.length>0,items:[],got:h===q.data.length&&!extra?m:h>=q.data.length-1&&extra<=1?m-1:0,ans:c.pts};}
   return null;};
  const paint=(q,g)=>{g.items.forEach((ok,k)=>{let el=null;
