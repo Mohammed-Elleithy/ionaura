@@ -44,7 +44,7 @@ const mount=(root,o)=>{
  const HW=o.mode==='homework';
  let sec='all',mode=HW?'e':(o.mode==='exam'?'e':'p'),pool=[],i=0,run=o.run||{},cur={},onlyMissed=false;
  const teacherView=!!o.showPrompts;
- root.innerHTML=`<div class="bar">${HW?'':`<div class="secs" id="secs" role="group" aria-label="Choose a section"></div>`}<div class="row2">${HW?`<span class="chip x">Homework: one try per question, no hints</span>`:`<div class="modes" role="group" aria-label="Mode"><button id="mP">Practice</button><button id="mE">Exam mode</button></div>`}<div class="prog" aria-hidden="true"><i id="pg"></i></div><span class="mlabel" id="pos"></span></div></div><div id="qbox"></div>`;
+ root.innerHTML=`<div class="bar">${HW?'':`<div class="secs" id="secs" role="group" aria-label="Choose a section"></div>`}<div class="row2">${HW?`<span class="chip x">Homework: one try per question, no hints</span>`:`<div class="modes" role="group" aria-label="Mode"><button id="mP">Practice</button><button id="mE">Exam mode</button></div><button type="button" class="rst" id="rst" title="Go back to question 1">↺ Start over</button>`}<div class="prog" aria-hidden="true"><i id="pg"></i></div><span class="mlabel" id="pos"></span></div></div><div id="qbox"></div>`;
  const box=$('qbox');if(HW)root.classList.add('exam');
  const grpNo=g=>[...new Set(CH.questions.filter(q=>q.grp).map(q=>q.grp))].indexOf(g)+1;
  const best=q=>o.best?o.best(q.id):null;
@@ -54,12 +54,14 @@ const mount=(root,o)=>{
  if(!HW){
   $('secs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.k;onlyMissed=false;play('tap');start();});
   const setMode=m=>{mode=m;root.classList.toggle('exam',m==='e');$('mP').setAttribute('aria-pressed',m==='p');$('mE').setAttribute('aria-pressed',m==='e');};
+  let rstT=0;$('rst').onclick=()=>{const b=$('rst');if(Date.now()-rstT>4000){rstT=Date.now();b.textContent='Tap again to confirm';b.classList.add('warn');setTimeout(()=>{if($('rst')){$('rst').textContent='↺ Start over';$('rst').classList.remove('warn');}},4000);return;}
+   rstT=0;b.textContent='↺ Start over';b.classList.remove('warn');if(SK){try{localStorage.removeItem(SK);}catch(e){}}onlyMissed=false;run={};play('tap');start();toast('Starting again from question 1. Only your first try at each question earns aura and house points.');};
   setMode(mode);$('mP').onclick=()=>{setMode('p');play('tap');render();};$('mE').onclick=()=>{setMode('e');play('tap');render();};
  }
 
  const ui=q=>{const c=cur;
   if(q.ty==='mcq')return`<div class="opts">${q.o.map((x,k)=>`<button data-o="${k}" aria-pressed="false"><b>${'ABCD'[k]}</b><span>${x}</span></button>`).join('')}</div>`;
-  if(q.ty==='label'){const op=[...q.ans,...(q.pool||[])].sort();return q.ans.map((_,k)=>`<div class="lrow"><b>${k+1}</b><select id="f${k}" aria-label="Part ${k+1}"><option value="">Choose a part</option>${op.map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('');}
+  if(q.ty==='label'){const op=[...q.ans,...(q.pool||[])].sort();return q.ans.map((_,k)=>`<div class="lrow"><b>${(q.keys&&q.keys[k])||k+1}</b><select id="f${k}" aria-label="Part ${k+1}"><option value="">Choose a part</option>${op.map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('');}
   if(q.ty==='match'){c.r=shuf(q.pairs.map(p=>p[1]));return q.pairs.map((p,k)=>`<div class="lrow"><span>${p[0]}</span><select id="f${k}" aria-label="${p[0]}"><option value="">Choose</option>${c.r.map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('');}
   if(q.ty==='cloze'){let k=0;c.g=[];return`<p class="cloze">${q.text.replace(/\[\[(.+?)\]\]/g,(_,g)=>{const op=g.split('|');c.g.push(op[0]);return`<select id="f${k++}" aria-label="Gap ${k}"><option value="">…</option>${shuf(op).map(x=>`<option>${x}</option>`).join('')}</select>`;})}</p>`;}
   if(q.ty==='sort'){c.s=q.items.map(()=>-1);return q.items.map((it,k)=>`<div class="srow" id="r${k}"><span>${it[0]}</span><div class="bins">${q.bins.map((b,j)=>`<button data-sb="${k}" data-b="${j}" aria-pressed="false">${b}</button>`).join('')}</div></div>`).join('');}
@@ -116,14 +118,14 @@ const mount=(root,o)=>{
   const up=o.onUpload?`<div class="tup"><label class="btn g sm">${im?'Replace picture':'Upload picture'}<input type="file" accept="image/*" id="upf" hidden></label>${im?'<button class="btn g sm" id="updel" type="button">Remove picture</button>':''}<span class="note" id="upm"></span></div>`:'';
   const pic=im?`<img class="qpic" src="${esc(im)}" alt="Illustration for this question" loading="lazy">`:'';
   const both=pic&&art&&!(q.ty==='plot'||q.graph);
-  const showPic=both?(mode!=='e'):!!pic;
+  const showPic=both?(mode!=='e'&&!sp):!!pic;
   const tabs=both?`<div class="vt" role="group" aria-label="Choose view"><button data-vt="p" aria-pressed="${showPic}">3D picture</button><button data-vt="d" aria-pressed="${!showPic}">Exam diagram</button></div>`:'';
   const inner=both?`${tabs}<div class="vpic" ${showPic?'':'hidden'}>${pic}</div><div class="vdia" ${showPic?'hidden':''}>${art}</div>`:(art?((q.ty==='plot'||q.graph)&&pic?pic+art:art):pic);
   const vis=inner?`<div class="vis">${inner}${prm}${up}</div>`:`<div class="vis"><svg viewBox="0 0 320 110" aria-hidden="true">${['#3d7bff','#ff6b3d','#23a565'].map((c,k)=>`<circle cx="${110+k*50}" cy="55" r="32" fill="${c}" opacity=".85"/>`).join('')}</svg><p class="note" style="text-align:center;margin:0">Picture coming soon</p>${prm}${up}</div>`;
   const part=q.grp?`<span class="chip">Question ${grpNo(q.grp)} ${q.part}</span>`:'';
   const stem=q.stem?`<div class="stem"><b class="qn">${grpNo(q.grp)}</b>${q.stem}</div>`:'';
   const hint=mode==='p'&&q.h&&!HW;
-  box.innerHTML=`<div class="qcard">${vis}<div>${stem}<div class="meta">${part}<button class="chip cw" id="cwb" aria-expanded="false">${q.cw}</button><span class="chip mk">[${m}] mark${m>1?'s':''}</span>${q.x?'<span class="chip x">Extended</span>':''}<span class="chip">${(SEC.find(s=>s[0]===q.s)||['',''])[1]}</span></div><p class="cwd" id="cwd"><b>${q.cw}:</b> ${CW[q.cw]||''}</p>
+  box.innerHTML=`<div class="qcard">${vis}<div>${stem}<div class="meta">${part}<button class="chip cw" id="cwb" aria-expanded="false">${q.cw}</button><span class="chip mk">[${m}] mark${m>1?'s':''}</span>${q.x?'<span class="chip x">Extended</span>':''}${q.xt?'<span class="chip xt" title="Not in your syllabus: answer it for interest or skip it">Extra: not examinable</span>':''}<span class="chip">${(SEC.find(s=>s[0]===q.s)||['',''])[1]}</span></div><p class="cwd" id="cwd"><b>${q.cw}:</b> ${CW[q.cw]||''}</p>
   <h3>${q.p}</h3>${ui(q)}<div class="acts"><button class="btn p" id="chk" ${q.ty==='quick'?'hidden':''}>${q.ty==='self'||q.ty==='draw'?'Show mark scheme':'Check'}</button>${hint?'<button class="btn g" id="hnt">Hint</button>':''}${i?'<button class="btn g" id="bk">Back</button>':''}<button class="btn g" id="skp">${HW?'Leave for now':'Skip'}</button></div><div id="fb" role="status"></div></div></div>`;
   if(q.ty==='order')drawOrd(q);if(q.ty==='quick')drawQuick(q);if(q.ty==='plot')plotSetup(q);if(q.graph)readSetup(q);if(q.ty==='draw')padSetup();
   if(sp&&sp.setup)sp.setup(box,q);
@@ -193,7 +195,7 @@ const mount=(root,o)=>{
   if(info.housePoint)setTimeout(()=>{toast('House point earned! Show your teacher.');play('lvl');confetti();},800);
   const ex=q.ty==='drill'?cur.d.ex:q.ex;
   const head=firstFull?(cur.tries>1?'Correct now.':'Full marks!'):full?'Correct now.':got?'Part marks.':'Here is the answer.';
-  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?(q.ty==='self'?ex:''):ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
+  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.repeat?' · answered before: only your first try earns aura and house points':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?(q.ty==='self'?ex:''):ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
   if(!rt&&q.ty!=='drill')run[q.id].fb=$('fb').innerHTML;
   if(q.ty==='plot'){const ax=q.ax;$('fit').innerHTML=(q.noline?'':`<polyline points="${q.data.map(([x,y])=>gx(ax,x)+','+gy(ax,y)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="2.5" opacity=".8"/>`)+q.data.map(([x,y])=>`<circle cx="${gx(ax,x)}" cy="${gy(ax,y)}" r="6" fill="none" stroke="var(--bio)" stroke-width="2"/>`).join('');}
   const b=$('chk');b.hidden=false;

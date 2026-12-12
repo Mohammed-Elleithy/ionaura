@@ -44,7 +44,7 @@ const housePts=(list,now=new Date())=>{const T=termOf(now),seen={},dr={},weeks={
  return{short:s,long:l,hp,ps:Math.min(s-hp*RULE.short,RULE.short),pl:Math.min(l-hp*RULE.long,RULE.long),week:weeks[thisWk],weeks,term:T};};
 const weekly=housePts;
 const fmtD=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
-const xpOf=list=>list.reduce((t,a)=>t+(a.first_try?a.got*5+(a.got===a.out_of?5:0):0),0);
+const xpOf=list=>{const seen={};return list.reduce((t,a)=>{if(!a.first_try)return t;const k=a.chapter+'/'+a.question_id,q=QM[k];if(!(q&&isDrill(q))){if(seen[k])return t;seen[k]=1;}return t+a.got*5+(a.got===a.out_of?5:0);},0);};
 const streakOf=list=>{let n=0;for(let k=list.length-1;k>=0;k--){if(list[k].got===list[k].out_of)n++;else break;}return n;};
 const level=xp=>{let k=0;LV.forEach((l,n)=>{if(xp>=l[0])k=n;});return k;};
 const when=d=>{if(!d)return'never';const t=new Date(d),diff=(Date.now()-t)/864e5;return diff<1?'today':diff<2?'yesterday':Math.floor(diff)+' days ago';};
@@ -120,18 +120,19 @@ const studentHome=async()=>{engineOpen=false;busy(app);
 
 const onResultFactory=(chId,mode,hid)=>({q,got,of,answer})=>{
  const before=weekly(att),lv0=level(xpOf(att));
- const rec={chapter:q._ch||chId,question_id:q._id||q.id,got,out_of:of,first_try:true,mode,homework_id:hid||null,answer:(answer&&(q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
+ const ch0=q._ch||chId,qid0=q._id||q.id,first=isDrill(q)||!att.some(a=>a.chapter===ch0&&a.question_id===qid0);
+ const rec={chapter:ch0,question_id:qid0,got,out_of:of,first_try:first,mode,homework_id:hid||null,answer:(answer&&(q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
  att.push({...rec,created_at:new Date().toISOString()});saveAttempt(rec);
- const after=weekly(att),lv1=level(xpOf(att)),gain=got*5+(got===of?5:0);
+ const after=weekly(att),lv1=level(xpOf(att)),gain=first?got*5+(got===of?5:0):0;
  const strip=$('strip');if(strip)strip.innerHTML=statsStrip();
- return{gain,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp&&!after.term.holiday};};
+ return{gain,repeat:!first,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp&&!after.term.holiday};};
 const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.question_id===qid&&(!b||a.got/a.out_of>b.got/b.of))b={got:a.got,of:a.out_of};});return b;};
 
 const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
  if(!att.length){try{att=await B.myAttempts()}catch(e){}}
  engineOpen=true;
- app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
- const images=Object.assign(Object.fromEntries(ch.questions.filter(q=>q.img).map(q=>[q.id,q.img])),await B.images(chId).catch(()=>({})));const T=me.role==='teacher';
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1>${ch.questions.some(q=>q.xt)?'<p class="xtnote"><span class="chip xt">Extra</span> questions go beyond your syllabus and will not be examined. Answer them for interest or skip them.</p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
+ const images=Object.assign(Object.fromEntries(ch.questions.filter(q=>q.pic).map(q=>[q.id,q.pic])),await B.images(chId).catch(()=>({})));const T=me.role==='teacher';
  E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',saveKey:'ion-pos-'+me.id+'-'+chId,best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
@@ -156,7 +157,7 @@ const hwLabel=h=>{if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;co
 const virtCh=items=>{const used=[...new Set(items.map(x=>x.c))];return{id:'mix',code:'Mix',title:'Mixed',subject:'Mixed',
  sections:used.flatMap(c=>CHM[c].sections.map(([k,n])=>[c+':'+k,CHM[c].code+' · '+n])),special:Object.assign({},...used.map(c=>CHM[c].special||{})),
  questions:items.map(x=>({...x.q,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
-const imagesFor=async items=>{const out={};items.forEach(x=>{if(x.q.img)out[x.c+'/'+x.id]=x.q.img;});for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
+const imagesFor=async items=>{const out={};items.forEach(x=>{if(x.q.pic)out[x.c+'/'+x.id]=x.q.pic;});for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
 
 /* ---------- teacher ---------- */
 let tState={cid:null,tab:'students'};
@@ -208,7 +209,7 @@ const hwForm=(c,el)=>{
  const d=new Date(Date.now()+7*864e5);d.setHours(20,0,0,0);const local=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
  const W={};CHS.forEach(ch=>ch.sections.forEach(([k])=>W[ch.id+':'+k]=0));
  let picked=[],mode='mix';const hand=new Set();
- const unitsOf=(ch,k,core)=>{const qs=ch.questions.filter(q=>q.s===k&&q.ty!=='drill'&&!(core&&q.x));const u=[],seen={};qs.forEach(q=>{if(q.grp){if(!seen[q.grp]){seen[q.grp]={keys:[],long:false,sec:ch.id+':'+k};u.push(seen[q.grp]);}seen[q.grp].keys.push(ch.id+'/'+q.id);seen[q.grp].long=seen[q.grp].long||isLong(q);}else u.push({keys:[ch.id+'/'+q.id],long:isLong(q),sec:ch.id+':'+k});});return u;};
+ const unitsOf=(ch,k,core)=>{const qs=ch.questions.filter(q=>q.s===k&&q.ty!=='drill'&&!q.xt&&!(core&&q.x));const u=[],seen={};qs.forEach(q=>{if(q.grp){if(!seen[q.grp]){seen[q.grp]={keys:[],long:false,sec:ch.id+':'+k};u.push(seen[q.grp]);}seen[q.grp].keys.push(ch.id+'/'+q.id);seen[q.grp].long=seen[q.grp].long||isLong(q);}else u.push({keys:[ch.id+'/'+q.id],long:isLong(q),sec:ch.id+':'+k});});return u;};
  const ORD={};let oi=0;CHS.forEach(ch=>ch.questions.forEach(q=>ORD[ch.id+'/'+q.id]=oi++));
  const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
  const chapterRows=()=>SUBJ.map(([n,k])=>{const cs=CHS.filter(ch=>subjOf(ch)===n);if(!cs.length)return'';return`<div class="wsub ${k}"><h4>${n}</h4>${cs.map(ch=>`<details class="wch"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-wch="${ch.id}"> <b>${esc(ch.code)}</b> ${esc(ch.title)}</label><span class="wsum" data-wsum="${ch.id}"></span></summary><div class="wsecs">${ch.sections.map(([sk,sn])=>{const id=ch.id+':'+sk,cnt=ch.questions.filter(q=>q.s===sk&&q.ty!=='drill').length;return cnt?`<label class="wrow"><span>${esc(sn)} <small>${cnt} q</small></span><input type="range" min="0" max="5" step="1" value="${W[id]}" data-w="${id}" aria-label="Weight for ${esc(sn)}"><output data-wo="${id}">${W[id]?W[id]+'×':'off'}</output></label>`:''}).join('')}</div></details>`).join('')}</div>`}).join('');
@@ -245,7 +246,7 @@ const hwForm=(c,el)=>{
   <ol class="pvl">${picked.map(k=>{const q=QM[k],c=k.split('/')[0];return`<li><span class="tag">${esc(CHM[c].code)}</span> ${q.part?`<b>${esc(q.part)}</b> `:''}${esc(plain(q.p)).slice(0,120)} <small>[${E.N(q)}] ${isLong(q)?'long':'short'}${q.x?' · Extended':''}</small> <button type="button" class="lnk" data-swap="${k}">Swap</button> <button type="button" class="lnk" data-rm="${k}">Remove</button></li>`}).join('')}</ol>
   <div class="acts"><button type="button" class="btn g sm" id="again">Reshuffle</button></div>`;
   $('again').onclick=build;sum();};
- const handPick=()=>{const cc=CHM[$('hc').value];$('qp').innerHTML=cc.sections.map(([k,n])=>{const qs=cc.questions.filter(q=>q.s===k&&q.ty!=='drill');if(!qs.length)return'';return`<fieldset><legend><label><input type="checkbox" data-sec="${k}"> ${esc(n)}</label></legend>${qs.map(q=>{const key=cc.id+'/'+q.id;return`<label class="qpick"><input type="checkbox" value="${key}" data-s="${k}" ${hand.has(key)?'checked':''}><span>${q.part?`<b>${esc(q.part)}</b> `:''}${esc(plain(q.p)).slice(0,110)} <small>[${E.N(q)}] ${isLong(q)?'long':'short'}${q.x?' · Extended':''}</small></span></label>`}).join('')}</fieldset>`}).join('');sum();};
+ const handPick=()=>{const cc=CHM[$('hc').value];$('qp').innerHTML=cc.sections.map(([k,n])=>{const qs=cc.questions.filter(q=>q.s===k&&q.ty!=='drill');if(!qs.length)return'';return`<fieldset><legend><label><input type="checkbox" data-sec="${k}"> ${esc(n)}</label></legend>${qs.map(q=>{const key=cc.id+'/'+q.id;return`<label class="qpick"><input type="checkbox" value="${key}" data-s="${k}" ${hand.has(key)?'checked':''}><span>${q.part?`<b>${esc(q.part)}</b> `:''}${esc(plain(q.p)).slice(0,110)} <small>[${E.N(q)}] ${isLong(q)?'long':'short'}${q.x?' · Extended':''}${q.xt?' · Extra (not examinable)':''}</small></span></label>`}).join('')}</fieldset>`}).join('');sum();};
  handPick();$('hc').onchange=handPick;$('hx').onclick=()=>el.innerHTML='';
  el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;el.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('mixp').hidden=mode!=='mix';$('handp').hidden=mode!=='hand';showPrev();});
  el.addEventListener('input',e=>{const t=e.target;if(t.dataset.w){setW(t.dataset.w,+t.value);syncCh(t.dataset.w.split(':')[0]);sum();}if(t.id==='hl')$('hlo').textContent=t.value+'%';});
@@ -255,7 +256,7 @@ const hwForm=(c,el)=>{
   else if(t.closest('.qpick')){t.checked?hand.add(t.value):hand.delete(t.value);sum();}});
  el.addEventListener('click',e=>{const t=e.target;
   if(t.dataset.rm){picked=picked.filter(k=>k!==t.dataset.rm);showPrev();}
-  if(t.dataset.swap){const k=t.dataset.swap,q=QM[k],c=k.split('/')[0];const cand=shuffle(CHM[c].questions.filter(x=>x.s===q.s&&x.ty!=='drill'&&!x.grp&&isLong(x)===isLong(q)&&!picked.includes(c+'/'+x.id)));if(!cand.length)return E.toast('No other question of that kind in this topic');picked=picked.map(x=>x===k?c+'/'+cand[0].id:x);showPrev();}});
+  if(t.dataset.swap){const k=t.dataset.swap,q=QM[k],c=k.split('/')[0];const cand=shuffle(CHM[c].questions.filter(x=>x.s===q.s&&x.ty!=='drill'&&!x.xt&&!x.grp&&isLong(x)===isLong(q)&&!picked.includes(c+'/'+x.id)));if(!cand.length)return E.toast('No other question of that kind in this topic');picked=picked.map(x=>x===k?c+'/'+cand[0].id:x);showPrev();}});
  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const n=+b.dataset.r,all=[...el.querySelectorAll('.qpick input')];all.forEach(i=>{i.checked=false;hand.delete(i.value);});shuffle(all).slice(0,n).forEach(i=>{i.checked=true;hand.add(i.value);});sum();});
  $('gen').onclick=build;
  $('weak').onclick=async()=>{$('weak').disabled=true;try{const st=await B.students(c.id);const ca=await B.classAttempts(st.map(x=>x.id));const m=sectionStats(ca);
