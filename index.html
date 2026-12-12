@@ -92,8 +92,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .ac form{display:grid;gap:12px;max-width:420px;margin-top:8px}
 .ac label,.join label,.hwf label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input,select,textarea{min-height:46px;font:16px Inter,sans-serif;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px;max-width:420px;margin:14px 0 4px}
-.tabs button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:600;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;border-radius:12px;width:fit-content;max-width:100%;margin:14px 0 4px}
+.tabs button{flex:0 1 auto;min-height:42px;padding:0 16px;border:0;border-radius:9px;background:transparent;font-weight:600;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .lnk{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;justify-self:start;min-height:40px}
 .demo{background:#ffd23f2e;border-radius:14px;padding:14px;max-width:520px;margin:8px 0}
