@@ -4,7 +4,7 @@ const B=window.Backend,E=window.Engine,esc=E.esc,$=id=>document.getElementById(i
 const CHS=window.CHAPTERS||[],CHM=Object.fromEntries(CHS.map(c=>[c.id,c]));
 const QM={};CHS.forEach(c=>c.questions.forEach(q=>QM[c.id+'/'+q.id]=q));
 const RULE={short:20,long:10,drillCap:10};
-const LV=[[0,'Spark'],[150,'Glow'],[400,'Bright'],[800,'Radiant'],[1400,'Luminous'],[2200,'Legendary'],[3200,'Max aura']];
+const LV=[[0,'NPC'],[100,'Aura Rookie'],[300,'Aura Farmer'],[700,'Main Character'],[1300,'Aura Legend'],[2200,'Beast Mode'],[3500,'Infinite Aura']];
 const app=$('app');
 let me=null,cls=null,att=[],hw=[],subs=[],engineOpen=false;
 
