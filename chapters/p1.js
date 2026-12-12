@@ -151,6 +151,8 @@ const Q=[
 {id:'p8',s:'press',ty:'mcq',cw:'Identify',p:'How does atmospheric pressure change as you climb a mountain?',art:'',o:['It decreases','It increases','It stays the same','It becomes zero at the top'],a:0,h:'There is less air above you.',ex:'Higher up there is less air above you (and the air is less dense), so atmospheric pressure decreases.',tip:'A sealed crisp packet puffs up on a mountain.',pr:'3D crisp packet swollen at a mountain top'},
 {id:'p9',s:'press',ty:'num',cw:'Calculate',x:1,p:'A force of 50 N is applied to a hydraulic piston of area 0.010 m². Calculate the pressure produced in the liquid.',art:'',a:5000,tol:1,u:'Pa',m:2,h:'p = F ÷ A.',ex:'p = 50 ÷ 0.010 = 5000 Pa.',tip:'In a hydraulic system, this pressure is transmitted through the liquid.',pr:'3D hydraulic car jack'}
 ];
+const IMG=['f1','f2','f3','f4','f10','f11','f12','f13','f14','f15','p1','p2','p3','m2','m3','m5','m8','v2','v6','v14','v13','v12','w1','w2','w3','w4','w5'];
+Q.forEach(q=>{if(IMG.includes(q.id))q.img='img/p1/'+q.id+'.jpg';});
 const SECS=[['meas','P1.1 Measurement, scalars and vectors'],['mot','P1.2 Motion'],['mw','P1.3 Mass and weight'],['den','P1.4 Density'],['force','P1.5 Forces and moments'],['energy','P1.6 Energy, work and power'],['press','P1.7 Pressure']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'p1',code:'P1',title:'Motion, forces and energy',subject:'Physics',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{MOTION,MOM,SPRING},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }

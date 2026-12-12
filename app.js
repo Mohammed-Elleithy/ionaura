@@ -131,7 +131,7 @@ const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home'
  if(!att.length){try{att=await B.myAttempts()}catch(e){}}
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
- const images=await B.images(chId).catch(()=>({}));const T=me.role==='teacher';
+ const images=Object.assign(Object.fromEntries(ch.questions.filter(q=>q.img).map(q=>[q.id,q.img])),await B.images(chId).catch(()=>({})));const T=me.role==='teacher';
  E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',saveKey:'ion-pos-'+me.id+'-'+chId,best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
@@ -156,7 +156,7 @@ const hwLabel=h=>{if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;co
 const virtCh=items=>{const used=[...new Set(items.map(x=>x.c))];return{id:'mix',code:'Mix',title:'Mixed',subject:'Mixed',
  sections:used.flatMap(c=>CHM[c].sections.map(([k,n])=>[c+':'+k,CHM[c].code+' · '+n])),special:Object.assign({},...used.map(c=>CHM[c].special||{})),
  questions:items.map(x=>({...x.q,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
-const imagesFor=async items=>{const out={};for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
+const imagesFor=async items=>{const out={};items.forEach(x=>{if(x.q.img)out[x.c+'/'+x.id]=x.q.img;});for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
 
 /* ---------- teacher ---------- */
 let tState={cid:null,tab:'students'};
