@@ -25,11 +25,25 @@ let me=null,cls=null,att=[],hw=[],subs=[],engineOpen=false;
 const monday=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;};
 const isLong=q=>q&&(q.ty==='self'||q.ty==='draw')&&E.N(q)>=2;
 const isDrill=q=>q&&(q.ty==='drill'||q.sample);
-const weekly=(list)=>{const since=monday(),seen={},dr={};let s=0,l=0;
- list.forEach(a=>{if(new Date(a.created_at)<since||!a.first_try||a.got*2<a.out_of)return;const q=QM[a.chapter+'/'+a.question_id];if(!q)return;
-  if(isDrill(q)){dr[q.id]=(dr[q.id]||0)+1;if(dr[q.id]<=RULE.drillCap)s++;return;}
-  if(seen[a.question_id])return;seen[a.question_id]=1;if(isLong(q))l++;else s++;});
- return{short:s,long:l,hp:Math.min(Math.floor(s/RULE.short),Math.floor(l/RULE.long))};};
+const CAL=window.IONAURA_CALENDAR||{yearStart:'2026-09-01',breaks:[]};
+const day0=t=>new Date(t+'T00:00:00');
+const brk=CAL.breaks.map(b=>({name:b.name,from:day0(b.from),to:new Date(day0(b.to).getTime()+864e5)})).sort((x,y)=>x.from-y.from);
+const breakAt=d=>brk.find(b=>d>=b.from&&d<b.to);
+/* the term a date belongs to: from the end of the previous break up to the next break */
+const termOf=(d=new Date())=>{const hol=breakAt(d);const ref=hol?new Date(hol.from.getTime()-1):d;let st=day0(CAL.yearStart);brk.forEach(b=>{if(b.to<=ref&&b.to>st)st=b.to;});const nx=brk.find(b=>b.from>ref);return{start:st,end:nx?nx.from:new Date(8.64e15),holiday:hol||null,n:1+brk.filter(b=>b.to<=ref&&b.to>day0(CAL.yearStart)).length};};
+const wkKey=d=>{const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m.getTime();};
+/* house points for the current (or just-finished) term; counting carries over from week to week */
+const housePts=(list,now=new Date())=>{const T=termOf(now),seen={},dr={},weeks={};let s=0,l=0,hp=0;
+ const thisWk=wkKey(now);weeks[thisWk]=weeks[thisWk]||{hp:0,short:0,long:0};
+ list.slice().sort((x,y)=>new Date(x.created_at)-new Date(y.created_at)).forEach(a=>{const d=new Date(a.created_at);if(d<T.start||d>=T.end||d>now||breakAt(d))return;
+  if(!a.first_try||a.got*2<a.out_of)return;const q=QM[a.chapter+'/'+a.question_id];if(!q)return;const k=a.chapter+'/'+a.question_id;let kind=null;
+  if(isDrill(q)){const dk=k+'@'+wkKey(d);dr[dk]=(dr[dk]||0)+1;if(dr[dk]<=RULE.drillCap)kind='s';}
+  else if(!seen[k]){seen[k]=1;kind=isLong(q)?'l':'s';}
+  if(!kind)return;kind==='s'?s++:l++;const w=weeks[wkKey(d)]=weeks[wkKey(d)]||{hp:0,short:0,long:0};kind==='s'?w.short++:w.long++;
+  const h=Math.min(Math.floor(s/RULE.short),Math.floor(l/RULE.long));if(h>hp){w.hp+=h-hp;hp=h;}});
+ return{short:s,long:l,hp,ps:Math.min(s-hp*RULE.short,RULE.short),pl:Math.min(l-hp*RULE.long,RULE.long),week:weeks[thisWk],weeks,term:T};};
+const weekly=housePts;
+const fmtD=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
 const xpOf=list=>list.reduce((t,a)=>t+(a.first_try?a.got*5+(a.got===a.out_of?5:0):0),0);
 const streakOf=list=>{let n=0;for(let k=list.length-1;k>=0;k--){if(list[k].got===list[k].out_of)n++;else break;}return n;};
 const level=xp=>{let k=0;LV.forEach((l,n)=>{if(xp>=l[0])k=n;});return k;};
@@ -93,7 +107,7 @@ const lbHtml=(rows,title)=>{if(!rows.length)return'';const top=rows.slice(0,10),
 /* ---------- student ---------- */
 const statsStrip=()=>{const xp=xpOf(att),L=level(xp),a=LV[L][0],b=LV[L+1]?LV[L+1][0]:a+1000,w=weekly(att);
  return`<div class="strip"><div class="sx"><span class="stat"><b>${LV[L][1]}</b>rank</span><span class="stat"><b>${xp}</b>aura</span><span class="stat"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#ff8a3d"/></svg><b>${streakOf(att)}</b>streak</span></div><div class="lv"><i style="width:${Math.min(100,(xp-a)/(b-a)*100)}%"></i></div>
- <div class="wk"><b>House points this week</b><div class="wr"><span>Short answers</span><div class="wbar"><i style="width:${Math.min(100,(w.short%RULE.short||(w.short&&w.hp?RULE.short:0))/RULE.short*100)}%"></i></div><b>${Math.min(w.short-w.hp*RULE.short,RULE.short)}/${RULE.short}</b></div><div class="wr"><span>Long answers</span><div class="wbar"><i style="width:${Math.min(100,(w.long-w.hp*RULE.long)/RULE.long*100)}%"></i></div><b>${Math.min(w.long-w.hp*RULE.long,RULE.long)}/${RULE.long}</b></div><div class="hp">${Array.from({length:Math.max(2,w.hp+1)},(_,k)=>`<span class="${k<w.hp?'on':''}">${k<w.hp?'HP':''}</span>`).join('')}<small>${w.hp} earned</small></div></div></div>`;};
+ <div class="wk"><b>House points: Term ${w.term.n}</b>${w.term.holiday?`<p class="hol">🏖️ ${esc(w.term.holiday.name)}: house points are paused until ${fmtD(w.term.holiday.to)}. Practice still earns aura.</p>`:''}<div class="wr"><span>Short answers</span><div class="wbar"><i style="width:${w.ps/RULE.short*100}%"></i></div><b>${w.ps}/${RULE.short}</b></div><div class="wr"><span>Long answers</span><div class="wbar"><i style="width:${w.pl/RULE.long*100}%"></i></div><b>${w.pl}/${RULE.long}</b></div><div class="hp">${Array.from({length:Math.min(8,Math.max(2,w.hp+1))},(_,k)=>`<span class="${k<w.hp?'on':''}">${k<w.hp?'HP':''}</span>`).join('')}<small>${w.hp} this term${w.week.hp?` · +${w.week.hp} this week`:''}</small></div></div></div>`;};
 const studentHome=async()=>{engineOpen=false;busy(app);
  let lb=[];try{[att,hw,subs]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions()]);cls=await B.myClass(me.class_id);if(me.class_id)lb=await B.leaderboard().catch(()=>[]);}catch(e){app.innerHTML=errBox(e);return;}
  const sub=Object.fromEntries(subs.map(s=>[s.homework_id,s]));
@@ -101,7 +115,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')}</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:'You have not joined a class yet.'}</p></div>${statsStrip()}</div></section>
  <section class="band"><div class="wrap">${me.class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
  ${lbHtml(lb,'Class aura this week')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}${adSlot()}
- <p class="note" style="margin-top:20px">House points: complete ${RULE.short} short-answer or multiple-choice questions and ${RULE.long} long-answer questions in a week (each with at least half marks on your first try) to earn one.</p></div></section>`;
+ <p class="note" style="margin-top:20px">House points: every ${RULE.short} short-answer or multiple-choice questions plus ${RULE.long} long-answer questions (each with at least half marks on your first try) earns one. Progress carries over from week to week through the term, and homework counts. House points pause during school holidays.</p></div></section>`;
  if($('jf'))$('jf').onsubmit=async e=>{e.preventDefault();try{const n=await B.joinClass($('jc').value);me=await B.profile();E.toast('Joined '+n);studentHome();}catch(x){$('jm').innerHTML=errBox(x);}};};
 
 const onResultFactory=(chId,mode,hid)=>({q,got,of,answer})=>{
@@ -110,7 +124,7 @@ const onResultFactory=(chId,mode,hid)=>({q,got,of,answer})=>{
  att.push({...rec,created_at:new Date().toISOString()});saveAttempt(rec);
  const after=weekly(att),lv1=level(xpOf(att)),gain=got*5+(got===of?5:0);
  const strip=$('strip');if(strip)strip.innerHTML=statsStrip();
- return{gain,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp};};
+ return{gain,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp&&!after.term.holiday};};
 const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.question_id===qid&&(!b||a.got/a.out_of>b.got/b.of))b={got:a.got,of:a.out_of};});return b;};
 
 const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
@@ -155,7 +169,7 @@ const teacherHome=async()=>{engineOpen=false;busy(app);let cs;try{cs=await B.cla
  if(cs.length){$('ctabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){tState.cid=b.dataset.c;teacherHome();}};classView(cs.find(c=>c.id===tState.cid));}};
 
 const classView=async c=>{const el=$('cbody');busy(el);
- let st,tot,wk,hws;try{st=await B.students(c.id);const ids=st.map(s=>s.id);[tot,wk,hws]=await Promise.all([B.totals(ids),B.attemptsSince(ids,monday()),B.classHomework(c.id)]);}catch(e){el.innerHTML=errBox(e);return;}
+ let st,tot,wk,hws;try{st=await B.students(c.id);const ids=st.map(s=>s.id);[tot,wk,hws]=await Promise.all([B.totals(ids),B.attemptsSince(ids,termOf().start),B.classHomework(c.id)]);}catch(e){el.innerHTML=errBox(e);return;}
  const T=Object.fromEntries(tot.map(t=>[t.user_id,t]));
  const tabs=[['students','Students'],['progress','Class progress'],['homework','Homework'],['written','Written answers']];
  el.innerHTML=`<div class="codebox">Students join with code <b class="code">${esc(c.join_code)}</b> <button class="btn g sm" id="cpy">Copy code</button></div>
@@ -164,10 +178,14 @@ const classView=async c=>{const el=$('cbody');busy(el);
  el.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tState.tab=b.dataset.t;classView(c);}};
  const tb=$('tb');
  if(tState.tab==='students'){const lbt=await B.leaderboard(c.id).catch(()=>[]);
-  const rows=st.map(s=>{const w=weekly(wk.filter(a=>a.user_id===s.id)),t=T[s.id]||{};return{id:s.id,name:s.full_name||'(no name)',short:w.short,long:w.long,hp:w.hp,xp:t.xp||0,ans:t.answered||0,last:t.last_active};});
-  tb.innerHTML=st.length?`${lbHtml(lbt,'Class aura leaderboard (what students see)')}<div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button></div><div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>Short this week</th><th>Long this week</th><th>House points this week</th><th>Total aura</th><th>Questions answered</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" data-st="${esc(r.id)}" tabindex="0" title="Open report"><td><b>${esc(r.name)}</b> <span class="note">Report ›</span></td><td>${r.short}/${RULE.short}</td><td>${r.long}/${RULE.long}</td><td>${r.hp?`<span class="hpb">${r.hp}</span>`:'0'}</td><td>${r.xp}</td><td>${r.ans}</td><td>${when(r.last)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="lede">No students yet. Give them the code above: they enter it when they create their account, or on their home page.</p>`;
+  const TM=termOf();const rows=st.map(s=>{const w=housePts(wk.filter(a=>a.user_id===s.id)),t=T[s.id]||{};return{id:s.id,name:s.full_name||'(no name)',ps:w.ps,pl:w.pl,hp:w.hp,hpw:w.week.hp,weeks:w.weeks,xp:t.xp||0,ans:t.answered||0,last:t.last_active};});
+  const wks=[];{const last=wkKey(TM.holiday?new Date(TM.holiday.from-1):new Date());for(const dt=new Date(wkKey(TM.start));dt.getTime()<=last;dt.setDate(dt.getDate()+7)){const d=dt.getTime(),fri=new Date(dt);fri.setDate(fri.getDate()+4);if(!(breakAt(dt)&&breakAt(fri)))wks.unshift(d);}}
+  tb.innerHTML=st.length?`${lbHtml(lbt,'Class aura leaderboard (what students see)')}<div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button></div><div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>House points this term</th><th>This week</th><th>Towards next point</th><th>Total aura</th><th>Questions answered</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" data-st="${esc(r.id)}" tabindex="0" title="Open report"><td><b>${esc(r.name)}</b> <span class="note">Report ›</span></td><td>${r.hp?`<span class="hpb">${r.hp}</span>`:'0'}</td><td>${r.hpw?'+'+r.hpw:'0'}</td><td>${r.ps}/${RULE.short} short · ${r.pl}/${RULE.long} long</td><td>${r.xp}</td><td>${r.ans}</td><td>${when(r.last)}</td></tr>`).join('')}</tbody></table></div>
+  <h3 style="margin-top:28px">House points by week: Term ${TM.n}</h3>${TM.holiday?`<p class="note">${esc(TM.holiday.name)}: house points are paused until ${fmtD(TM.holiday.to)}.</p>`:''}<div class="acts"><button class="btn g sm" id="csvw">Copy weekly house points as spreadsheet</button></div>
+  <div class="tw"><table class="rt"><thead><tr><th>Student</th>${wks.map(d=>`<th>w/c ${fmtD(new Date(d))}</th>`).join('')}<th>Term total</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td>${wks.map(d=>`<td>${r.weeks[d]?.hp||0}</td>`).join('')}<td><b>${r.hp}</b></td></tr>`).join('')}</tbody></table></div>`:`<p class="lede">No students yet. Give them the code above: they enter it when they create their account, or on their home page.</p>`;
   tb.querySelectorAll('[data-st]').forEach(r=>{const go=()=>{location.hash='#st-'+r.dataset.st;};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go();};});
-  if($('csv'))$('csv').onclick=()=>copyTSV([['Student','Short this week','Long this week','House points this week','Total aura','Questions answered','Last active'],...rows.map(r=>[r.name,r.short,r.long,r.hp,r.xp,r.ans,r.last?new Date(r.last).toLocaleString():''])]);}
+  if($('csv'))$('csv').onclick=()=>copyTSV([['Student','House points this term','House points this week','Short towards next','Long towards next','Total aura','Questions answered','Last active'],...rows.map(r=>[r.name,r.hp,r.hpw,r.ps,r.pl,r.xp,r.ans,r.last?new Date(r.last).toLocaleString():''])]);
+  if($('csvw'))$('csvw').onclick=()=>copyTSV([['Student',...wks.map(d=>'w/c '+new Date(d).toLocaleDateString()),'Term total'],...rows.map(r=>[r.name,...wks.map(d=>r.weeks[d]?.hp||0),r.hp])]);}
  if(tState.tab==='homework'){
   const subsAll=await Promise.all(hws.map(h=>B.submissionsFor(h.id)));
   tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button></div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;
@@ -288,7 +306,7 @@ const studentReport=async uid=>{busy(app);let cs,stu,c,list,subsS,hws=[];
  const byMode=m=>list.filter(a=>a.mode===m).length;const S=Object.fromEntries(subsS.map(s=>[s.homework_id,s]));
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← ${esc(c.name)}</a><h1>${esc(stu.full_name||'Student')}</h1><p>Last active ${when(last)} · ${esc(LV[L][1])} rank · ${xp} aura</p></div><div class="bigscore">${pctTxt(avg)}<span> average first-try score</span></div></div></section>
  <section class="band"><div class="wrap">
- <div class="kpis"><div><b>${list.length}</b><span>questions answered</span></div><div><b>${w.short}/${RULE.short} · ${w.long}/${RULE.long}</b><span>short · long this week</span></div><div><b>${w.hp}</b><span>house points this week</span></div><div><b>${byMode('practice')} · ${byMode('exam')} · ${byMode('homework')}</b><span>practice · exam · homework</span></div></div>
+ <div class="kpis"><div><b>${list.length}</b><span>questions answered</span></div><div><b>${w.hp}${w.week.hp?` <small>(+${w.week.hp} this week)</small>`:''}</b><span>house points: Term ${w.term.n}</span></div><div><b>${w.ps}/${RULE.short} · ${w.pl}/${RULE.long}</b><span>short · long towards next point</span></div><div><b>${byMode('practice')} · ${byMode('exam')} · ${byMode('homework')}</b><span>practice · exam · homework</span></div></div>
  <h3>Activity</h3>${activityHtml(list)}
  <h3>Mastery by topic</h3>${masteryHtml(list,false)}
  <h3>Questions to work on</h3>${missedHtml(list,8)}
