@@ -41,7 +41,10 @@ const S=()=>{
   async hwAttempts(hid){return all(()=>sb.from('attempts').select('id,user_id,question_id,got,out_of,answer,teacher_got,created_at').eq('homework_id',hid));},
   async writtenToReview(ids,since){if(!ids.length)return[];return ok(await sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,answer,teacher_got,created_at').in('user_id',ids).gte('created_at',since.toISOString()).not('answer->text','is',null).order('created_at',{ascending:false}).limit(200));},
   async setMark(id,m){ok(await sb.rpc('set_teacher_mark',{attempt_id:id,mark:m}));},
-  async leaderboard(cid){return ok(await sb.rpc('class_leaderboard',cid?{cid}:{}));}
+  async leaderboard(cid){return ok(await sb.rpc('class_leaderboard',cid?{cid}:{}));},
+  async images(ch){const r=await sb.storage.from('question-images').list(ch,{limit:1000});if(r.error)return{};const m={};(r.data||[]).forEach(f=>{if(!f.name||f.name.startsWith('.'))return;const id=f.name.replace(/\.[a-z]+$/,'');m[id]=sb.storage.from('question-images').getPublicUrl(ch+'/'+f.name).data.publicUrl+'?v='+encodeURIComponent(f.updated_at||'');});return m;},
+  async uploadImage(ch,qid,blob){const p=ch+'/'+qid+'.jpg';const r=await sb.storage.from('question-images').upload(p,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'3600'});if(r.error)throw new Error(r.error.message);return sb.storage.from('question-images').getPublicUrl(p).data.publicUrl+'?v='+Date.now();},
+  async deleteImage(ch,qid){const r=await sb.storage.from('question-images').remove([ch+'/'+qid+'.jpg']);if(r.error)throw new Error(r.error.message);}
  };};
 
 /* ---------- Demo (this browser only) ---------- */
@@ -98,6 +101,9 @@ const D=()=>{
   async setMark(i,m){const a=db.attempts.find(x=>x.id===i);if(!a||!teachesStudent(a.user_id))throw new Error('Not allowed');a.teacher_got=Math.max(0,Math.min(m,a.out_of));save();},
   async leaderboard(cid){const c=cid||U().class_id;if(!c)return[];const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
    return Object.entries(db.users).filter(([,v])=>v.class_id===c&&v.role==='student').map(([k,v])=>{const p=v.name.trim().split(/\s+/),l=(p[1]||'').replace(/[^\p{L}]/gu,'');return{display_name:p[0]+(l?' '+l[0].toUpperCase()+'.':''),aura:db.attempts.filter(a=>a.user_id===k&&a.first_try&&new Date(a.created_at)>=mon).reduce((s,a)=>s+a.got*5+(a.got===a.out_of?5:0),0),is_me:k===me()}}).sort((a,b)=>b.aura-a.aura);},
+  async images(ch){return (db.img&&db.img[ch])||{};},
+  async uploadImage(ch,qid,blob){const u=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob);});db.img=db.img||{};db.img[ch]=db.img[ch]||{};db.img[ch][qid]=u;save();return u;},
+  async deleteImage(ch,qid){if(db.img&&db.img[ch])delete db.img[ch][qid];save();},
   async resetDemo(){localStorage.removeItem(K);seed();}
  };};
 return live?S():D();

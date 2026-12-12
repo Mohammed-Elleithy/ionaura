@@ -32,6 +32,9 @@ const confetti=()=>{if(RM)return;if(!cf){cf=document.createElement('canvas');cf.
 const popXP=(n,el)=>{if(!n||!el)return;const r=el.getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+n+' aura';s.style.left=r.left+r.width/2-30+'px';s.style.top=r.top-10+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950);};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800);};
 
+/* ---------- picture upload helper: resize to max 1600px JPEG ---------- */
+const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Could not read the image')),'image/jpeg',0.85);};im.onerror=()=>rej(new Error('That file is not an image'));im.src=u;});
+
 /* ---------- marks per question ---------- */
 const N=q=>({mcq:q.m||1,label:q.ans?.length,sort:q.items?.length,match:q.pairs?.length,cloze:(q.text?.match(/\[\[/g)||[]).length,order:q.m||2,num:q.m||1,drill:q.m||1,quick:q.sample||q.items?.length,self:q.max,draw:q.max,table:q.rows?.length,plot:q.m||2}[q.ty]);
 
@@ -42,7 +45,7 @@ const mount=(root,o)=>{
  let sec='all',mode=HW?'e':(o.mode==='exam'?'e':'p'),pool=[],i=0,run=o.run||{},cur={},onlyMissed=false;
  const teacherView=!!o.showPrompts;
  root.innerHTML=`<div class="bar">${HW?'':`<div class="secs" id="secs" role="group" aria-label="Choose a section"></div>`}<div class="row2">${HW?`<span class="chip x">Homework: one try per question, no hints</span>`:`<div class="modes" role="group" aria-label="Mode"><button id="mP">Practice</button><button id="mE">Exam mode</button></div>`}<div class="prog" aria-hidden="true"><i id="pg"></i></div><span class="mlabel" id="pos"></span></div></div><div id="qbox"></div>`;
- const box=$('qbox');
+ const box=$('qbox');if(HW)root.classList.add('exam');
  const grpNo=g=>[...new Set(CH.questions.filter(q=>q.grp).map(q=>q.grp))].indexOf(g)+1;
  const best=q=>o.best?o.best(q.id):null;
  const drawSecs=()=>{if(HW)return;$('secs').innerHTML=[['all','Whole chapter'],...SEC].map(([k,n])=>{const qs=Q.filter(q=>k==='all'||q.s===k);if(!qs.length)return'';const d=qs.filter(q=>{const b=best(q);return b&&b.got===b.of}).length;return`<button data-k="${k}" aria-pressed="${k===sec}">${n}<small>${d}/${qs.length}</small></button>`}).join('');};
@@ -50,7 +53,7 @@ const mount=(root,o)=>{
  const start=()=>{pool=Q.filter(q=>(sec==='all'||q.s===sec)&&(!onlyMissed||!run[q.id]||run[q.id].got<run[q.id].of));if(!pool.length){onlyMissed=false;pool=Q.filter(q=>sec==='all'||q.s===sec);}i=0;if(!HW)run={};drawSecs();render();};
  if(!HW){
   $('secs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.k;onlyMissed=false;play('tap');start();});
-  const setMode=m=>{mode=m;$('mP').setAttribute('aria-pressed',m==='p');$('mE').setAttribute('aria-pressed',m==='e');};
+  const setMode=m=>{mode=m;root.classList.toggle('exam',m==='e');$('mP').setAttribute('aria-pressed',m==='p');$('mE').setAttribute('aria-pressed',m==='e');};
   setMode(mode);$('mP').onclick=()=>{setMode('p');play('tap');render();};$('mE').onclick=()=>{setMode('e');play('tap');render();};
  }
 
@@ -107,7 +110,14 @@ const mount=(root,o)=>{
   const q=pool[i];cur={tries:0,done:false,sel:-1,retry:!!retry};if(q.ty==='drill')cur.d=q.gen();const m=N(q);
   const sp=SP[q.art];const art=q.ty==='plot'&&q.ax?plotHtml(q):q.graph?readHtml(q):q.img?`<img src="${esc(q.img)}" alt="">`:sp?sp.html(q):(typeof q.art==='function'?q.art(q):q.art);
   const prm=teacherView&&q.pr?`<div class="prompt"><b>Image prompt:</b> ${q.pr}</div>`:'';
-  const vis=art?`<div class="vis">${art}${prm}</div>`:`<div class="vis"><svg viewBox="0 0 320 110" aria-hidden="true">${['#3d7bff','#ff6b3d','#23a565'].map((c,k)=>`<circle cx="${110+k*50}" cy="55" r="32" fill="${c}" opacity=".85"/>`).join('')}</svg><p class="note" style="text-align:center;margin:0">Image slot</p>${prm}</div>`;
+  const im=o.images&&o.images[q.id];
+  const up=o.onUpload?`<div class="tup"><label class="btn g sm">${im?'Replace picture':'Upload picture'}<input type="file" accept="image/*" id="upf" hidden></label>${im?'<button class="btn g sm" id="updel" type="button">Remove picture</button>':''}<span class="note" id="upm"></span></div>`:'';
+  const pic=im?`<img class="qpic" src="${esc(im)}" alt="Illustration for this question" loading="lazy">`:'';
+  const both=pic&&art&&!(q.ty==='plot'||q.graph);
+  const showPic=both?(mode!=='e'):!!pic;
+  const tabs=both?`<div class="vt" role="group" aria-label="Choose view"><button data-vt="p" aria-pressed="${showPic}">3D picture</button><button data-vt="d" aria-pressed="${!showPic}">Exam diagram</button></div>`:'';
+  const inner=both?`${tabs}<div class="vpic" ${showPic?'':'hidden'}>${pic}</div><div class="vdia" ${showPic?'hidden':''}>${art}</div>`:(art?((q.ty==='plot'||q.graph)&&pic?pic+art:art):pic);
+  const vis=inner?`<div class="vis">${inner}${prm}${up}</div>`:`<div class="vis"><svg viewBox="0 0 320 110" aria-hidden="true">${['#3d7bff','#ff6b3d','#23a565'].map((c,k)=>`<circle cx="${110+k*50}" cy="55" r="32" fill="${c}" opacity=".85"/>`).join('')}</svg><p class="note" style="text-align:center;margin:0">Picture coming soon</p>${prm}${up}</div>`;
   const part=q.grp?`<span class="chip">Question ${grpNo(q.grp)} ${q.part}</span>`:'';
   const stem=q.stem?`<div class="stem"><b class="qn">${grpNo(q.grp)}</b>${q.stem}</div>`:'';
   const hint=mode==='p'&&q.h&&!HW;
@@ -115,6 +125,9 @@ const mount=(root,o)=>{
   <h3>${q.p}</h3>${ui(q)}<div class="acts"><button class="btn p" id="chk" ${q.ty==='quick'?'hidden':''}>${q.ty==='self'||q.ty==='draw'?'Show mark scheme':'Check'}</button>${hint?'<button class="btn g" id="hnt">Hint</button>':''}${i?'<button class="btn g" id="bk">Back</button>':''}<button class="btn g" id="skp">${HW?'Leave for now':'Skip'}</button></div><div id="fb" role="status"></div></div></div>`;
   if(q.ty==='order')drawOrd(q);if(q.ty==='quick')drawQuick(q);if(q.ty==='plot')plotSetup(q);if(q.graph)readSetup(q);if(q.ty==='draw')padSetup();
   if(sp&&sp.setup)sp.setup(box,q);
+  box.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{const p=b.dataset.vt==='p';box.querySelector('.vpic').hidden=!p;box.querySelector('.vdia').hidden=p;box.querySelectorAll('[data-vt]').forEach(x=>x.setAttribute('aria-pressed',x===b));play('tap');});
+  if($('upf'))$('upf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;$('upm').textContent='Uploading…';try{const blob=await shrink(f);const url=await o.onUpload(q,blob);o.images[q.id]=url;toast('Picture saved for this question');render(cur.retry);}catch(x){$('upm').textContent='Upload failed: '+x.message;}};
+  if($('updel'))$('updel').onclick=async()=>{try{await o.onDeleteImage(q);delete o.images[q.id];toast('Picture removed');render(cur.retry);}catch(x){toast(x.message);}};
   $('cwb').onclick=e=>{const d=$('cwd'),op=d.style.display==='block';d.style.display=op?'none':'block';e.currentTarget.setAttribute('aria-expanded',!op);};
   $('chk').onclick=()=>{if(Date.now()<(cur.lockUntil||0))return;if(!cur.done)return check();if(q.ty==='drill'&&cur.again){render();return;}i++;render();};
   if($('hnt'))$('hnt').onclick=()=>fb('info','Hint: '+q.h);

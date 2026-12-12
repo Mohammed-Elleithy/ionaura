@@ -105,7 +105,9 @@ const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home'
  if(!att.length){try{att=await B.myAttempts()}catch(e){}}
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
- E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',best:best(chId),onResult:onResultFactory(chId,'practice'),showPrompts:me.role==='teacher'});};
+ const images=await B.images(chId).catch(()=>({}));const T=me.role==='teacher';
+ E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
+  onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
 const homeworkView=async hid=>{busy(app);
  let h,mine,s;try{const list=me.role==='teacher'?[]:await B.myHomework(me.class_id);h=list.find(x=>x.id===hid);if(!h)throw new Error('Homework not found.');[mine,s]=await Promise.all([B.hwAttemptsMine(hid),B.mySubmissions()]);if(!att.length)att=await B.myAttempts();}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}<a class="btn g" href="#home">Back</a></div></section>`;return;}
@@ -117,7 +119,8 @@ const homeworkView=async hid=>{busy(app);
  const run={};mine.forEach(a=>run[a.question_id]={got:a.got,of:a.out_of,fb:`<div class="f-info">Already answered: ${a.got}/${a.out_of} marks.</div>`});
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>${dueText(h.due_at)} · ${pool.length} questions</p></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
- E.mount($('eng'),{ch,pool,mode:'homework',run,best:best(h.chapter),onResult:onResultFactory(h.chapter,'homework',hid),
+ const images=await B.images(h.chapter).catch(()=>({}));
+ E.mount($('eng'),{ch,pool,mode:'homework',images,run,best:best(h.chapter),onResult:onResultFactory(h.chapter,'homework',hid),
   onDone:async({got,of})=>{try{await flush();await B.submit(hid,got,of);E.confetti();E.play('lvl');E.toast('Homework handed in: '+got+'/'+of);location.hash='#home';}catch(e){E.toast(e.message);}}});};
 
 /* ---------- teacher ---------- */
