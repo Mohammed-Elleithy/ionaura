@@ -164,7 +164,7 @@ const hwItems=h=>(h.chapter==='mix'?h.question_ids.map(k=>{const i=k.indexOf('/'
 const hwLabel=h=>{if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;const cs=[...new Set(hwItems(h).map(x=>CHM[x.c].code))];return'Mixed: '+cs.join(', ');};
 const virtCh=items=>{const used=[...new Set(items.map(x=>x.c))];return{id:'mix',code:'Mix',title:'Mixed',subject:'Mixed',
  sections:used.flatMap(c=>CHM[c].sections.map(([k,n])=>[c+':'+k,CHM[c].code+' · '+n])),special:Object.assign({},...used.map(c=>CHM[c].special||{})),
- questions:items.map(x=>({...x.q,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
+ questions:items.map(x=>({...x.q,_code:CHM[x.c].code,_title:CHM[x.c].title,_subj:CHM[x.c].subject,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
 const imagesFor=async items=>{const out={};items.forEach(x=>{if(x.q.pic)out[x.c+'/'+x.id]=x.q.pic;});for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
 
 /* ---------- challenges (stored as homework rows with chapter '__challenge': question_ids=[target,startISO]) ---------- */

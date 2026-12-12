@@ -124,7 +124,7 @@ const mount=(root,o)=>{
   const showPic=both?(mode!=='e'&&!sp):!!pic;
   const tabs=both?`<div class="vt" role="group" aria-label="Choose view"><button data-vt="p" aria-pressed="${showPic}">3D picture</button><button data-vt="d" aria-pressed="${!showPic}">Exam diagram</button></div>`:'';
   const inner=both?`${tabs}<div class="vpic" ${showPic?'':'hidden'}>${pic}</div><div class="vdia" ${showPic?'hidden':''}>${art}</div>`:(art?((q.ty==='plot'||q.graph)&&pic?pic+art:art):pic);
-  const vis=inner?`<div class="vis">${inner}${prm}${up}</div>`:`<div class="vis"><div class="tcard ${({Biology:'bio',Chemistry:'chem',Physics:'phys'})[CH.subject]||''}"><span class="tg" aria-hidden="true">${({Biology:'🧬',Chemistry:'⚗️',Physics:'⚡'})[CH.subject]||'✨'}</span><b>${esc((SEC.find(s=>s[0]===q.s)||['',''])[1])}</b><small>${esc(CH.code)} ${esc(CH.title)}</small><em>${q.cw?esc(q.cw)+': '+esc(CW[q.cw]||''):''}</em></div>${prm}${up}</div>`;
+  const vis=inner?`<div class="vis">${inner}${prm}${up}</div>`:`<div class="vis"><div class="tcard ${({Biology:'bio',Chemistry:'chem',Physics:'phys'})[q._subj||CH.subject]||''}"><span class="tg" aria-hidden="true">${({Biology:'🧬',Chemistry:'⚗️',Physics:'⚡'})[q._subj||CH.subject]||'✨'}</span><b>${esc(((SEC.find(s=>s[0]===q.s)||['',''])[1]).replace(/^[A-Z]\d+ · /,''))}</b><small>${esc(q._code||CH.code)} ${esc(q._title||CH.title)}</small><em>${q.cw?esc(q.cw)+': '+esc(CW[q.cw]||''):''}</em></div>${prm}${up}</div>`;
   const part=q.grp?`<span class="chip">Question ${grpNo(q.grp)} ${q.part}</span>`:'';
   const stem=q.stem?`<div class="stem"><b class="qn">${grpNo(q.grp)}</b>${q.stem}</div>`:'';
   const hint=mode==='p'&&q.h&&!HW;
@@ -253,4 +253,17 @@ return{mount,N,play,setSound,isSoundOn:()=>soundOn,toast,confetti,esc,CW};
  document.addEventListener('cut',e=>{if(inQ(e.target)&&!isField(e.target))e.preventDefault();});
  const noPaste=e=>{if(e.target&&e.target.id==='ta'){e.preventDefault();window.ionPaste++;window.Engine&&Engine.toast&&Engine.toast('Pasting is turned off for written answers. Type or speak your own answer.');}};
  document.addEventListener('paste',noPaste,true);document.addEventListener('drop',noPaste,true);
+})();
+
+/* keep every diagram label inside its drawing: shrink long labels and nudge them back inside (also for live simulator text) */
+(()=>{const fit=svg=>{const vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width)return;const pad=3;
+  svg.querySelectorAll('text').forEach(t=>{if(!t.textContent.trim()||t.getAttribute('transform'))return;let b;try{b=t.getBBox();}catch(e){return;}if(!b.width)return;
+   const maxW=vb.width-2*pad;if(b.width>maxW){const fs=parseFloat(t.getAttribute('font-size')||getComputedStyle(t).fontSize)||12;t.setAttribute('font-size',Math.max(7,fs*maxW/b.width).toFixed(2));try{b=t.getBBox();}catch(e){return;}}
+   let dx=0,dy=0;if(b.x<vb.x+pad)dx=vb.x+pad-b.x;else if(b.x+b.width>vb.x+vb.width-pad)dx=vb.x+vb.width-pad-(b.x+b.width);
+   if(b.y<vb.y)dy=vb.y-b.y;else if(b.y+b.height>vb.y+vb.height)dy=vb.y+vb.height-(b.y+b.height);
+   if(dx||dy){const x=parseFloat(t.getAttribute('x')||0),y=parseFloat(t.getAttribute('y')||0);t.setAttribute('x',(x+dx).toFixed(1));t.setAttribute('y',(y+dy).toFixed(1));}});};
+ let q=false;const run=()=>{q=false;document.querySelectorAll('#qbox .vis svg').forEach(svg=>{if(!svg.closest('[hidden]'))fit(svg);});};
+ const sched=()=>{if(!q){q=true;requestAnimationFrame(run);}};
+ new MutationObserver(m=>{if(m.some(r=>!(r.type==='attributes')||r.target.tagName==='text'))sched();}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vt]'))setTimeout(run,30);});
 })();
