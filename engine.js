@@ -3,7 +3,7 @@ window.Engine=(()=>{
 const $=id=>document.getElementById(id);
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CW={Identify:'Name, select or recognise.',Define:'Give a precise meaning.',State:'Express in clear terms.',Describe:'State the points of a topic: give its characteristics and main features.',Explain:'Give purposes or reasons: say why and/or how, and support it with evidence.',Suggest:'Apply what you know to a new situation. More than one answer can be right.',Calculate:'Work out from the facts or figures given. Show your working.',Outline:'Set out the main points.'};
+const CW={Identify:'Name, select or recognise.',Define:'Give a precise meaning.',State:'Express in clear terms.',Describe:'State the points of a topic: give its characteristics and main features.',Explain:'Give purposes or reasons: say why and/or how, and support it with evidence.',Suggest:'Apply what you know to a new situation. More than one answer can be right.',Calculate:'Work out from the facts or figures given. Show your working.',Outline:'Set out the main points.',Predict:'Suggest what may happen based on the information given.',Compare:'Identify or comment on similarities and/or differences.',Give:'Produce an answer from a given source or from memory.'};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- sound: soft bell chimes made with Web Audio ---------- */
@@ -70,12 +70,30 @@ const mount=(root,o)=>{
  const drawOrd=q=>{$('ord').innerHTML=cur.o.map((k,n)=>`<li id="o${n}"><span>${q.steps[k]}</span><button data-u="${n}" aria-label="Move up" ${n?'':'disabled'}>↑</button><button data-d="${n}" aria-label="Move down" ${n<cur.o.length-1?'':'disabled'}>↓</button></li>`).join('');};
  const drawQuick=q=>{const c=cur,el=$('qk');if(c.k>=c.ord.length){el.innerHTML=`<p class="qk">${c.kg} of ${c.ord.length} correct.</p>`;finish(q,c.kg,c.ord.length,c.kg===c.ord.length,{correct:c.kg});return;}
   c.lock=0;el.innerHTML=`<p class="qk">${c.k+1}/${c.ord.length}: ${c.ord[c.k][0]}</p><div class="qch">${q.choices.map((x,j)=>`<button data-qc="${j}">${x}</button>`).join('')}</div><div class="acts" id="qnx"></div>`;};
- const PG={x0:50,dx:27,y0:220,dy:2.857};
- const plotSetup=()=>{const svg=$('pl'),g=$('pts');
-  const draw=()=>{g.innerHTML=cur.pts.map(p=>{const X=PG.x0+p.x*PG.dx,Y=PG.y0-p.y*PG.dy;return`<path d="M${X-5} ${Y-5}l10 10M${X+5} ${Y-5}l-10 10" stroke="#3d7bff" stroke-width="2.5"/>`}).join('');$('pc').textContent=cur.pts.length;};
+ /* generic graphs: q.ax={x0,x1,xs,xl,y0,y1,ys,yl,sx,sy,tol,xt,yt} */
+ const GX0=58,GX1=326,GY0=222,GY1=18;
+ const gx=(ax,v)=>GX0+(v-ax.x0)/(ax.x1-ax.x0)*(GX1-GX0),gy=(ax,v)=>GY0-(v-ax.y0)/(ax.y1-ax.y0)*(GY0-GY1);
+ const near=(v,s)=>Math.abs(v/s-Math.round(v/s))<1e-6;
+ const fmt=v=>String(+v.toFixed(4));
+ const gridSvg=(ax,inner,id)=>{let s='';const nx=Math.round((ax.x1-ax.x0)/ax.xs),ny=Math.round((ax.y1-ax.y0)/ax.ys);
+  for(let k=0;k<=nx;k++){const v=ax.x0+k*ax.xs,X=gx(ax,v);s+=`<line x1="${X}" y1="${GY0}" x2="${X}" y2="${GY1}" stroke="var(--line)" stroke-width="${near(v-ax.x0,ax.xl)?1.2:0.6}"/>`;if(near(v-ax.x0,ax.xl))s+=`<text x="${X}" y="${GY0+16}" text-anchor="middle" font-size="11" fill="currentColor">${fmt(v)}</text>`;}
+  for(let k=0;k<=ny;k++){const v=ax.y0+k*ax.ys,Y=gy(ax,v);s+=`<line x1="${GX0}" y1="${Y}" x2="${GX1}" y2="${Y}" stroke="var(--line)" stroke-width="${near(v-ax.y0,ax.yl)?1.2:0.6}"/>`;if(near(v-ax.y0,ax.yl))s+=`<text x="${GX0-7}" y="${Y+4}" text-anchor="end" font-size="11" fill="currentColor">${fmt(v)}</text>`;}
+  const zy=ax.y0<0&&ax.y1>0?gy(ax,0):GY0;
+  s+=`<line x1="${GX0}" y1="${zy}" x2="${GX1}" y2="${zy}" stroke="currentColor" stroke-width="2"/><line x1="${GX0}" y1="${GY0}" x2="${GX0}" y2="${GY1}" stroke="currentColor" stroke-width="2"/>`;
+  s+=`<text x="${(GX0+GX1)/2}" y="256" text-anchor="middle" font-size="12.5" fill="currentColor">${ax.xt||''}</text><text x="13" y="${(GY0+GY1)/2}" text-anchor="middle" font-size="12.5" fill="currentColor" transform="rotate(-90 13 ${(GY0+GY1)/2})">${ax.yt||''}</text>`;
+  return`<svg ${id?`id="${id}"`:''} viewBox="0 0 340 264" role="img" aria-label="Graph grid of ${ax.yt||'y'} against ${ax.xt||'x'}">${s}${inner||''}</svg>`;};
+ const cross=(ax,x,y,c)=>{const X=gx(ax,x),Y=gy(ax,y);return`<path d="M${X-5} ${Y-5}l10 10M${X+5} ${Y-5}l-10 10" stroke="${c}" stroke-width="2.5"/>`;};
+ const plotHtml=q=>`${gridSvg(q.ax,'<g id="pts"></g><g id="fit"></g>','pl')}<p class="note" style="margin:0">Tap the grid to plot a cross. Tap a cross again to remove it.</p>`;
+ const readHtml=q=>{const g=q.graph,ax=g.ax,mx=(ax.x0+ax.x1)/2,my=(ax.y0+ax.y1)/2;
+  const line=g.bars?'':`<polyline points="${g.data.map(([x,y])=>gx(ax,x)+','+gy(ax,y)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="3"/>`;
+  return`${gridSvg(ax,line+g.data.map(([x,y])=>cross(ax,x,y,'currentColor')).join('')+`<line id="vl" x1="${gx(ax,mx)}" x2="${gx(ax,mx)}" y1="${GY0}" y2="${GY1}" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/><line id="hl" x1="${GX0}" x2="${GX1}" y1="${gy(ax,my)}" y2="${gy(ax,my)}" stroke="#3d7bff" stroke-width="2" stroke-dasharray="6 4"/>`)}<label>${ax.xt||'x'} line <input id="vs" type="range" min="${ax.x0}" max="${ax.x1}" step="${ax.sx||ax.xs/2}" value="${mx}" aria-label="Move the vertical line"></label><label>${ax.yt||'y'} line <input id="hs" type="range" min="${ax.y0}" max="${ax.y1}" step="${ax.sy||ax.ys/2}" value="${my}" aria-label="Move the horizontal line"></label>`;};
+ const readSetup=q=>{const ax=q.graph.ax,v=$('vs'),h=$('hs');v.oninput=()=>{const X=gx(ax,+v.value);$('vl').setAttribute('x1',X);$('vl').setAttribute('x2',X);};h.oninput=()=>{const Y=gy(ax,+h.value);$('hl').setAttribute('y1',Y);$('hl').setAttribute('y2',Y);};};
+ const plotSetup=q=>{const ax=q.ax,svg=$('pl'),g=$('pts'),sx=ax.sx||ax.xs,sy=ax.sy||ax.ys;
+  const draw=()=>{g.innerHTML=cur.pts.map(p=>cross(ax,p.x,p.y,'#3d7bff')).join('');$('pc').textContent=cur.pts.length;};
   svg.addEventListener('click',e=>{if(cur.done)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=pt.matrixTransform(svg.getScreenCTM().inverse());
-   const x=Math.round((m.x-PG.x0)/PG.dx),y=Math.round((PG.y0-m.y)/PG.dy);if(x<0||x>10||y<0||y>70)return;
-   const k=cur.pts.findIndex(p=>Math.abs(PG.x0+p.x*PG.dx-m.x)<12&&Math.abs(PG.y0-p.y*PG.dy-m.y)<12);if(k>=0)cur.pts.splice(k,1);else cur.pts.push({x,y});play('tap');draw();});};
+   const xv=ax.x0+(m.x-GX0)/(GX1-GX0)*(ax.x1-ax.x0),yv=ax.y0+(GY0-m.y)/(GY0-GY1)*(ax.y1-ax.y0);
+   const x=+(Math.round(xv/sx)*sx).toFixed(6),y=+(Math.round(yv/sy)*sy).toFixed(6);if(x<ax.x0-1e-9||x>ax.x1+1e-9||y<ax.y0-1e-9||y>ax.y1+1e-9)return;
+   const k=cur.pts.findIndex(p=>Math.abs(gx(ax,p.x)-m.x)<12&&Math.abs(gy(ax,p.y)-m.y)<12);if(k>=0)cur.pts.splice(k,1);else cur.pts.push({x,y});play('tap');draw();});};
  const padSetup=()=>{const c=$('pad'),x=c.getContext('2d');let drawing=false;
   const rd=()=>{x.clearRect(0,0,c.width,c.height);x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#14211f';cur.strokes.forEach(s=>{x.beginPath();s.forEach((p,n)=>n?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();});};
   const P=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];};
@@ -87,7 +105,7 @@ const mount=(root,o)=>{
  const render=(retry)=>{prog();
   if(i>=pool.length)return summary();
   const q=pool[i];cur={tries:0,done:false,sel:-1,retry:!!retry};if(q.ty==='drill')cur.d=q.gen();const m=N(q);
-  const sp=SP[q.art];const art=q.img?`<img src="${esc(q.img)}" alt="">`:sp?sp.html():q.art;
+  const sp=SP[q.art];const art=q.ty==='plot'&&q.ax?plotHtml(q):q.graph?readHtml(q):q.img?`<img src="${esc(q.img)}" alt="">`:sp?sp.html(q):(typeof q.art==='function'?q.art(q):q.art);
   const prm=teacherView&&q.pr?`<div class="prompt"><b>Image prompt:</b> ${q.pr}</div>`:'';
   const vis=art?`<div class="vis">${art}${prm}</div>`:`<div class="vis"><svg viewBox="0 0 320 110" aria-hidden="true">${['#3d7bff','#ff6b3d','#23a565'].map((c,k)=>`<circle cx="${110+k*50}" cy="55" r="32" fill="${c}" opacity=".85"/>`).join('')}</svg><p class="note" style="text-align:center;margin:0">Image slot</p>${prm}</div>`;
   const part=q.grp?`<span class="chip">Question ${grpNo(q.grp)} ${q.part}</span>`:'';
@@ -95,8 +113,8 @@ const mount=(root,o)=>{
   const hint=mode==='p'&&q.h&&!HW;
   box.innerHTML=`<div class="qcard">${vis}<div>${stem}<div class="meta">${part}<button class="chip cw" id="cwb" aria-expanded="false">${q.cw}</button><span class="chip mk">[${m}] mark${m>1?'s':''}</span>${q.x?'<span class="chip x">Extended</span>':''}<span class="chip">${(SEC.find(s=>s[0]===q.s)||['',''])[1]}</span></div><p class="cwd" id="cwd"><b>${q.cw}:</b> ${CW[q.cw]||''}</p>
   <h3>${q.p}</h3>${ui(q)}<div class="acts"><button class="btn p" id="chk" ${q.ty==='quick'?'hidden':''}>${q.ty==='self'||q.ty==='draw'?'Show mark scheme':'Check'}</button>${hint?'<button class="btn g" id="hnt">Hint</button>':''}${i?'<button class="btn g" id="bk">Back</button>':''}<button class="btn g" id="skp">${HW?'Leave for now':'Skip'}</button></div><div id="fb" role="status"></div></div></div>`;
-  if(q.ty==='order')drawOrd(q);if(q.ty==='quick')drawQuick(q);if(q.ty==='plot')plotSetup();if(q.ty==='draw')padSetup();
-  if(sp&&sp.setup)sp.setup(box);
+  if(q.ty==='order')drawOrd(q);if(q.ty==='quick')drawQuick(q);if(q.ty==='plot')plotSetup(q);if(q.graph)readSetup(q);if(q.ty==='draw')padSetup();
+  if(sp&&sp.setup)sp.setup(box,q);
   $('cwb').onclick=e=>{const d=$('cwd'),op=d.style.display==='block';d.style.display=op?'none':'block';e.currentTarget.setAttribute('aria-expanded',!op);};
   $('chk').onclick=()=>{if(Date.now()<(cur.lockUntil||0))return;if(!cur.done)return check();if(q.ty==='drill'&&cur.again){render();return;}i++;render();};
   if($('hnt'))$('hnt').onclick=()=>fb('info','Hint: '+q.h);
@@ -127,7 +145,7 @@ const mount=(root,o)=>{
   if(q.ty==='order'){const p=c.o.map((x,k)=>x===k),r=p.filter(Boolean).length,m=q.m||2;return{ready:true,items:p,got:r===p.length?m:r>=p.length-2?m-1:0,ans:c.o.map(k=>q.steps[k])};}
   if(q.ty==='num'||q.ty==='drill'){const d=q.ty==='drill'?c.d:q,x=parseFloat($('nv').value);return{ready:!isNaN(x),items:[Math.abs(x-d.a)<=d.tol],all:1,ans:q.ty==='drill'?{q:d.p,a:x}:x};}
   if(q.ty==='table'){const a=q.rows.map((_,k)=>parseFloat($('t'+k).value));return{ready:a.every(x=>!isNaN(x)),items:a.map((x,k)=>Math.abs(x-q.rows[k][1])<=q.rows[k][2]),ans:a};}
-  if(q.ty==='plot'){const hit=q.data.map(([x,y])=>c.pts.some(p=>p.x===x&&Math.abs(p.y-y)<=2.5)),extra=c.pts.filter(p=>!q.data.some(([x,y])=>p.x===x&&Math.abs(p.y-y)<=2.5)).length,h=hit.filter(Boolean).length,m=q.m||2;
+  if(q.ty==='plot'){const T=q.ax.tol||q.ax.ys/2,TX=(q.ax.sx||q.ax.xs)/2,ok=(p,x,y)=>Math.abs(p.x-x)<=TX+1e-9&&Math.abs(p.y-y)<=T+1e-9;const hit=q.data.map(([x,y])=>c.pts.some(p=>ok(p,x,y))),extra=c.pts.filter(p=>!q.data.some(([x,y])=>ok(p,x,y))).length,h=hit.filter(Boolean).length,m=q.m||2;
    return{ready:c.pts.length>0,items:[],got:h===q.data.length&&!extra?m:h>=q.data.length-1&&extra<=1?m-1:0,ans:c.pts};}
   return null;};
  const paint=(q,g)=>{g.items.forEach((ok,k)=>{let el=null;
@@ -160,9 +178,9 @@ const mount=(root,o)=>{
   if(info.housePoint)setTimeout(()=>{toast('House point earned! Show your teacher.');play('lvl');confetti();},800);
   const ex=q.ty==='drill'?cur.d.ex:q.ex;
   const head=firstFull?(cur.tries>1?'Correct now.':'Full marks!'):full?'Correct now.':got?'Part marks.':'Here is the answer.';
-  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?'':ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
+  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?(q.ty==='self'?ex:''):ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
   if(!rt&&q.ty!=='drill')run[q.id].fb=$('fb').innerHTML;
-  if(q.ty==='plot'){$('fit').innerHTML=`<polyline points="${q.data.map(([x,y])=>(PG.x0+x*PG.dx)+','+(PG.y0-y*PG.dy)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="2.5" opacity=".8"/>`+q.data.map(([x,y])=>`<circle cx="${PG.x0+x*PG.dx}" cy="${PG.y0-y*PG.dy}" r="6" fill="none" stroke="var(--bio)" stroke-width="2"/>`).join('');}
+  if(q.ty==='plot'){const ax=q.ax;$('fit').innerHTML=(q.noline?'':`<polyline points="${q.data.map(([x,y])=>gx(ax,x)+','+gy(ax,y)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="2.5" opacity=".8"/>`)+q.data.map(([x,y])=>`<circle cx="${gx(ax,x)}" cy="${gy(ax,y)}" r="6" fill="none" stroke="var(--bio)" stroke-width="2"/>`).join('');}
   const b=$('chk');b.hidden=false;
   if(q.ty==='drill'&&!HW){cur.again=true;b.textContent='Another one';const nx=document.createElement('button');nx.className='btn g';nx.textContent='Move on';nx.onclick=()=>{i++;render();};b.after(nx);}
   else b.textContent=i<pool.length-1?'Next question':(HW?'Finish homework':'See my results');
