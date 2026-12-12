@@ -207,3 +207,24 @@ grant select, insert, update, delete on public.homework to authenticated;
 grant select, insert on public.submissions to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
 grant execute on function public.is_teacher(), public.my_class(), public.teaches(uuid), public.teaches_student(uuid) to authenticated;
+
+-- ---------- class aura leaderboard (this week; first name + surname initial; only classmates and the teacher) ----------
+create or replace function public.class_leaderboard(cid uuid default null)
+returns table(display_name text, aura int, is_me boolean)
+language sql stable security definer set search_path = public as $$
+  with c as (select coalesce(cid, public.my_class()) as id)
+  select split_part(trim(p.full_name), ' ', 1)
+         || case when position(' ' in trim(p.full_name)) > 0
+                 and regexp_replace(split_part(trim(p.full_name), ' ', 2), '[^[:alpha:]]', '', 'g') <> ''
+                 then ' ' || upper(left(regexp_replace(split_part(trim(p.full_name), ' ', 2), '[^[:alpha:]]', '', 'g'), 1)) || '.' else '' end,
+         coalesce(sum(case when a.first_try then a.got * 5 + case when a.got = a.out_of then 5 else 0 end else 0 end), 0)::int,
+         p.id = auth.uid()
+  from c
+  join public.profiles p on p.class_id = c.id and p.role = 'student'
+  left join public.attempts a on a.user_id = p.id and a.created_at >= date_trunc('week', now())
+  where c.id is not null and (c.id = public.my_class() or public.teaches(c.id))
+  group by p.id, p.full_name
+  order by 2 desc, 1
+  limit 100;
+$$;
+grant execute on function public.class_leaderboard(uuid) to authenticated;

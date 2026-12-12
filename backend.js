@@ -40,7 +40,8 @@ const S=()=>{
   async submissionsFor(hid){return ok(await sb.from('submissions').select('*').eq('homework_id',hid));},
   async hwAttempts(hid){return all(()=>sb.from('attempts').select('id,user_id,question_id,got,out_of,answer,teacher_got,created_at').eq('homework_id',hid));},
   async writtenToReview(ids,since){if(!ids.length)return[];return ok(await sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,answer,teacher_got,created_at').in('user_id',ids).gte('created_at',since.toISOString()).not('answer->text','is',null).order('created_at',{ascending:false}).limit(200));},
-  async setMark(id,m){ok(await sb.rpc('set_teacher_mark',{attempt_id:id,mark:m}));}
+  async setMark(id,m){ok(await sb.rpc('set_teacher_mark',{attempt_id:id,mark:m}));},
+  async leaderboard(cid){return ok(await sb.rpc('class_leaderboard',cid?{cid}:{}));}
  };};
 
 /* ---------- Demo (this browser only) ---------- */
@@ -95,6 +96,8 @@ const D=()=>{
   async hwAttempts(hid){return db.attempts.filter(a=>a.homework_id===hid);},
   async writtenToReview(ids,since){return db.attempts.filter(a=>ids.includes(a.user_id)&&new Date(a.created_at)>=since&&a.answer&&a.answer.text).reverse().slice(0,200);},
   async setMark(i,m){const a=db.attempts.find(x=>x.id===i);if(!a||!teachesStudent(a.user_id))throw new Error('Not allowed');a.teacher_got=Math.max(0,Math.min(m,a.out_of));save();},
+  async leaderboard(cid){const c=cid||U().class_id;if(!c)return[];const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+   return Object.entries(db.users).filter(([,v])=>v.class_id===c&&v.role==='student').map(([k,v])=>{const p=v.name.trim().split(/\s+/),l=(p[1]||'').replace(/[^\p{L}]/gu,'');return{display_name:p[0]+(l?' '+l[0].toUpperCase()+'.':''),aura:db.attempts.filter(a=>a.user_id===k&&a.first_try&&new Date(a.created_at)>=mon).reduce((s,a)=>s+a.got*5+(a.got===a.out_of?5:0),0),is_me:k===me()}}).sort((a,b)=>b.aura-a.aura);},
   async resetDemo(){localStorage.removeItem(K);seed();}
  };};
 return live?S():D();
