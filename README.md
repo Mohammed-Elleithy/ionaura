@@ -1,4 +1,4 @@
-# Triad Science: setup guide
+# Ionaura: setup guide
 
 This folder is the whole website. Until you add your database keys it runs in **demo mode** (everything saved in the browser), so you can open `index.html` and try it straight away.
 
@@ -9,7 +9,7 @@ Show your head of department or data protection lead `privacy.html`, fill in the
 
 ## 2. Create the database (Supabase)
 1. Go to https://supabase.com, sign up, and click **New project**.
-2. Choose a name (e.g. `triad-science`), set a strong database password (save it somewhere safe) and pick an **EU region** (e.g. Frankfurt).
+2. Choose a name (e.g. `ionaura`), set a strong database password (save it somewhere safe) and pick an **EU region** (e.g. Frankfurt).
 3. When the project is ready, open **SQL Editor → New query**, paste the whole of `schema.sql`, and click **Run**. You should see "Success".
 
 ## 3. Let students sign up without email confirmation
@@ -26,7 +26,7 @@ The anon key is designed to be public. The rules in `schema.sql` make sure each 
 
 ## 5. Put the website online (Netlify)
 1. Go to https://app.netlify.com/drop and drag this whole folder onto the page.
-2. Netlify gives you a web address such as `https://something.netlify.app`. Create a free Netlify account when asked so the site stays up, and rename it under **Site configuration** if you like (e.g. `triad-science.netlify.app`).
+2. Netlify gives you a web address such as `https://something.netlify.app`. Create a free Netlify account when asked so the site stays up, and rename it under **Site configuration** if you like (e.g. `ionaura.netlify.app`).
 3. Back in Supabase, open **Authentication → URL Configuration** and set **Site URL** to your Netlify address.
 
 ## 6. Make yourself the teacher

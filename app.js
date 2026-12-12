@@ -1,4 +1,4 @@
-/* Triad Science app: logins, student home, practice, homework, teacher dashboard. */
+/* Ionaura app: logins, student home, practice, homework, teacher dashboard. */
 (()=>{
 const B=window.Backend,E=window.Engine,esc=E.esc,$=id=>document.getElementById(id);
 const CHS=window.CHAPTERS||[],CHM=Object.fromEntries(CHS.map(c=>[c.id,c]));
@@ -42,7 +42,7 @@ const topbar=()=>{const n=$('nav');if(!me){n.innerHTML='';return;}
 
 /* ---------- auth ---------- */
 const authView=(msg)=>{topbar();
- app.innerHTML=`<section class="auth"><div class="ac"><h1>Learn science by doing</h1><p class="lede">Interactive IGCSE Co-ordinated Sciences practice, homework and house points.</p>
+ app.innerHTML=`<section class="auth"><div class="ac"><h1>Get charged. Farm aura. Ace exams.</h1><p class="lede">Interactive exam practice, homework and house points, starting with IGCSE Co-ordinated Sciences.</p>
  ${B.live?'':`<div class="demo"><b>Demo mode.</b> The site is not connected to a database yet, so everything is saved in this browser only. Try it as:<div class="acts"><button class="btn p" id="dS">A student</button><button class="btn g" id="dT">The teacher</button></div></div>`}
  <div class="tabs" role="tablist"><button role="tab" id="tL" aria-selected="true">Log in</button><button role="tab" id="tR" aria-selected="false">Create account</button></div>
  <form id="af" novalidate>

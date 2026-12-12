@@ -1,4 +1,4 @@
-/* Supabase connection for Triad Science.
+/* Supabase connection for Ionaura.
    The anon key is meant to be public: the database rules in schema.sql protect the data. */
 window.TRIAD_CONFIG = {
   supabaseUrl: "https://lahcoepvizlawgoijzfn.supabase.co",

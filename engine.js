@@ -1,4 +1,4 @@
-/* Triad Science question engine: renders and marks every question type. */
+/* Ionaura question engine: renders and marks every question type. */
 window.Engine=(()=>{
 const $=id=>document.getElementById(id);
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);

@@ -1,4 +1,4 @@
--- Triad Science: database setup for Supabase
+-- Ionaura: database setup for Supabase
 -- Paste this whole file into Supabase > SQL Editor > New query, then press Run. Run it once.
 
 -- ---------- tables ----------
