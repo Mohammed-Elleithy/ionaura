@@ -68,7 +68,7 @@ const mount=(root,o)=>{
   if(q.ty==='table')return`<div class="tw"><table class="dt">${q.rows.map((r,k)=>`<tr><th>${r[0]}</th><td><input id="t${k}" type="number" step="any" inputmode="decimal" aria-label="${r[0]}"></td></tr>`).join('')}</table></div>`;
   if(q.ty==='plot'){c.pts=[];return`<p class="note" style="font-size:15px">Plotted: <b id="pc">0</b> of ${q.data.length} points</p>`;}
   if(q.ty==='quick'){c.k=0;c.kg=0;c.ord=shuf(q.items).slice(0,q.sample||q.items.length);return`<div id="qk"></div>`;}
-  if(q.ty==='self'){c.ph=0;return`<textarea id="ta" maxlength="2000" placeholder="Write your answer as you would in the exam"></textarea><div class="ms" id="ms"></div>`;}
+  if(q.ty==='self'){c.ph=0;return`<textarea id="ta" maxlength="2000" placeholder="Write your answer as you would in the exam"></textarea>${(window.SpeechRecognition||window.webkitSpeechRecognition)?`<button type="button" class="mic" id="mic" aria-pressed="false" title="Speak your answer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z" fill="currentColor"/></svg><span>Speak your answer</span></button>`:''}<div class="ms" id="ms"></div>`;}
   if(q.ty==='draw'){c.ph=0;c.strokes=[];return`<canvas class="pad" id="pad" width="800" height="600" aria-label="Drawing area" tabindex="0"></canvas><div class="acts"><button class="btn g" id="undo" type="button">Undo</button><button class="btn g" id="clr" type="button">Clear</button></div><div class="ms" id="ms"></div>`;}};
  const drawOrd=q=>{$('ord').innerHTML=cur.o.map((k,n)=>`<li id="o${n}"><span>${q.steps[k]}</span><button data-u="${n}" aria-label="Move up" ${n?'':'disabled'}>↑</button><button data-d="${n}" aria-label="Move down" ${n<cur.o.length-1?'':'disabled'}>↓</button></li>`).join('');};
  const drawQuick=q=>{const c=cur,el=$('qk');if(c.k>=c.ord.length){el.innerHTML=`<p class="qk">${c.kg} of ${c.ord.length} correct.</p>`;finish(q,c.kg,c.ord.length,c.kg===c.ord.length,{correct:c.kg});return;}
@@ -105,7 +105,9 @@ const mount=(root,o)=>{
   const end=()=>{drawing=false;};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
   $('undo').onclick=()=>{if(!cur.ph){cur.strokes.pop();rd();}};$('clr').onclick=()=>{if(!cur.ph){cur.strokes=[];rd();}};};
 
- const render=(retry)=>{prog();
+ const SK=o.saveKey||null;
+ const save=()=>{if(!SK)return;try{localStorage.setItem(SK,JSON.stringify({sec,mode,qid:pool[i]?pool[i].id:null,done:i>=pool.length,run:HW?undefined:run,t:Date.now()}));}catch(e){}};
+ const render=(retry)=>{prog();save();
   if(i>=pool.length)return summary();
   const q=pool[i];cur={tries:0,done:false,sel:-1,retry:!!retry};if(q.ty==='drill')cur.d=q.gen();const m=N(q);
   const sp=SP[q.art];const art=q.ty==='plot'&&q.ax?plotHtml(q):q.graph?readHtml(q):q.img?`<img src="${esc(q.img)}" alt="">`:sp?sp.html(q):(typeof q.art==='function'?q.art(q):q.art);
@@ -208,7 +210,31 @@ const mount=(root,o)=>{
   box.innerHTML=`<div class="qcard" style="display:block"><div class="big">${got}<span style="font-size:.45em;color:var(--soft)"> / ${of} marks</span></div><p style="font-size:18px;margin:8px 0 18px">${pc}% ${mode==='e'?'in exam mode':'on first tries'}. ${pc>=80?'Excellent: you are exam-ready on this.':pc>=50?'Good progress. Retry the ones you missed.':'Keep going: practise the sections below again.'}</p>${rows}<div class="acts" style="margin-top:18px">${mis?`<button class="btn p" id="rm">Retry the ${mis} I missed</button>`:''}<button class="btn g" id="ra">Start again</button></div></div>${mode!=='e'&&window.ionauraAdSlot?window.ionauraAdSlot():''}`;
   if(pc>=80){play('lvl');confetti();}
   if($('rm'))$('rm').onclick=()=>{onlyMissed=true;start();};$('ra').onclick=()=>{onlyMissed=false;start();};prog();};
- start();
+ (()=>{let st=null;if(SK){try{st=JSON.parse(localStorage.getItem(SK)||'null');}catch(e){}}
+  if(st&&Date.now()-st.t>45*864e5)st=null;
+  if(st&&!HW){if(st.sec&&(st.sec==='all'||SEC.some(x=>x[0]===st.sec)))sec=st.sec;if(st.mode==='e'||st.mode==='p'){mode=st.mode;root.classList.toggle('exam',mode==='e');$('mP').setAttribute('aria-pressed',mode==='p');$('mE').setAttribute('aria-pressed',mode==='e');}}
+  pool=Q.filter(q=>sec==='all'||q.s===sec);
+  if(!HW&&st&&st.run)run=st.run;
+  let k=-1;
+  if(st&&st.qid&&!st.done)k=pool.findIndex(q=>q.id===st.qid);
+  if(k<0&&HW)k=pool.findIndex(q=>!run[q.id]);
+  if(k<0&&!HW&&!(st&&st.done))k=pool.findIndex(q=>{const b=best(q);return !b;});
+  i=k<0?0:k;drawSecs();render();
+  if(i>0)toast(HW?'Carrying on where you left off':'Welcome back: carrying on from question '+(i+1));})();
+
 };
 return{mount,N,play,setSound,isSoundOn:()=>soundOn,toast,confetti,esc,CW};
+})();
+
+/* speech-to-text for written answers: uses the browser's built-in speech recognition; no audio is stored, only the text typed into the box */
+(()=>{let rec=null,btn=null;
+ const stop=()=>{if(rec){try{rec.stop();}catch(e){}}rec=null;if(btn){btn.setAttribute('aria-pressed','false');btn.querySelector('span').textContent='Speak your answer';}};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mic');if(!b)return;
+  if(rec){stop();return;}const SR=window.SpeechRecognition||window.webkitSpeechRecognition,ta=document.getElementById('ta');if(!SR||!ta||ta.disabled||ta.readOnly)return;
+  btn=b;rec=new SR();rec.lang=navigator.language||'en-GB';rec.continuous=true;rec.interimResults=true;const base=ta.value?ta.value.replace(/\s*$/,' '):'';let fin='';
+  rec.onresult=ev=>{let inter='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t+' ';else inter+=t;}ta.value=(base+fin+inter).slice(0,2000);ta.dispatchEvent(new Event('input',{bubbles:true}));};
+  rec.onerror=ev=>{if(ev.error==='not-allowed'&&window.Engine&&Engine.toast)Engine.toast('Allow microphone access to speak your answer');stop();};
+  rec.onend=()=>stop();
+  try{rec.start();b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Listening… tap to stop';}catch(err){stop();}});
+ window.addEventListener('hashchange',stop);
 })();

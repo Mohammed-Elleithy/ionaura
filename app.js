@@ -132,7 +132,7 @@ const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home'
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
  const images=await B.images(chId).catch(()=>({}));const T=me.role==='teacher';
- E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
+ E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',saveKey:'ion-pos-'+me.id+'-'+chId,best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
 const homeworkView=async hid=>{busy(app);
@@ -147,7 +147,7 @@ const homeworkView=async hid=>{busy(app);
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>${esc(hwLabel(h))} · ${dueText(h.due_at)} · ${pool.length} questions</p></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
  const images=await imagesFor(items);
- E.mount($('eng'),{ch,pool,mode:'homework',images,run,onResult:onResultFactory(null,'homework',hid),
+ E.mount($('eng'),{ch,pool,mode:'homework',saveKey:'ion-hw-'+me.id+'-'+hid,images,run,onResult:onResultFactory(null,'homework',hid),
   onDone:async({got,of})=>{try{await flush();await B.submit(hid,got,of);E.confetti();E.play('lvl');E.toast('Homework handed in: '+got+'/'+of);location.hash='#home';}catch(e){E.toast(e.message);}}});};
 
 /* ---------- homework items (single chapter or mixed 'mix' with "ch/id" keys) ---------- */
