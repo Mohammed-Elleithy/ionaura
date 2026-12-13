@@ -7,11 +7,11 @@ const code=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const b=new 
 
 /* ---------- Supabase ---------- */
 const S=()=>{
- const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+ const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,lock:async(n,t,fn)=>await fn()}});
  const all=async(q)=>{let out=[],from=0;for(;;){const r=ok(await q().range(from,from+999));out=out.concat(r);if(r.length<1000)break;from+=1000;}return out;};
  let uid=null;
  return{live:true,
-  async session(){const {data}=await sb.auth.getSession();uid=data.session?.user?.id||null;return data.session?{id:uid,email:data.session.user.email}:null;},
+  async session(){const to=new Promise(r=>setTimeout(()=>r('timeout'),8000));const g=await Promise.race([sb.auth.getSession(),to]);if(g==='timeout'){try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}uid=null;return null;}const {data}=g;uid=data.session?.user?.id||null;return data.session?{id:uid,email:data.session.user.email}:null;},
   onAuth(cb){sb.auth.onAuthStateChange((ev,s)=>{uid=s?.user?.id||null;setTimeout(()=>cb(ev,s),0);});},
   async signUp(email,password,name,extra){const r=ok(await sb.auth.signUp({email,password,options:{data:{full_name:name,...(extra||{})},emailRedirectTo:location.origin+location.pathname}}));return{needsConfirm:!r.session};},
   async signIn(email,password){ok(await sb.auth.signInWithPassword({email,password}));},
