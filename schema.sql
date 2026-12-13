@@ -1011,3 +1011,6 @@ create policy mat_files_del on storage.objects for delete to authenticated using
   bucket_id = 'materials' and exists (select 1 from public.classes c where c.id::text = (storage.foldername(name))[1] and public.teaches(c.id)));
 
 notify pgrst, 'reload schema';
+-- Ionaura migration v9: each class has a subject (students of non-science classes get a simpler home)
+alter table public.classes add column if not exists subject text check (char_length(subject) <= 60);
+notify pgrst, 'reload schema';
