@@ -1228,6 +1228,9 @@ $$;
 notify pgrst, 'reload schema';
 -- Ionaura migration v13: fair challenges. A challenge can carry a fixed pool of questions (the class's covered topics);
 -- then only fully correct first tries at pool questions count, each once.
+alter table public.homework drop constraint if exists homework_question_ids_check;
+alter table public.homework add constraint homework_question_ids_check check (
+  cardinality(question_ids) between 1 and 80 or (chapter = '__challenge' and cardinality(question_ids) <= 2000));
 create or replace function public.challenge_rows(hid uuid)
 returns table(user_id uuid, full_name text, n int, finished_at timestamptz, place int)
 language sql stable security definer set search_path = public as $$
