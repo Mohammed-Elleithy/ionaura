@@ -29,7 +29,7 @@ const S=()=>{
   async submit(hid,score,total){ok(await sb.from('submissions').insert({homework_id:hid,user_id:uid,score,total}));},
   async hwAttemptsMine(hid){return ok(await sb.from('attempts').select('chapter,question_id,got,out_of').eq('homework_id',hid).eq('user_id',uid));},
   /* teacher */
-  async classes(){return ok(await sb.from('classes').select('*').eq('teacher_id',uid).order('created_at'));},
+  async classes(){const own=ok(await sb.from('classes').select('*').eq('teacher_id',uid).order('created_at'));const ct=await sb.from('class_teachers').select('class_id').eq('teacher_id',uid);const ids=(ct.error?[]:ct.data.map(x=>x.class_id)).filter(i=>!own.some(c=>c.id===i));if(!ids.length)return own;const more=ok(await sb.from('classes').select('*').in('id',ids).order('created_at'));return[...own,...more];},
   async createClass(name,subject){const row={name,join_code:code(),teacher_id:uid};if(subject)row.subject=subject;const r=await sb.from('classes').insert(row).select().single();if(r.error&&/subject/.test(r.error.message)){delete row.subject;return ok(await sb.from('classes').insert(row).select().single());}return ok(r);},
   async students(cid){return ok(await sb.from('profiles').select('id,full_name,class_id').eq('class_id',cid).eq('role','student').order('full_name'));},
   async totals(ids){if(!ids.length)return[];return ok(await sb.from('student_totals').select('*').in('user_id',ids));},
