@@ -41,17 +41,17 @@ const N=q=>({mcq:q.m||1,label:q.ans?.length,sort:q.items?.length,match:q.pairs?.
 /* ---------- mount ---------- */
 const mount=(root,o)=>{
  const CH=o.ch,SEC=CH.sections,SP=CH.special||{},Q=o.pool;
- const HW=o.mode==='homework';
+ const HW=o.mode==='homework',CHL=!!o.chal,NOBAR=HW||CHL;
  let sec=o.sec&&SEC.some(x=>x[0]===o.sec)?o.sec:'all',mode=HW?'e':(o.mode==='exam'?'e':'p'),pool=[],i=0,run=o.run||{},cur={},onlyMissed=false;
  const teacherView=!!o.showPrompts;
- root.innerHTML=`<div class="bar">${HW?'':`<div class="secs" id="secs" role="group" aria-label="Choose a section"></div>`}<div class="row2">${HW?`<span class="chip x">Homework: one try per question, no hints</span>`:`<div class="modes" role="group" aria-label="Mode"><button id="mP">Practice</button><button id="mE">Exam mode</button></div><button type="button" class="rst" id="rst" title="Go back to question 1">↺ Start over</button>`}<div class="prog" aria-hidden="true"><i id="pg"></i></div><span class="mlabel" id="pos"></span></div></div><div id="qbox"></div>`;
+ root.innerHTML=`<div class="bar">${NOBAR?'':`<div class="secs" id="secs" role="group" aria-label="Choose a section"></div>`}<div class="row2">${NOBAR?`<span class="chip x">${HW?'Homework: one try per question, no hints':'Challenge: your first answer counts · no hints'}</span>`:`<div class="modes" role="group" aria-label="Mode"><button id="mP">Practice</button><button id="mE">Exam mode</button></div><button type="button" class="rst" id="rst" title="Go back to question 1">↺ Start over</button>`}<div class="prog" aria-hidden="true"><i id="pg"></i></div><span class="mlabel" id="pos"></span></div></div><div id="qbox"></div>`;
  const box=$('qbox');if(HW)root.classList.add('exam');if(o.paper)root.classList.add('paper');
  const grpNo=g=>[...new Set(CH.questions.filter(q=>q.grp).map(q=>q.grp))].indexOf(g)+1;
  const best=q=>o.best?o.best(q.id):null;
- const drawSecs=()=>{if(HW)return;$('secs').innerHTML=[['all','Whole chapter'],...SEC].map(([k,n])=>{const qs=Q.filter(q=>k==='all'||q.s===k);if(!qs.length)return'';const d=qs.filter(q=>{const b=best(q);return b&&b.got===b.of}).length;return`<button data-k="${k}" aria-pressed="${k===sec}">${n}<small>${d}/${qs.length}</small></button>`}).join('');};
+ const drawSecs=()=>{if(NOBAR)return;$('secs').innerHTML=[['all','Whole chapter'],...SEC].map(([k,n])=>{const qs=Q.filter(q=>k==='all'||q.s===k);if(!qs.length)return'';const d=qs.filter(q=>{const b=best(q);return b&&b.got===b.of}).length;return`<button data-k="${k}" aria-pressed="${k===sec}">${n}<small>${d}/${qs.length}</small></button>`}).join('');};
  const prog=()=>{$('pg').style.width=(pool.length?Math.min(i,pool.length)/pool.length*100:0)+'%';$('pos').textContent=i<pool.length?`Question ${i+1} of ${pool.length}`:'Finished';};
  const start=()=>{pool=Q.filter(q=>(sec==='all'||q.s===sec)&&(!onlyMissed||!run[q.id]||run[q.id].got<run[q.id].of));if(!pool.length){onlyMissed=false;pool=Q.filter(q=>sec==='all'||q.s===sec);}i=0;if(!HW)run={};drawSecs();render();};
- if(!HW){
+ if(!NOBAR){
   $('secs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.k;onlyMissed=false;play('tap');start();});
   const setMode=m=>{mode=m;root.classList.toggle('exam',m==='e');$('mP').setAttribute('aria-pressed',m==='p');$('mE').setAttribute('aria-pressed',m==='e');};
   let rstT=0;$('rst').onclick=()=>{const b=$('rst');if(Date.now()-rstT>4000){rstT=Date.now();b.textContent='Tap again to confirm';b.classList.add('warn');setTimeout(()=>{if($('rst')){$('rst').textContent='↺ Start over';$('rst').classList.remove('warn');}},4000);return;}
@@ -127,7 +127,7 @@ const mount=(root,o)=>{
   const vis=inner?`<div class="vis">${inner}${prm}${up}</div>`:`<div class="vis"><div class="tcard ${({Biology:'bio',Chemistry:'chem',Physics:'phys'})[q._subj||CH.subject]||''}"><span class="tg" aria-hidden="true">${({Biology:'🧬',Chemistry:'⚗️',Physics:'⚡'})[q._subj||CH.subject]||'✨'}</span><b>${esc(((SEC.find(s=>s[0]===q.s)||['',''])[1]).replace(/^[A-Z]\d+ · /,''))}</b><small>${esc(q._code||CH.code)} ${esc(q._title||CH.title)}</small><em>${q.cw?esc(q.cw)+': '+esc(CW[q.cw]||''):''}</em></div>${prm}${up}</div>`;
   const part=q.grp?`<span class="chip">Question ${grpNo(q.grp)} ${q.part}</span>`:'';
   const stem=q.stem?`<div class="stem"><b class="qn">${grpNo(q.grp)}</b>${q.stem}</div>`:'';
-  const hint=mode==='p'&&q.h&&!HW;
+  const hint=mode==='p'&&q.h&&!NOBAR;
   box.innerHTML=`<div class="qcard">${vis}<div>${stem}<div class="meta">${part}<button class="chip cw" id="cwb" aria-expanded="false">${q.cw}</button><span class="chip mk">[${m}] mark${m>1?'s':''}</span>${q.x?'<span class="chip x">Extended</span>':''}${q.xt?'<span class="chip xt" title="Not in your syllabus: answer it for interest or skip it">Extra: not examinable</span>':''}<span class="chip">${(SEC.find(s=>s[0]===q.s)||['',''])[1]}</span></div><p class="cwd" id="cwd"><b>${q.cw}:</b> ${CW[q.cw]||''}</p>
   <h3>${q.p}</h3>${ui(q)}<div class="acts"><button class="btn p" id="chk" ${q.ty==='quick'?'hidden':''}>${q.ty==='self'||q.ty==='draw'?'Show mark scheme':'Check'}</button>${hint?'<button class="btn g" id="hnt">Hint</button>':''}${i?'<button class="btn g" id="bk">Back</button>':''}<button class="btn g" id="skp">${HW?'Leave for now':'Skip'}</button></div><div id="fb" role="status"></div></div></div>`;
   if(q.ty==='order')drawOrd(q);if(q.ty==='quick')drawQuick(q);if(q.ty==='plot')plotSetup(q);if(q.graph)readSetup(q);if(q.ty==='draw')padSetup();
