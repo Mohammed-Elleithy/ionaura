@@ -44,6 +44,7 @@ const S=()=>{
   async studentAttempts(uid){return all(()=>sb.from('attempts').select('chapter,question_id,got,out_of,first_try,kind,mode,homework_id,teacher_got,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},
   async classAttempts(ids){if(!ids.length)return[];return all(()=>sb.from('attempts').select('user_id,chapter,question_id,got,out_of,first_try,kind,teacher_got,created_at').in('user_id',ids).order('created_at',{ascending:true}));},
   async studentSubmissions(uid){return ok(await sb.from('submissions').select('*').eq('user_id',uid));},
+  async notesFor(ids,kind){if(!ids.length)return[];let q=sb.from('student_notes').select('*').in('student_id',ids).order('created_at',{ascending:false});if(kind)q=q.eq('kind',kind);return ok(await q);},
   async notes(sid){return ok(await sb.from('student_notes').select('*').eq('student_id',sid).order('created_at',{ascending:false}));},
   async addNote(n){return ok(await sb.from('student_notes').insert({...n,author_id:uid}).select().single());},
   async updateNote(i,p){return ok(await sb.from('student_notes').update({...p,updated_at:new Date().toISOString()}).eq('id',i).select().single());},
@@ -123,6 +124,7 @@ const D=()=>{
   async board(cid,ts,te){const c=cid||U().class_id;if(!c)return[];const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
    return Object.entries(db.users).filter(([,v])=>v.class_id===c&&v.role==='student').map(([k,v])=>{const p=v.name.trim().split(/\s+/),l=(p[1]||'').replace(/[^\p{L}]/gu,'');const A=db.attempts.filter(a=>a.user_id===k&&a.first_try),sc=a=>a.got*5+(a.got===a.out_of?5:0);const T=A.filter(a=>{const d=new Date(a.created_at);return d>=ts&&(!te||d<te)&&a.got*2>=a.out_of;});const s=new Set(T.filter(a=>a.kind!=='l').map(a=>a.chapter+a.question_id)).size,lg=new Set(T.filter(a=>a.kind==='l').map(a=>a.chapter+a.question_id)).size;
     return{display_name:p[0]+(l?' '+l[0].toUpperCase()+'.':''),aura_total:A.reduce((t,a)=>t+sc(a),0),aura_week:A.filter(a=>new Date(a.created_at)>=mon).reduce((t,a)=>t+sc(a),0),hp:Math.min(Math.floor(s/20),Math.floor(lg/10)),is_me:k===me()};}).sort((a,b)=>b.aura_total-a.aura_total);},
+  async notesFor(ids,kind){return delay((db.notes||[]).filter(n=>ids.includes(n.student_id)&&teachesStudent(n.student_id)&&(!kind||n.kind===kind)).sort((a,b)=>b.created_at.localeCompare(a.created_at)));},
   async notes(sid){if(!teachesStudent(sid))return[];return delay((db.notes||[]).filter(n=>n.student_id===sid).sort((a,b)=>b.created_at.localeCompare(a.created_at)));},
   async addNote(n){if(!teachesStudent(n.student_id))throw new Error('Not allowed');const r={...n,id:id(),author_id:me(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()};(db.notes=db.notes||[]).push(r);save();return r;},
   async updateNote(i,p){const n=(db.notes||[]).find(x=>x.id===i&&x.author_id===me());if(!n)throw new Error('Not allowed');Object.assign(n,p,{updated_at:new Date().toISOString()});save();return n;},
