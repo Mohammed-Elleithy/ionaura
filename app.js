@@ -116,7 +116,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);
  let lb=[];try{[att,hw,subs]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions()]);cls=await B.myClass(me.class_id);if(me.class_id){const T0=termOf();lb=await B.board(null,T0.start,T0.end).catch(()=>[]);}}catch(e){app.innerHTML=errBox(e);return;}
  const chs=hw.filter(isCh);hw=hw.filter(h=>!isCh(h));
  const sub=Object.fromEntries(subs.map(s=>[s.homework_id,s]));
- const hwHtml=hw.length?hw.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
+ const hwHtml=hw.length?hw.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${hwCount(h)} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')}</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:'You have not joined a class yet.'}</p></div>${statsStrip()}</div></section>
  <section class="band"><div class="wrap">${me.class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
  ${chs.length?`<h2 style="margin-top:0">Challenges</h2><p class="note">Only your first try at each question counts. Questions done during the holiday count here even though house points are paused.</p>${chs.map(h=>chlCard(h,att)).join('')}`:''}<a class="xcta" href="#me"><span>📈</span><div><b>My progress</b><small>Your topic map, strengths, topics to work on and how you are improving week by week.</small></div><em>Open ›</em></a>${ladderHtml(xpOf(att))}${lbHtml(lb,'Class leaderboard')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>Random exam-style papers from any chapters you choose: multiple choice, structured or mixed, with a timer.</small></div><em>Start ›</em></a>${adSlot()}
@@ -146,7 +146,7 @@ const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home'
 
 const homeworkView=async hid=>{busy(app);
  let h,mine,s;try{const list=me.role==='teacher'?[]:await B.myHomework(me.class_id);h=list.find(x=>x.id===hid);if(!h)throw new Error('Homework not found.');[mine,s]=await Promise.all([B.hwAttemptsMine(hid),B.mySubmissions()]);if(!att.length)att=await B.myAttempts();}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}<a class="btn g" href="#home">Back</a></div></section>`;return;}
- const items=hwItems(h),ch=virtCh(items),pool=ch.questions;
+ const items=isPers(h)?persPick(h,me.id,att):hwItems(h),ch=virtCh(items),pool=ch.questions;
  const key=a=>a.chapter+'/'+a.question_id;
  const done=s.find(x=>x.homework_id===hid);
  if(done){const run=Object.fromEntries(mine.map(a=>[key(a),a]));
@@ -161,11 +161,35 @@ const homeworkView=async hid=>{busy(app);
 
 /* ---------- homework items (single chapter or mixed 'mix' with "ch/id" keys) ---------- */
 const hwItems=h=>(h.chapter==='mix'?h.question_ids.map(k=>{const i=k.indexOf('/');return{c:k.slice(0,i),id:k.slice(i+1)};}):h.question_ids.map(id=>({c:h.chapter,id}))).map(x=>({...x,q:QM[x.c+'/'+x.id]})).filter(x=>x.q);
-const hwLabel=h=>{if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;const cs=[...new Set(hwItems(h).map(x=>CHM[x.c].code))];return'Mixed: '+cs.join(', ');};
+const hwLabel=h=>{if(isPers(h))return'Personalised: '+h.question_ids.slice(1).map(c=>CHM[c]?.code||c).join(', ');if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;const cs=[...new Set(hwItems(h).map(x=>CHM[x.c].code))];return'Mixed: '+cs.join(', ');};
 const virtCh=items=>{const used=[...new Set(items.map(x=>x.c))];return{id:'mix',code:'Mix',title:'Mixed',subject:'Mixed',
  sections:used.flatMap(c=>CHM[c].sections.map(([k,n])=>[c+':'+k,CHM[c].code+' · '+n])),special:Object.assign({},...used.map(c=>CHM[c].special||{})),
  questions:items.map(x=>({...x.q,_code:CHM[x.c].code,_title:CHM[x.c].title,_subj:CHM[x.c].subject,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
 const imagesFor=async items=>{const out={};items.forEach(x=>{if(x.q.pic)out[x.c+'/'+x.id]=x.q.pic;});for(const c of new Set(items.map(x=>x.c))){const m=await B.images(c).catch(()=>({}));for(const k in m)out[c+'/'+k]=m[k];}return out;};
+
+/* ---------- personalised homework: chapter '__personal', question_ids=[N, ...chapter ids]; each student gets their own set ---------- */
+const isPers=h=>h&&h.chapter==='__personal';
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const persPick=(h,uid,list)=>{const N=Math.max(3,Math.min(60,+h.question_ids[0]||10)),scope=h.question_ids.slice(1).filter(c=>CHM[c]);const cut=new Date(h.created_at);
+ const before=list.filter(a=>a.user_id==null||a.user_id===uid).filter(a=>new Date(a.created_at)<cut&&a.kind!=='f');const R=rng(hashStr(h.id+'|'+uid));
+ const last={},firsts={};before.forEach(a=>{const k=a.chapter+'/'+a.question_id;last[k]=a;if(a.first_try&&!firsts[k])firsts[k]=a;});
+ const sec=sectionStats(before.filter(a=>a.first_try));
+ const units=[];scope.forEach(cid=>{const c=CHM[cid],seen={};c.questions.forEach(q=>{if(q.xt||isDrill(q)||q.ty==='quick')return;const k=cid+'/'+q.id;if(q.grp){const g=cid+'/'+q.grp;if(!seen[g]){seen[g]={c:cid,keys:[],s:q.s};units.push(seen[g]);}seen[g].keys.push(k);}else units.push({c:cid,keys:[k],s:q.s});});});
+ units.forEach(u=>{const wrong=u.keys.some(k=>last[k]&&last[k].got<last[k].out_of);const full=u.keys.every(k=>firsts[k]&&firsts[k].got===firsts[k].out_of);const tried=u.keys.some(k=>last[k]);const v=sec[u.c+'|'+u.s],p=v&&v.n>=2?v.s/v.n:null;
+  u.pr=wrong?4:p!=null&&p<0.6?3:!tried?(p!=null&&p<0.8?2:1.5):full?0:1;u.r=R();u.why=wrong?'wrong':p!=null&&p<0.6?'weak':!tried?'new':'review';});
+ units.sort((a,b)=>b.pr-a.pr||a.r-b.r);
+ const out=[];let n=0;for(const u of units){if(n>=N)break;if(n+u.keys.length>N+2&&n>0)continue;out.push(u);n+=u.keys.length;}
+ return out.flatMap(u=>u.keys.map(k=>{const i=k.indexOf('/');return{c:k.slice(0,i),id:k.slice(i+1),q:QM[k],why:u.why};})).filter(x=>x.q);};
+const hwCount=h=>isPers(h)?(+h.question_ids[0]||10):h.question_ids.length;
+const persForm=(c,el)=>{const d=new Date(Date.now()+7*864e5);d.setHours(20,0,0,0);const local=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+ el.innerHTML=`<form class="hwf" id="pf"><h3>Personalised homework</h3><p class="note">Every student gets their own questions, chosen from their own data: first questions they got wrong, then their weakest topics, then questions they have not tried yet. Questions they already have full marks on are left out. You set it once for the whole class.</p>
+ <div class="grid2"><label>Title<input id="pt" maxlength="100" required value="Personalised practice"></label><label>Due<input id="pd" type="datetime-local" value="${local}"></label><label>Questions per student<input id="pn" type="number" min="3" max="60" value="12"></label></div>
+ <h4>Chapters to draw from</h4><div class="xchs">${SUBJ.map(([n])=>CHS.filter(ch=>subjOf(ch)===n).map(ch=>`<label class="xch"><input type="checkbox" data-pc="${ch.id}"> <b>${esc(ch.code)}</b> ${esc(ch.title)}</label>`).join('')).join('')}</div>
+ <div class="acts"><button class="btn p">Set personalised homework</button><button type="button" class="btn g" id="px">Cancel</button></div><div id="pm"></div></form>`;
+ $('px').onclick=()=>el.innerHTML='';
+ $('pf').onsubmit=async e=>{e.preventDefault();const cs=[...el.querySelectorAll('[data-pc]:checked')].map(i=>i.dataset.pc);if(!cs.length)return $('pm').innerHTML=errBox('Tick at least one chapter.');
+  try{await B.createHomework({class_id:c.id,title:$('pt').value.trim()||'Personalised practice',chapter:'__personal',question_ids:[String(Math.max(3,Math.min(60,+$('pn').value||12))),...cs],due_at:$('pd').value?new Date($('pd').value).toISOString():null});E.toast('Personalised homework set');classView(c);}catch(x){$('pm').innerHTML=errBox(x);}};};
 
 /* ---------- challenges (stored as homework rows with chapter '__challenge': question_ids=[target,startISO]) ---------- */
 const isCh=h=>h&&h.chapter==='__challenge';
@@ -265,8 +289,8 @@ const classView=async c=>{const el=$('cbody');busy(el);
   if($('csvw'))$('csvw').onclick=()=>copyTSV([['Student',...wks.map(d=>'w/c '+new Date(d).toLocaleDateString()),'Term total'],...rows.map(r=>[r.name,...wks.map(d=>r.weeks[d]?.hp||0),r.hp])]);}
  if(tState.tab==='homework'){
   const subsAll=await Promise.all(hws.map(h=>B.submissionsFor(h.id)));
-  tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button></div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${h.question_ids.length} questions · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;
-  $('nh').onclick=()=>hwForm(c,$('hf'));}
+  tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button><button class="btn g" id="nph">Personalised homework</button></div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${hwCount(h)} questions · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;
+  $('nh').onclick=()=>hwForm(c,$('hf'));$('nph').onclick=()=>persForm(c,$('hf'));}
  if(tState.tab==='progress'){busy(tb,'Working out class progress…');let ca;try{ca=await B.classAttempts(st.map(s=>s.id));}catch(e){tb.innerHTML=errBox(e);return;}tb.innerHTML=classProgress(ca,st);}
  if(tState.tab==='written'){
   const since=new Date(Date.now()-14*864e5);let ws;try{ws=await B.writtenToReview(st.map(s=>s.id),since);}catch(e){tb.innerHTML=errBox(e);return;}
@@ -345,18 +369,20 @@ const hwForm=(c,el)=>{
 
 const hwResults=async hid=>{busy(app);let cs,h,c,st,ss,as;
  try{cs=await B.classes();for(const x of cs){const l=await B.classHomework(x.id);h=l.find(y=>y.id===hid);if(h){c=x;break;}}if(!h)throw new Error('Homework not found.');[st,ss,as]=await Promise.all([B.students(c.id),B.submissionsFor(hid),B.hwAttempts(hid)]);}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}</div></section>`;return;}
- const items=hwItems(h),qs=virtCh(items).questions,S=Object.fromEntries(ss.map(s=>[s.user_id,s]));
- const total=qs.reduce((a,q)=>a+E.N(q),0);
+ const P=isPers(h);let ca=[];if(P){try{ca=await B.classAttempts(st.map(x=>x.id));}catch(e){}}
+ const QS={};const qsOf=u=>QS[u]||(QS[u]=virtCh(P?persPick(h,u,ca):hwItems(h)).questions);
+ const items=P?[]:hwItems(h),qs=P?[]:virtCh(items).questions,S=Object.fromEntries(ss.map(s=>[s.user_id,s]));
+ const totOf=u=>qsOf(u).reduce((a,q)=>a+E.N(q),0);const total=P?hwCount(h):qs.reduce((a,q)=>a+E.N(q),0);
  const score=u=>as.filter(a=>a.user_id===u).reduce((t,a)=>t+(a.teacher_got??a.got),0);
- const rows=st.map(s=>{const sub=S[s.id],late=sub&&h.due_at&&new Date(sub.submitted_at)>new Date(h.due_at);return{s,sub,late,sc:score(s.id)};});
- app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Dashboard</a><h1>${esc(h.title)}</h1><p>${esc(c.name)} · ${dueText(h.due_at)} · ${qs.length} questions, ${total} marks</p></div><div class="bigscore">${ss.length}<span>/${st.length} handed in</span></div></div></section>
+ const rows=st.map(s=>{const sub=S[s.id],late=sub&&h.due_at&&new Date(sub.submitted_at)>new Date(h.due_at);return{s,sub,late,sc:score(s.id),tot:P?totOf(s.id):total};});
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Dashboard</a><h1>${esc(h.title)}</h1><p>${esc(c.name)} · ${dueText(h.due_at)} · ${P?`personalised: about ${hwCount(h)} questions per student`:`${qs.length} questions, ${total} marks`}</p></div><div class="bigscore">${ss.length}<span>/${st.length} handed in</span></div></div></section>
  <section class="band"><div class="wrap"><div class="acts"><button class="btn g sm" id="csv">Copy as spreadsheet</button><button class="btn g sm" id="del">Delete homework</button></div>
- <div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>Status</th><th>Score</th><th>%</th><th>Handed in</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" data-u="${esc(r.s.id)}" tabindex="0"><td><b>${esc(r.s.full_name||'(no name)')}</b></td><td>${r.sub?(r.late?'<span class="tag late">Late</span>':'<span class="tag ok">Done</span>'):as.some(a=>a.user_id===r.s.id)?'<span class="tag">Started</span>':'<span class="tag no">Not started</span>'}</td><td>${r.sub||as.some(a=>a.user_id===r.s.id)?`${r.sc}/${total}`:''}</td><td>${r.sub?Math.round(r.sc/total*100)+'%':''}</td><td>${r.sub?when(r.sub.submitted_at):''}</td></tr>`).join('')}</tbody></table></div>
- <h3 style="margin-top:28px">Question by question</h3><div class="qbars">${qs.map(q=>{const a=as.filter(x=>x.chapter===q._ch&&x.question_id===q._id),of=E.N(q),avg=a.length?a.reduce((t,x)=>t+(x.teacher_got??x.got),0)/(a.length*of):0;return`<div class="brow"><span>${esc(plain(q.p)).slice(0,70)}</span><div class="t"><i style="width:${avg*100}%"></i></div><b>${a.length?Math.round(avg*100)+'%':'–'}</b></div>`}).join('')}</div>
+ <div class="tw"><table class="rt stack"><thead><tr><th>Student</th><th>Status</th><th>Score</th><th>%</th><th>Handed in</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" data-u="${esc(r.s.id)}" tabindex="0"><td><b>${esc(r.s.full_name||'(no name)')}</b></td><td>${r.sub?(r.late?'<span class="tag late">Late</span>':'<span class="tag ok">Done</span>'):as.some(a=>a.user_id===r.s.id)?'<span class="tag">Started</span>':'<span class="tag no">Not started</span>'}</td><td>${r.sub||as.some(a=>a.user_id===r.s.id)?`${r.sc}/${r.tot}`:''}</td><td>${r.sub?Math.round(r.sc/r.tot*100)+'%':''}</td><td>${r.sub?when(r.sub.submitted_at):''}</td></tr>`).join('')}</tbody></table></div>
+ ${P?'<p class="note" style="margin-top:20px">Each student had their own questions. Click a student to see theirs.</p>':`<h3 style="margin-top:28px">Question by question</h3><div class="qbars">${qs.map(q=>{const a=as.filter(x=>x.chapter===q._ch&&x.question_id===q._id),of=E.N(q),avg=a.length?a.reduce((t,x)=>t+(x.teacher_got??x.got),0)/(a.length*of):0;return`<div class="brow"><span>${esc(plain(q.p)).slice(0,70)}</span><div class="t"><i style="width:${avg*100}%"></i></div><b>${a.length?Math.round(avg*100)+'%':'–'}</b></div>`}).join('')}</div>`}
  <div id="det"></div></div></section>`;
- $('csv').onclick=()=>copyTSV([['Student','Status','Score','Out of','Percent','Handed in'],...rows.map(r=>[r.s.full_name,r.sub?(r.late?'Late':'Done'):'Not handed in',r.sc,total,r.sub?Math.round(r.sc/total*100):'',r.sub?new Date(r.sub.submitted_at).toLocaleString():''])]);
+ $('csv').onclick=()=>copyTSV([['Student','Status','Score','Out of','Percent','Handed in'],...rows.map(r=>[r.s.full_name,r.sub?(r.late?'Late':'Done'):'Not handed in',r.sc,r.tot,r.sub?Math.round(r.sc/r.tot*100):'',r.sub?new Date(r.sub.submitted_at).toLocaleString():''])]);
  $('del').onclick=async()=>{if($('del').dataset.sure){await B.deleteHomework(hid);location.hash='#home';}else{$('del').dataset.sure=1;$('del').textContent='Click again to delete for everyone';}};
- const show=u=>{const s=st.find(x=>x.id===u),mine=as.filter(a=>a.user_id===u);$('det').innerHTML=`<h3 style="margin-top:28px">${esc(s.full_name)}'s answers</h3>${qs.map(q=>{const a=mine.find(x=>x.chapter===q._ch&&x.question_id===q._id);if(!a)return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p class="note">Not answered</p></div>`;
+ const show=u=>{const s=st.find(x=>x.id===u),mine=as.filter(a=>a.user_id===u);$('det').innerHTML=`<h3 style="margin-top:28px">${esc(s.full_name)}'s answers</h3>${qsOf(u).map(q=>{const a=mine.find(x=>x.chapter===q._ch&&x.question_id===q._id);if(!a)return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p class="note">Not answered</p></div>`;
   if(a.answer&&(a.answer.text||a.answer.img))return answerCard(a,s.full_name);
   return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p>Answer: ${esc(JSON.stringify(a.answer??'')).slice(0,200)}</p><div class="mk">Mark: <b>${a.got}/${a.out_of}</b></div></div>`}).join('')}`;bindMarks($('det'));$('det').scrollIntoView({behavior:'smooth'});};
  app.querySelectorAll('.clk').forEach(r=>{r.onclick=()=>show(r.dataset.u);r.onkeydown=e=>{if(e.key==='Enter')show(r.dataset.u);};});};
