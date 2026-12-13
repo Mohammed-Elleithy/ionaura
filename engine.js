@@ -42,7 +42,7 @@ const N=q=>({mcq:q.m||1,label:q.ans?.length,sort:q.items?.length,match:q.pairs?.
 const mount=(root,o)=>{
  const CH=o.ch,SEC=CH.sections,SP=CH.special||{},Q=o.pool;
  const HW=o.mode==='homework';
- let sec='all',mode=HW?'e':(o.mode==='exam'?'e':'p'),pool=[],i=0,run=o.run||{},cur={},onlyMissed=false;
+ let sec=o.sec&&SEC.some(x=>x[0]===o.sec)?o.sec:'all',mode=HW?'e':(o.mode==='exam'?'e':'p'),pool=[],i=0,run=o.run||{},cur={},onlyMissed=false;
  const teacherView=!!o.showPrompts;
  root.innerHTML=`<div class="bar">${HW?'':`<div class="secs" id="secs" role="group" aria-label="Choose a section"></div>`}<div class="row2">${HW?`<span class="chip x">Homework: one try per question, no hints</span>`:`<div class="modes" role="group" aria-label="Mode"><button id="mP">Practice</button><button id="mE">Exam mode</button></div><button type="button" class="rst" id="rst" title="Go back to question 1">↺ Start over</button>`}<div class="prog" aria-hidden="true"><i id="pg"></i></div><span class="mlabel" id="pos"></span></div></div><div id="qbox"></div>`;
  const box=$('qbox');if(HW)root.classList.add('exam');if(o.paper)root.classList.add('paper');
@@ -180,11 +180,27 @@ const mount=(root,o)=>{
   const full=got===of;
   if(full||mode==='e'||cur.tries>=3||q.ty==='drill'){if(q.ty==='mcq')box.querySelector(`[data-o="${q.a}"]`).classList.add('ok');finish(q,cur.first,of,full,cur.ans);}
   else{play('bad');flash('sh');fb('bad',`<b>${got} out of ${of} so far.</b> ${g.all?'Try again.':q.ty==='plot'?'Check your crosses against the table and try again.':'Fix the parts in red and check again.'} ${cur.tries===2&&q.h?'<br>Hint: '+q.h:''}`);}};
+
+ /* exam-technique coach for written answers (rule-based, instant) */
+ const CWD={Explain:'Explain = give reasons: say why or how, and link cause to effect.',Describe:'Describe = say what happens or what something is like, with key features (and data, if you are given any).',Suggest:'Suggest = apply what you know to a new situation; more than one answer can be right, but give a reason.',Compare:'Compare = give similarities and/or differences, talking about BOTH things.',Evaluate:'Evaluate = judge the strengths and weaknesses, then give a conclusion.',Outline:'Outline = give the main points briefly.',State:'State = give a short, clear answer; no explanation needed.',Define:'Define = give the precise meaning.',Discuss:'Discuss = write about the issue with arguments on both sides.',Predict:'Predict = say what will happen, using what you know or a pattern in data.'};
+ const coach=(q,t)=>{const tl=' '+t.toLowerCase()+' ',words=t.split(/\s+/).filter(Boolean).length,m=q.max||1,cw=q.cw||'';const tips=[];
+  const pts=t.split(/[.;\n]|,\s*(?:and|so|but|because|which)\b|\band\b(?=\s+(?:it|this|the|so)\b)/i).map(x=>x.trim()).filter(x=>x.split(/\s+/).length>=3).length;
+  if(m>=2&&pts<m)tips.push(`This question is worth <b>${m} marks</b>, and your answer makes about <b>${Math.max(1,pts)} point${pts===1?'':'s'}</b>. Aim for ${m} separate, clear points.`);
+  else if(m>=2&&words<m*5)tips.push(`Quite short for ${m} marks. Each mark usually needs its own idea.`);
+  if(/^(Explain)$/.test(cw)&&!/\b(because|so|therefore|this means|which means|as a result|due to|so that|leading to|causing|this causes|which causes)\b/.test(tl))tips.push('<b>Explain</b> questions need reasons. Link your points with words like <i>because</i>, <i>so</i> or <i>this means</i>.');
+  if(cw==='Compare'&&!/\b(whereas|while|but|than|both|however|unlike|similar|same|differ)\b/.test(tl))tips.push('<b>Compare</b> needs both things in the same sentence, e.g. <i>"X is fast, whereas Y is slow"</i>.');
+  if(cw==='Evaluate'&&!/\b(however|but|although|overall|so|therefore|conclusion)\b/.test(tl))tips.push('<b>Evaluate</b> needs both sides and a conclusion. Try <i>however</i> … <i>overall</i> ….');
+  const data=q.graph||q.ax||/table|graph|data|results|chart/i.test((q.p||'')+' '+(typeof q.stem==='string'?q.stem:''));
+  if(data&&/Describe|Compare|Explain|Suggest|Evaluate/.test(cw)&&!/\d/.test(t))tips.push('The question gives you data. <b>Quote numbers</b> (with units) to support your answer.');
+  if(/\b(it|they)\b/.test(tl)&&words<25&&/^\s*(it|they)\b/i.test(t))tips.push('Start with the name of the thing you mean, not <i>it</i> or <i>they</i>. Examiners only credit what is clear.');
+  if(/\b(more|less|faster|slower|bigger|smaller|higher|lower)\b/.test(tl)&&cw==='Compare'&&!/\bthan\b/.test(tl))tips.push('Words like <i>more</i> or <i>faster</i> need <i>than</i>: more than what?');
+  const head=CWD[cw]?`<p style="margin:0 0 6px"><b>Command word:</b> ${CWD[cw]}</p>`:'';
+  return`<div class="coach"><b>🎯 Exam technique</b>${head}${tips.length?`<ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p style="margin:4px 0 0">Good technique: enough points for the marks, and they fit the command word. Now check each point against the mark scheme.</p>'}</div>`;};
  const selfCheck=q=>{const c=cur;
   if(c.ph===0){let t='';if(q.ty==='self'){t=$('ta').value.trim();if(t.length<3)return fb('info','Write your answer first.');$('ta').readOnly=true;c.text=t;}else if(c.strokes.length<3)return fb('info','Draw the cell first.');
    const tl=t.toLowerCase();
    $('ms').innerHTML=`<p style="font-weight:600;margin:14px 0 4px">Mark scheme: tick each point your answer makes (up to ${q.max} marks).${q.ty==='self'?' Points we think you made are ticked already; check them honestly. Your teacher can see your answer.':''}</p>`+q.scheme.map((p,k)=>`<label><input type="checkbox" id="x${k}" ${p[1].length&&p[1].some(w=>tl.includes(w))?'checked':''}><span>${p[0]}</span></label>`).join('');
-   c.ph=1;$('chk').textContent='Confirm my marks';fb('info',q.ex);play('tap');return;}
+   if(q.ty==='self')$('ms').insertAdjacentHTML('afterbegin',coach(q,t));c.ph=1;$('chk').textContent='Confirm my marks';fb('info',q.ex);play('tap');return;}
   const ticks=q.scheme.map((_,k)=>$('x'+k).checked),n=ticks.filter(Boolean).length,got=Math.min(n,q.max);
   let ans={ticks};if(q.ty==='self')ans.text=c.text;else{try{const s=document.createElement('canvas');s.width=320;s.height=240;s.getContext('2d').drawImage($('pad'),0,0,320,240);ans.img=s.toDataURL('image/jpeg',0.6);}catch(e){}}
   finish(q,got,q.max,got===q.max,ans);};

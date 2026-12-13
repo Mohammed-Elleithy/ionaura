@@ -119,7 +119,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);
  const hwHtml=hw.length?hw.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${esc(hwLabel(h))} · ${hwCount(h)} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')}</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:'You have not joined a class yet.'}</p></div>${statsStrip()}</div></section>
  <section class="band"><div class="wrap">${me.class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
- ${chs.length?`<h2 style="margin-top:0">Challenges</h2><p class="note">Only your first try at each question counts. Questions done during the holiday count here even though house points are paused.</p>${chs.map(h=>chlCard(h,att)).join('')}`:''}<a class="xcta" href="#me"><span>📈</span><div><b>My progress</b><small>Your topic map, strengths, topics to work on and how you are improving week by week.</small></div><em>Open ›</em></a>${ladderHtml(xpOf(att))}${lbHtml(lb,'Class leaderboard')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>Random exam-style papers from any chapters you choose: multiple choice, structured or mixed, with a timer.</small></div><em>Start ›</em></a>${adSlot()}
+ ${chs.length?`<h2 style="margin-top:0">Challenges</h2><p class="note">Only your first try at each question counts. Questions done during the holiday count here even though house points are paused.</p>${chs.map(h=>chlCard(h,att)).join('')}`:''}${(()=>{const F=fixList(att);return`<div class="xrow"><a class="xcta" href="#fix"><span>🔁</span><div><b>Fix my mistakes</b><small>${F.due.length?`${F.due.length} question${F.due.length>1?'s':''} you got wrong are ready to try again.`:'Questions you get wrong come back here the next day.'}</small></div><em>${F.due.length?F.due.length:'Open'} ›</em></a><a class="xcta" href="#plan"><span>🗓️</span><div><b>My revision plan</b><small>A day-by-day plan to your exam, built from your results.</small></div><em>Open ›</em></a></div>`;})()}<a class="xcta" href="#me"><span>📈</span><div><b>My progress</b><small>Your topic map, strengths, topics to work on and how you are improving week by week.</small></div><em>Open ›</em></a>${ladderHtml(xpOf(att))}${lbHtml(lb,'Class leaderboard')}<h2>Homework</h2><div class="hwl">${hwHtml}</div><h2 style="margin-top:32px">Practise</h2>${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>Random exam-style papers from any chapters you choose: multiple choice, structured or mixed, with a timer.</small></div><em>Start ›</em></a>${adSlot()}
  <p class="note" style="margin-top:20px">House points: every ${RULE.short} short-answer or multiple-choice questions plus ${RULE.long} long-answer questions (each with at least half marks on your first try) earns one. Progress carries over from week to week through the term, and homework counts. House points pause during school holidays.</p></div></section>`;
  if($('jf'))$('jf').onsubmit=async e=>{e.preventDefault();try{const n=await B.joinClass($('jc').value);me=await B.profile();E.toast('Joined '+n);studentHome();}catch(x){$('jm').innerHTML=errBox(x);}};};
 
@@ -136,12 +136,12 @@ const onResultFactory=(chId,mode,hid)=>({q,got,of,answer,ms,away,paste})=>{
  return{gain,fast,repeat:!first,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp&&!after.term.holiday};};
 const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.question_id===qid&&(!b||a.got/a.out_of>b.got/b.of))b={got:a.got,of:a.out_of};});return b;};
 
-const practiceView=async chId=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
+const practiceView=async(chId,sec)=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
  if(!att.length){try{att=await B.myAttempts()}catch(e){}}
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1>${ch.questions.some(q=>q.xt)?'<p class="xtnote"><span class="chip xt">Extra</span> questions go beyond your syllabus and will not be examined. Answer them for interest or skip them.</p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
  const images=Object.assign(Object.fromEntries(ch.questions.filter(q=>q.pic).map(q=>[q.id,q.pic])),await B.images(chId).catch(()=>({})));const T=me.role==='teacher';
- E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',saveKey:'ion-pos-'+me.id+'-'+chId,best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
+ E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',sec,saveKey:'ion-pos-'+me.id+'-'+chId+(sec?'~'+sec:''),best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
 const homeworkView=async hid=>{busy(app);
@@ -575,9 +575,39 @@ const resultsHtml=(AR,teacher)=>{const rows=AR.map(r=>r.assessments?{...r.assess
  if(!rows.length)return`<p class="note">${teacher?'No assessment marks recorded yet. Add them in the class Assessments tab.':'No test results shared with you yet.'}</p>`;
  return`<div class="tw"><table class="rt stack"><thead><tr><th>Assessment</th><th>Date</th><th>Score</th><th>%</th><th>Grade</th>${teacher?'<th>Comment</th>':''}</tr></thead><tbody>${rows.map(r=>{const mx=aMax(r),p=r.absent||r.total==null?null:r.total/mx;return`<tr><td><b>${esc(r.title)}</b><br><small class="note">${esc(AKIND[r.kind]||r.kind||'')}</small></td><td>${r.held_on?new Date(r.held_on).toLocaleDateString([], {day:'numeric',month:'short',year:'numeric'}):''}</td><td>${r.absent?'absent':r.total==null?'':`${+(+r.total).toFixed(1)}/${mx}`}</td><td>${p==null?'':`<b class="${pctCls(p)}">${Math.round(p*100)}%</b>`}</td><td>${p==null?'':esc(gradeOf(p,r.boundaries))}</td>${teacher?`<td>${esc(r.comment||'')}</td>`:''}</tr>`;}).join('')}</tbody></table></div>`;};
 
+/* ---------- student tools: fix-my-mistakes queue and revision plan ---------- */
+const fixList=list=>{const last={};list.forEach(a=>{if(a.kind==='f')return;last[a.chapter+'/'+a.question_id]=a;});const now=Date.now();
+ const wrong=Object.entries(last).filter(([k,a])=>{const q=QM[k];return q&&!isDrill(q)&&!q.xt&&q.ty!=='quick'&&a.got<a.out_of;}).map(([k,a])=>({k,a,age:now-new Date(a.created_at)}));
+ return{due:wrong.filter(x=>x.age>=20*36e5).sort((x,y)=>y.age-x.age),soon:wrong.filter(x=>x.age<20*36e5)};};
+const fixView=async()=>{busy(app);try{att=await B.myAttempts();}catch(e){app.innerHTML=errBox(e);return;}
+ const F=fixList(att);const seen=new Set(),items=[];F.due.forEach(x=>{const q=QM[x.k],c=x.k.split('/')[0];if(q.grp){CHM[c].questions.filter(y=>y.grp===q.grp).forEach(y=>{const k=c+'/'+y.id;if(!seen.has(k)){seen.add(k);items.push({c,id:y.id,q:y});}});}else if(!seen.has(x.k)){seen.add(x.k);items.push({c,id:q.id,q});}});
+ const pick=items.slice(0,15);
+ if(!pick.length){app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>🔁 Fix my mistakes</h1><p>Questions you got wrong come back here a day later, until you get them right.</p></div></div></section><section class="band"><div class="wrap"><p class="lede">${F.soon.length?`Nothing due right now. ${F.soon.length} question${F.soon.length>1?'s':''} will come back tomorrow. Leaving a gap helps you remember.`:'Nothing to fix: every question you have tried is right. 🎉'}</p><a class="btn p" href="#home">Back home</a></div></section>`;return;}
+ engineOpen=true;const ch=virtCh(pick);
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>🔁 Fix my mistakes</h1><p>${pick.length} question${pick.length>1?'s':''} you got wrong before${F.due.length>pick.length?` (${F.due.length} due in total)`:''}. Get them right and they leave the list. Wrong again? They come back tomorrow.</p></div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
+ const images=await imagesFor(pick);E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',images,onResult:onResultFactory(null,'practice')});};
+const planKey=()=>'ion-exam-'+(me&&me.id);
+const defExam=()=>{const y=new Date().getMonth()>=6?new Date().getFullYear()+1:new Date().getFullYear();return`${y}-04-27`;};
+const planView=async()=>{busy(app);try{if(!att.length)att=await B.myAttempts();}catch(e){}
+ let ex='';try{ex=localStorage.getItem(planKey())||'';}catch(e){}if(!ex)ex=defExam();const ed=new Date(ex+'T09:00:00');const days=Math.max(0,Math.ceil((ed-new Date())/864e5));
+ const m=sectionStats(real(att));const tops=[];CHS.forEach(c=>c.sections.forEach(([k,n])=>{if(!c.questions.some(q=>q.s===k&&!q.xt&&!isDrill(q)))return;const v=m[c.id+'|'+k],p=v&&v.n>=2?v.s/v.n:null;tops.push({c:c.id,code:c.code,k,n,full:secName(c.code,n),p,pr:p==null?2.5:p<0.5?4:p<0.7?3:p<0.85?1.5:0.5});}));
+ tops.sort((a,b)=>b.pr-a.pr||(a.p??0)-(b.p??0));
+ const per=days>60?1:2,plan=[];let ti=0;const t0=new Date();t0.setHours(0,0,0,0);
+ for(let d=0;d<Math.min(14,days);d++){const dt=new Date(+t0+d*864e5);if(dt.getDay()===0){plan.push({dt,rest:true});continue;}const todo=[];for(let j=0;j<per&&tops.length;j++){todo.push(tops[ti%tops.length]);ti++;}plan.push({dt,todo});}
+ const st=p=>p==null?'<span class="pc">new</span>':`<span class="pc ${pctCls(p)}">${pctTxt(p)}</span>`;
+ const F=fixList(att);
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>🗓️ My revision plan</h1><p>A plan built from your own results. It changes as you improve: weak and untried topics come first.</p></div><div class="bigscore">${days}<span> days to go</span></div></div></section>
+ <section class="band"><div class="wrap"><div class="opts"><label>My first exam <input type="date" id="exd" value="${esc(ex)}"></label><span class="note">Check the real date with your teacher. Saved on this device.</span></div>
+ ${F.due.length?`<a class="xcta" href="#fix"><span>🔁</span><div><b>Every day: fix my mistakes</b><small>${F.due.length} question${F.due.length>1?'s':''} waiting from before. Five minutes a day makes them stick.</small></div><em>Start ›</em></a>`:''}
+ <h3>Next ${plan.length} days</h3>${days?`<div class="plan">${plan.map(d=>`<div class="pday ${d.rest?'rest':''}"><b>${d.dt.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})}</b>${d.rest?'<span class="note">Rest day</span>':d.todo.map(t=>`<a href="#ch-${esc(t.c)}~${esc(t.k)}">${st(t.p)} ${esc(t.full)}</a>`).join('')}</div>`).join('')}</div>`:'<p class="lede">Your exam date has passed or is today. Good luck! 🍀</p>'}
+ <h3>All topics, weakest first</h3><div class="nxt plist">${tops.map(t=>`<a href="#ch-${esc(t.c)}~${esc(t.k)}">${st(t.p)} <span>${esc(t.full)}</span></a>`).join('')}</div></div></section>`;
+ $('exd').onchange=e=>{try{localStorage.setItem(planKey(),e.target.value);}catch(x){}planView();};};
+
 /* ---------- routing ---------- */
 const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.hash.slice(1);topbar();app.onchange=null;
- if(h.startsWith('ch-'))return practiceView(h.slice(3));
+ if(h.startsWith('ch-')){const[cid,sk]=h.slice(3).split('~');return practiceView(cid,sk);}
+ if(h==='fix'&&me.role!=='teacher')return fixView();
+ if(h==='plan'&&me.role!=='teacher')return planView();
  if(h.startsWith('sub-'))return subjectView(decodeURIComponent(h.slice(4)));
  if(h==='exam'||h==='exam-paper'){clearInterval(examTimer);return examSetup();}
  if(h.startsWith('hw-')&&me.role!=='teacher')return homeworkView(h.slice(3));
