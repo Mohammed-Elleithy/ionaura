@@ -76,10 +76,10 @@ const authView=(msg)=>{topbar();
  <form id="af" novalidate>
   <div id="rpW" hidden><p class="note" style="margin:0 0 6px">I am…</p><div class="seg rp" role="group" aria-label="Account type"><button type="button" data-r="student" aria-pressed="true">🎒 A student</button><button type="button" data-r="teacher" aria-pressed="false">👩‍🏫 A teacher</button><button type="button" data-r="school" aria-pressed="false">🏫 A school</button></div><p class="note" id="rpN"></p></div>
   <label id="nmW" hidden>First name and surname<input id="nm" autocomplete="name" maxlength="80" placeholder="e.g. Maria Silva"><small class="note">Classmates only see your first name and surname initial (Maria S.). Your teacher sees your full name.</small></label>
-  <label><span id="emL">Email</span><input id="em" type="email" autocomplete="email" required></label>
+  <label><span id="emL">Email</span><input id="em" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
   <label id="snW" hidden>School name<input id="sn" maxlength="120" autocomplete="organization"></label>
   <label id="coW" hidden>Country<input id="co" maxlength="60" autocomplete="country-name"></label>
-  <label>Password<input id="pw" type="password" autocomplete="current-password" minlength="8" required></label>
+  <label>Password<span class="pww"><input id="pw" type="password" autocomplete="current-password" minlength="8" required><button type="button" class="pwt" id="pwt" aria-label="Show password" aria-pressed="false">Show</button></span><small class="note" id="pwh" hidden>At least 8 characters. Press Show to check what you typed.</small></label>
   <label id="ccW" hidden>Class code (from your teacher)<input id="cc" autocomplete="off" maxlength="12" style="text-transform:uppercase"></label>
   <button class="btn p" id="go" type="submit">Log in</button>
   <button class="lnk" id="fg" type="button">Forgot password?</button>
@@ -88,8 +88,9 @@ const authView=(msg)=>{topbar();
  <div class="aart" aria-hidden="true">${heroArt()}</div></section>`;
  let reg=false,role='student';const RPN={student:'Use any email you check. You join your class with the code from your teacher, and your teacher approves you.',teacher:'Use your <b>school email</b> (not Gmail, Hotmail, etc.). Your account is approved by your school or by Ionaura before you can create classes.',school:'For a school administrator. Use your <b>school email</b>; Ionaura checks and approves every school. Teachers at your school then sign up and you approve them.'};
  const setRole=r=>{role=r;app.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));$('rpN').innerHTML=RPN[r];$('ccW').hidden=!reg||r!=='student';$('snW').hidden=!reg||r==='student';$('coW').hidden=!reg||r!=='school';$('emL').textContent=reg&&r!=='student'?'School email':'Email';$('nmW').querySelector('small').hidden=r!=='student';};
- const setTab=r=>{reg=r;$('tL').setAttribute('aria-selected',!r);$('tR').setAttribute('aria-selected',r);$('rpW').hidden=!r;$('nmW').hidden=!r;$('go').textContent=r?'Create account':'Log in';$('pw').autocomplete=r?'new-password':'current-password';$('fg').hidden=r;setRole(role);};
+ const setTab=r=>{reg=r;$('tL').setAttribute('aria-selected',!r);$('tR').setAttribute('aria-selected',r);$('rpW').hidden=!r;$('nmW').hidden=!r;$('go').textContent=r?'Create account':'Log in';$('pw').autocomplete=r?'new-password':'current-password';$('fg').hidden=r;$('pwh').hidden=!r;setRole(role);};
  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRole(b.dataset.r));
+ $('pwt').onclick=()=>{const on=$('pw').type==='password';$('pw').type=on?'text':'password';$('pwt').textContent=on?'Hide':'Show';$('pwt').setAttribute('aria-pressed',on);$('pwt').setAttribute('aria-label',on?'Hide password':'Show password');};
  $('tL').onclick=()=>setTab(false);$('tR').onclick=()=>setTab(true);
  {let pc='';try{pc=localStorage.getItem('triad-pending-code')||'';}catch(e){}if(pc){setTab(true);$('cc').value=pc;$('am').innerHTML=`<p class="okmsg">Joining class <b>${esc(pc)}</b>: create your account below.</p>`;}}
  if($('dS')){$('dS').onclick=()=>B.demoLogin('student');$('dT').onclick=()=>B.demoLogin('teacher');$('dSc').onclick=()=>B.demoLogin('school');}
