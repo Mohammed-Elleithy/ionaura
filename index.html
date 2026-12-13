@@ -218,6 +218,12 @@ body.prall .tabs,body.prall .codebox,body.prall #app section.hero,body.prall #tb
 .hb{font-weight:800;min-width:40px}.helpp{position:fixed;right:16px;top:76px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:var(--bg,#fff);color:inherit;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:14px;z-index:60;display:grid;gap:10px}.hph{display:flex;justify-content:space-between;align-items:center}.hpq{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:inherit}.hpg{background:var(--panel);border-radius:12px;padding:8px 12px}.hpg summary{cursor:pointer;font-weight:600}.hpg ol{margin:8px 0;padding-left:20px}.hpf{display:flex;flex-wrap:wrap;gap:6px}
 .pulse{outline:4px solid #f2b134!important;outline-offset:4px;border-radius:12px;animation:pls 1s ease-in-out 4}@keyframes pls{50%{outline-color:transparent}}
 .tourov{position:fixed;inset:0;background:rgba(5,20,22,.45);z-index:70}.tourhl{position:relative;z-index:71;box-shadow:0 0 0 4px #f2b134,0 0 0 9999px rgba(5,20,22,.0);border-radius:14px;background:var(--bg)}.tourbox{position:fixed;z-index:72;width:320px;background:#fff;color:#0b2e33;border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.3)}.tourbox p{margin:0 0 10px;line-height:1.5}.tourn{display:flex;gap:8px;align-items:center}.tourn small{margin-right:auto;color:#667}
+.covsw{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;margin-top:8px;font-size:14px;cursor:pointer}.band .covsw{background:var(--panel)}.covb{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:#d6f2e2;color:#1d6b4f;margin:2px 0}.covb.part{background:#fdecc8;color:#8a5a00}.covb.no{background:#eef1f0;color:#7c8c87}
+.covc{background:var(--panel);border-radius:12px;padding:10px 12px;margin:6px 0}.covh{display:flex;gap:8px;align-items:center}.covs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0 26px;font-size:14px}.covs label{display:flex;gap:6px;align-items:center}
+.calw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}@media(max-width:860px){.calw{grid-template-columns:1fr}}.calh{display:flex;gap:8px;align-items:center;margin-bottom:8px}.calh b{font:700 20px Lexend,sans-serif;min-width:10em;text-align:center}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cdn{text-align:center;font-size:12px;font-weight:700;color:var(--soft)}.cday{min-height:78px;display:flex;flex-direction:column;align-items:stretch;gap:2px;background:var(--panel);border:2px solid transparent;border-radius:10px;padding:4px;cursor:pointer;color:inherit;font:inherit;text-align:left;overflow:hidden}.cday span{font-weight:700;font-size:13px}.cday i{display:flex;gap:2px}.cday i b{width:7px;height:7px;border-radius:50%}.cday em{font-style:normal;font-size:10.5px;line-height:1.2;border-left:3px solid;padding-left:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cday.out{opacity:.45}.cday.today{border-color:#f2b134}.cday.sel{border-color:#0b2e33;background:#e7f4ee}@media(max-width:600px){.cday{min-height:48px}.cday em{display:none}}
+.clg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:13px;color:var(--soft)}.clg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.cl{list-style:none;padding:0;display:grid;gap:6px}.cit{display:flex;gap:10px;align-items:center;background:var(--panel);border-left:5px solid;border-radius:10px;padding:8px 10px}.cit div{display:grid;flex:1}.cit small{color:var(--soft)}.strike{text-decoration:line-through;opacity:.6}
 .psum{background:var(--panel);border-left:5px solid var(--bio);border-radius:14px;padding:14px 18px;margin:0 0 8px;font-size:16px;line-height:1.55}.psum p{margin:0}
 .sbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.sb{background:var(--panel);border-radius:14px;padding:12px 14px;display:grid;gap:6px}.sbl{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px}.sbl em{font-style:normal;font-weight:700;text-align:right}
 .hm{margin:6px 0 14px}.hm h4{margin:6px 0}.hmr{display:flex;gap:10px;align-items:center;margin:4px 0}.hmc{flex:none;width:3em;font-weight:700;text-decoration:none;color:inherit}.hmt{display:flex;flex-wrap:wrap;gap:4px}
@@ -305,23 +311,23 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 <div id="app"><div class="loading">Loading…</div></div>
 <footer class="sitefoot"><a href="schools.html">For schools</a> · <a href="guides/">Free revision guides</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></footer>
 
-<script src="config.js?v=202612131945"></script>
-<script src="calendar.js?v=202612131945"></script>
-<script src="vendor/supabase.js?v=202612131945"></script>
-<script src="chapters/b1.js?v=202612131945"></script>
-<script src="chapters/b2.js?v=202612131945"></script>
-<script src="chapters/b3.js?v=202612131945"></script>
-<script src="chapters/b4.js?v=202612131945"></script>
-<script src="chapters/b5.js?v=202612131945"></script>
-<script src="chapters/b6.js?v=202612131945"></script>
-<script src="chapters/p1.js?v=202612131945"></script>
-<script src="chapters/c1.js?v=202612131945"></script>
-<script src="chapters/c2.js?v=202612131945"></script>
-<script src="chapters/c4.js?v=202612131945"></script>
-<script src="vendor/qrcode.js?v=202612131945"></script>
-<script src="practicals.js?v=202612131945"></script>
-<script src="engine.js?v=202612131945"></script>
-<script src="backend.js?v=202612131945"></script>
-<script src="app.js?v=202612131945"></script>
+<script src="config.js?v=202612131959"></script>
+<script src="calendar.js?v=202612131959"></script>
+<script src="vendor/supabase.js?v=202612131959"></script>
+<script src="chapters/b1.js?v=202612131959"></script>
+<script src="chapters/b2.js?v=202612131959"></script>
+<script src="chapters/b3.js?v=202612131959"></script>
+<script src="chapters/b4.js?v=202612131959"></script>
+<script src="chapters/b5.js?v=202612131959"></script>
+<script src="chapters/b6.js?v=202612131959"></script>
+<script src="chapters/p1.js?v=202612131959"></script>
+<script src="chapters/c1.js?v=202612131959"></script>
+<script src="chapters/c2.js?v=202612131959"></script>
+<script src="chapters/c4.js?v=202612131959"></script>
+<script src="vendor/qrcode.js?v=202612131959"></script>
+<script src="practicals.js?v=202612131959"></script>
+<script src="engine.js?v=202612131959"></script>
+<script src="backend.js?v=202612131959"></script>
+<script src="app.js?v=202612131959"></script>
 </body>
 </html>

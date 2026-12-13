@@ -21,7 +21,7 @@ const S=()=>{
   async profile(){const p=ok(await sb.from('profiles').select('*').eq('id',uid).single());const o=await sb.rpc('is_owner');p.owner=!o.error&&o.data===true;const u=(await sb.auth.getUser()).data.user;p.email=u&&u.email||'';return p;},
   async setName(n){ok(await sb.from('profiles').update({full_name:n}).eq('id',uid));},
   async joinClass(c){return ok(await sb.rpc('join_class',{code:c}));},
-  async myClass(cid){if(!cid)return null;return ok(await sb.from('classes').select('id,name').eq('id',cid).maybeSingle());},
+  async myClass(cid){if(!cid)return null;const r=await sb.from('classes').select('id,name,covered').eq('id',cid).maybeSingle();if(r.error&&/covered/.test(r.error.message))return ok(await sb.from('classes').select('id,name').eq('id',cid).maybeSingle());return ok(r);},
   async myAttempts(){return all(()=>sb.from('attempts').select('id,chapter,question_id,got,out_of,first_try,kind,mode,homework_id,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},
   async addAttempt(a){return ok(await sb.from('attempts').insert({...a,user_id:uid}).select('id,created_at').single());},
   async myHomework(cid){if(!cid)return[];return ok(await sb.from('homework').select('*').eq('class_id',cid).order('created_at',{ascending:false}));},
@@ -44,6 +44,11 @@ const S=()=>{
   async studentAttempts(uid){return all(()=>sb.from('attempts').select('chapter,question_id,got,out_of,first_try,kind,mode,homework_id,teacher_got,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},
   async classAttempts(ids){if(!ids.length)return[];return all(()=>sb.from('attempts').select('user_id,chapter,question_id,got,out_of,first_try,kind,teacher_got,created_at').in('user_id',ids).order('created_at',{ascending:true}));},
   async studentSubmissions(uid){return ok(await sb.from('submissions').select('*').eq('user_id',uid));},
+  async setCovered(cid,arr){ok(await sb.from('classes').update({covered:arr}).eq('id',cid));},
+  async calEvents(){const r=await sb.from('calendar_events').select('*').order('starts_on');if(r.error)return[];return r.data;},
+  async addEvent(e){return ok(await sb.from('calendar_events').insert({...e,owner_id:uid}).select().single());},
+  async updateEvent(i,p){return ok(await sb.from('calendar_events').update(p).eq('id',i).select().single());},
+  async deleteEvent(i){ok(await sb.from('calendar_events').delete().eq('id',i));},
   async myTeacherRequest(){const r=await sb.from('teacher_requests').select('*').eq('user_id',uid).maybeSingle();return r.error?null:r.data;},
   async mySchool(){const r=await sb.from('schools').select('*').eq('admin_id',uid).order('created_at',{ascending:false}).limit(1);return r.error?null:(r.data[0]||null);},
   async requestTeacher(n){return ok(await sb.rpc('request_teacher',{school_name:n}));},
@@ -98,7 +103,7 @@ const D=()=>{
  const id=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
  const seed=()=>{const t='demo-teacher',cid='demo-class',now=Date.now();
   const names=['Aisha K.','Ben T.','Carla M.','Dev P.','Elena R.'];
-  db={users:{[t]:{email:'teacher@demo.school',name:'Demo Teacher',role:'teacher',class_id:null,school_id:'demo-school'},'demo-admin':{email:'office@demo.school',name:'School Office (demo)',role:'school',class_id:null,school_id:'demo-school'},'demo-t2':{email:'rita@demo.school',name:'Rita Costa',role:'student',class_id:null},'demo-p1':{email:'frank.lopes@gmail.com',name:'Frank Lopes',role:'student',class_id:null,pending_class_id:cid,requested_at:new Date().toISOString()}},school:{id:'demo-school',name:'Demo International School',domains:['demo.school'],country:'Portugal',status:'approved',students_school_email_only:false,admin_id:'demo-admin'},treq:[{user_id:'demo-t2',email:'rita@demo.school',full_name:'Rita Costa',school_name:'Demo International School',status:'pending',school_id:'demo-school',created_at:new Date().toISOString()}],classes:[{id:cid,name:'Year 10 Science (demo)',join_code:'DEMO10',teacher_id:t}],attempts:[],homework:[],submissions:[],me:null,n:1};
+  db={users:{[t]:{email:'teacher@demo.school',name:'Demo Teacher',role:'teacher',class_id:null,school_id:'demo-school'},'demo-admin':{email:'office@demo.school',name:'School Office (demo)',role:'school',class_id:null,school_id:'demo-school'},'demo-t2':{email:'rita@demo.school',name:'Rita Costa',role:'student',class_id:null},'demo-p1':{email:'frank.lopes@gmail.com',name:'Frank Lopes',role:'student',class_id:null,pending_class_id:cid,requested_at:new Date().toISOString()}},school:{id:'demo-school',name:'Demo International School',domains:['demo.school'],country:'Portugal',status:'approved',students_school_email_only:false,admin_id:'demo-admin'},treq:[{user_id:'demo-t2',email:'rita@demo.school',full_name:'Rita Costa',school_name:'Demo International School',status:'pending',school_id:'demo-school',created_at:new Date().toISOString()}],classes:[{id:cid,name:'Year 10 Science (demo)',join_code:'DEMO10',teacher_id:t,covered:['b1','c1','c2','p1']}],cal:[{id:'ev1',scope:'school',school_id:'demo-school',owner_id:'demo-admin',title:'Teachers\' meeting',kind:'meeting',starts_on:new Date(Date.now()+2*864e5).toISOString().slice(0,10)},{id:'ev2',scope:'class',class_id:cid,owner_id:t,title:'Topic test: B1',kind:'exam',starts_on:new Date(Date.now()+5*864e5).toISOString().slice(0,10)}],attempts:[],homework:[],submissions:[],me:null,n:1};
   const qs=(window.CHAPTERS||[])[0]?.questions||[];
   names.forEach((n,k)=>{const u='demo-s'+k;db.users[u]={email:`student${k+1}@demo`,name:n,role:'student',class_id:cid};
    const cnt=[34,12,25,6,19][k];for(let j=0;j<cnt;j++){const q=qs[j%qs.length];const of=window.Engine.N(q)||1;const got=Math.random()<0.6+k*0.05?of:Math.floor(of/2);
@@ -150,6 +155,11 @@ const D=()=>{
   async board(cid,ts,te){const c=cid||U().class_id;if(!c)return[];const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
    return Object.entries(db.users).filter(([,v])=>v.class_id===c&&v.role==='student').map(([k,v])=>{const p=v.name.trim().split(/\s+/),l=(p[1]||'').replace(/[^\p{L}]/gu,'');const A=db.attempts.filter(a=>a.user_id===k&&a.first_try),sc=a=>a.got*5+(a.got===a.out_of?5:0);const T=A.filter(a=>{const d=new Date(a.created_at);return d>=ts&&(!te||d<te)&&a.got*2>=a.out_of;});const s=new Set(T.filter(a=>a.kind!=='l').map(a=>a.chapter+a.question_id)).size,lg=new Set(T.filter(a=>a.kind==='l').map(a=>a.chapter+a.question_id)).size;
     return{display_name:p[0]+(l?' '+l[0].toUpperCase()+'.':''),aura_total:A.reduce((t,a)=>t+sc(a),0),aura_week:A.filter(a=>new Date(a.created_at)>=mon).reduce((t,a)=>t+sc(a),0),hp:Math.min(Math.floor(s/20),Math.floor(lg/10)),is_me:k===me()};}).sort((a,b)=>b.aura_total-a.aura_total);},
+  async setCovered(cid,arr){const c=db.classes.find(x=>x.id===cid);if(c){c.covered=arr;save();}},
+  async calEvents(){const u=U();return delay((db.cal||[]).filter(e=>e.scope==='personal'?e.owner_id===me():e.scope==='class'?(db.classes.some(c=>c.id===e.class_id&&c.teacher_id===me())||u.class_id===e.class_id):(u.role!=='student'&&u.school_id===e.school_id)));},
+  async addEvent(e){const r={...e,id:id(),owner_id:me(),done:false,created_at:new Date().toISOString()};(db.cal=db.cal||[]).push(r);save();return r;},
+  async updateEvent(i,p){const e=(db.cal||[]).find(x=>x.id===i);Object.assign(e,p);save();return e;},
+  async deleteEvent(i){db.cal=(db.cal||[]).filter(e=>e.id!==i);save();},
   async myTeacherRequest(){return null;},
   async mySchool(){return U().role==='school'?db.school:null;},
   async requestTeacher(){throw new Error('Not available in the demo.');},

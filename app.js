@@ -4,10 +4,10 @@ const B=window.Backend,E=window.Engine,esc=E.esc,$=id=>document.getElementById(i
 const CHS=window.CHAPTERS||[],CHM=Object.fromEntries(CHS.map(c=>[c.id,c]));
 const SUBJ=[['Biology','bio','🧬','Cells, nutrition, transport, disease, reproduction, inheritance, ecology'],['Chemistry','chem','⚗️','Atoms, bonding, reactions, acids, metals, organic chemistry'],['Physics','phys','⚡','Motion, energy, waves, electricity, magnetism, space']];
 const subjOf=c=>c.subject||'Biology';
-const chCard=(c,extra)=>{const done=c.questions.filter(q=>att.some(a=>a.chapter===c.id&&a.question_id===q.id&&a.got===a.out_of)).length;return`<a class="chc ${SUBJ.find(x=>x[0]===subjOf(c))?.[1]||''}" href="#ch-${c.id}"><span class="cc">${esc(c.code)}</span><b>${esc(c.title)}</b><span>${c.questions.length} questions${extra||''}</span><span class="secl">${c.sections.filter(([k])=>k!=='drill').map(([k,n])=>esc(n)).join(' · ')}</span>${me&&me.role!=='teacher'?`<div class="wbar"><i style="width:${done/c.questions.length*100}%"></i></div><small>${done} solved with full marks</small>`:''}</a>`;};
+const chCard=(c,extra)=>{const cv=me&&me.role==='student'?chCov(c):null;const done=c.questions.filter(q=>att.some(a=>a.chapter===c.id&&a.question_id===q.id&&a.got===a.out_of)).length;return`<a class="chc ${SUBJ.find(x=>x[0]===subjOf(c))?.[1]||''}" href="#ch-${c.id}"><span class="cc">${esc(c.code)}</span>${cv==='all'?'<span class="covb">✓ covered</span>':cv==='part'?'<span class="covb part">◐ partly covered</span>':cv==='none'?'<span class="covb no">not yet</span>':''}<b>${esc(c.title)}</b><span>${c.questions.length} questions${extra||''}</span><span class="secl">${c.sections.filter(([k])=>k!=='drill').map(([k,n])=>esc(n)).join(' · ')}</span>${me&&me.role!=='teacher'?`<div class="wbar"><i style="width:${done/c.questions.length*100}%"></i></div><small>${done} solved with full marks</small>`:''}</a>`;};
 const subjTiles=()=>`<div class="subg">${SUBJ.map(([n,k,ic,d])=>{const cs=CHS.filter(c=>subjOf(c)===n),qn=cs.reduce((a,c)=>a+c.questions.length,0);return cs.length?`<a class="subt ${k}" href="#sub-${n}"><span class="si">${ic}</span><b>${n}</b><span>${cs.length} chapter${cs.length>1?'s':''} · ${qn} questions</span><small>${d}</small></a>`:`<div class="subt ${k} soon"><span class="si">${ic}</span><b>${n}</b><span>Coming soon</span><small>${d}</small></div>`}).join('')}</div>`;
-const subjectView=n=>{const S=SUBJ.find(x=>x[0]===n);if(!S){location.hash='#home';return;}const cs=CHS.filter(c=>subjOf(c)===n);
- app.innerHTML=`<section class="hero sm ${S[1]}"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${S[2]} ${n}</h1><p>${cs.length} chapters · pick one to practise</p></div>${me.role!=='teacher'?`<div id="strip">${statsStrip()}</div>`:''}</div></section><section class="band"><div class="wrap"><div class="chg">${cs.map(c=>chCard(c,me.role==='teacher'?' · shows picture prompts for you':'')).join('')}</div>${adSlot()}</div></section>`;};
+const subjectView=async n=>{const S=SUBJ.find(x=>x[0]===n);if(!S){location.hash='#home';return;}await covLoad();const all=CHS.filter(c=>subjOf(c)===n),cs=covOnly()?all.filter(c=>chCov(c)!=='none'):all;
+ app.innerHTML=`<section class="hero sm ${S[1]}"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${S[2]} ${n}</h1><p>${cs.length} chapter${cs.length===1?'':'s'} · pick one to practise</p>${me.role==='student'?covSwitch():''}</div>${me.role!=='teacher'?`<div id="strip">${statsStrip()}</div>`:''}</div></section><section class="band"><div class="wrap"><div class="chg">${cs.map(c=>chCard(c,me.role==='teacher'?' · shows picture prompts for you':'')).join('')||'<p class="lede">Nothing in this subject has been covered in class yet. Switch off "Only what we have covered" to see every chapter.</p>'}</div>${adSlot()}</div></section>`;bindCovSwitch(()=>subjectView(n));};
 const ADS=(window.TRIAD_CONFIG||{}).ads||{};
 const adsOn=()=>!!(ADS.client&&/^ca-pub-\d+$/.test(ADS.client)&&ADS.slot&&me&&(me.role==='teacher'?ADS.showToTeachers!==false:ADS.showToStudents!==false));
 let adsLoaded=!!document.querySelector('script[src*="adsbygoogle.js"]');
@@ -28,10 +28,10 @@ const isLong=q=>q&&(q.ty==='self'||q.ty==='draw')&&E.N(q)>=2;
 const isDrill=q=>q&&(q.ty==='drill'||q.sample);
 const CAL=window.IONAURA_CALENDAR||{yearStart:'2026-09-01',breaks:[]};
 const day0=t=>new Date(t+'T00:00:00');
-const brk=CAL.breaks.map(b=>({name:b.name,from:day0(b.from),to:new Date(day0(b.to).getTime()+864e5)})).sort((x,y)=>x.from-y.from);
+const brk=CAL.breaks.map(b=>({name:b.name,mid:!!b.midTerm,from:day0(b.from),to:new Date(day0(b.to).getTime()+864e5)})).sort((x,y)=>x.from-y.from);const brkT=brk.filter(b=>!b.mid);
 const breakAt=d=>brk.find(b=>d>=b.from&&d<b.to);
 /* the term a date belongs to: from the end of the previous break up to the next break */
-const termOf=(d=new Date())=>{const hol=breakAt(d);const ref=hol?new Date(hol.from.getTime()-1):d;let st=day0(CAL.yearStart);brk.forEach(b=>{if(b.to<=ref&&b.to>st)st=b.to;});const nx=brk.find(b=>b.from>ref);return{start:st,end:nx?nx.from:new Date(8.64e15),holiday:hol||null,n:1+brk.filter(b=>b.to<=ref&&b.to>day0(CAL.yearStart)).length};};
+const termOf=(d=new Date())=>{const hol=breakAt(d);const tb=brkT.find(b=>d>=b.from&&d<b.to);const ref=tb?new Date(tb.from.getTime()-1):d;let st=day0(CAL.yearStart);brkT.forEach(b=>{if(b.to<=ref&&b.to>st)st=b.to;});const nx=brkT.find(b=>b.from>ref);return{start:st,end:nx?nx.from:new Date(8.64e15),holiday:hol||null,n:1+brkT.filter(b=>b.to<=ref&&b.to>day0(CAL.yearStart)).length};};
 const wkKey=d=>{const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m.getTime();};
 /* house points for the current (or just-finished) term; counting carries over from week to week */
 const housePts=(list,now=new Date())=>{const T=termOf(now),seen={},dr={},weeks={};let s=0,l=0,hp=0;
@@ -139,7 +139,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);let pcls=null;
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')} 👋</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:me.pending_class_id?'Waiting for your teacher to let you into your class.':'You have not joined a class yet.'}</p></div>${statsStrip()}</div></section>
  <section class="band"><div class="wrap">${!me.class_id&&me.pending_class_id?`<div class="psum"><p>⏳ You asked to join <b>${esc(pcls?pcls.name:'a class')}</b>. Your teacher needs to approve you before you can see homework and the class leaderboard. Meanwhile, you can practise anything.</p></div>`:''}${me.class_id||me.pending_class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
  <h2 class="sh">📅 Today</h2><div class="today" id="today">${today.slice(0,3).join('')}</div>
- <div class="tiles" id="tiles">${tile('#learn','📚','Learn','Chapters, exam papers, revision plan','','t-learn')}${tile('#homework','📝','Homework',H.length?`${todo.length} to do${chs.length?' · challenges':''}`:'Nothing set yet',todo.length||'','t-hw')}${tile('#lab','🧪','Practicals',`${labs}/${PRA.length} complete`,'','t-lab')}${tile('#me','📈','My progress','Rank, leaderboard, strengths','','t-me')}${typeof msgTile==='function'?msgTile():''}</div>
+ <div class="tiles" id="tiles">${tile('#learn','📚','Learn','Chapters, exam papers, revision plan','','t-learn')}${tile('#homework','📝','Homework',H.length?`${todo.length} to do${chs.length?' · challenges':''}`:'Nothing set yet',todo.length||'','t-hw')}${tile('#lab','🧪','Practicals',`${labs}/${PRA.length} complete`,'','t-lab')}${tile('#me','📈','My progress','Rank, leaderboard, strengths','','t-me')}${tile('#cal','📅','Calendar','Timetable, tasks and deadlines','','t-cal')}${typeof msgTile==='function'?msgTile():''}</div>
  ${adSlot()}</div></section>`;
  if($('jf'))$('jf').onsubmit=async e=>{e.preventDefault();try{const n=await B.joinClass($('jc').value);me=await B.profile();E.toast(me.class_id?'Joined '+n:'Request sent to the teacher of '+n);studentHome();}catch(x){$('jm').innerHTML=errBox(x);}};
  maybeTour();};
@@ -164,11 +164,12 @@ const onResultFactory=(chId,mode,hid)=>({q,got,of,answer,ms,away,paste})=>{
 const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.question_id===qid&&(!b||a.got/a.out_of>b.got/b.of))b={got:a.got,of:a.out_of};});return b;};
 
 const practiceView=async(chId,sec)=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
- if(!att.length){try{att=await B.myAttempts()}catch(e){}}
+ if(!att.length){try{att=await B.myAttempts()}catch(e){}}await covLoad();const cv=chCov(ch);const limit=covOnly()&&cv==='part'&&!sec;const pool=limit?ch.questions.filter(q=>isCov(chId,q.s)):ch.questions;
  engineOpen=true;
- app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1>${ch.questions.some(q=>q.xt)?'<p class="xtnote"><span class="chip xt">Extra</span> questions go beyond your syllabus and will not be examined. Answer them for interest or skip them.</p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1>${limit?`<p class="xtnote">Showing only the topics covered in class (${pool.length} questions). <a href="#" id="covall">Show all ${ch.questions.length}</a></p>`:''}${ch.questions.some(q=>q.xt)?'<p class="xtnote"><span class="chip xt">Extra</span> questions go beyond your syllabus and will not be examined. Answer them for interest or skip them.</p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
+ if($('covall'))$('covall').onclick=e=>{e.preventDefault();try{localStorage.setItem('ion-covonly','0');}catch(x){}practiceView(chId,sec);};
  const images=Object.assign(Object.fromEntries(ch.questions.filter(q=>q.pic).map(q=>[q.id,q.pic])),await B.images(chId).catch(()=>({})));const T=me.role==='teacher';
- E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',sec,saveKey:'ion-pos-'+me.id+'-'+chId+(sec?'~'+sec:''),best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
+ E.mount($('eng'),{ch,pool,mode:'practice',sec,saveKey:'ion-pos-'+me.id+'-'+chId+(sec?'~'+sec:'')+(limit?'~cov':''),best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
 const homeworkView=async hid=>{busy(app);
@@ -288,7 +289,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
  let st,tot,wk,hws;try{st=await B.students(c.id);const ids=st.map(s=>s.id);[tot,wk,hws]=await Promise.all([B.totals(ids),B.attemptsSince(ids,termOf().start),B.classHomework(c.id)]);}catch(e){el.innerHTML=errBox(e);return;}
  const T=Object.fromEntries(tot.map(t=>[t.user_id,t]));
  const chls=hws.filter(isCh);hws=hws.filter(h=>!isCh(h));
- const GR=[['👥 Students',[['students','Students']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress']]]];
+ const GR=[['👥 Students',[['students','Students']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress'],['covered','What we have covered']]]];
  const gi=Math.max(0,GR.findIndex(g=>g[1].some(x=>x[0]===tState.tab)));if(!GR[gi][1].some(x=>x[0]===tState.tab))tState.tab='students';
  el.innerHTML=`<div class="codebox">Students join with code <b class="code">${esc(c.join_code)}</b> <button class="btn g sm" id="cpy">Copy code</button></div>
  <div class="tabs" role="tablist">${GR.map((g,i)=>`<button role="tab" data-t="${g[1][0][0]}" aria-selected="${i===gi}">${g[0]}</button>`).join('')}</div>${GR[gi][1].length>1?`<div class="stabs" role="tablist">${GR[gi][1].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tState.tab===k}">${n}</button>`).join('')}</div>`:''}<div id="tb"></div>`;
@@ -307,6 +308,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
   tb.querySelectorAll('[data-chcsv]').forEach(b=>b.onclick=()=>{const k=+b.dataset.chcsv,I=chInfo(chls[k]);copyTSV([['Student','Questions','Target','Completed'],...res[k].map(x=>[x.name,x.n,I.target,x.n>=I.target?'yes':'no'])]);});
   return;}
  if(tState.tab==='assess')return assessTab(c,st,tb);
+ if(tState.tab==='covered')return coveredTab(c,tb);
  if(tState.tab==='pred')return predTab(c,st,tb);
  if(tState.tab==='reports')return reportsTab(c,st,tb);
  if(tState.tab==='students'){const T0=termOf();const lbt=await B.board(c.id,T0.start,T0.end).catch(()=>[]);
@@ -637,6 +639,7 @@ const defExam=()=>{const y=new Date().getMonth()>=6?new Date().getFullYear()+1:n
 const planView=async()=>{busy(app);try{if(!att.length)att=await B.myAttempts();}catch(e){}
  let ex='';try{ex=localStorage.getItem(planKey())||'';}catch(e){}if(!ex)ex=defExam();const ed=new Date(ex+'T09:00:00');const days=Math.max(0,Math.ceil((ed-new Date())/864e5));
  const m=sectionStats(real(att));const tops=[];CHS.forEach(c=>c.sections.forEach(([k,n])=>{if(!c.questions.some(q=>q.s===k&&!q.xt&&!isDrill(q)))return;const v=m[c.id+'|'+k],p=v&&v.n>=2?v.s/v.n:null;tops.push({c:c.id,code:c.code,k,n,full:secName(c.code,n),p,pr:p==null?2.5:p<0.5?4:p<0.7?3:p<0.85?1.5:0.5});}));
+ await covLoad();const tops0=tops.slice();if(covOnly()){const f=tops.filter(t=>isCov(t.c,t.k));tops.length=0;tops.push(...(f.length?f:tops0));}
  tops.sort((a,b)=>b.pr-a.pr||(a.p??0)-(b.p??0));
  const per=days>60?1:2,plan=[];let ti=0;const t0=new Date();t0.setHours(0,0,0,0);
  for(let d=0;d<Math.min(14,days);d++){const dt=new Date(+t0+d*864e5);if(dt.getDay()===0){plan.push({dt,rest:true});continue;}const todo=[];for(let j=0;j<per&&tops.length;j++){todo.push(tops[ti%tops.length]);ti++;}plan.push({dt,todo});}
@@ -646,8 +649,8 @@ const planView=async()=>{busy(app);try{if(!att.length)att=await B.myAttempts();}
  <section class="band"><div class="wrap"><div class="opts"><label>My first exam <input type="date" id="exd" value="${esc(ex)}"></label><span class="note">Check the real date with your teacher. Saved on this device.</span></div>
  ${F.due.length?`<a class="xcta" href="#fix"><span>🔁</span><div><b>Every day: fix my mistakes</b><small>${F.due.length} question${F.due.length>1?'s':''} waiting from before. Five minutes a day makes them stick.</small></div><em>Start ›</em></a>`:''}
  <h3>Next ${plan.length} days</h3>${days?`<div class="plan">${plan.map(d=>`<div class="pday ${d.rest?'rest':''}"><b>${d.dt.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})}</b>${d.rest?'<span class="note">Rest day</span>':d.todo.map(t=>`<a href="#ch-${esc(t.c)}~${esc(t.k)}">${st(t.p)} ${esc(t.full)}</a>`).join('')}</div>`).join('')}</div>`:'<p class="lede">Your exam date has passed or is today. Good luck! 🍀</p>'}
- <h3>All topics, weakest first</h3><div class="nxt plist">${tops.map(t=>`<a href="#ch-${esc(t.c)}~${esc(t.k)}">${st(t.p)} <span>${esc(t.full)}</span></a>`).join('')}</div></div></section>`;
- $('exd').onchange=e=>{try{localStorage.setItem(planKey(),e.target.value);}catch(x){}planView();};};
+ ${COV?`<p class="note">${covOnly()?'Planning only the topics covered in class.':'Planning every topic.'}</p>${covSwitch()}`:''}<h3>All topics, weakest first</h3><div class="nxt plist">${tops.map(t=>`<a href="#ch-${esc(t.c)}~${esc(t.k)}">${st(t.p)} <span>${esc(t.full)}</span></a>`).join('')}</div></div></section>`;
+ $('exd').onchange=e=>{try{localStorage.setItem(planKey(),e.target.value);}catch(x){}planView();};bindCovSwitch(planView);};
 
 /* ---------- class-wide data, predicted grades, bulk term reports, cover lessons, feedback sheets ---------- */
 const classData=async(c,st)=>{const ids=st.map(s=>s.id);const[ca,hw0,A]=await Promise.all([B.classAttempts(ids),B.classHomework(c.id),B.assessments(c.id).catch(()=>[])]);const hws=hw0.filter(h=>!isCh(h));
@@ -890,7 +893,7 @@ const labStudent=id=>{const p=PRM[id];if(!p){location.hash='#lab';return;}const 
 const teacherToday=async cs=>{const el=$('ttoday');if(!el)return;const items=[];
  try{const P=await Promise.all(cs.map(c=>B.pendingStudents(c.id).catch(()=>[])));cs.forEach((c,i)=>{if(P[i].length)items.push(`<button class="tdo urgent" data-gc="${esc(c.id)}" data-gt="students"><span>🙋</span><div><b>${P[i].length} student${P[i].length>1?'s':''} waiting to join</b><small>${esc(c.name)}: approve or decline</small></div></button>`);});}catch(e){}
  if(me.owner){try{const[S,R]=await Promise.all([B.allSchools(),B.teacherRequests()]);const n=S.filter(s=>s.status==='pending').length+R.filter(r=>r.status==='pending'&&!r.school_id).length;if(n)items.push(`<a class="tdo urgent" href="#owner"><span>🛡️</span><div><b>${n} approval${n>1?'s':''} waiting</b><small>Schools and teachers asking to join Ionaura</small></div></a>`);}catch(e){}}
- const qa=cs.length?`<div class="qa"><button class="btn g sm" data-gt="homework">➕ Set homework</button><button class="btn g sm" data-gt="assess">➕ Add assessment</button><button class="btn g sm" data-gt="reports">✍️ Term reports</button><a class="btn g sm" href="#lab">🧪 Practicals</a></div>`:'';
+ const qa=cs.length?`<div class="qa"><button class="btn g sm" data-gt="homework">➕ Set homework</button><button class="btn g sm" data-gt="assess">➕ Add assessment</button><button class="btn g sm" data-gt="reports">✍️ Term reports</button><a class="btn g sm" href="#lab">🧪 Practicals</a><a class="btn g sm" href="#cal" id="qcal">📅 Calendar</a></div>`:'';
  el.innerHTML=`<h2 class="sh">📅 Today</h2><div class="today">${items.join('')||'<div class="tdo calm"><span>✅</span><div><b>Nothing waiting for you</b><small>No join requests or approvals right now</small></div></div>'}</div>${qa}`;
  el.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{if(b.dataset.gc)tState.cid=b.dataset.gc;tState.tab=b.dataset.gt;teacherHome().then(()=>{const t=$('cbody');t&&t.scrollIntoView({behavior:'smooth'});if(b.dataset.gt==='homework')setTimeout(()=>$('nh')&&$('nh').click(),900);if(b.dataset.gt==='assess')setTimeout(()=>$('nas')&&$('nas').click(),900);});});};
 const GUIDES=[
@@ -936,6 +939,60 @@ const tourRun=force=>{if(!me)return;const steps=(TOURS[me.role]||[]).filter(s=>d
    $('tsk').onclick=end;$('tnx').onclick=()=>{i++;if(i>=steps.length)end();else show();};$('tnx').focus();},250);};
  show();};
 
+/* ---------- "what we have covered" ---------- */
+let COV=null;/* Set of covered keys for the student's class, or null if none set */
+const covLoad=async()=>{COV=null;if(!me||me.role!=='student'||!me.class_id)return;try{const c=cls&&cls.id===me.class_id&&cls.covered?cls:await B.myClass(me.class_id);if(c&&c.covered&&c.covered.length)COV=new Set(c.covered);}catch(e){}};
+const covOnly=()=>{if(!COV)return false;try{return localStorage.getItem('ion-covonly')!=='0';}catch(e){return true;}};
+const isCov=(ch,sec)=>!!COV&&(COV.has(ch)||COV.has(ch+'|'+sec));
+const chCov=c=>{if(!COV)return null;if(COV.has(c.id))return'all';const n=c.sections.filter(([k])=>COV.has(c.id+'|'+k)).length;return n?'part':'none';};
+const covSwitch=()=>COV?`<label class="covsw"><input type="checkbox" id="covsw" ${covOnly()?'checked':''}> Only what we have covered in class</label>`:'';
+const bindCovSwitch=re=>{const s=$('covsw');if(s)s.onchange=()=>{try{localStorage.setItem('ion-covonly',s.checked?'1':'0');}catch(e){}re();};};
+const coveredTab=async(c,tb)=>{const C=new Set(c.covered||[]);
+ tb.innerHTML=`<p class="note">Tick what you have taught this class. Students see "✓ covered" badges, and by default they practise, revise and plan only what is ticked (they can switch to everything).</p><div class="acts"><button class="btn p" id="cvsv">Save</button><span class="note" id="cvn"></span></div>
+ ${SUBJ.map(([n,k,ic])=>{const cs=CHS.filter(ch=>subjOf(ch)===n);return cs.length?`<h3>${ic} ${n}</h3>${cs.map(ch=>`<div class="covc"><label class="covh"><input type="checkbox" data-cc="${esc(ch.id)}" ${C.has(ch.id)?'checked':''}> <b>${esc(ch.code)} ${esc(ch.title)}</b> <small>(whole chapter)</small></label><div class="covs">${ch.sections.filter(([sk])=>sk!=='drill').map(([sk,sn])=>`<label><input type="checkbox" data-cs="${esc(ch.id+'|'+sk)}" ${C.has(ch.id)||C.has(ch.id+'|'+sk)?'checked':''} ${C.has(ch.id)?'disabled':''}> ${esc(sn)}</label>`).join('')}</div></div>`).join('')}`:'';}).join('')}`;
+ const cnt=()=>{const n=tb.querySelectorAll('[data-cc]:checked').length;$('cvn').textContent=`${n} whole chapter${n===1?'':'s'} and ${tb.querySelectorAll('[data-cs]:checked:not(:disabled)').length} single topics ticked`;};cnt();
+ tb.querySelectorAll('[data-cc]').forEach(x=>x.onchange=()=>{x.closest('.covc').querySelectorAll('[data-cs]').forEach(y=>{y.checked=x.checked||y.checked;y.disabled=x.checked;});cnt();});tb.querySelectorAll('[data-cs]').forEach(x=>x.onchange=cnt);
+ $('cvsv').onclick=async()=>{const arr=[...tb.querySelectorAll('[data-cc]:checked')].map(x=>x.dataset.cc);const sec=[...tb.querySelectorAll('[data-cs]:checked:not(:disabled)')].map(x=>x.dataset.cs);try{await B.setCovered(c.id,[...arr,...sec]);c.covered=[...arr,...sec];E.toast('Saved: students see this now');}catch(x){E.toast(/covered|column/.test(x.message)?'Database update needed (migration v7)':x.message);}};};
+
+/* ---------- calendar ---------- */
+const CALC={personal:'#5b8cff',class:'#2f7d6d',school:'#c2649a',homework:'#e0a21b',assess:'#e5484d',holiday:'#8a9a95'};
+const KINDS={event:'Event',lesson:'Lesson',task:'Task (to do)',meeting:'Meeting',exam:'Test or exam',deadline:'Deadline',trip:'Trip',holiday:'Holiday'};
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+let calState={m:null,sel:null};
+const calItems=async()=>{const out=[];let ev=[];try{ev=await B.calEvents();}catch(e){}
+ ev.forEach(e=>out.push({src:'ev',e,title:e.title,kind:e.kind,scope:e.scope,from:e.starts_on,to:e.ends_on||e.starts_on,weekly:e.repeat_weekly,until:e.repeat_until,time:e.start_time?e.start_time.slice(0,5)+(e.end_time?'–'+e.end_time.slice(0,5):''):'',color:CALC[e.scope]}));
+ (CAL.breaks||[]).forEach(b=>out.push({src:'auto',title:b.name,kind:'holiday',scope:'holiday',from:b.from,to:b.to,color:CALC.holiday}));
+ try{if(me.role==='student'){if(!hw.length&&me.class_id)await stuLoad();const sub=Object.fromEntries(subs.map(s=>[s.homework_id,s]));hw.filter(h=>h.due_at).forEach(h=>out.push({src:'auto',title:(isCh(h)?'Challenge ends: ':'Homework due: ')+h.title,kind:'deadline',scope:'homework',from:ymd(h.due_at),to:ymd(h.due_at),time:new Date(h.due_at).toTimeString().slice(0,5),color:CALC.homework,href:'#hw-'+h.id,done:!!sub[h.id]}));}
+  else if(me.role==='teacher'){const cs=await B.classes();for(const c of cs){const[H,A]=await Promise.all([B.classHomework(c.id).catch(()=>[]),B.assessments(c.id).catch(()=>[])]);H.filter(h=>h.due_at).forEach(h=>out.push({src:'auto',title:`${c.name}: ${h.title} due`,kind:'deadline',scope:'homework',from:ymd(h.due_at),to:ymd(h.due_at),color:CALC.homework}));A.filter(a=>a.held_on).forEach(a=>out.push({src:'auto',title:`${c.name}: ${a.title}`,kind:'exam',scope:'assess',from:a.held_on,to:a.held_on,color:CALC.assess,href:'#as-'+a.id}));}}}catch(e){}
+ return out;};
+const onDay=(it,d)=>{if(it.weekly){if(d<it.from||(it.until&&d>it.until))return false;return new Date(d+'T12:00').getDay()===new Date(it.from+'T12:00').getDay();}return d>=it.from&&d<=(it.to||it.from);};
+const calView=async()=>{engineOpen=false;busy(app);const items=await calItems();const now=new Date();if(!calState.m)calState.m=new Date(now.getFullYear(),now.getMonth(),1);if(!calState.sel)calState.sel=ymd(now);
+ const draw=()=>{const m=calState.m,y=m.getFullYear(),mo=m.getMonth();const first=new Date(y,mo,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));const days=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d);}
+  const dayHtml=d=>{const k=ymd(d),its=items.filter(it=>onDay(it,k));return`<button class="cday ${d.getMonth()!==mo?'out':''} ${k===ymd(now)?'today':''} ${k===calState.sel?'sel':''}" data-d="${k}"><span>${d.getDate()}</span><i>${its.slice(0,4).map(it=>`<b style="background:${it.color}"></b>`).join('')}</i>${its.slice(0,2).map(it=>`<em style="border-color:${it.color}">${esc(it.title)}</em>`).join('')}</button>`;};
+  const sel=calState.sel,its=items.filter(it=>onDay(it,sel)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+  const up=[];for(let i=1;i<=7;i++){const d=new Date(now);d.setDate(now.getDate()+i);const k=ymd(d);items.filter(it=>onDay(it,k)&&it.kind!=='holiday'&&!it.weekly).forEach(it=>up.push([k,it]));}
+  const row=(it,k)=>`<li class="cit" style="border-left-color:${it.color}">${it.e&&it.kind==='task'?`<input type="checkbox" data-done="${esc(it.e.id)}" ${it.e.done?'checked':''} aria-label="Done">`:it.done?'✓ ':''}<div><b class="${(it.e&&it.e.done)||it.done?'strike':''}">${it.href?`<a href="${it.href}">${esc(it.title)}</a>`:esc(it.title)}</b><small>${k?new Date(k+'T12:00').toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})+' · ':''}${it.time?esc(it.time)+' · ':''}${esc(KINDS[it.kind]||it.kind)} · ${it.scope==='personal'?'only you':it.scope==='class'?'class':it.scope==='school'?'school staff':it.scope==='holiday'?'holiday':it.scope==='homework'?'homework':'assessment'}${it.weekly?' · every week':''}</small>${it.e&&it.e.notes?`<small>${esc(it.e.notes)}</small>`:''}</div>${it.e&&(it.e.owner_id===me.id||me.owner)?`<button class="btn g sm" data-del="${esc(it.e.id)}" aria-label="Delete">✕</button>`:''}</li>`;
+  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>📅 Calendar</h1><p>Your timetable, tasks, homework, tests${me.role!=='student'&&me.school_id?' and school dates':''} in one place.</p></div><div><button class="btn p" id="cadd">+ Add</button></div></div></section>
+  <section class="band"><div class="wrap"><div id="cform"></div><div class="calw"><div><div class="calh"><button class="btn g sm" id="cprev" aria-label="Previous month">‹</button><b>${m.toLocaleDateString([], {month:'long',year:'numeric'})}</b><button class="btn g sm" id="cnext" aria-label="Next month">›</button><button class="btn g sm" id="ctoday">Today</button></div>
+  <div class="cgrid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="cdn">${d}</div>`).join('')}${days.map(dayHtml).join('')}</div>
+  <div class="clg">${[['personal','Mine'],['class','Class'],...(me.role!=='student'?[['school','School']]:[]),['homework','Homework'],...(me.role==='teacher'?[['assess','Assessments']]:[]),['holiday','Holidays']].map(([k,n])=>`<span><b style="background:${CALC[k]}"></b>${n}</span>`).join('')}</div></div>
+  <div><h3>${new Date(sel+'T12:00').toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})}</h3><ul class="cl">${its.map(it=>row(it)).join('')||'<li class="note">Nothing on this day.</li>'}</ul><h3>Next 7 days</h3><ul class="cl">${up.map(([k,it])=>row(it,k)).join('')||'<li class="note">Nothing coming up.</li>'}</ul></div></div></div></section>`;
+  $('cprev').onclick=()=>{calState.m=new Date(y,mo-1,1);draw();};$('cnext').onclick=()=>{calState.m=new Date(y,mo+1,1);draw();};$('ctoday').onclick=()=>{calState.m=new Date(now.getFullYear(),now.getMonth(),1);calState.sel=ymd(now);draw();};
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{calState.sel=b.dataset.d;draw();});
+  app.querySelectorAll('[data-done]').forEach(c=>c.onchange=async()=>{try{await B.updateEvent(c.dataset.done,{done:c.checked});const it=items.find(x=>x.e&&x.e.id===c.dataset.done);if(it)it.e.done=c.checked;draw();}catch(x){E.toast(x.message);}});
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Delete?';return;}try{await B.deleteEvent(b.dataset.del);calView();}catch(x){E.toast(x.message);}});
+  $('cadd').onclick=()=>calForm(sel);};
+ draw();};
+const calForm=async sel=>{const el=$('cform');let cs=[];if(me.role==='teacher'){try{cs=await B.classes();}catch(e){}}const canSchool=me.role!=='student'&&me.school_id&&(me.owner||me.role==='school');
+ el.innerHTML=`<form class="hwf" id="cef"><h3>Add to calendar</h3><div class="grid2"><label>What<input id="cet" maxlength="120" required placeholder="${me.role==='student'?'e.g. Revise B4 enzymes':'e.g. Year 10 lesson'}"></label><label>Type<select id="cek">${Object.entries(KINDS).filter(([k])=>me.role!=='student'||!['holiday','meeting'].includes(k)).map(([k,n])=>`<option value="${k}" ${k===(me.role==='student'?'task':'lesson')?'selected':''}>${n}</option>`).join('')}</select></label><label>Date<input id="ced" type="date" value="${sel}" required></label><label>Until (optional, for several days)<input id="cee" type="date"></label><label>From (time)<input id="ces" type="time"></label><label>To (time)<input id="cef2" type="time"></label></div>
+ <label class="chk"><input type="checkbox" id="cew"> Repeats every week (for your timetable)</label><label id="cewu" hidden>Repeat until<input id="ceu" type="date" value="${CAL.breaks.length?CAL.breaks[CAL.breaks.length-1].from:''}"></label>
+ <label>Who sees it<select id="cesc"><option value="personal">Only me</option>${cs.map(c=>`<option value="class:${esc(c.id)}">My class: ${esc(c.name)} (students and me)</option>`).join('')}${canSchool?'<option value="school">School calendar (all teachers at my school)</option>':''}</select></label>
+ <label>Notes (optional)<input id="cen" maxlength="1000"></label><div class="acts"><button class="btn p">Save</button><button type="button" class="btn g" id="cex">Cancel</button></div></form>`;
+ $('cew').onchange=()=>{$('cewu').hidden=!$('cew').checked;};$('cex').onclick=()=>el.innerHTML='';$('cet').focus();
+ $('cef').onsubmit=async e=>{e.preventDefault();const sc=$('cesc').value;const ev={title:$('cet').value.trim(),kind:$('cek').value,starts_on:$('ced').value,ends_on:$('cee').value||null,start_time:$('ces').value||null,end_time:$('cef2').value||null,repeat_weekly:$('cew').checked,repeat_until:$('cew').checked?($('ceu').value||null):null,notes:$('cen').value.trim()||null,scope:sc.startsWith('class')?'class':sc};
+  if(sc.startsWith('class:'))ev.class_id=sc.slice(6);if(sc==='school')ev.school_id=me.school_id;if(ev.ends_on&&ev.ends_on<ev.starts_on)return E.toast('The end date is before the start date.');
+  try{await B.addEvent(ev);E.toast('Added');calState.sel=ev.starts_on;calView();}catch(x){E.toast(/calendar_events|relation|schema cache/.test(x.message)?'Database update needed (migration v7)':x.message);}};};
+
 /* ---------- routing ---------- */
 const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.hash.slice(1);topbar();app.onchange=null;
  if(h.startsWith('ch-')){const[cid,sk]=h.slice(3).split('~');return practiceView(cid,sk);}
@@ -951,6 +1008,7 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.
  if(h.startsWith('as-')&&me.role==='teacher')return assessView(h.slice(3));
  if(h==='dept'&&me.role==='teacher')return deptView();
  if(h==='lab')return labHome();
+ if(h==='cal')return calView();
  if(h==='labreq'&&me.role==='teacher')return labReqView();
  if(h.startsWith('lab-'))return labView(h.slice(4));
  if(h.startsWith('dc-')&&(me.role==='teacher'||me.role==='school'))return deptClassView(h.slice(3));
