@@ -136,7 +136,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);let pcls=null;
  else if(todo.length)today.push(`<a class="tdo" href="#hw-${esc(todo[0].id)}"><span>📝</span><div><b>${esc(todo[0].title)}</b><small>${dueText(todo[0].due_at)} · ${hwCount(todo[0])} questions</small></div></a>`);
  if(F.due.length)today.push(`<a class="tdo" href="#fix"><span>🔁</span><div><b>Fix ${F.due.length} mistake${F.due.length>1?'s':''}</b><small>Questions you got wrong are ready to try again</small></div></a>`);
  if(weak)today.push(`<a class="tdo" href="#ch-${esc(weak.ch)}~${esc((CHM[weak.ch].sections.find(x=>x[1]===weak.name)||[''])[0])}"><span>🎯</span><div><b>Practise ${esc(weak.full)}</b><small>Your weakest topic right now (${pctTxt(weak.p)})</small></div></a>`);
- chs.slice(0,1).forEach(h=>today.push(`<a class="tdo" href="#hw-${esc(h.id)}"><span>🏆</span><div><b>${esc(h.title)}</b><small>Challenge: ${chCount(h,att)}/${chInfo(h).target} questions</small></div></a>`));
+ chs.slice(0,1).forEach(h=>today.push(`<a class="tdo" href="#hw-${esc(h.id)}"><span>🏆</span><div><b>${esc(h.title)}</b><small>Challenge: ${chCount(att,h)}/${chInfo(h).target} questions</small></div></a>`));
  const sci=isSci();if(!sci){today.length=0;if(late.length)today.push(`<a class="tdo urgent" href="#hw-${esc(late[0].id)}"><span>⏰</span><div><b>${late.length} homework late</b><small>${esc(late[0].title)}</small></div></a>`);}
  if(!today.length)today.push(sci?`<a class="tdo" href="#learn"><span>🚀</span><div><b>Start practising</b><small>Pick any chapter: every first-try answer earns aura</small></div></a>`:`<a class="tdo" href="#materials"><span>📁</span><div><b>Open your class materials</b><small>Everything your teacher has shared</small></div></a>`);
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')} 👋</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:me.pending_class_id?'Waiting for your teacher to let you into your class.':'You have not joined a class yet.'}</p></div>${sci?statsStrip():''}</div></section>
@@ -224,7 +224,7 @@ const persForm=(c,el)=>{const d=new Date(Date.now()+7*864e5);d.setHours(20,0,0,0
 
 /* ---------- challenges (stored as homework rows with chapter '__challenge': question_ids=[target,startISO]) ---------- */
 const isCh=h=>h&&h.chapter==='__challenge';
-const chInfo=h=>({target:+h.question_ids[0]||100,start:new Date(h.question_ids[1]||h.created_at),end:h.due_at?new Date(h.due_at):new Date(8.64e15)});
+const chInfo=h=>({target:+(h.question_ids||[])[0]||100,start:new Date((h.question_ids||[])[1]||h.created_at),end:h.due_at?new Date(h.due_at):new Date(8.64e15)});
 const chCount=(list,h)=>{const I=chInfo(h),seen={},dr={};let n=0;list.forEach(a=>{const d=new Date(a.created_at);if(d<I.start||d>I.end||!a.first_try||a.kind==='f')return;const k=a.chapter+'/'+a.question_id,q=QM[k];if(!q)return;
  if(isDrill(q)){dr[k]=(dr[k]||0)+1;if(dr[k]<=RULE.drillCap)n++;}else if(!seen[k]){seen[k]=1;n++;}});return n;};
 const dOnly=d=>d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
@@ -1052,6 +1052,7 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.
  if(me.role==='student'&&me._req)return pendingView(me._req.kind,me._req.info);
  return me.role==='teacher'?teacherHome():studentHome();};
 addEventListener('hashchange',route);
+const stuck=e=>{const l=app.querySelector(':scope > .loading');if(l){l.innerHTML='Something went wrong opening this page. <button class="btn p sm" onclick="location.reload()">Try again</button>';}console.error(e);};addEventListener('unhandledrejection',e=>stuck(e.reason));addEventListener('error',e=>stuck(e.error||e.message));
 let booting=null;const boot=()=>{if(booting)return booting;booting=boot1().finally(()=>{booting=null;});return booting;};
 const bootWatch=()=>setTimeout(()=>{const l=app.querySelector('.loading');if(l&&!me)l.innerHTML='This is taking longer than usual. <button class="btn p sm" onclick="location.reload()">Try again</button>';},15000);
 const boot1=async()=>{bootWatch();
