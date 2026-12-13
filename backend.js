@@ -44,6 +44,8 @@ const S=()=>{
   async studentAttempts(uid){return all(()=>sb.from('attempts').select('chapter,question_id,got,out_of,first_try,kind,mode,homework_id,teacher_got,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},
   async classAttempts(ids){if(!ids.length)return[];return all(()=>sb.from('attempts').select('user_id,chapter,question_id,got,out_of,first_try,kind,teacher_got,created_at').in('user_id',ids).order('created_at',{ascending:true}));},
   async studentSubmissions(uid){return ok(await sb.from('submissions').select('*').eq('user_id',uid));},
+  aiOn(){return !!(C.ai&&C.ai.markScript);},
+  async markScript(p){const r=await sb.functions.invoke('mark-script',{body:p});if(r.error)throw new Error((r.data&&r.data.error)||r.error.message);if(r.data&&r.data.error)throw new Error(r.data.error);return r.data;},
   async myDepts(){const h=ok(await sb.from('departments').select('*').eq('head_id',uid));const m=ok(await sb.from('department_members').select('department_id').eq('teacher_id',uid));const ids=m.map(x=>x.department_id).filter(i=>!h.some(d=>d.id===i));const o=ids.length?ok(await sb.from('departments').select('*').in('id',ids)):[];return{head:h,member:o};},
   async createDept(name){return ok(await sb.from('departments').insert({name,head_id:uid,join_code:'D'+code().slice(0,5)}).select().single());},
   async joinDept(c){return ok(await sb.rpc('join_department',{code:c}));},
@@ -133,6 +135,8 @@ const D=()=>{
   async board(cid,ts,te){const c=cid||U().class_id;if(!c)return[];const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
    return Object.entries(db.users).filter(([,v])=>v.class_id===c&&v.role==='student').map(([k,v])=>{const p=v.name.trim().split(/\s+/),l=(p[1]||'').replace(/[^\p{L}]/gu,'');const A=db.attempts.filter(a=>a.user_id===k&&a.first_try),sc=a=>a.got*5+(a.got===a.out_of?5:0);const T=A.filter(a=>{const d=new Date(a.created_at);return d>=ts&&(!te||d<te)&&a.got*2>=a.out_of;});const s=new Set(T.filter(a=>a.kind!=='l').map(a=>a.chapter+a.question_id)).size,lg=new Set(T.filter(a=>a.kind==='l').map(a=>a.chapter+a.question_id)).size;
     return{display_name:p[0]+(l?' '+l[0].toUpperCase()+'.':''),aura_total:A.reduce((t,a)=>t+sc(a),0),aura_week:A.filter(a=>new Date(a.created_at)>=mon).reduce((t,a)=>t+sc(a),0),hp:Math.min(Math.floor(s/20),Math.floor(lg/10)),is_me:k===me()};}).sort((a,b)=>b.aura_total-a.aura_total);},
+  aiOn(){return true;},
+  async markScript(p){await new Promise(r=>setTimeout(r,900));return{demo:true,marks:p.questions.map(q=>({q:q.l,mark:Math.round(q.max*(0.4+Math.random()*0.6)),reason:'Demo: simulated mark'})),comment:'Demo only: on the real site the AI reads the photos and marks them against your mark scheme. Good attempt overall; check the questions where marks were lost against the mark scheme.'};},
   async myDepts(){const d=db.dept;return{head:d&&d.head_id===me()?[d]:[],member:[]};},
   async createDept(name){db.dept={id:'demo-dept',name,head_id:me(),join_code:'DSCI1',created_at:new Date().toISOString()};db.dmem=[];save();return db.dept;},
   async joinDept(){throw new Error('In the demo there is only one teacher. On the real site, other teachers join with your code.');},
