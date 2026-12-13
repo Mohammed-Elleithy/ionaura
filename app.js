@@ -64,7 +64,7 @@ const saveAttempt=async r=>{try{await B.addAttempt(r)}catch(e){setOutbox([...out
 /* ---------- top bar ---------- */
 const bellIcon=on=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="${on?'#ffd23f':'none'}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="#fff" stroke-width="1.8"/>${on?'':'<path d="M4 4l16 16" stroke="#ff8a8a" stroke-width="2.2" stroke-linecap="round"/>'}</svg>`;
 const topbar=()=>{const n=$('nav');if(!me){n.innerHTML='';return;}
- n.innerHTML=`<a href="#home" class="nl">${me.role==='teacher'?'Classes':'Home'}</a>${me.role==='teacher'?'<a href="#dept" class="nl">Department</a>':''}<button id="sndb" class="nb bell" aria-pressed="${E.isSoundOn()}" aria-label="${E.isSoundOn()?'Mute sounds':'Turn sounds on'}" title="${E.isSoundOn()?'Mute sounds':'Turn sounds on'}">${bellIcon(E.isSoundOn())}</button><button id="out" class="nb">Log out</button>`;
+ n.innerHTML=`<a href="#home" class="nl" title="${me.role==='teacher'?'Classes':'Home'}"><span class="ic">${me.role==='teacher'?'📚':'🏠'}</span><span class="lb">${me.role==='teacher'?'Classes':'Home'}</span></a><a href="#lab" class="nl" title="Practicals"><span class="ic">🧪</span><span class="lb">Practicals</span></a>${me.role==='teacher'?'<a href="#dept" class="nl" title="Department"><span class="ic">🏫</span><span class="lb">Department</span></a>':''}<button id="sndb" class="nb bell" aria-pressed="${E.isSoundOn()}" aria-label="${E.isSoundOn()?'Mute sounds':'Turn sounds on'}" title="${E.isSoundOn()?'Mute sounds':'Turn sounds on'}">${bellIcon(E.isSoundOn())}</button><button id="out" class="nb">Log out</button>`;
  $('sndb').onclick=()=>{E.setSound(!E.isSoundOn());topbar();E.play('tap');};
  $('out').onclick=async()=>{await B.signOut();me=null;location.hash='';boot();};};
 
@@ -708,6 +708,44 @@ const deptClassView=async cid=>{busy(app);let c,st,D;try{const all=await B.class
  <h3>Predicted grades</h3><div class="tw"><table class="rt"><thead><tr><th>Student</th><th>Combined</th><th>Calculated</th><th>Teacher's grade</th><th>Confidence</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.s.full_name)}</td><td>${r.P.p==null?'–':pctTxt(r.P.p)}</td><td>${esc(r.P.g||'–')}</td><td><b>${esc(r.O&&r.O.g&&r.O.g!=='(calculated)'?r.O.g:'')}</b></td><td>${esc(r.P.conf)}</td></tr>`).join('')}</tbody></table></div>
  <h3>Assessments</h3>${D.A.length?`<ul class="sw">${D.A.map((a,k)=>{const r=D.R[k].filter(x=>!x.absent&&x.total!=null),mx=aMax(a),p=r.length&&mx?r.reduce((t,x)=>t+x.total,0)/r.length/mx:null;return`<li><span class="pc ${pctCls(p)}">${pctTxt(p)}</span>${esc(a.title)} <small class="note">${r.length} marked</small></li>`;}).join('')}</ul>`:'<p class="note">No assessments recorded.</p>'}</div></section>`;};
 
+/* ---------- practicals hub ---------- */
+const PRA=window.PRACTICALS||[];const PRM=Object.fromEntries(PRA.map(p=>[p.id,p]));
+const labReq=()=>{try{return JSON.parse(localStorage.getItem('ion-labreq')||'[]').filter(i=>PRM[i]);}catch(e){return[];}};
+const setLabReq=a=>{try{localStorage.setItem('ion-labreq',JSON.stringify([...new Set(a)]));}catch(e){}};
+const labHome=()=>{const T=me.role==='teacher',R=labReq();
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>🧪 Practicals</h1><p>${T?'Every required practical for the chapters on Ionaura: method, equipment, risk assessment, results table and a technician request in one click.':'Method, safety and a results table for every practical, plus links to the virtual lab and practice questions.'}</p></div>${T?`<div><a class="btn p" href="#labreq">Technician request${R.length?` (${R.length})`:''}</a></div>`:''}</div></section>
+ <section class="band"><div class="wrap">${SUBJ.map(([n,k,ic])=>{const ps=PRA.filter(p=>p.subj===n);return ps.length?`<h2>${ic} ${n}</h2><div class="hwl">${ps.map(p=>`<a class="hwc" href="#lab-${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc(CHM[p.ch]?CHM[p.ch].code+' '+CHM[p.ch].title:'')} · about ${p.mins} minutes · ${p.kit.length} items of equipment</span><em>${R.includes(p.id)?'✓ in technician request':'Open ›'}</em></a>`).join('')}</div>`:'';}).join('')}
+ <p class="note" style="margin-top:20px">Methods are written for Ionaura. Always check them against your school's own risk assessment (for example CLEAPSS or SSERC guidance) before use.</p></div></section>`;};
+const labTable=(p,blank)=>`<div class="tw"><table class="rt labt"><thead><tr>${p.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${p.rows.map(r=>`<tr><td><b>${esc(r)}</b></td>${p.cols.slice(1).map(()=>'<td>&nbsp;</td>').join('')}</tr>`).join('')}${blank?`<tr>${p.cols.map(()=>'<td>&nbsp;</td>').join('')}</tr>`:''}</tbody></table></div>`;
+const labView=id=>{const p=PRM[id];if(!p){location.hash='#lab';return;}const T=me.role==='teacher',R=labReq(),ch=CHM[p.ch];
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#lab" class="back noprint">← Practicals</a><h1>${esc(p.title)}</h1><p>${esc(ch?ch.code+' '+ch.title:'')} · about ${p.mins} minutes</p></div><div class="noprint acts">${T?`<button class="btn p" id="lrq">${R.includes(p.id)?'✓ In technician request':'Add to technician request'}</button>`:''}<button class="btn g" id="lps">Print ${T?'student sheet':'this sheet'}</button></div></div></section>
+ <section class="band"><div class="wrap lab"><div class="psum"><p><b>Aim:</b> ${esc(p.aim)}</p></div>
+ <div class="two"><div><h3>You will need (per group)</h3><ul class="kit">${p.kit.map(([i,q])=>`<li><span>${esc(i)}</span><b>${esc(String(q))}</b></li>`).join('')}</ul></div>
+ <div><h3>Variables</h3><p><b>Independent (you change):</b> ${esc(p.vars.iv)}</p><p><b>Dependent (you measure):</b> ${esc(p.vars.dv)}</p><p><b>Control (keep the same):</b> ${p.vars.cv.map(esc).join('; ')}</p></div></div>
+ <h3>Method</h3><ol class="meth">${p.method.map(m=>`<li>${esc(m)}</li>`).join('')}</ol>
+ <h3>Safety</h3><div class="tw"><table class="rt"><thead><tr><th>Hazard</th><th>Risk</th><th>How to reduce the risk</th></tr></thead><tbody>${p.safety.map(s=>`<tr>${s.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <h3>Results table</h3>${labTable(p,true)}
+ <div class="noprint-s"><h3>What you should find</h3><details ${T?'open':''}><summary>${T?'Expected results':'Show after you have done the practical'}</summary><p>${esc(p.expect)}</p></details>
+ <h3>Sources of error</h3><ul>${p.errors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
+ <div class="acts noprint"><a class="btn g" href="#ch-${esc(p.ch)}~${esc(p.sec)}">Practise questions on this topic ›</a>${ch?`<a class="btn g" href="#ch-${esc(p.ch)}">Open ${esc(ch.code)} (virtual labs and simulators) ›</a>`:''}</div>
+ <p class="note">Check this method against your school's own risk assessment before use.</p></div></section>`;
+ $('lps').onclick=()=>{document.body.classList.add('prlab');window.print();setTimeout(()=>document.body.classList.remove('prlab'),500);};
+ if($('lrq'))$('lrq').onclick=()=>{const r=labReq();if(r.includes(p.id)){setLabReq(r.filter(x=>x!==p.id));}else setLabReq([...r,p.id]);labView(id);E.toast(labReq().includes(p.id)?'Added to technician request':'Removed');};};
+const labReqView=async()=>{const R=labReq();let cs=[];try{cs=await B.classes();}catch(e){}let tech='';try{tech=localStorage.getItem('ion-tech')||'';}catch(e){}
+ const d=new Date(Date.now()+864e5).toISOString().slice(0,10);
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#lab" class="back noprint">← Practicals</a><h1>Technician request</h1><p>Choose the lesson details. Quantities are multiplied by the number of groups.</p></div></div></section>
+ <section class="band"><div class="wrap">${R.length?`<form class="hwf noprint" id="tqf"><div class="grid2"><label>Class<select id="tqc">${cs.map(c=>`<option>${esc(c.name)}</option>`).join('')}<option>Other</option></select></label><label>Date<input id="tqd" type="date" value="${d}"></label><label>Lesson / period<input id="tqp" maxlength="40" placeholder="e.g. Period 3"></label><label>Room<input id="tqr" maxlength="40" placeholder="e.g. Lab 2"></label><label>Number of groups<input id="tqg" type="number" min="1" max="20" value="8"></label><label>Technician's email (saved on this device)<input id="tqe" type="email" value="${esc(tech)}"></label></div><label>Notes for the technician<input id="tqn" maxlength="300" placeholder="e.g. please make the agar the day before"></label></form><div id="tqo"></div>
+ <div class="acts noprint"><button class="btn p" id="tqpr">Print request</button><button class="btn g" id="tqm">Email to technician</button><button class="btn g" id="tqcl">Clear list</button></div>`:`<p class="lede">Your request is empty. Open a practical and press <b>Add to technician request</b>.</p><a class="btn p" href="#lab">Browse practicals</a>`}</div></section>`;
+ if(!R.length)return;
+ const qty=(q,g)=>{if(typeof q==='number')return q*g;const m=String(q).match(/^(\d+(?:\.\d+)?)\s*(cm³|g|ml)?(.*)$/);if(m&&m[2])return+(+m[1]*g).toFixed(1)+' '+m[2]+m[3];return q+(/shared|per student/.test(String(q))?'':' per group');};
+ const build=()=>{const g=Math.max(1,+$('tqg').value||1);return{g,html:`<div class="treq"><h2>Technician request</h2><p><b>Teacher:</b> ${esc(me.full_name)} · <b>Class:</b> ${esc($('tqc').value)} · <b>Date:</b> ${$('tqd').value?new Date($('tqd').value).toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'}):''} · <b>Lesson:</b> ${esc($('tqp').value)} · <b>Room:</b> ${esc($('tqr').value)} · <b>Groups:</b> ${g}</p>${$('tqn').value?`<p><b>Notes:</b> ${esc($('tqn').value)}</p>`:''}${R.map(id=>{const p=PRM[id];return`<h3>${esc(p.title)} <small>(${esc(CHM[p.ch]?CHM[p.ch].code:'')}, about ${p.mins} min)</small></h3><table class="rt"><thead><tr><th>Item</th><th>Per group</th><th>Total for ${g} groups</th></tr></thead><tbody>${p.kit.map(([i,q])=>`<tr><td>${esc(i)}</td><td>${esc(String(q))}</td><td><b>${esc(String(qty(q,g)))}</b></td></tr>`).join('')}</tbody></table><p class="note">Hazards: ${p.safety.map(s=>esc(s[0])+' ('+esc(s[1]).toLowerCase()+')').join('; ')}</p>`;}).join('')}</div>`};};
+ const show=()=>{$('tqo').innerHTML=build().html;};show();$('tqf').oninput=show;$('tqf').onchange=show;
+ $('tqpr').onclick=()=>{show();document.body.classList.add('prreq');window.print();setTimeout(()=>document.body.classList.remove('prreq'),500);};
+ $('tqcl').onclick=()=>{setLabReq([]);labReqView();};
+ $('tqm').onclick=()=>{const e=$('tqe').value.trim();try{localStorage.setItem('ion-tech',e);}catch(x){}const g=Math.max(1,+$('tqg').value||1);
+  const body=`Technician request\nTeacher: ${me.full_name}\nClass: ${$('tqc').value}\nDate: ${$('tqd').value}\nLesson: ${$('tqp').value}\nRoom: ${$('tqr').value}\nGroups: ${g}\n${$('tqn').value?'Notes: '+$('tqn').value+'\n':''}\n`+R.map(id=>{const p=PRM[id];return`${p.title}\n`+p.kit.map(([i,q])=>`- ${i}: ${q} per group, total ${qty(q,g)}`).join('\n');}).join('\n\n');
+  location.href=`mailto:${encodeURIComponent(e)}?subject=${encodeURIComponent('Practical request: '+$('tqc').value+' '+$('tqd').value)}&body=${encodeURIComponent(body)}`;};};
+
 /* ---------- routing ---------- */
 const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.hash.slice(1);topbar();app.onchange=null;
  if(h.startsWith('ch-')){const[cid,sk]=h.slice(3).split('~');return practiceView(cid,sk);}
@@ -720,6 +758,9 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.
  if(h.startsWith('st-')&&me.role==='teacher')return studentReport(h.slice(3));
  if(h.startsWith('as-')&&me.role==='teacher')return assessView(h.slice(3));
  if(h==='dept'&&me.role==='teacher')return deptView();
+ if(h==='lab')return labHome();
+ if(h==='labreq'&&me.role==='teacher')return labReqView();
+ if(h.startsWith('lab-'))return labView(h.slice(4));
  if(h.startsWith('dc-')&&me.role==='teacher')return deptClassView(h.slice(3));
  if(h==='me'&&me.role!=='teacher')return myProgress();
  return me.role==='teacher'?teacherHome():studentHome();};
