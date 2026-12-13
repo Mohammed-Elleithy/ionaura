@@ -12,7 +12,7 @@ const S=()=>{
  let uid=null;
  return{live:true,
   async session(){const {data}=await sb.auth.getSession();uid=data.session?.user?.id||null;return data.session?{id:uid,email:data.session.user.email}:null;},
-  onAuth(cb){sb.auth.onAuthStateChange((ev,s)=>{uid=s?.user?.id||null;cb(ev,s);});},
+  onAuth(cb){sb.auth.onAuthStateChange((ev,s)=>{uid=s?.user?.id||null;setTimeout(()=>cb(ev,s),0);});},
   async signUp(email,password,name,extra){const r=ok(await sb.auth.signUp({email,password,options:{data:{full_name:name,...(extra||{})},emailRedirectTo:location.origin+location.pathname}}));return{needsConfirm:!r.session};},
   async signIn(email,password){ok(await sb.auth.signInWithPassword({email,password}));},
   async signOut(){await sb.auth.signOut();uid=null;},

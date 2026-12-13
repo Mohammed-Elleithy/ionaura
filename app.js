@@ -1018,7 +1018,9 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.
  if(me.role==='student'&&me._req)return pendingView(me._req.kind,me._req.info);
  return me.role==='teacher'?teacherHome():studentHome();};
 addEventListener('hashchange',route);
-const boot=async()=>{
+let booting=null;const boot=()=>{if(booting)return booting;booting=boot1().finally(()=>{booting=null;});return booting;};
+const bootWatch=()=>setTimeout(()=>{const l=app.querySelector('.loading');if(l&&!me)l.innerHTML='This is taking longer than usual. <button class="btn p sm" onclick="location.reload()">Try again</button>';},15000);
+const boot1=async()=>{bootWatch();
  {const jq=new URLSearchParams(location.search).get('join');if(jq){try{localStorage.setItem('triad-pending-code',jq.trim().toUpperCase())}catch(e){}history.replaceState(null,'',location.pathname+location.hash);}}
  if(new URLSearchParams(location.search).get('reset')){const s=await B.session();if(s)return resetView();}
  const s=await B.session();if(!s){me=null;return authView();}
