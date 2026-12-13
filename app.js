@@ -456,7 +456,7 @@ const gradeOf=(p,b)=>{if(p==null||isNaN(p))return'';for(const[g,m]of(b&&b.length
 const aMax=a=>(a.questions||[]).reduce((s,q)=>s+(+q.max||0),0);
 const yearLbl=()=>{const y=new Date(CAL.yearStart).getFullYear();return y+'/'+String((y+1)%100).padStart(2,'0');};
 const termLbl=(d=new Date())=>`Term ${termOf(d).n} ${yearLbl()}`;
-const noMig=e=>/student_notes|assessment|relation|schema cache|does not exist/i.test(e&&e.message||'');
+const noMig=e=>/(relation|table).*(student_notes|assessment).*does not exist|could not find the table|schema cache/i.test(e&&e.message||'');
 const migBox=`<p class="note warnb" style="display:block;padding:10px 12px">This part needs a one-time database update (migration v4). Ask Claude to run it, or paste <b>migration_v4.sql</b> into Supabase › SQL Editor and press Run.</p>`;
 const dlCSV=(name,rows)=>{const t='﻿'+rows.map(r=>r.map(v=>{v=v==null?'':String(v);return/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name.replace(/[^\w .-]+/g,'').trim()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
 const qTopic=q=>q.t&&CHM[q.t]?CHM[q.t].code:'';

@@ -94,3 +94,8 @@ revoke all on function public.my_results() from public, anon;
 grant execute on function public.my_results() to authenticated;
 revoke all on function public.teaches_assessment(uuid) from public, anon;
 grant execute on function public.teaches_assessment(uuid) to authenticated;
+
+-- table access for logged-in users (row rules above still decide which rows)
+grant select, insert, update, delete on public.student_notes, public.assessments, public.assessment_results to authenticated;
+revoke all on public.student_notes, public.assessments, public.assessment_results from anon;
+notify pgrst, 'reload schema';
