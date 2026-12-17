@@ -1,0 +1,51 @@
+# Nightly encrypted database backup (the Supabase Free plan has no backups).
+# Needs two repository secrets, added by the owner in GitHub > Settings > Secrets and variables > Actions:
+#   SUPABASE_DB_URL     the "Session pooler" connection string from Supabase (Connect button), with the database password in it
+#   BACKUP_PASSPHRASE   a long passphrase you keep safe; without it the backup cannot be opened
+# The backup is encrypted before it leaves the runner and kept as a workflow artifact for 30 days.
+name: Nightly database backup
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secrets
+        id: chk
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$PASS" ]; then echo "Backup secrets not set yet: skipping."; echo "ok=no" >> "$GITHUB_OUTPUT"; else echo "ok=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Install PostgreSQL 17 client
+        if: steps.chk.outputs.ok == 'yes'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+      - name: Dump and encrypt
+        if: steps.chk.outputs.ok == 'yes'
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          D=$(date -u +%Y-%m-%d)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --no-owner --no-privileges --schema=public -Fc -f public.dump
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --no-owner --no-privileges --data-only --table=auth.users --table=auth.identities -Fc -f auth.dump
+          tar czf backup.tgz public.dump auth.dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" --symmetric --cipher-algo AES256 -o "ionaura-backup-$D.tgz.gpg" backup.tgz
+          rm -f public.dump auth.dump backup.tgz
+          ls -la ionaura-backup-*.gpg
+      - name: Keep for 30 days
+        if: steps.chk.outputs.ok == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ionaura-backup
+          path: ionaura-backup-*.gpg
+          retention-days: 30
