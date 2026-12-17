@@ -36,8 +36,9 @@ jobs:
         run: |
           set -euo pipefail
           D=$(date -u +%Y-%m-%d)
-          /usr/lib/postgresql/17/bin/pg_dump "$DB" --no-owner --no-privileges --schema=public -Fc -f public.dump
-          /usr/lib/postgresql/17/bin/pg_dump "$DB" --no-owner --no-privileges --data-only --table=auth.users --table=auth.identities -Fc -f auth.dump
+          hide() { sed -E 's#[^ "]*@#***@#g; s#postgres(ql)?://[^ ]*#[connection hidden]#g' >&2; }
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --no-owner --no-privileges --schema=public -Fc -f public.dump 2> >(hide)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --no-owner --no-privileges --data-only --table=auth.users --table=auth.identities -Fc -f auth.dump 2> >(hide)
           tar czf backup.tgz public.dump auth.dump
           gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" --symmetric --cipher-algo AES256 -o "ionaura-backup-$D.tgz.gpg" backup.tgz
           rm -f public.dump auth.dump backup.tgz
