@@ -49,7 +49,7 @@ P.push([/ · /,(m,t)=>{const parts=m.input.split(' · ');const r=parts.map(x=>t(
 // translate a DOM subtree
 const SKIP='script,style,svg,textarea,.stem,.prompt,.opts,.lopt,.mcards,.vitems,.sfg,.bub p,.inbox span,.noi18n,[contenteditable]';
 const ATTR=['placeholder','title','aria-label'];
-function run(root){
+let run=function(root){
  if(idx<0||!root)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];let n;
  while(n=w.nextNode())nodes.push(n);
@@ -59,10 +59,13 @@ function run(root){
  if(root.querySelectorAll)for(const o of root.querySelectorAll('option')){if(o.closest('.noi18n'))continue;const r=tr(o.textContent);if(r!==o.textContent)o.textContent=r;}
 }
 I18N.run=run;
+// point links to the public pages at the translated versions
+const relink=root=>{if(idx<0||!root.querySelectorAll)return;root.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');const m=h.match(/^(\/?)(schools|about|privacy|trust)\.html(#.*)?$/);if(m)a.setAttribute('href',m[1]+m[2]+'.'+lang+'.html'+(m[3]||''));});};
+const run0=run;run=r=>{run0(r);relink(r);};I18N.run=run;
 const setSel=()=>{const f=document.getElementById('flang');if(f)f.value=lang;};if(document.readyState==='loading')addEventListener('DOMContentLoaded',setSel);else setSel();
 if(idx>=0){
  document.documentElement.lang=lang==='pt'?'pt-PT':'es-ES';
  const go=()=>{run(document.body);let q=false,buf=[];new MutationObserver(ms=>{buf.push(...ms);if(q)return;q=true;queueMicrotask(()=>{q=false;const all=buf;buf=[];for(const m of all){if(m.type==='characterData'){const p=m.target.parentElement;if(p&&!p.closest(SKIP)){const v=m.target.nodeValue,r=tr(v);if(r!==v)m.target.nodeValue=r;}}else m.addedNodes.forEach(a=>{if(a.nodeType===3){const p=a.parentElement;if(p&&!p.closest(SKIP)){const r=tr(a.nodeValue);if(r!==a.nodeValue)a.nodeValue=r;}}else if(a.nodeType===1)run(a);});}});}).observe(document.body,{childList:true,subtree:true,characterData:true});};
- if(document.body)go();else addEventListener('DOMContentLoaded',go);
+ if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else setTimeout(go,0);
 }
 })();
