@@ -43,6 +43,7 @@ P.push([/^(.+) \(parent\)$/,m=>m[1]+(idx?' (madre/padre)':' (encarregado de educ
 P.push([/^Parent of (.+)$/,m=>(idx?'Familia de ':'Encarregado de ')+m[1]]);
 P.push([/^Linked to (.+)$/,m=>(idx?'Vinculado a ':'Ligado a ')+m[1]]);
 P.push([/^(.+) deleted$/,m=>m[1]+(idx?' eliminada':' eliminada')]);
+P.push([/^Joining class (\S+): create your account below\.$/,m=>idx?`Unirte a la clase ${m[1]}: crea tu cuenta abajo.`:`Entrar na turma ${m[1]}: crie a sua conta abaixo.`]);
 // any " · "-separated text: translate each part
 P.push([/ · /,(m,t)=>{const parts=m.input.split(' · ');const r=parts.map(x=>t(x));return r.some((x,i)=>x!==parts[i])?r.join(' · '):null;}]);
 // translate a DOM subtree
