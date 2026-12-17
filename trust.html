@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust centre · Ionaura</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2e33">
+<meta name="claude:search" content="Ionaura trust centre for schools: security, data protection, subprocessors, safeguarding, AI use and accessibility.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1d20);--ink:light-dark(#0d2226,#e8f3f2);--soft:light-dark(#4a5f63,#a9bfbf);--line:light-dark(#d6e4e2,#24463f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 60px}h1{font-size:36px;line-height:1.1;margin:0 0 8px}h2{font-size:21px;margin:28px 0 6px}
+.note{color:var(--soft);font-size:14px}.blank{border-bottom:2px dashed var(--line);padding:0 4px;color:var(--soft)}a{color:inherit}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1261648815621560">
+</head>
+<body><main>
+<h1>Trust centre</h1>
+<p class="note">Ionaura · Last updated: 17 December 2026</p>
+<p>This page is for schools, teachers and parents who want to know how Ionaura protects students. It describes what is in place today. Ionaura does not yet hold formal security certifications and does not claim them.</p>
+<h2>Security in place</h2>
+<ul>
+<li>Every account confirms its email address. Teacher and school accounts must use a school email domain and are approved by a person.</li>
+<li>Students join a class only after the teacher approves them.</li>
+<li>Database row-level security on every table: each person can only read and change what their role allows (student, teacher, school, parent). The website only ever uses the public key; the administrator key is never in the website.</li>
+<li>Scores are checked on the server: marks are capped at each question's real marks, first tries and question types are decided by the server, and answers that arrive impossibly fast are marked as rushed. Teachers see an "Answer checks" report.</li>
+<li>Files teachers upload are private to their class and opened with short-lived links.</li>
+<li>Rate limits on answers and sign-in emails.</li>
+<li>Encrypted nightly database backups, kept for 30 days.</li>
+<li>No adverts and no tracking inside the logged-in app.</li>
+</ul>
+<h2>Subprocessors</h2>
+<ul>
+<li><b>Supabase</b>: database, file storage and logins, hosted in Ireland (EU).</li>
+<li><b>GitHub</b> (USA): hosts the website code and keeps the encrypted backups.</li>
+<li><b>Brevo</b> (France, EU): sends account emails (confirmation and password reset).</li>
+<li><b>Google</b>: adverts on the public revision guides only, non-personalised. Never inside the app.</li>
+</ul>
+<h2>Safeguarding</h2>
+<ul>
+<li>No messaging between students. Students and parents can only message their (child's) teachers.</li>
+<li>Schools can read messages their teachers are part of. Every message has a Report button.</li>
+<li>Leaderboards show first name and surname initial only, and only within the class.</li>
+<li>Teachers can hide test accounts and remove students from classes.</li>
+</ul>
+<h2>Artificial intelligence</h2>
+<p>No AI service receives student data today. Any future AI feature will support teachers, never replace their decisions, will be documented here before it is switched on, and can be turned off by the school.</p>
+<h2>Accessibility</h2>
+<p>Ionaura is built to work with a keyboard and screen readers, with readable contrast and text that resizes. If something does not work for you, tell us and we will fix it.</p>
+<h2>Data protection</h2>
+<p>Read the <a href="privacy.html">privacy notice</a>. Schools that want a Data Processing Agreement, a permissions overview or answers to a security questionnaire can email <a href="mailto:moellaithy96@gmail.com?subject=Ionaura%20trust%20and%20data%20protection">moellaithy96@gmail.com</a>.</p>
+<h2>Report a problem</h2>
+<p>To report a security problem or a safeguarding concern, email <a href="mailto:moellaithy96@gmail.com?subject=Ionaura%20security%20or%20safeguarding">moellaithy96@gmail.com</a>. We reply within two school days.</p>
+<p class="note"><a href="./">Back to Ionaura</a></p>
+</main></body></html>
