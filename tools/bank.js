@@ -1,0 +1,10 @@
+// Builds question_bank.sql: every question's id, marks, kind and the minimum believable answering time.
+// Run: node tools/bank.js > /tmp/question_bank.sql
+global.window=global;global.document={};const fs=require('fs');
+['b1','b2','b3','b4','b5','b6','p1','c1','c2','c4'].forEach(f=>eval(fs.readFileSync(__dirname+'/../chapters/'+f+'.js','utf8')));
+const N=q=>({mcq:q.m||1,label:q.ans?.length,sort:q.items?.length,match:q.pairs?.length,cloze:(q.text?.match(/\[\[/g)||[]).length,order:q.m||2,num:q.m||1,drill:q.m||1,quick:q.sample||q.items?.length,self:q.max,draw:q.max,table:q.rows?.length,plot:q.m||2}[q.ty]);
+const isDrill=q=>q.ty==='drill'||q.sample;
+const minMs=q=>isDrill(q)?2500:q.ty==='mcq'?2500:q.ty==='quick'?3000:(q.ty==='self'||q.ty==='draw')?((N(q)||1)>=2?15000:6000):4000;
+const rows=[];window.CHAPTERS.forEach(c=>c.questions.forEach(q=>{const m=N(q);const k=isDrill(q)?'d':((q.ty==='self'||q.ty==='draw')&&(m||1)>=2)?'l':'s';rows.push(`('${c.id}','${String(q.id).replace(/'/g,"''")}',${Number.isFinite(m)&&m>0?Math.min(50,m):'null'},'${k}',${minMs(q)})`);}));
+console.log(`delete from public.question_bank;\ninsert into public.question_bank(chapter,qid,marks,kind,min_ms) values\n${rows.join(',\n')};`);
+console.error(rows.length+' questions');

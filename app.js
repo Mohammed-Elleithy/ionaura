@@ -9,7 +9,8 @@ const subjTiles=()=>`<div class="subg">${SUBJ.map(([n,k,ic,d])=>{const cs=(me&&m
 const subjectView=async n=>{const S=SUBJ.find(x=>x[0]===n);if(!S){location.hash='#home';return;}await covLoad();const all=CHS.filter(c=>subjOf(c)===n),cs=covOnly()?all.filter(c=>chCov(c)!=='none'):all;
  app.innerHTML=`<section class="hero sm ${S[1]}"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${S[2]} ${n}</h1><p>${cs.length} chapter${cs.length===1?'':'s'} · pick one to practise</p>${me.role==='student'?covSwitch():''}</div>${me.role!=='teacher'?`<div id="strip">${statsStrip()}</div>`:''}</div></section><section class="band"><div class="wrap"><div class="chg">${cs.map(c=>chCard(c,me.role==='teacher'?' · shows picture prompts for you':'')).join('')||'<p class="lede">Nothing in this subject has been covered in class yet. It opens here when your teacher ticks it as covered.</p>'}</div>${adSlot()}</div></section>`;bindCovSwitch(()=>subjectView(n));};
 const ADS=(window.TRIAD_CONFIG||{}).ads||{};
-const adsOn=()=>!!(ADS.client&&/^ca-pub-\d+$/.test(ADS.client)&&ADS.slot&&me&&(me.role==='teacher'?ADS.showToTeachers!==false:ADS.showToStudents!==false));
+/* No adverts inside the logged-in app: students are children, and schools expect an ad-free tool. */
+const adsOn=()=>false;
 let adsLoaded=!!document.querySelector('script[src*="adsbygoogle.js"]');
 const adSlot=()=>{if(!adsOn())return'';if(!adsLoaded){adsLoaded=true;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;document.head.appendChild(sc);(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;}
  setTimeout(()=>{document.querySelectorAll('ins.adsbygoogle:not([data-done])').forEach(i=>{i.dataset.done=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});},50);
@@ -314,7 +315,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
  let st,tot,wk,hws;try{st=await B.students(c.id);const ids=st.map(s=>s.id);[tot,wk,hws]=await Promise.all([B.totals(ids),B.attemptsSince(ids,termOf().start),B.classHomework(c.id)]);}catch(e){el.innerHTML=errBox(e);return;}
  const T=Object.fromEntries(tot.map(t=>[t.user_id,t]));
  const chls=hws.filter(isCh);hws=hws.filter(h=>!isCh(h));
- const GR=[['👥 Students',[['students','Students']]],['📁 Materials',[['materials','Materials']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress'],...(isSci()?[['covered','What we have covered']]:[])]]];
+ const GR=[['👥 Students',[['students','Students']]],['📁 Materials',[['materials','Materials']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress'],['checks','Answer checks'],...(isSci()?[['covered','What we have covered']]:[])]]];
  const gi=Math.max(0,GR.findIndex(g=>g[1].some(x=>x[0]===tState.tab)));if(!GR[gi][1].some(x=>x[0]===tState.tab))tState.tab='students';
  el.innerHTML=`<div class="codebox">Students join with code <b class="code">${esc(c.join_code)}</b> <button class="btn g sm" id="cpy">Copy code</button></div>
  <div class="tabs" role="tablist">${GR.map((g,i)=>`<button role="tab" data-t="${g[1][0][0]}" aria-selected="${i===gi}">${g[0]}</button>`).join('')}</div>${GR[gi][1].length>1?`<div class="stabs" role="tablist">${GR[gi][1].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tState.tab===k}">${n}</button>`).join('')}</div>`:''}<div id="tb"></div>`;
@@ -337,6 +338,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
   return;}
  if(tState.tab==='assess')return assessTab(c,st,tb);
  if(tState.tab==='covered')return coveredTab(c,tb);
+ if(tState.tab==='checks')return checksTab(c,tb);
  if(tState.tab==='materials')return materialsTab(c,st,tb);
  if(tState.tab==='pred')return predTab(c,st,tb);
  if(tState.tab==='reports')return reportsTab(c,st,tb);
@@ -1028,6 +1030,10 @@ const calForm=async sel=>{const el=$('cform');let cs=[];if(me.role==='teacher'){
   if(sc.startsWith('class:'))ev.class_id=sc.slice(6);if(sc==='school')ev.school_id=me.school_id;if(ev.ends_on&&ev.ends_on<ev.starts_on)return E.toast('The end date is before the start date.');
   try{await B.addEvent(ev);E.toast('Added');calState.sel=ev.starts_on;calView();}catch(x){E.toast(/calendar_events|relation|schema cache/.test(x.message)?'Database update needed (migration v7)':x.message);}};};
 
+const checksTab=async(c,tb)=>{busy(tb);const r=await B.integrityFlags(c.id).catch(()=>null);
+ if(r===null){tb.innerHTML='<p class="note">Answer checks need a quick database update.</p>';return;}
+ tb.innerHTML=`<p class="note">Ionaura's server checks every answer: it caps marks at the question's real marks, decides whether it was a first try, and marks an answer as <b>rushed</b> when it arrives faster than a person could read and answer. Rushed answers earn no aura, house points or challenge credit. <b>Fast and fully right</b> counts fully right answers sent less than 6 seconds after the previous one: a high number next to a high score is worth a quiet chat. Last 30 days.</p>
+ ${r.length?`<table class="rt"><thead><tr><th>Student</th><th>Answers</th><th>Rushed</th><th>Fast and fully right</th><th>Last answer</th></tr></thead><tbody>${r.map(x=>`<tr class="${x.fast_full>=20?'warnrow':''}"><td>${esc(x.student)}</td><td>${x.answers}</td><td>${x.rushed}</td><td>${x.fast_full}${x.fast_full>=20?' ⚠️':''}</td><td>${new Date(x.last_at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">No answers in the last 30 days.</p>'}`;};
 /* ---------- materials (one-click upload) ---------- */
 const fsize=b=>b==null?'':b<1024*1024?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
 const micon=m=>m.kind==='link'?(/youtu/.test(m.url||'')?'▶️':'🔗'):/pdf/.test(m.mime||'')?'📕':/presentation|powerpoint/.test(m.mime||'')?'📊':/sheet|excel|csv/.test(m.mime||'')?'📗':/word|document/.test(m.mime||'')?'📘':/image/.test(m.mime||'')?'🖼️':/video/.test(m.mime||'')?'🎬':/audio/.test(m.mime||'')?'🎧':'📄';
