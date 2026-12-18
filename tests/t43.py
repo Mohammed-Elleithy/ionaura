@@ -1,5 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
+open('/tmp/Cells_worksheet.pdf','w').write('Cells worksheet\n')
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();pg=await b.new_page();errs=[]
