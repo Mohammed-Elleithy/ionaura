@@ -166,7 +166,7 @@ const onResultFactory=(chId,mode,hid)=>({q,got,of,answer,ms,away,paste})=>{
  const ch0=q._ch||chId,qid0=q._id||q.id,first=isDrill(q)||!att.some(a=>a.chapter===ch0&&a.question_id===qid0);
  const fast=typeof ms==='number'&&ms<minMs(q);
  if(answer&&typeof answer==='object'&&!Array.isArray(answer)&&(q.ty==='self'||q.ty==='draw'))answer={...answer,ms:Math.round(ms||0),away:away||0,paste:paste||0};
- const rec={kind:fast?'f':isDrill(q)?'d':isLong(q)?'l':'s',chapter:ch0,question_id:qid0,got,out_of:of,first_try:first,mode,homework_id:hid||null,answer:(answer&&(q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
+ const rec={kind:fast?'f':isDrill(q)?'d':isLong(q)?'l':'s',chapter:ch0,question_id:qid0,got,out_of:of,first_try:first,mode,homework_id:hid||null,answer:(answer&&(q.ty==='mcq'||q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
  att.push({...rec,created_at:new Date().toISOString()});saveAttempt(rec);
  const after=weekly(att),lv1=level(xpOf(att)),gain=first&&!fast?got*5+(got===of?5:0):0;
  const strip=$('strip');if(strip)strip.innerHTML=statsStrip();
@@ -319,7 +319,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
  let st,tot,wk,hws;try{st=await B.students(c.id);const ids=st.map(s=>s.id);[tot,wk,hws]=await Promise.all([B.totals(ids),B.attemptsSince(ids,termOf().start),B.classHomework(c.id)]);}catch(e){el.innerHTML=errBox(e);return;}
  const T=Object.fromEntries(tot.map(t=>[t.user_id,t]));
  const chls=hws.filter(isCh);hws=hws.filter(h=>!isCh(h));
- const GR=[['👥 Students',[['students','Students']]],['📁 Materials',[['materials','Materials']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress'],['checks','Answer checks'],...(isSci()?[['covered','What we have covered']]:[])]]];
+ const GR=[['👥 Students',[['students','Students']]],['📁 Materials',[['materials','Materials']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress'],['help','Who needs help'],['misc','Misconceptions'],['checks','Answer checks'],...(isSci()?[['covered','What we have covered']]:[])]]];
  const gi=Math.max(0,GR.findIndex(g=>g[1].some(x=>x[0]===tState.tab)));if(!GR[gi][1].some(x=>x[0]===tState.tab))tState.tab='students';
  el.innerHTML=`<div class="codebox">Students join with code <b class="code">${esc(c.join_code)}</b> <button class="btn g sm" id="cpy">Copy code</button></div>
  <div class="tabs" role="tablist">${GR.map((g,i)=>`<button role="tab" data-t="${g[1][0][0]}" aria-selected="${i===gi}">${g[0]}</button>`).join('')}</div>${GR[gi][1].length>1?`<div class="stabs" role="tablist">${GR[gi][1].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tState.tab===k}">${n}</button>`).join('')}</div>`:''}<div id="tb"></div>`;
@@ -343,6 +343,8 @@ const classView=async c=>{const el=$('cbody');busy(el);
  if(tState.tab==='assess')return assessTab(c,st,tb);
  if(tState.tab==='covered')return coveredTab(c,tb);
  if(tState.tab==='checks')return checksTab(c,tb);
+ if(tState.tab==='misc')return misconceptionsTab(c,st,tb);
+ if(tState.tab==='help')return helpTab(c,st,tb);
  if(tState.tab==='materials')return materialsTab(c,st,tb);
  if(tState.tab==='pred')return predTab(c,st,tb);
  if(tState.tab==='reports')return reportsTab(c,st,tb);
@@ -1039,6 +1041,44 @@ const checksTab=async(c,tb)=>{busy(tb);const r=await B.integrityFlags(c.id).catc
  if(r===null){tb.innerHTML='<p class="note">Answer checks need a quick database update.</p>';return;}
  tb.innerHTML=`<p class="note">Ionaura's server checks every answer: it caps marks at the question's real marks, decides whether it was a first try, and marks an answer as <b>rushed</b> when it arrives faster than a person could read and answer. Rushed answers earn no aura, house points or challenge credit. <b>Fast and fully right</b> counts fully right answers sent less than 6 seconds after the previous one: a high number next to a high score is worth a quiet chat. Last 30 days.</p>
  ${r.length?`<table class="rt"><thead><tr><th>Student</th><th>Answers</th><th>Rushed</th><th>Fast and fully right</th><th>Last answer</th></tr></thead><tbody>${r.map(x=>`<tr class="${x.fast_full>=20?'warnrow':''}"><td>${esc(x.student)}</td><td>${x.answers}</td><td>${x.rushed}</td><td>${x.fast_full}${x.fast_full>=20?' ⚠️':''}</td><td>${new Date(x.last_at).toLocaleString(LOC, {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">No answers in the last 30 days.</p>'}`;};
+/* ---------- academic intelligence: misconceptions and who needs help (rule-based, no AI) ---------- */
+const secTitle=(ch,s)=>{const c=CHM[ch];if(!c)return ch;const x=c.sections.find(([k])=>k===s);return c.code+' '+(x?x[1]:s);};
+const firstName=n=>(n||'').trim().split(/\s+/)[0]||'Student';
+const misconceptionsTab=async(c,st,tb)=>{busy(tb,'Looking for common wrong answers…');let ca;try{ca=await B.classAttempts(st.map(s=>s.id));}catch(e){tb.innerHTML=errBox(e);return;}
+ const nm=Object.fromEntries(st.map(s=>[s.id,s.full_name]));const by={};
+ ca.filter(a=>a.first_try&&a.kind!=='f').forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q||q.ty!=='mcq')return;const k=a.chapter+'/'+a.question_id;const o=by[k]=by[k]||{q,ch:a.chapter,n:0,wrong:{}};o.n++;const L=typeof a.answer==='string'?a.answer:null;if(L&&a.got<a.out_of){(o.wrong[L]=o.wrong[L]||new Set()).add(a.user_id);}});
+ const rows=[];Object.entries(by).forEach(([k,o])=>Object.entries(o.wrong).forEach(([L,set])=>{const i='ABCD'.indexOf(L);if(i<0||!o.q.o)return;if(set.size>=2||(o.n>=3&&set.size/o.n>=0.3))rows.push({k,o,L,i,set,share:set.size/o.n});}));
+ rows.sort((a,b)=>b.set.size-a.set.size||b.share-a.share);
+ tb.innerHTML=`<p class="note">When several students pick the <b>same wrong answer</b> on their first try, it usually points to a shared misunderstanding, not a slip. These are worth re-teaching to the whole class. Based on multiple-choice questions answered since this feature started (18 December 2026); it fills in as students practise.</p>
+ ${rows.length?rows.slice(0,15).map(r=>`<div class="misc"><small>${esc(secTitle(r.o.ch,r.o.q.s))}</small><p><b>${esc(plain(r.o.q.p))}</b></p><p>❌ <b>${r.set.size} of ${r.o.n}</b> chose: “${esc(plain(r.o.q.o[r.i]))}”<br>✅ Correct: “${esc(plain(r.o.q.o[r.o.q.a]))}”</p>${r.o.q.ex?`<p class="note">Why: ${esc(plain(r.o.q.ex))}</p>`:''}<p class="note">Students: ${[...r.set].map(u=>esc(firstName(nm[u]))).join(', ')}</p></div>`).join(''):'<p class="lede">No shared wrong answers yet. They appear here once at least two students choose the same wrong option.</p>'}`;};
+const helpTab=async(c,st,tb)=>{busy(tb,'Working out who needs help…');let ca,H=[];try{[ca,H]=await Promise.all([B.classAttempts(st.map(s=>s.id)),B.classHomework(c.id)]);}catch(e){tb.innerHTML=errBox(e);return;}
+ const now=Date.now(),D=864e5;const due=H.filter(h=>!isCh(h)&&h.due_at&&new Date(h.due_at)<new Date()).slice(0,10);let subs=[];try{subs=(await Promise.all(due.map(h=>B.submissionsFor(h.id).catch(()=>[])))).flat();}catch(e){}
+ const S=st.map(s=>{const A=ca.filter(a=>a.user_id===s.id);const F=A.filter(a=>a.first_try&&a.kind!=='f');const avg=l=>l.length?l.reduce((t,a)=>t+mark(a),0)/l.length:null;
+  const topics={};F.forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q)return;const k=a.chapter+'|'+q.s;(topics[k]=topics[k]||[]).push(a);});
+  const weak=Object.entries(topics).filter(([k,l])=>l.length>=3&&avg(l)<0.5).map(([k])=>k);
+  const last=A.length?Math.max(...A.map(a=>+new Date(a.created_at))):0;const r14=F.filter(a=>now-new Date(a.created_at)<14*D),p14=F.filter(a=>{const t=now-new Date(a.created_at);return t>=14*D&&t<28*D;});
+  const drop=r14.length>=5&&p14.length>=5?avg(p14)-avg(r14):0;const missed=due.filter(h=>!subs.some(x=>x.homework_id===h.id&&x.user_id===s.id)).length;
+  return{s,weak,last,drop,missed,avg:avg(F),n:F.length,rushed:A.filter(a=>a.kind==='f').length};});
+ const groups={};S.forEach(x=>x.weak.forEach(k=>(groups[k]=groups[k]||[]).push(x.s)));const G=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);
+ const who=l=>l.map(x=>`<a href="#new-msg~${esc(x.id)}" title="Message">${esc(x.full_name)}</a>`).join(', ');
+ const inactive=S.filter(x=>!x.last||now-x.last>14*D),missing=S.filter(x=>x.missed>=2),declining=S.filter(x=>x.drop>=0.15),stretch=S.filter(x=>x.n>=20&&x.avg>=0.85),rush=S.filter(x=>x.rushed>=15);
+ const card=(ic,t,why,list,extra='')=>list.length?`<div class="misc"><b>${ic} ${t}</b><p class="note">${why}</p><p>${list}</p>${extra}</div>`:'';
+ tb.innerHTML=`<p class="note">Suggestions only, worked out from practice, homework and timing in Ionaura. A topic counts as weak after at least 3 first-try answers below 50%, so one bad answer never labels a student. Click a name to message them.</p>
+ ${G.length?`<h3>Small groups to re-teach</h3>${G.slice(0,8).map(([k,l])=>{const [ch,s]=k.split('|');return card('👥',esc(secTitle(ch,s)),`${l.length} student${l.length>1?'s are':' is'} below 50% here.`,who(l.map(x=>x)),`<button class="btn g sm" data-gt="personal">Set personalised homework</button>`);}).join('')}`:''}
+ ${card('📝','Missing homework','Missed 2 or more of the last '+due.length+' homework that are past their due date.',who(missing.map(x=>x.s)))}
+ ${card('📉','Falling scores','First-try score dropped by 15 points or more in the last 2 weeks compared with the 2 weeks before.',who(declining.map(x=>x.s)))}
+ ${card('💤','Not active for 2 weeks','No answers on Ionaura in the last 14 days.',who(inactive.map(x=>x.s)))}
+ ${card('⚡','Rushing','15 or more answers sent too fast to be read properly. A quick chat about taking their time may help.',who(rush.map(x=>x.s)))}
+ ${card('🚀','Ready for stretch','85% or more over at least 20 first-try answers: give them extension work or the challenge questions.',who(stretch.map(x=>x.s)))}
+ ${!G.length&&!missing.length&&!declining.length&&!inactive.length&&!rush.length&&!stretch.length?'<p class="lede">Nothing to flag yet. Suggestions appear as students answer more questions.</p>':''}`;
+ tb.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{const g=document.querySelector(`.tabs [data-t="homework"]`);if(g)g.click();setTimeout(()=>{const s=document.querySelector("#nph");if(s)s.click();},400);});};
+/* plain-language summary for parents (section 19 of the plan) */
+const parentSummary=(first,A)=>{const F=A.filter(a=>a.first_try&&a.kind!=='f');const LG=(window.I18N&&I18N.lang)||'en';const w={en:{few:`${first} has not answered enough questions yet for a summary. It appears after about 10 answers.`,good:x=>`${first} is doing well in ${x}. `,hard:x=>`${first} is finding ${x} harder at the moment. Practising these on Ionaura (Learn, or "Fix my mistakes") would help.`,none:'No topic stands out as difficult right now.',and:' and '},pt:{few:`${first} ainda não respondeu a perguntas suficientes para um resumo. Aparece depois de cerca de 10 respostas.`,good:x=>`${first} está a sair-se bem em: ${x}. `,hard:x=>`${first} está com mais dificuldade em: ${x}. Praticar estes temas no Ionaura (Aprender, ou «Corrigir os meus erros») ajudaria.`,none:'Nenhum tema se destaca como difícil neste momento.',and:' e '},es:{few:`${first} aún no ha respondido suficientes preguntas para un resumen. Aparece tras unas 10 respuestas.`,good:x=>`A ${first} le va bien en: ${x}. `,hard:x=>`A ${first} le cuesta más ahora mismo: ${x}. Practicar estos temas en Ionaura (Aprender, o «Corregir mis errores») le ayudaría.`,none:'Ningún tema destaca como difícil ahora mismo.',and:' y '}}[LG];if(F.length<10)return w.few;
+ const t={};F.forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q)return;const k=a.chapter+'|'+q.s;(t[k]=t[k]||[]).push(mark(a));});
+ const L=Object.entries(t).filter(([k,v])=>v.length>=3).map(([k,v])=>{const[ch,s]=k.split('|');const c=CHM[ch];const x=c&&c.sections.find(([y])=>y===s);return{n:x?x[1].toLowerCase():s,a:v.reduce((p,q)=>p+q,0)/v.length};});
+ const good=L.filter(x=>x.a>=0.75).sort((a,b)=>b.a-a.a).slice(0,3).map(x=>x.n),hard=L.filter(x=>x.a<0.5).sort((a,b)=>a.a-b.a).slice(0,3).map(x=>x.n);
+ const list=a=>a.length>1?a.slice(0,-1).join(', ')+w.and+a[a.length-1]:a[0];
+ return (good.length?w.good(list(good)):'')+(hard.length?w.hard(list(hard)):w.none);};
 /* ---------- materials (one-click upload) ---------- */
 const fsize=b=>b==null?'':b<1024*1024?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
 const micon=m=>m.kind==='link'?(/youtu/.test(m.url||'')?'▶️':'🔗'):/pdf/.test(m.mime||'')?'📕':/presentation|powerpoint/.test(m.mime||'')?'📊':/sheet|excel|csv/.test(m.mime||'')?'📗':/word|document/.test(m.mime||'')?'📘':/image/.test(m.mime||'')?'🖼️':/video/.test(m.mime||'')?'🎬':/audio/.test(m.mime||'')?'🎧':'📄';
@@ -1106,6 +1146,7 @@ const childView=async sid=>{engineOpen=false;busy(app);let D,C=[];try{[D,C]=awai
  const T=C.filter(c=>c.role==='teacher'&&c.context===k.class_name);
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>🎒 ${esc(k.full_name)}</h1><p>${k.class_name?esc(k.class_name):'Not in a class yet'}${T.length?' · Teacher'+(T.length>1?'s':'')+': '+T.map(t=>esc(t.name)).join(', '):''}</p></div><div>${T.length?`<a class="btn p" href="#new-msg~${esc(T[0].id)}">💬 Message ${esc(T[0].name)}</a>`:''}</div></div></section>
  <section class="band"><div class="wrap"><div class="stats4"><div><b>${LV[lv][1]}</b><small>Rank (level ${lv+1} of ${LV.length})</small></div><div><b>${w.hp}</b><small>House points this term</small></div><div><b>${wk.length}</b><small>Questions this week</small></div><div><b>${acc===null?'–':acc+'%'}</b><small>Marks this week</small></div></div>
+ <h3>In short</h3><p class="psum">${esc(parentSummary(first,A))}</p>
  <h3>Homework</h3>${H.length?`<table class="rt"><thead><tr><th>Homework</th><th>Due</th><th>Status</th><th>Score</th></tr></thead><tbody>${H.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<tr><td>${esc(h.title)}</td><td>${h.due_at?new Date(h.due_at).toLocaleDateString(LOC, {weekday:'short',day:'numeric',month:'short'}):'–'}</td><td>${s?'✅ Handed in':late?'⏰ Late':'To do'}</td><td>${s&&s.total?`${s.score}/${s.total}`:'–'}</td></tr>`;}).join('')}</tbody></table>`:'<p class="note">No homework set yet.</p>'}
  ${CH.length?`<h3>Challenges</h3>${CH.map(h=>{const I=chInfo(h),n=chCount(A,h);return`<p>🏆 <b>${esc(h.title)}</b>: ${n} / ${I.target} · ends ${dOnly(I.end)}</p>`;}).join('')}`:''}
  <h3>Test results</h3>${D.results.length?`<table class="rt"><thead><tr><th>Test</th><th>Date</th><th>Mark</th></tr></thead><tbody>${D.results.map(r=>`<tr><td>${esc(r.title)}</td><td>${r.held_on||'–'}</td><td>${r.absent?'Absent':r.total!=null?esc(String(r.total)):'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No results released yet. Teachers release results when they are ready.</p>'}
