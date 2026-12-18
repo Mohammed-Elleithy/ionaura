@@ -70,5 +70,8 @@ do $$ begin
   perform public.review_report((select id from public.message_reports limit 1),'Checked');
   if not (select resolved from public.message_reports limit 1) then raise exception 'review_report did not resolve'; end if;
 end $$;
+do $$ begin begin perform public.owner_kpis(); raise exception 'RLS: non-owner read KPIs'; exception when others then if sqlerrm like 'RLS:%' then raise; end if; end; end $$;
+select set_config('request.jwt.claim.sub','ca252cf2-b7f9-44be-a4d7-e86bf4260f65',false);
+do $$ begin if (public.owner_kpis()->>'students')::int < 1 then raise exception 'owner_kpis wrong'; end if; end $$;
 reset role;
 \echo DB TESTS PASSED

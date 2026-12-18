@@ -69,7 +69,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 ## Part 11. Technical
 - ✅ 49 Database (Postgres, RLS, migrations) · ✅ 50 Backend (Supabase RPCs)
 - ✅ 51 Automated tests (GitHub Actions, browser tests on every change)
-- 🟡 52 Developer infrastructure (backups, CI) · ⬜ staging site
+- 🟡 52 Developer infrastructure (backups, browser CI, database CI that builds from every migration and exercises every table) ✅ · ⬜ staging site
 
 ## Parts 12–15
 - 53 Wishlist: reviewed; items folded into the sections above
@@ -78,7 +78,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 56 Priority 2: 🟡 misconceptions and interventions ✅, AI parts ⏸
 - 57 Priority 3: 🟡 · 58 Priority 4: ⏸
 - 59–64 Procurement readiness: 🟡 trust/privacy pages ✅ · DPA template (EN/PT/ES) ✅, onboarding guide
-- 65 KPIs: ⬜ simple usage dashboard for the owner
+- 65 KPIs: ✅ usage dashboard for the owner (schools, users, weekly activity, by school; counts only)
 
 ## Part 16. Milestones
 1 ✅ audit · 2 ✅ hardening · 3 🟡 teacher workflow (needs live walk-through) · 4 🟡 student workflow (needs live walk-through) · 5 🟡 academic intelligence · 6 🟡 parents and schools · 7 ⬜ pilot

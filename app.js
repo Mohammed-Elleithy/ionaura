@@ -928,10 +928,11 @@ const auditInto=async el=>{busy(el);const L=await B.auditLog();if(L===null){el.i
 const ownerView=async()=>{if(!me.owner){location.hash='#home';return;}busy(app);let S,R;try{[S,R]=await Promise.all([B.allSchools(),B.teacherRequests()]);}catch(e){app.innerHTML=errBox(e);return;}
  const ps=S.filter(s=>s.status==='pending'),pt=R.filter(r=>r.status==='pending'&&!r.school_id);
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Classes</a><h1>🛡️ Ionaura approvals</h1><p>Only you see this page. Check each school and teacher is real before approving: for example, look up the school's website or reply to their school email.</p></div></div></section>
- <section class="band"><div class="wrap"><details class="dz" id="audo"><summary>🧾 Activity log (all schools)</summary><div id="aud2"></div></details><h2>Schools waiting (${ps.length})</h2>${ps.map(s=>`<div class="prow" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><span class="note">${esc(s.domains.join(', '))}${s.country?' · '+esc(s.country):''} · ${esc(s.admin_name||'')} &lt;${esc(s.admin_email||'')}&gt;</span><small class="note">${when(s.created_at)}</small><span class="nact"><button class="btn p sm" data-ok="1">Approve</button><button class="btn g sm" data-ok="0">Reject</button></span></div>`).join('')||'<p class="note">None.</p>'}
+ <section class="band"><div class="wrap"><h2>📊 Ionaura in numbers</h2><div id="kpiz"><div class="loading">Counting…</div></div><details class="dz" id="audo"><summary>🧾 Activity log (all schools)</summary><div id="aud2"></div></details><h2>Schools waiting (${ps.length})</h2>${ps.map(s=>`<div class="prow" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><span class="note">${esc(s.domains.join(', '))}${s.country?' · '+esc(s.country):''} · ${esc(s.admin_name||'')} &lt;${esc(s.admin_email||'')}&gt;</span><small class="note">${when(s.created_at)}</small><span class="nact"><button class="btn p sm" data-ok="1">Approve</button><button class="btn g sm" data-ok="0">Reject</button></span></div>`).join('')||'<p class="note">None.</p>'}
  <h2>Teachers waiting, school not on Ionaura yet (${pt.length})</h2>${pt.map(r=>`<div class="prow" data-t="${esc(r.user_id)}"><b>${esc(r.full_name||'')}</b><span class="note">${esc(r.email)}${r.school_name?' · '+esc(r.school_name):''}</span><small class="note">${when(r.created_at)}</small><span class="nact"><button class="btn p sm" data-ok="1">Approve</button><button class="btn g sm" data-ok="0">Reject</button></span></div>`).join('')||'<p class="note">None.</p>'}
  <h2>All schools</h2><ul class="sw">${S.map(s=>`<li><b>${esc(s.name)}</b><span class="tag ${s.status==='approved'?'ok':s.status==='rejected'?'late':'no'}">${esc(s.status)}</span><span class="note">${esc(s.domains.join(', '))}</span></li>`).join('')||'<li>No schools yet.</li>'}</ul></div></section>`;
  app.querySelectorAll('[data-s] [data-ok]').forEach(b=>b.onclick=async()=>{try{await B.decideSchool(b.closest('[data-s]').dataset.s,b.dataset.ok==='1');E.toast('Done');ownerView();}catch(x){E.toast(x.message);}});
+ ownerKpis($('kpiz'));
  app.querySelectorAll('[data-t] [data-ok]').forEach(b=>b.onclick=async()=>{try{await B.decideTeacher(b.closest('[data-t]').dataset.t,b.dataset.ok==='1');E.toast('Done');ownerView();}catch(x){E.toast(x.message);}});const ad=$('audo');if(ad)ad.addEventListener('toggle',()=>auditInto($('aud2')),{once:true});};
 
 /* ---------- interactive practicals for students ---------- */
@@ -1237,6 +1238,15 @@ const accountView=()=>{engineOpen=false;
 
 
 
+
+/* ---------- owner usage numbers ---------- */
+const ownerKpis=async el=>{if(!el)return;let K;try{K=await B.ownerKpis();}catch(e){el.innerHTML=/owner_kpis|schema cache|function/i.test(e.message)?'<p class="note">Needs migration v23.</p>':errBox(e);return;}
+ const W=K.answers_by_week||[],mx=Math.max(1,...W.map(w=>w.n));
+ el.innerHTML=`<div class="kpis"><div><b>${K.schools}</b><span>schools${K.schools_pending?` (+${K.schools_pending} waiting)`:''}</span></div><div><b>${K.teachers}</b><span>teachers</span></div><div><b>${K.students}</b><span>students</span></div><div><b>${K.parents}</b><span>parents</span></div><div><b>${K.classes}</b><span>active classes</span></div></div>
+ <div class="kpis"><div><b>${K.active7}</b><span>users active this week (${K.active30} in 30 days)</span></div><div><b>${K.answers7}</b><span>answers this week (${K.answers_total} in total)</span></div><div><b>${K.homework30} · ${K.handins30}</b><span>homework set · handed in (30 days)</span></div><div><b>${K.messages30}</b><span>messages (30 days)</span></div></div>
+ ${W.length?`<h3>Answers per week</h3><div class="wkbars" role="img" aria-label="Answers per week">${W.map(w=>`<div title="${w.n} answers · ${w.u} users"><i style="height:${Math.round(100*w.n/mx)}%"></i><small>${new Date(w.d).toLocaleDateString(LOC,{day:'numeric',month:'short'})}</small></div>`).join('')}</div>`:''}
+ ${(K.by_school||[]).length?`<h3>By school</h3><div class="tw"><table class="rt"><thead><tr><th>School</th><th>Teachers</th><th>Students</th><th>Active this week</th></tr></thead><tbody>${K.by_school.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.teachers}</td><td>${s.students}</td><td>${s.active7}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <p class="note">Counts only. Hidden test accounts are left out of the student count.</p>`;};
 /* ---------- safeguarding: review reported messages (school admin and owner) ---------- */
 const reportReview=async el=>{if(!el)return;let L;try{L=await B.reportDetails();}catch(e){el.innerHTML=/report_details|schema cache|function/i.test(e.message)?'<p class="note">This needs a database update (migration v22).</p>':errBox(e);return;}
  const open=L.filter(r=>!r.resolved),done=L.filter(r=>r.resolved);
