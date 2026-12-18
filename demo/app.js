@@ -170,7 +170,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);let pcls=null;
  topbar();maybeTour();};
 const learnView=async()=>{engineOpen=false;busy(app);try{if(!att.length)await stuLoad();}catch(e){}await covLoad();const F=fixList(att);
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>📚 Learn</h1><p>Pick a subject and a chapter, or warm up with exam practice.</p></div><div id="strip">${statsStrip()}</div></div></section>
- <section class="band"><div class="wrap"><div class="xrow"><a class="xcta" href="#fix"><span>🔁</span><div><b>Fix my mistakes</b><small>${F.due.length?`${F.due.length} question${F.due.length>1?'s':''} ready to try again`:'Wrong answers come back here the next day'}</small></div><em>${F.due.length||'Open'} ›</em></a><a class="xcta" href="#plan"><span>🗓️</span><div><b>My revision plan</b><small>A day-by-day plan to your exam</small></div><em>Open ›</em></a></div>
+ <section class="band"><div class="wrap"><div class="xrow"><a class="xcta" href="#fix"><span>🔁</span><div><b>Fix my mistakes</b><small>${F.due.length?`${F.due.length} question${F.due.length>1?'s':''} ready to try again`:'Wrong answers come back here the next day'}</small></div><em>${F.due.length||'Open'} ›</em></a><a class="xcta" href="#plan"><span>🗓️</span><div><b>My revision plan</b><small>A day-by-day plan to your exam</small></div><em>Open ›</em></a><a class="xcta" href="#diag"><span>🩺</span><div><b>Quick check-up</b><small>One question per topic to find what to revise first</small></div><em>Start ›</em></a></div>
  <h2>Subjects</h2>${subjTiles()}<a class="xcta" href="#exam"><span>📝</span><div><b>Exam practice</b><small>Exam-style papers from the chapters you choose, with a timer.</small></div><em>Start ›</em></a>${adSlot()}</div></section>`;};
 const homeworkList=async()=>{engineOpen=false;busy(app);try{await stuLoad();}catch(e){app.innerHTML=errBox(e);return;}const chs=hw.filter(isCh),H=hw.filter(h=>!isCh(h));const sub=Object.fromEntries(subs.map(s=>[s.homework_id,s]));
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>📝 Homework</h1><p>${me.class_id?'Everything your teacher has set, newest first.':'Join your class to get homework from your teacher.'}</p></div></div></section>
@@ -1287,6 +1287,19 @@ const cbPanel=async(root,getGrid)=>{const host=document.createElement('details')
   if(u){const c=L.find(x=>x.id===u.dataset.cbu);if(!cbLast||!document.body.contains(cbLast)){E.toast('Click a comment box in the grid first.');return;}cbLast.value=(cbLast.value.trim()?cbLast.value.trim()+' ':'')+c.body;cbLast.dispatchEvent(new Event('input',{bubbles:true}));cbLast.focus();}
   if(d){try{await B.cbDel(d.dataset.cbd);L=L.filter(x=>x.id!==d.dataset.cbd);draw();}catch(x){E.toast(x.message);}}};
  $('cbf').onsubmit=async e=>{e.preventDefault();const v=$('cbi').value.trim();if(!v)return;try{L.push(await B.cbAdd(v));$('cbi').value='';draw();}catch(x){E.toast(x.message);}};};
+
+/* ---------- diagnostic check-up: one question per covered topic ---------- */
+const diagView=async()=>{engineOpen=false;try{if(!att.length)await stuLoad();}catch(e){}await covLoad();
+ const units=[];VCH().forEach(c=>c.sections.forEach(([s,n])=>{if(s==='drill'||s==='prac')return;if(COV&&me.role==='student'&&chCov(c)==='part'&&!isCov(c.id,s))return;const qs=c.questions.filter(q=>q.s===s&&!q.xt&&!q.grp&&(q.ty==='mcq'||(E.N(q)<=2&&q.ty!=='self'&&q.ty!=='draw'&&q.ty!=='quick')));if(qs.length)units.push({c,s,n,q:qs[Math.floor(Math.random()*qs.length)]});}));
+ const pick=shuf(units).slice(0,30);
+ if(!pick.length){app.innerHTML=`<section class="band"><div class="wrap"><p class="note">No topics to check yet.</p><a class="btn g" href="#learn">Back to Learn</a></div></section>`;return;}
+ const items=pick.map(u=>({c:u.c.id,id:u.q.id,q:u.q})),ch=virtCh(items),pool=ch.questions;engineOpen=true;
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#learn" class="back">← Learn</a><h1>🩺 Quick check-up</h1><p>${pool.length} questions, one from each topic${COV?' your class has covered':''}. No hints and no pressure: it shows you what to revise first.</p></div></div></section><main class="eng" id="eng"></main>`;
+ const extra=({run})=>{const res=pick.map((u,k)=>{const r=run[pool[k].id];return{u,ok:r&&r.got===r.of,tried:!!r};});const weak=res.filter(r=>!r.ok);
+  try{localStorage.setItem('ion-diag-'+me.id,JSON.stringify({d:new Date().toISOString(),weak:weak.map(r=>r.u.c.id+'|'+r.u.s)}));}catch(e){}
+  return`<div class="psum"><p>${weak.length?`Start with these ${weak.length} topic${weak.length>1?'s':''}. Tap one to practise it now.`:'Every topic right first time. Brilliant! Try a full mock exam next.'}</p></div>${weak.length?`<ul class="sw">${weak.map(r=>`<li><span class="pc lo">${r.tried?'✗':'–'}</span><a href="#ch-${esc(r.u.c.id)}~${esc(r.u.s)}">${esc(r.u.c.code)} ${esc(r.u.n)}</a></li>`).join('')}</ul>`:''}<div class="acts"><a class="btn g sm" href="#plan">Make my revision plan</a><a class="btn g sm" href="#exam">Exam practice</a></div>`;};
+ const images=await imagesFor(items);
+ E.mount($('eng'),{ch,pool,mode:'exam',paper:true,images,extra,onResult:me.role==='teacher'?null:onResultFactory(null,'exam')});};
 /* ---------- weekly goal ---------- */
 const goalGet=()=>{try{return +localStorage.getItem('ion-goal-'+me.id)||0;}catch(e){return 0;}};
 const goalHtml=()=>{const g=goalGet(),mon=monday(),n=att.filter(a=>a.first_try&&a.kind!=='f'&&new Date(a.created_at)>=mon).length;
@@ -1339,6 +1352,7 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.
  if(h.startsWith('ch-')){const[cid,sk]=h.slice(3).split('~');return practiceView(cid,sk);}
  if(h==='fix'&&me.role!=='teacher')return fixView();
  if(h==='learn'&&me.role==='student')return learnView();
+ if(h==='diag')return diagView();
  if(h==='homework'&&me.role==='student')return homeworkList();
  if(h==='plan'&&me.role!=='teacher')return planView();
  if(h.startsWith('sub-'))return subjectView(decodeURIComponent(h.slice(4)));
