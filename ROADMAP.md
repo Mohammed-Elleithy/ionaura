@@ -7,18 +7,18 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 1 Four pillars Learn / Assess / Teach / Improve: features exist; the public site does not yet present them as pillars or use the headline "Better teaching. Smarter learning. Measurable progress."
 
 ## Part 2. Public website
-- ⬜ 2 Homepage with hero, audience selection, demo, benefits, how it works, privacy, FAQ, CTAs (today the homepage is the sign-in page)
-- 🟡 3 Audience pages: Schools ✅ (EN/PT/ES) · Teachers ⬜ · Students ⬜ · Parents ⬜
-- 🟡 4 Demonstration centre: demo mode exists in code but not on the live site; no registration-free demo or 2–3 minute tour yet
+- 🟡 2 Homepage: headline, audience cards, demo/sign-up/school-demo CTAs, how it works, safety, FAQ ✅ (below the sign-in box) · ⬜ screenshots, testimonials, pricing
+- ✅ 3 Audience pages: Schools, Teachers, Students, Parents (EN/PT/ES)
+- 🟡 4 Demonstration centre: no-sign-up demo at /demo/ with made-up data for student, teacher, school and parent ✅ · ⬜ guided 2–3 minute tour of the demo
 
 ## Part 3. Teacher experience
 - ✅ 5 Teacher dashboard: classes, Today panel (joins, messages, approvals), quick actions · ⬜ customisable widgets, outstanding-marking count
-- 🟡 6 Classes: create, codes, approval, co-teachers (database only), roster/join slips, delete ✅ · ⬜ CSV import, transfer between classes, archive, export class list, co-teacher button
+- 🟡 6 Classes: create, codes, approval, co-teachers (database only), roster/join slips, delete ✅ · ⬜ transfer between classes, archive, co-teacher button (CSV class-list upload ✅, class list CSV export ✅)
 - 🟡 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges ✅ · ⬜ Foundation/Standard/Challenge versions, time limits, scheduling, reuse/copy, PDF/Word to questions (⏸ AI)
 - 🟡 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · ⬜ saved comment bank, rubrics, moderation/second marking
 - 🟡 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · ⬜ spreadsheet import of marks, comparing two mocks, comparing classes
 - ⏸ 10 Resource studio / AI lesson planner (materials upload ✅)
-- 🟡 11 Workload: report drafts, feedback sheets, cover lessons ✅ · ⬜ intervention recommendations, parent-meeting summary
+- 🟡 11 Workload: report drafts, feedback sheets, cover lessons ✅ · intervention suggestions ✅ (Who needs help) · ⬜ parent-meeting summary
 
 ## Part 4. Student experience
 - ✅ 12 Student dashboard (Today, homework, progress, materials, calendar, messages)
@@ -30,7 +30,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 
 ## Part 5. Parents
 - ✅ 18 Parent portal (homework, progress, results, challenges) · ⬜ strengths/weak topics, reports
-- ⬜ 19 Parent-friendly explanations ("understands X, finding Y difficult")
+- ✅ 19 Parent-friendly summary on the child page (EN/PT/ES)
 - 🟡 20 Parent–teacher messages ✅ · ⬜ meeting requests, working-hour controls
 - ⬜ 21 Parent notifications (email)
 - 🟡 22 Transparency: privacy and trust pages ✅ · ⬜ notification preferences
@@ -44,7 +44,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ⏸ 28 Integrations (SSO, MIS, Google/Microsoft)
 
 ## Part 7. Security, privacy, safeguarding
-- 🟡 29 GDPR: privacy notice EN/PT/ES, EU storage ✅ · ⬜ data export/delete buttons, DPA template
+- 🟡 29 GDPR: privacy notice EN/PT/ES, EU storage ✅ · My account page: download my data, change password, deletion request ✅ · ⬜ DPA template
 - ✅ 30 Security: RLS, server-checked scores, rate limits, private files, backups (restore-tested nightly) · ⬜ audit log of staff actions
 - ✅ 31 AI governance statement (no AI in use)
 - ✅ 32 Trust centre (EN/PT/ES)
@@ -56,8 +56,8 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 38 Performance: static site, cache-busting ✅ · ⬜ monitoring
 
 ## Part 9. Differentiators
-- ⬜ 39 Misconception engine (rule-based first, no AI)
-- ⬜ 40 Intervention planner
+- 🟡 39 Misconceptions: shared wrong answers on multiple-choice questions ✅ · ⬜ written-answer patterns
+- 🟡 40 Intervention planner: Who needs help ✅ · ⬜ intervention records and outcomes
 - 🟡 41 Curriculum intelligence: covered-topics tracker ✅
 - ⏸ 42 AI exam paper generator (non-AI random paper builder ✅)
 - ✅ 43 Progress prediction with evidence and confidence
@@ -75,7 +75,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 53 Wishlist: reviewed; items folded into the sections above
 - 54 Priority 0: ✅ except staff audit log
 - 55 Priority 1: ✅
-- 56 Priority 2: 🟡 (next: misconceptions, interventions)
+- 56 Priority 2: 🟡 misconceptions and interventions ✅, AI parts ⏸
 - 57 Priority 3: 🟡 · 58 Priority 4: ⏸
 - 59–64 Procurement readiness: 🟡 trust/privacy pages ✅ · ⬜ DPA template, onboarding guide
 - 65 KPIs: ⬜ simple usage dashboard for the owner
