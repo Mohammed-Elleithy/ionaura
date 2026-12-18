@@ -14,7 +14,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 ## Part 3. Teacher experience
 - ✅ 5 Teacher dashboard: classes, Today panel (joins, messages, approvals), quick actions · written answers to check count in Today ✅ · ⬜ customisable widgets
 - ✅ 6 Classes: create, codes, approval, roster/join slips, delete ✅ · move students between classes ✅, archive/restore ✅, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
-- 🟡 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges ✅ · ⬜ Foundation/Standard/Challenge versions, time limits, scheduling, reuse/copy, PDF/Word to questions (⏸ AI)
+- 🟡 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges, reuse in another class ✅ · ⬜ Foundation/Standard/Challenge versions, time limits, scheduling, PDF/Word to questions (⏸ AI)
 - 🟡 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · saved comment bank ✅ · rubrics ("what earns the marks" per question, on the grid and feedback sheets) ✅ · ⬜ moderation/second marking
 - ✅ 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · comparing two assessments (class, topics, students, CSV) ✅ · spreadsheet import of marks (paste from Excel/Sheets or CSV, name matching) ✅ · comparing classes (teacher "Compare my classes", chapters by class in school and department views) ✅
 - ⏸ 10 Resource studio / AI lesson planner (materials upload ✅)
@@ -39,7 +39,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 23 School dashboard: overview, teachers, approvals, settings ✅ · ⬜ students, analytics, billing
 - 🟡 24 Departments: side-by-side view ✅ · ⬜ curriculum coverage across classes, export
 - ✅ 25 Whole-school analytics: totals, weekly activity, by subject, by class, weakest topics, CSV export
-- 🟡 26 Assessment coordination: school calendar ✅ · ⬜ shared assessments and grade boundaries
+- 🟡 26 Assessment coordination: school calendar ✅ · reuse an assessment (questions, rubric, boundaries) across classes ✅ · ⬜ school-wide shared assessments
 - ✅ 27 Multi-school separation (row-level security, school domains)
 - ⏸ 28 Integrations (SSO, MIS, Google/Microsoft)
 
