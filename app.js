@@ -163,7 +163,7 @@ const studentHome=async()=>{engineOpen=false;busy(app);let pcls=null;
  if(unreadN)today.unshift(`<a class="tdo" href="#messages"><span>💬</span><div><b>${unreadN} new message${unreadN>1?'s':''}</b><small>From your teacher</small></div></a>`);
  app.innerHTML=`<section class="hero"><div class="hw2"><div><h1>Hi ${esc(me.full_name.split(' ')[0]||'there')} 👋</h1><p>${cls?`Class: <b>${esc(cls.name)}</b>`:me.pending_class_id?'Waiting for your teacher to let you into your class.':'You have not joined a class yet.'}</p></div>${sci?statsStrip():''}</div></section>
  <section class="band"><div class="wrap">${!me.class_id&&me.pending_class_id?`<div class="psum"><p>⏳ You asked to join <b>${esc(pcls?pcls.name:'a class')}</b>. Your teacher needs to approve you before you can see homework and the class leaderboard. Meanwhile, you can practise anything.</p></div>`:''}${me.class_id||me.pending_class_id?'':`<form class="join" id="jf"><label>Class code from your teacher<input id="jc" maxlength="12" required style="text-transform:uppercase"></label><button class="btn p">Join class</button><div id="jm" role="status"></div></form>`}
- <h2 class="sh">📅 Today</h2><div class="today" id="today">${today.slice(0,3).join('')}</div>
+ <h2 class="sh">📅 Today</h2><div class="today" id="today">${today.slice(0,3).join('')}</div>${sci?goalHtml():''}
  <div class="tiles" id="tiles">${sci?'':tile('#materials','📁','Materials','Files and links from your teacher','','t-mat')}${!sci?'':tile('#learn','📚','Learn','Chapters, exam papers, revision plan','','t-learn')}${!sci&&!H.length?'':tile('#homework','📝','Homework',H.length?`${todo.length} to do${chs.length?' · challenges':''}`:'Nothing set yet',todo.length||'','t-hw')}${sci?tile('#lab','🧪','Practicals',`${labs}/${PRA.length} complete`,'','t-lab')+tile('#me','📈','My progress','Rank, leaderboard, strengths','','t-me')+tile('#materials','📁','Materials','Files and links from your teacher','','t-mat'):''}${tile('#messages','💬','Messages',unreadN?unreadN+' new':'Talk to your teacher',unreadN||'','t-msg')}${tile('#cal','📅','Calendar','Timetable, tasks and deadlines','','t-cal')}${typeof msgTile==='function'?msgTile():''}</div>
  ${adSlot()}</div></section>`;
  if($('jf'))$('jf').onsubmit=async e=>{e.preventDefault();try{const n=await B.joinClass($('jc').value);me=await B.profile();E.toast(me.class_id?'Joined '+n:'Request sent to the teacher of '+n);studentHome();}catch(x){$('jm').innerHTML=errBox(x);}};
@@ -1213,6 +1213,14 @@ const accountView=()=>{engineOpen=false;
  const sep=async()=>{const p={messages:$('epm').checked,digest:$('epd')?$('epd').checked:((me.email_prefs||{}).digest!==false)};try{await B.setEmailPrefs(p);me.email_prefs=p;$('epok').textContent='Saved.';}catch(x){E.toast(x.message);}};$('epm').onchange=sep;if($('epd'))$('epd').onchange=sep;};
 
 
+
+/* ---------- weekly goal ---------- */
+const goalGet=()=>{try{return +localStorage.getItem('ion-goal-'+me.id)||0;}catch(e){return 0;}};
+const goalHtml=()=>{const g=goalGet(),mon=monday(),n=att.filter(a=>a.first_try&&a.kind!=='f'&&new Date(a.created_at)>=mon).length;
+ const opts=[0,20,40,60,100,150].map(v=>`<option value="${v}" ${v===g?'selected':''}>${v?v+' questions':'No goal'}</option>`).join('');
+ return`<div class="goal" id="goalbox"><div><b>🎯 My goal this week</b><label class="sr" for="goalsel">Weekly goal</label><select id="goalsel" onchange="(${goalSet.toString()})(this.value)">${opts}</select></div>${g?`<div class="fcprog"><i style="width:${Math.min(100,Math.round(100*n/g))}%"></i></div><small>${n>=g?`✅ Goal reached: ${n} of ${g} questions this week. Brilliant!`:`${n} of ${g} questions this week · ${g-n} to go`}</small>`:`<small>${n} questions answered this week. Set a goal to keep yourself on track.</small>`}</div>`;};
+const goalSet=v=>{try{localStorage.setItem('ion-goal-'+window.__ionMe(),String(+v||0));}catch(e){}const b=document.getElementById('goalbox');if(b)b.outerHTML=window.__ionGoal();};
+window.__ionMe=()=>me&&me.id;window.__ionGoal=()=>goalHtml();
 /* ---------- topic mastery badges ---------- */
 const BADGE=[['gold','🥇','Mastered','85% or more on at least 8 different questions (or most of the topic)'],['silver','🥈','Secure','70% or more on at least 5 different questions'],['bronze','🥉','Started','50% or more on at least 3 different questions']];
 const badgeOf=(n,p,tot)=>{if(n>=Math.min(8,Math.max(Math.min(3,tot),Math.ceil(tot*0.6)))&&p>=0.85)return 0;if(n>=Math.min(5,tot)&&p>=0.7)return 1;if(n>=Math.min(3,tot)&&p>=0.5)return 2;return -1;};
