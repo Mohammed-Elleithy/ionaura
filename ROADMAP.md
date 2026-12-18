@@ -23,7 +23,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 ## Part 4. Student experience
 - ✅ 12 Student dashboard (Today, homework, progress, materials, calendar, messages)
 - 🟡 13 Personalised revision: revision plan, fix-my-mistakes, covered topics ✅ · ⬜ diagnostic test, spaced repetition schedule
-- ✅ 14 Interactive learning: simulators, labelling, graphs, 16 interactive practicals · ⬜ flashcards, worked examples
+- ✅ 14 Interactive learning: simulators, labelling, graphs, 16 interactive practicals · flashcards (166 cards, all 11 chapters, progress saved) and worked examples (23, step-by-step reveal) ✅ · ⬜ more worked examples as new chapters are added
 - ⏸ 15 AI study assistant
 - 🟡 16 Exam preparation: exam builder, timed papers, mark schemes, examiner tips ✅ · ⬜ full mock with grade boundaries
 - ✅ 17 Motivation: aura, ranks, streaks, house points, challenges, class race · ⬜ topic mastery badges, weekly goals

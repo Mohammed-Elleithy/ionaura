@@ -191,7 +191,7 @@ const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.questio
 const practiceView=async(chId,sec)=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
  if(!att.length){try{att=await B.myAttempts()}catch(e){}}await covLoad();const cv=chCov(ch);if(cv==='none'||(cv==='part'&&sec&&sec!=='drill'&&!isCov(chId,sec))){engineOpen=false;app.innerHTML=`<section class="band"><div class="wrap"><div class="psum"><p>Your class has not covered <b>${esc(ch.code)} ${esc(ch.title)}</b> yet. It will open here when your teacher ticks it as covered.</p></div><a class="btn g" href="#learn">Back to Learn</a></div></section>`;return;}const limit=cv==='part'&&!sec;const pool=limit?ch.questions.filter(q=>isCov(chId,q.s)):ch.questions;
  engineOpen=true;
- app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1>${limit?`<p class="xtnote">Showing only the topics covered in class (${pool.length} questions).</p>`:''}${ch.questions.some(q=>q.xt)?'<p class="xtnote"><span class="chip xt">Extra</span> questions go beyond your syllabus and will not be examined. Answer them for interest or skip them.</p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1>${studyLinks(ch)}${limit?`<p class="xtnote">Showing only the topics covered in class (${pool.length} questions).</p>`:''}${ch.questions.some(q=>q.xt)?'<p class="xtnote"><span class="chip xt">Extra</span> questions go beyond your syllabus and will not be examined. Answer them for interest or skip them.</p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
  if($('covall'))$('covall').onclick=e=>{e.preventDefault();try{localStorage.setItem('ion-covonly','0');}catch(x){}practiceView(chId,sec);};
  const images=Object.assign(Object.fromEntries(ch.questions.filter(q=>q.pic).map(q=>[q.id,q.pic])),await B.images(chId).catch(()=>({})));const T=me.role==='teacher';
  E.mount($('eng'),{ch,pool,mode:'practice',sec,saveKey:'ion-pos-'+me.id+'-'+chId+(sec?'~'+sec:'')+(limit?'~cov':''),best:best(chId),images,onResult:T?null:onResultFactory(chId,'practice'),showPrompts:T,
@@ -1200,8 +1200,39 @@ const accountView=()=>{engineOpen=false;
  $('dlx').onclick=async()=>{const b=$('dlx');b.disabled=true;try{const d=await B.myExport();const u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download='my-ionaura-data.json';document.body.appendChild(l);l.click();l.remove();}catch(x){E.toast(x.message);}b.disabled=false;};
  $('pwx').onclick=async()=>{try{await B.reset(me.email);E.toast('Check your email for the link.');}catch(x){E.toast(x.message);}};
  const sep=async()=>{const p={messages:$('epm').checked,digest:$('epd')?$('epd').checked:((me.email_prefs||{}).digest!==false)};try{await B.setEmailPrefs(p);me.email_prefs=p;$('epok').textContent='Saved.';}catch(x){E.toast(x.message);}};$('epm').onchange=sep;if($('epd'))$('epd').onchange=sep;};
+
+/* ---------- flashcards and worked examples ---------- */
+const studyOK=(ch,s)=>{const cv=chCov(ch);return !cv||cv==='all'||isCov(ch.id,s);};
+const fcCards=ch=>((window.FLASH||{})[ch.id]||[]).filter(c=>studyOK(ch,c.s));
+const weList=ch=>((window.WORKED||{})[ch.id]||[]).filter(c=>studyOK(ch,c.s));
+const studyLinks=ch=>{const f=fcCards(ch).length,w=weList(ch).length;return f||w?`<div class="studyl">${f?`<a class="btn g sm" href="#fc-${esc(ch.id)}">🃏 Flashcards (${f})</a>`:''}${w?`<a class="btn g sm" href="#we-${esc(ch.id)}">🧮 Worked examples (${w})</a>`:''}</div>`:'';};
+const studyGate=async ch=>{await covLoad();if(chCov(ch)==='none'){app.innerHTML=`<section class="band"><div class="wrap"><div class="psum"><p>Your class has not covered <b>${esc(ch.code)} ${esc(ch.title)}</b> yet.</p></div><a class="btn g" href="#learn">Back to Learn</a></div></section>`;return false;}return true;};
+const flashView=async cid=>{engineOpen=false;const ch=CHM[cid];if(!ch){location.hash='#home';return;}if(!await studyGate(ch))return;
+ const all=fcCards(ch),K='ion-fc-'+(me&&me.id)+'-'+cid;let known;try{known=new Set(JSON.parse(localStorage.getItem(K)||'[]'));}catch(e){known=new Set();}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify([...known]));}catch(e){}};
+ const secN=Object.fromEntries(ch.sections);let deck=[],i=0,onlyNew=true;
+ const build=()=>{deck=all.filter(c=>!onlyNew||!known.has(c.t));for(let j=deck.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]];}i=0;};
+ const shell=`<section class="hero sm"><div class="hw2"><div><a href="#ch-${esc(cid)}" class="back">← ${esc(ch.code)} ${esc(ch.title)}</a><h1>🃏 Flashcards</h1><p>Read the word, say the meaning out loud, then flip the card to check.</p></div></div></section><section class="band"><div class="wrap fcw" id="fcz"></div></section>`;
+ app.innerHTML=shell;const z=$('fcz');
+ const draw=()=>{const n=known.size,tot=all.length;
+  if(i>=deck.length){z.innerHTML=`<div class="fcprog"><i style="width:${Math.round(100*Math.min(n,tot)/tot)}%"></i></div><p class="note">${n} of ${tot} cards known</p><div class="psum"><p>${n>=tot?'🎉 You know every card in this chapter.':'Round finished.'}</p></div><div class="fcbar"><button class="btn p" id="fcnew">Practise the cards I'm still learning</button><button class="btn g" id="fcall">Go through all cards</button>${n?'<button class="btn g" id="fcrs">Reset my progress</button>':''}</div><div class="studyl"><a class="btn g sm" href="#ch-${esc(cid)}">Practise questions</a>${weList(ch).length?`<a class="btn g sm" href="#we-${esc(cid)}">🧮 Worked examples</a>`:''}</div>`;
+   $('fcnew').onclick=()=>{onlyNew=true;build();draw();};$('fcall').onclick=()=>{onlyNew=false;build();draw();};if($('fcrs'))$('fcrs').onclick=()=>{known.clear();save();onlyNew=true;build();draw();};return;}
+  const c=deck[i];
+  z.innerHTML=`<div class="fcprog"><i style="width:${Math.round(100*Math.min(n,tot)/tot)}%"></i></div><p class="note">Card ${i+1} of ${deck.length} · ${n} of ${tot} known</p>
+  <div class="fcard" id="fcc" tabindex="0" role="button" aria-label="Flip card"><div class="fcin"><div class="fcf"><small>${esc(secN[c.s]||'')}</small><b>${esc(c.t)}</b><p class="note">Tap or press Space to flip</p></div><div class="fcb"><small>${esc(c.t)}</small><div>${esc(c.d)}</div></div></div></div>
+  <div class="fcbar"><button class="btn g" id="fcno">↺ Still learning</button><button class="btn p" id="fcyes">✓ I knew it</button></div>`;
+  const card=$('fcc'),flip=()=>card.classList.toggle('flip');card.onclick=flip;card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}};card.focus();
+  $('fcyes').onclick=()=>{known.add(c.t);save();i++;draw();};$('fcno').onclick=()=>{known.delete(c.t);save();if(onlyNew)deck.push(c);i++;draw();};};
+ if(!all.length){z.innerHTML='<p class="note">No flashcards for this chapter yet.</p>';return;}
+ if(all.every(c=>known.has(c.t)))onlyNew=false;build();draw();};
+const workedView=async cid=>{engineOpen=false;const ch=CHM[cid];if(!ch){location.hash='#home';return;}if(!await studyGate(ch))return;
+ const L=weList(ch),secN=Object.fromEntries(ch.sections);
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#ch-${esc(cid)}" class="back">← ${esc(ch.code)} ${esc(ch.title)}</a><h1>🧮 Worked examples</h1><p>Try each one yourself first. Then show the steps one at a time.</p></div></div></section><section class="band"><div class="wrap fcw">${L.length?L.map((w,k)=>`<div class="wex"><small class="note">${esc(secN[w.s]||'')}</small><h3>${esc(w.t)}</h3><p>${esc(w.q)}</p><ol id="wes${k}"></ol><div id="wea${k}"></div><button class="btn g sm" data-we="${k}">Show the next step</button></div>`).join(''):'<p class="note">No worked examples for this chapter yet.</p>'}<div class="studyl"><a class="btn p sm" href="#ch-${esc(cid)}">Now practise the questions</a>${fcCards(ch).length?`<a class="btn g sm" href="#fc-${esc(cid)}">🃏 Flashcards</a>`:''}</div></div></section>`;
+ app.querySelectorAll('[data-we]').forEach(b=>{let n=0;const k=+b.dataset.we,w=L[k];b.onclick=()=>{if(n<w.steps.length){$('wes'+k).insertAdjacentHTML('beforeend',`<li>${esc(w.steps[n])}</li>`);n++;}if(n>=w.steps.length){$('wea'+k).innerHTML=`<p class="ans">Answer: ${esc(w.a)}</p>${w.tip?`<p class="tip">💡 ${esc(w.tip)}</p>`:''}`;b.remove();}};});};
 /* ---------- routing ---------- */
 const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.hash.slice(1);topbar();app.onchange=null;
+ if(h.startsWith('fc-'))return flashView(h.slice(3));
+ if(h.startsWith('we-'))return workedView(h.slice(3));
  if(h.startsWith('ch-')){const[cid,sk]=h.slice(3).split('~');return practiceView(cid,sk);}
  if(h==='fix'&&me.role!=='teacher')return fixView();
  if(h==='learn'&&me.role==='student')return learnView();
