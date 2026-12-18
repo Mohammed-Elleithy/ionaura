@@ -16,7 +16,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ✅ 6 Classes: create, codes, approval, roster/join slips, delete ✅ · move students between classes ✅, archive/restore ✅, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
 - 🟡 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges ✅ · ⬜ Foundation/Standard/Challenge versions, time limits, scheduling, reuse/copy, PDF/Word to questions (⏸ AI)
 - 🟡 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · ⬜ saved comment bank, rubrics, moderation/second marking
-- 🟡 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · ⬜ spreadsheet import of marks, comparing two mocks, comparing classes
+- 🟡 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · comparing two assessments (class, topics, students, CSV) ✅ · ⬜ spreadsheet import of marks, comparing classes
 - ⏸ 10 Resource studio / AI lesson planner (materials upload ✅)
 - 🟡 11 Workload: report drafts, feedback sheets, cover lessons ✅ · intervention suggestions ✅ (Who needs help) · ⬜ parent-meeting summary
 
