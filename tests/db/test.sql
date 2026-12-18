@@ -1,0 +1,74 @@
+-- Database regression test: runs on a fresh database built by tests/db/build.sh.
+-- 1) seeds a school, teacher, student, parent, class, homework, assessment, messages
+-- 2) every INSERT, UPDATE and DELETE on every public table must work while a user is signed in (catches broken triggers)
+-- 3) a few key permission checks (RLS)
+\set ON_ERROR_STOP 1
+\set QUIET 1
+insert into auth.users(id,email) values
+ ('11111111-0000-0000-0000-000000000001','head@school.test'),('11111111-0000-0000-0000-000000000002','teacher@school.test'),
+ ('11111111-0000-0000-0000-000000000003','kid@gmail.test'),('11111111-0000-0000-0000-000000000004','parent@gmail.test'),
+ ('11111111-0000-0000-0000-000000000005','other@gmail.test') on conflict do nothing;
+insert into public.schools(id,name,domains,status,admin_id) values ('22222222-0000-0000-0000-000000000001','Test School','{school.test}','approved','11111111-0000-0000-0000-000000000001') on conflict do nothing;
+insert into public.profiles(id,full_name,role,school_id) values
+ ('11111111-0000-0000-0000-000000000001','Head Admin','school','22222222-0000-0000-0000-000000000001'),
+ ('11111111-0000-0000-0000-000000000002','Tina Teacher','teacher','22222222-0000-0000-0000-000000000001'),
+ ('11111111-0000-0000-0000-000000000003','Kim Kid','student',null),
+ ('11111111-0000-0000-0000-000000000004','Pat Parent','parent',null),
+ ('11111111-0000-0000-0000-000000000005','Olly Other','student',null) on conflict (id) do update set role=excluded.role, school_id=excluded.school_id, full_name=excluded.full_name;
+insert into public.classes(id,name,join_code,teacher_id) values ('33333333-0000-0000-0000-000000000001','Y10 Test','TEST01','11111111-0000-0000-0000-000000000002');
+update public.profiles set class_id='33333333-0000-0000-0000-000000000001' where id='11111111-0000-0000-0000-000000000003';
+insert into public.parent_links(parent_id,student_id) values ('11111111-0000-0000-0000-000000000004','11111111-0000-0000-0000-000000000003');
+insert into public.homework(id,class_id,title,chapter,question_ids,created_by) values ('44444444-0000-0000-0000-000000000001','33333333-0000-0000-0000-000000000001','HW1','b1','{q1}','11111111-0000-0000-0000-000000000002');
+insert into public.assessments(id,class_id,title,questions,created_by) values ('55555555-0000-0000-0000-000000000001','33333333-0000-0000-0000-000000000001','Test 1','[{"l":"1","max":10}]','11111111-0000-0000-0000-000000000002');
+insert into public.assessment_results(assessment_id,student_id,marks,total) values ('55555555-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000003','[5]',5);
+insert into public.materials(class_id,teacher_id,title,kind,url) values ('33333333-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000002','Notes','link','https://example.org');
+insert into public.teacher_requests(user_id,email,school_id,full_name,status) values ('11111111-0000-0000-0000-000000000005','other@school.test','22222222-0000-0000-0000-000000000001','Olly','pending');
+insert into public.threads(id,kind,created_by) values ('66666666-0000-0000-0000-000000000001','direct','11111111-0000-0000-0000-000000000002');
+insert into public.thread_members(thread_id,user_id) values ('66666666-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000002'),('66666666-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000003');
+insert into public.messages(thread_id,sender_id,body) values ('66666666-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000002','Hello');
+insert into public.message_reports(message_id,reporter_id,reason) select id,'11111111-0000-0000-0000-000000000003','test' from public.messages limit 1;
+
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+-- 2) touch every row of every public table, with a signed-in user, inside a transaction we roll back
+do $$ declare t record; n int := 0; begin
+  for t in select c.relname from pg_class c join pg_namespace s on s.oid=c.relnamespace where s.nspname='public' and c.relkind='r' loop
+    -- real no-op update of every row: fires row triggers
+    execute (select format('update public.%I set %I = %I', t.relname, a.attname, a.attname) from pg_attribute a where a.attrelid = ('public.'||t.relname)::regclass and a.attnum > 0 and not a.attisdropped and a.attidentity = '' and a.attgenerated = '' order by a.attnum limit 1);
+    n := n + 1;
+  end loop;
+  raise notice 'updated rows in % tables', n;
+end $$;
+begin;
+do $$ declare t record; begin
+  for t in select c.relname from pg_class c join pg_namespace s on s.oid=c.relnamespace where s.nspname='public' and c.relkind='r' and c.relname not in ('app_owners') loop
+    execute format('delete from public.%I', t.relname);
+  end loop;
+end $$;
+rollback;
+
+-- 3) permissions
+select set_config('request.jwt.claim.role','authenticated',false);
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+do $$ begin
+  if (select count(*) from public.assessment_results) > 0 then raise exception 'RLS: outsider can read marks'; end if;
+  if (select count(*) from public.messages) > 0 then raise exception 'RLS: outsider can read messages'; end if;
+end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin
+  if (select count(*) from public.message_reports where resolved) > 0 then null; end if;
+  begin perform public.review_report((select id from public.message_reports limit 1),'x'); raise exception 'RLS: student could review a report';
+  exception when others then if sqlerrm like 'RLS:%' then raise; end if; end;
+end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+update public.homework set title='HW1 edited' where id='44444444-0000-0000-0000-000000000001';
+update public.assessments set title='Test 1 edited' where id='55555555-0000-0000-0000-000000000001';
+update public.assessment_results set marks='[6]', total=6 where assessment_id='55555555-0000-0000-0000-000000000001';
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000001',false);
+do $$ begin
+  if (select count(*) from public.report_details()) <> 1 then raise exception 'school admin cannot see the report'; end if;
+  perform public.review_report((select id from public.message_reports limit 1),'Checked');
+  if not (select resolved from public.message_reports limit 1) then raise exception 'review_report did not resolve'; end if;
+end $$;
+reset role;
+\echo DB TESTS PASSED

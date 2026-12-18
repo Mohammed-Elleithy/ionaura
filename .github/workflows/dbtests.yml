@@ -1,0 +1,30 @@
+# Builds a fresh database from schema.sql and every migration, then runs tests/db/test.sql
+# (every table can be inserted, updated and deleted while signed in; key permission checks).
+name: Database tests
+on:
+  push:
+    branches: [main]
+    paths: ['schema.sql', 'migration_*.sql', 'storage.sql', 'tests/db/**', '.github/workflows/dbtests.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build database from migrations
+        run: bash tests/db/build.sh "-h localhost -U postgres" ionaura_test
+      - name: Run database tests
+        run: psql -h localhost -U postgres -d ionaura_test -v ON_ERROR_STOP=1 -f tests/db/test.sql 2>&1 | tee /tmp/out.txt; grep -q "DB TESTS PASSED" /tmp/out.txt
