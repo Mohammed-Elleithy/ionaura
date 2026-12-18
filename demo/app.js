@@ -276,7 +276,8 @@ const chlCard=(h,list)=>{const I=chInfo(h),n=chCount(list,h),done=n>=I.target,no
 /* ---------- exam practice: random paper from chosen chapters ---------- */
 const PAPERS={mcq:{name:'Multiple choice',like:'like Paper 2',desc:'Four-option multiple-choice questions only.',sizes:[[10,'10 questions'],[20,'20 questions'],[40,'40 questions (full paper)']],min:q=>1.125},
  theory:{name:'Structured theory',like:'like Paper 4',desc:'Structured multi-part questions, calculations, graphs and long answers.',sizes:[[20,'about 20 marks'],[40,'about 40 marks'],[60,'about 60 marks']],min:()=>1},
- mixed:{name:'Mixed',like:'all question types',desc:'A mix of multiple-choice and structured questions.',sizes:[[20,'about 20 marks'],[40,'about 40 marks'],[80,'about 80 marks']],min:()=>1}};
+ mixed:{name:'Mixed',like:'all question types',desc:'A mix of multiple-choice and structured questions.',sizes:[[20,'about 20 marks'],[40,'about 40 marks'],[80,'about 80 marks']],min:()=>1},
+ mock:{name:'Full mock exam',like:'Paper 2 + Paper 4 style',desc:'Section A multiple choice, then Section B structured questions, timed like the real exam, with an estimated grade at the end.',sizes:[[60,'Short mock: 20 multiple choice + about 40 marks'],[120,'Full mock: 40 multiple choice + about 80 marks']],min:()=>1}};
 let examSel=null;
 const examSetup=async()=>{if(me.role==='student')await covLoad();const sel=examSel||{chs:new Set(),paper:'mcq',size:20,core:false,timer:true};examSel=sel;if(COV)[...sel.chs].forEach(c=>{if(chCov(CHM[c])==='none')sel.chs.delete(c);});
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>📝 Exam practice</h1><p>Pick the chapters and the type of paper. You get a fresh random paper every time: one try per question, no hints, marked at the end.</p></div></div></section>
@@ -285,7 +286,7 @@ const examSetup=async()=>{if(me.role==='student')await covLoad();const sel=examS
  ${SUBJ.map(([n,k,ic])=>{const cs=VCH().filter(c=>subjOf(c)===n);return cs.length?`<div class="xsub ${k}"><label class="xsh"><input type="checkbox" data-xs="${n}"> <b>${ic} All ${n}</b></label><div class="xchs">${cs.map(c=>`<label class="xch"><input type="checkbox" data-xc="${c.id}" ${sel.chs.has(c.id)?'checked':''}> <b>${esc(c.code)}</b> ${esc(c.title)}</label>`).join('')}</div></div>`:''}).join('')}
  <h3>2. Choose the paper</h3><div class="xpapers">${Object.entries(PAPERS).map(([k,v])=>`<button type="button" class="xpap" data-xp="${k}" aria-pressed="${sel.paper===k}"><b>${v.name}</b><small>${v.like}</small><span>${v.desc}</span></button>`).join('')}</div>
  <h3>3. Length and options</h3><div class="opts"><select id="xsize"></select><label><input type="checkbox" id="xtimer" ${sel.timer?'checked':''}> Timed (about 1 minute per mark)</label><label><input type="checkbox" id="xcore" ${sel.core?'checked':''}> Core only (leave out Extended)</label></div>
- <p id="xinfo" class="mlabel"></p><div class="acts"><button class="btn p" id="xgo">Start my paper</button></div><div id="xm"></div></div></div></section>`;
+ <p id="xinfo" class="mlabel"></p><div class="acts"><button class="btn p" id="xgo">Start my paper</button></div><div id="xm"></div>${(()=>{let h=[];try{h=JSON.parse(localStorage.getItem('ion-mocks-'+me.id)||'[]');}catch(e){}return h.length?`<h3>My mock exams</h3><div class="tw"><table class="rt"><thead><tr><th>Date</th><th>Chapters</th><th>Marks</th><th>Estimated grade</th></tr></thead><tbody>${h.map(m=>`<tr><td>${new Date(m.d).toLocaleDateString(LOC)}</td><td>${esc(m.chs.join(', '))}</td><td>${m.got}/${m.of} (${m.of?Math.round(100*m.got/m.of):0}%)</td><td><b>${esc(m.g)}</b></td></tr>`).join('')}</tbody></table></div>`:'';})()}</div></div></section>`;
  const sync=()=>{$('xsize').innerHTML=PAPERS[sel.paper].sizes.map(([v,t])=>`<option value="${v}" ${+sel.size===v?'selected':''}>${t}</option>`).join('');if(!PAPERS[sel.paper].sizes.some(([v])=>v===+sel.size)){sel.size=PAPERS[sel.paper].sizes[1][0];$('xsize').value=sel.size;}
   SUBJ.forEach(([n])=>{const b=app.querySelector(`[data-xs="${n}"]`);if(!b)return;const cs=VCH().filter(c=>subjOf(c)===n);b.checked=cs.every(c=>sel.chs.has(c.id));b.indeterminate=!b.checked&&cs.some(c=>sel.chs.has(c.id));});
   app.querySelectorAll('[data-xc]').forEach(i=>i.checked=sel.chs.has(i.dataset.xc));
@@ -302,6 +303,9 @@ const buildPaper=sel=>{const okQ0=q=>q.ty!=='quick'&&!q.xt&&!(sel.core&&q.x);
  const units=[];[...sel.chs].forEach(cid=>{const c=CHM[cid],seen={},okQ=q=>okQ0(q)&&(!COV||me.role!=='student'||isCov(cid,q.s));c.questions.forEach(q=>{if(!okQ(q))return;
   if(q.grp){const key=cid+'/'+q.grp;if(!seen[key]){seen[key]={c:cid,qs:[]};units.push(seen[key]);}seen[key].qs.push(q);}else units.push({c:cid,qs:[q]});});});
  let pick=[];
+ const theoryPick=(size)=>{const pool=shuf(units.map(u=>({...u,qs:u.qs.filter(q=>q.ty!=='mcq'||u.qs.length>1)})).filter(u=>u.qs.length&&u.qs.some(q=>q.ty!=='mcq')));let marks=0,out=[];const big=pool.filter(u=>u.qs.length>1),small=pool.filter(u=>u.qs.length===1);for(const u of [...big,...small]){const m=u.qs.reduce((a,q)=>a+E.N(q),0);if(marks>=size)break;if(marks+m>size+6&&marks>0)continue;out.push(u);marks+=m;}return shuf(out);};
+ if(sel.paper==='mock'){const nM=sel.size>=120?40:20;const mc=shuf(units.flatMap(u=>u.qs.length===1&&u.qs[0].ty==='mcq'?[{c:u.c,qs:u.qs,sec:'A'}]:[])).slice(0,nM);const used=new Set(mc.map(u=>u.qs[0].id));const th=theoryPick(sel.size-nM).filter(u=>!u.qs.some(q=>used.has(q.id)));
+  return [...mc.flatMap(u=>u.qs.map(q=>({c:u.c,id:q.id,q,part:'A'}))),...th.flatMap(u=>u.qs.map(q=>({c:u.c,id:q.id,q,part:'B'})))];}
  if(sel.paper==='mcq'){pick=shuf(units.flatMap(u=>u.qs.filter(q=>q.ty==='mcq').map(q=>({c:u.c,qs:[q]})))).slice(0,sel.size);}
  else{const pool=shuf(units.filter(u=>sel.paper==='mixed'||u.qs.some(q=>q.ty!=='mcq')).map(u=>sel.paper==='theory'?{...u,qs:u.qs.filter(q=>q.ty!=='mcq'||u.qs.length>1)}:u).filter(u=>u.qs.length));
   let marks=0;const big=pool.filter(u=>u.qs.length>1),small=pool.filter(u=>u.qs.length===1);
@@ -311,13 +315,17 @@ const buildPaper=sel=>{const okQ0=q=>q.ty!=='quick'&&!q.xt&&!(sel.core&&q.x);
  return pick.flatMap(u=>u.qs.map(q=>({c:u.c,id:q.id,q})));};
 let examTimer=0;
 const examRun=async(items,sel)=>{const ch=virtCh(items),pool=ch.questions,marks=pool.reduce((a,q)=>a+E.N(q),0);
- const mins=Math.max(5,Math.round(sel.paper==='mcq'?pool.length*1.125:marks*1));
+ const nA=items.filter(x=>x.part==='A').length,mins=Math.max(5,Math.round(sel.paper==='mcq'?pool.length*1.125:sel.paper==='mock'?nA*1.125+(marks-nA)*1:marks*1));
  engineOpen=true;clearInterval(examTimer);try{history.pushState(null,'','#exam-paper');}catch(e){}
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#exam" class="back">← Exam practice</a><h1>${esc(PAPERS[sel.paper].name)} paper</h1><p>${pool.length} questions · ${marks} marks · ${[...new Set(items.map(x=>CHM[x.c].code))].join(', ')}</p></div>${sel.timer?`<div class="xclock" id="xclk" role="timer" aria-live="off">${mins}:00</div>`:''}</div></section><main class="eng" id="eng"></main>`;
  if(sel.timer){const end=Date.now()+mins*6e4;let warned=false;examTimer=setInterval(()=>{const el=$('xclk');if(!el){clearInterval(examTimer);return;}const left=Math.max(0,end-Date.now()),m=Math.floor(left/6e4),s=Math.floor(left%6e4/1e3);el.textContent=`${m}:${String(s).padStart(2,'0')}`;
   if(left<5*6e4)el.classList.add('low');if(!left&&!warned){warned=true;el.textContent="Time's up";E.toast("Time's up! Finish the question you're on, then see your results.");clearInterval(examTimer);}},1000);}
  const images=await imagesFor(items);
- E.mount($('eng'),{ch,pool,mode:'exam',paper:true,images,onResult:me.role==='teacher'?null:onResultFactory(null,'exam')});};
+ const extra=sel.paper!=='mock'?null:({got,of,run})=>{const aI=new Set(items.filter(x=>x.part==='A').map(x=>x.c+'/'+x.id)),pA=pool.filter(q=>aI.has(q.id)),pB=pool.filter(q=>!pA.includes(q));const sm=L=>[L.reduce((t,q)=>t+(run[q.id]?.got||0),0),L.reduce((t,q)=>t+E.N(q),0)];const[a1,a2]=sm(pA),[b1,b2]=sm(pB);const p=of?got/of:0,g=gradeOf(p,DEFB);
+  try{const K='ion-mocks-'+me.id,h=JSON.parse(localStorage.getItem(K)||'[]');h.unshift({d:new Date().toISOString(),got,of,g,chs:[...new Set(items.map(x=>CHM[x.c].code))]});localStorage.setItem(K,JSON.stringify(h.slice(0,20)));}catch(e){}
+  return`<div class="mockg"><div><span>Estimated grade</span><b>${esc(g)}</b></div><div><span>Section A · multiple choice</span><b>${a1}/${a2}</b></div><div><span>Section B · structured</span><b>${b1}/${b2}</b></div></div><p class="note">The grade is an estimate using typical boundaries (A* 80%, A 70%, B 60%, C 50%, D 40%, E 30%, F 20%, G 10%). Real Cambridge boundaries change every exam series.</p>`;};
+ if(sel.paper==='mock')E.toast('Section A: multiple choice first, then Section B: structured questions.');
+ E.mount($('eng'),{ch,pool,mode:'exam',paper:true,images,extra,onResult:me.role==='teacher'?null:onResultFactory(null,'exam')});};
 
 /* ---------- teacher ---------- */
 let tState={cid:null,tab:'students'};

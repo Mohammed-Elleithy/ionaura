@@ -25,7 +25,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 13 Personalised revision: revision plan, fix-my-mistakes, covered topics ✅ · ⬜ diagnostic test, spaced repetition schedule
 - ✅ 14 Interactive learning: simulators, labelling, graphs, 16 interactive practicals · flashcards (166 cards, all 11 chapters, progress saved) and worked examples (23, step-by-step reveal) ✅ · ⬜ more worked examples as new chapters are added
 - ⏸ 15 AI study assistant
-- 🟡 16 Exam preparation: exam builder, timed papers, mark schemes, examiner tips ✅ · ⬜ full mock with grade boundaries
+- ✅ 16 Exam preparation: exam builder, timed papers, mark schemes, examiner tips, full mock exam (Section A MCQ + Section B structured, real timing, estimated grade, mock history) ✅
 - ✅ 17 Motivation: aura, ranks, streaks, house points, challenges, class race · ⬜ topic mastery badges, weekly goals
 
 ## Part 5. Parents
