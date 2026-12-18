@@ -38,7 +38,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 ## Part 6. Schools
 - 🟡 23 School dashboard: overview, teachers, approvals, settings ✅ · ⬜ students, analytics, billing
 - 🟡 24 Departments: side-by-side view ✅ · ⬜ curriculum coverage across classes, export
-- ⬜ 25 Whole-school analytics
+- ✅ 25 Whole-school analytics: totals, weekly activity, by subject, by class, weakest topics, CSV export
 - 🟡 26 Assessment coordination: school calendar ✅ · ⬜ shared assessments and grade boundaries
 - ✅ 27 Multi-school separation (row-level security, school domains)
 - ⏸ 28 Integrations (SSO, MIS, Google/Microsoft)
