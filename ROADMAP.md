@@ -48,7 +48,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ✅ 30 Security: RLS, server-checked scores, rate limits, private files, backups (restore-tested nightly) · activity log of staff actions for schools and owner ✅
 - ✅ 31 AI governance statement (no AI in use)
 - ✅ 32 Trust centre (EN/PT/ES)
-- ✅ 33 Safeguarding: no student-to-student chat, reports, school oversight · ⬜ report review screen for school admins
+- ✅ 33 Safeguarding: no student-to-student chat, reports, school oversight · report review screen for school admins (who sent, who reported, reason, whole conversation, review note in activity log) ✅
 
 ## Part 8. Design and accessibility
 - ✅ 34–36 Design system, responsive, accessibility: consistent styles, mobile layouts, keyboard use ✅ · automated WCAG 2 A/AA check (axe-core, test t56) clean on public pages and all role screens ✅ · ⬜ manual screen-reader pass
