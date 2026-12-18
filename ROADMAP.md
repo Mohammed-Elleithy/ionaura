@@ -51,7 +51,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ✅ 33 Safeguarding: no student-to-student chat, reports, school oversight · ⬜ report review screen for school admins
 
 ## Part 8. Design and accessibility
-- 🟡 34–36 Design system, responsive, accessibility: consistent styles, mobile layouts, keyboard use ✅ · ⬜ full accessibility audit
+- ✅ 34–36 Design system, responsive, accessibility: consistent styles, mobile layouts, keyboard use ✅ · automated WCAG 2 A/AA check (axe-core, test t56) clean on public pages and all role screens ✅ · ⬜ manual screen-reader pass
 - ✅ 37 Multilingual: EN / PT-PT / ES interface, public pages and emails · ⬜ translated revision guides
 - 🟡 38 Performance: static site, cache-busting ✅ · ⬜ monitoring
 
