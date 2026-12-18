@@ -32,7 +32,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ✅ 18 Parent portal (homework, progress, results, challenges) · ⬜ strengths/weak topics, reports
 - ✅ 19 Parent-friendly summary on the child page (EN/PT/ES)
 - 🟡 20 Parent–teacher messages ✅ · ⬜ meeting requests, working-hour controls
-- 🟡 21 Parent notifications (email): weekly parent summary (Sunday 17:00 UTC) and new-message alerts built and live (v20), trilingual, no message text in emails · ⬜ switched on once the Brevo API key is stored in Supabase Vault as `brevo_api_key` (user step)
+- ✅ 21 Parent notifications (email): weekly parent summary (Sunday 17:00 UTC) and new-message alerts built and live (v20), trilingual, no message text in emails · switched on 18 Dec 2026 (Brevo key in Supabase Vault as `brevo_api_key`, sender in `brevo_sender`; test email accepted by Brevo) ✅
 - ✅ 22 Transparency: privacy and trust pages, DPA template, email preferences on My account ✅
 
 ## Part 6. Schools
