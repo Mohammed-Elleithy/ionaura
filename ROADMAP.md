@@ -13,7 +13,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 
 ## Part 3. Teacher experience
 - ✅ 5 Teacher dashboard: classes, Today panel (joins, messages, approvals), quick actions · ⬜ customisable widgets, outstanding-marking count
-- 🟡 6 Classes: create, codes, approval, co-teachers (database only), roster/join slips, delete ✅ · ⬜ transfer between classes, archive, co-teacher button (CSV class-list upload ✅, class list CSV export ✅)
+- 🟡 6 Classes: create, codes, approval, co-teachers (database only), roster/join slips, delete ✅ · ⬜ transfer between classes, archive, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
 - 🟡 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges ✅ · ⬜ Foundation/Standard/Challenge versions, time limits, scheduling, reuse/copy, PDF/Word to questions (⏸ AI)
 - 🟡 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · ⬜ saved comment bank, rubrics, moderation/second marking
 - 🟡 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · ⬜ spreadsheet import of marks, comparing two mocks, comparing classes
