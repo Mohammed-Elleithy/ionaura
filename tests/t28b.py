@@ -1,0 +1,26 @@
+from playwright.sync_api import sync_playwright
+import datetime
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1200,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.clock.install(time=datetime.datetime(2026,12,20,10,0,0))
+    pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(500);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(600)
+    pg.click('#dT');pg.wait_for_timeout(1000);pg.click('[data-t="homework"]');pg.wait_for_timeout(500);pg.click('[data-t="challenges"]');pg.wait_for_timeout(600)
+    pg.click('#nch');pg.fill('#chn','5');pg.click('#chf button.btn.p');pg.wait_for_timeout(900)
+    print('T1:',pg.locator('#tb').inner_text()[:200].replace('\n',' | '))
+    pg.click('#out');pg.wait_for_timeout(500);pg.click('#dS');pg.wait_for_timeout(900)
+    print('S1:',pg.locator('#today').inner_text().replace('\n',' | '))
+    pg.goto('file:///tmp/demo/index.html#ch-b1');pg.wait_for_timeout(900)
+    exec(open('/tmp/t5.py').read().split('with sync_playwright() as p:')[0])
+    for k in range(7):
+        try: answer(pg)
+        except Exception as ex: print('ans err',str(ex)[:60])
+        pg.wait_for_timeout(200)
+        if pg.locator('#skp').count(): pg.click('#skp')
+        pg.wait_for_timeout(150)
+    pg.goto('file:///tmp/demo/index.html#home');pg.wait_for_timeout(1000)
+    print('S2:',pg.locator('#today').inner_text().replace('\n',' | '))
+    pg.goto('file:///tmp/demo/index.html#homework');pg.wait_for_timeout(1200);print('HWP:',pg.locator('#app').inner_text()[:600].replace('\n',' | '));pg.screenshot(path='/tmp/ch_s.png',full_page=True)
+    pg.click('#out');pg.wait_for_timeout(500);pg.click('#dT');pg.wait_for_timeout(1000);pg.click('[data-t="homework"]');pg.wait_for_timeout(500);pg.click('[data-t="challenges"]');pg.wait_for_timeout(800)
+    print('T2:',pg.locator('#tb .hwr').inner_text()[:400].replace('\n',' | '))
+    pg.click('text=Homework');pg.wait_for_timeout(600);print('HW tab has challenge?', 'Holiday challenge' in pg.locator('#tb').inner_text())
+    print(errs);b.close()

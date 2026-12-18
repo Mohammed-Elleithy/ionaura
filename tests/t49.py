@@ -1,0 +1,27 @@
+from playwright.sync_api import sync_playwright
+U='file:///tmp/demo/index.html'
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1250,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.on('dialog',lambda d:d.accept('test reason'))
+    pg.goto(U);pg.wait_for_timeout(500);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(600)
+    pg.click('#tR');pg.click('[data-r="parent"]');print('parent fields:',pg.is_visible('#lkW'),pg.is_visible('#snW'),pg.inner_text('#emL'))
+    pg.click('#dS');pg.wait_for_timeout(1200);print('student tiles:',pg.eval_on_selector_all('#tiles .tile b','e=>e.map(x=>x.textContent)'))
+    pg.goto(U+'#me');pg.wait_for_timeout(1200);print('code:',pg.locator('#pcode').inner_text()[:200].replace('\n',' | '))
+    pg.goto(U+'#new-msg');pg.wait_for_timeout(900);print('student contacts:',pg.eval_on_selector_all('#nmto option','e=>e.map(x=>x.textContent)'))
+    pg.select_option('#nmto',index=1);pg.fill('#nmb','Hello sir, question about B1');pg.click('#nmf button');pg.wait_for_timeout(900);print('thread:',pg.locator('#chatw').inner_text()[:120].replace('\n',' | '))
+    pg.click('#out');pg.wait_for_timeout(600);pg.click('#dT');pg.wait_for_timeout(1200)
+    print('teacher today:',pg.locator('#ttoday').inner_text()[:200].replace('\n',' | '))
+    print('nav:',pg.inner_text('#nav').replace('\n',' '))
+    pg.goto(U+'#messages');pg.wait_for_timeout(900);print('inbox:',pg.locator('.inbox').inner_text()[:150].replace('\n',' | '))
+    pg.click('.inbox a');pg.wait_for_timeout(900);pg.fill('#rpb','Hi! Sure, ask away.');pg.click('#rpf button');pg.wait_for_timeout(700)
+    pg.goto(U+'#new-msg');pg.wait_for_timeout(900);pg.select_option('#nmto',index=1);pg.fill('#nmb','Test on Friday!');pg.click('#nmf button');pg.wait_for_timeout(900)
+    pg.click('#out');pg.wait_for_timeout(600);pg.click('#dPa');pg.wait_for_timeout(1500)
+    print('parent home:',pg.locator('#app').inner_text()[:300].replace('\n',' | '))
+    pg.click('a[href^="#child-"]');pg.wait_for_timeout(1300);print('child:',pg.locator('#app').inner_text()[:500].replace('\n',' | '))
+    pg.screenshot(path='/tmp/parent.png',full_page=True)
+    pg.goto(U+'#messages');pg.wait_for_timeout(900);print('parent inbox:',pg.locator('#app').inner_text()[:300].replace('\n',' | '))
+    pg.click('#out');pg.wait_for_timeout(600);pg.click('#dS');pg.wait_for_timeout(1200);print('stu today:',pg.locator('#today').inner_text()[:200].replace('\n',' | '))
+    pg.goto(U+'#messages');pg.wait_for_timeout(800);pg.click('.inbox a >> nth=0');pg.wait_for_timeout(900);
+    if pg.locator('.rpt').count(): pg.click('.rpt');pg.wait_for_timeout(500)
+    pg.screenshot(path='/tmp/chat.png',full_page=True);print('chat:',pg.locator('#chatw').inner_text()[:200].replace('\n',' | '))
+    print(errs);b.close()

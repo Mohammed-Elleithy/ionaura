@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs Ionaura's browser tests against a demo copy of the site (no database needed).
+# Usage: bash tests/run.sh            (from the repo root)
+set -u
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+rm -rf /tmp/demo && cp -r "$ROOT" /tmp/demo && rm -rf /tmp/demo/.git
+sed -i 's#supabaseUrl: "[^"]*"#supabaseUrl: "YOUR-URL"#' /tmp/demo/config.js
+cp "$ROOT"/tests/t*.py /tmp/
+(cd /tmp/demo && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 1
+FAIL=0
+run(){ out=$(cd /tmp && timeout 600 python3 "$@" 2>&1); if echo "$out" | grep -qE "Traceback|PAGE |TypeError|ReferenceError|SyntaxError|Error:"; then echo "FAIL $*"; echo "$out" | grep -E "Traceback|Error|PAGE" | head -5; FAIL=1; else echo "ok   $*"; fi; }
+for ch in b1 b2 b3 b4 b5 b6 c1 c2 c4 p1 p2; do run t8.py $ch; done
+for t in t14 t18 t27 t28b t29 t31 t32 t33 t35 t36 t37 t39 t40 t41 t43 t45 t47 t48 t49 t50 t51; do run $t.py; done
+pkill -f "http.server 8765" || true
+exit $FAIL
