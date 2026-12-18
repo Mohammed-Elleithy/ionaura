@@ -667,6 +667,7 @@ const assessView=async aid=>{busy(app);let a,c,st,R;
   const hq=Q.map((q,i)=>({q,p:fq[i]})).filter(x=>x.p!=null&&Q.length>1).sort((x,y)=>x.p-y.p).slice(0,5);$('hq').innerHTML=hq.length?`<ol class="missed">${hq.map(x=>`<li><span class="pc ${pctCls(x.p)}">${Math.round(x.p*100)}%</span><span><b>${esc(x.q.l)}</b> (${x.q.max} marks)${qTopic(x.q)?' · '+esc(CHM[x.q.t].code+' '+CHM[x.q.t].title):''}${x.p<0.5?' · worth going over in class':''}</span></li>`).join('')}</ol>`:'<p class="note">Enter marks for individual questions to see this.</p>';};
  recalc();
  const mg=$('mg');mg.addEventListener('input',e=>{if(e.target.matches('.mk,.tnote'))dirty=true;if(e.target.matches('.tnote')){const id=e.target.closest('tr').dataset.c;RM[id].comment=e.target.value;}recalc();});mg.addEventListener('change',e=>{if(e.target.matches('.ab')){dirty=true;recalc();}});
+ cbPanel(app,()=>$('mg'));
  mg.addEventListener('click',e=>{const b=e.target.closest('.cm');if(!b)return;const id=b.closest('tr').dataset.s;const cr=mg.querySelector(`tr[data-c="${CSS.escape(id)}"]`);cr.hidden=!cr.hidden;if(!cr.hidden)cr.querySelector('textarea').focus();});
  const save=async()=>{recalc();const rows=Object.values(RM).filter(r=>r.total!=null||r.absent||(r.comment||'').trim()).map(r=>({assessment_id:aid,student_id:r.student_id,marks:r.marks.map(v=>v??null),total:r.total,absent:r.absent,comment:(r.comment||'').slice(0,4000)}));
   try{await B.saveResults(rows);dirty=false;E.toast('Marks saved');}catch(x){E.toast(x.message);}};
@@ -1229,6 +1230,18 @@ const accountView=()=>{engineOpen=false;
 
 
 
+
+/* ---------- comment bank ---------- */
+let cbLast=null;
+const cbPanel=async(root,getGrid)=>{const host=document.createElement('details');host.className='dz cbk noprint';host.innerHTML='<summary>💬 Comment bank</summary><p class="note">Click a comment box in the grid, then click a saved comment to add it. Your bank is private to you.</p><div id="cbl"></div><form id="cbf" class="acts"><input id="cbi" maxlength="600" placeholder="Type a comment you use often" style="flex:1"><button class="btn g sm">Save to bank</button></form>';
+ const g=getGrid();if(!g)return;g.closest('.tw').before(host);
+ g.addEventListener('focusin',e=>{if(e.target.matches('.tnote'))cbLast=e.target;});
+ let L=[];const draw=()=>{$('cbl').innerHTML=L.length?`<div class="cbs">${L.map(c=>`<span class="cbc"><button type="button" class="lnk" data-cbu="${esc(c.id)}">${esc(c.body)}</button> <button type="button" class="cbx" data-cbd="${esc(c.id)}" aria-label="Delete this comment">×</button></span>`).join('')}</div>`:'<p class="note">No saved comments yet.</p>';};
+ try{L=await B.cbList();}catch(e){$('cbl').innerHTML=noMig(e)?'<p class="note">The comment bank needs a database update (migration v21).</p>':errBox(e);return;}draw();
+ host.onclick=async e=>{const u=e.target.closest('[data-cbu]'),d=e.target.closest('[data-cbd]');
+  if(u){const c=L.find(x=>x.id===u.dataset.cbu);if(!cbLast||!document.body.contains(cbLast)){E.toast('Click a comment box in the grid first.');return;}cbLast.value=(cbLast.value.trim()?cbLast.value.trim()+' ':'')+c.body;cbLast.dispatchEvent(new Event('input',{bubbles:true}));cbLast.focus();}
+  if(d){try{await B.cbDel(d.dataset.cbd);L=L.filter(x=>x.id!==d.dataset.cbd);draw();}catch(x){E.toast(x.message);}}};
+ $('cbf').onsubmit=async e=>{e.preventDefault();const v=$('cbi').value.trim();if(!v)return;try{L.push(await B.cbAdd(v));$('cbi').value='';draw();}catch(x){E.toast(x.message);}};};
 /* ---------- weekly goal ---------- */
 const goalGet=()=>{try{return +localStorage.getItem('ion-goal-'+me.id)||0;}catch(e){return 0;}};
 const goalHtml=()=>{const g=goalGet(),mon=monday(),n=att.filter(a=>a.first_try&&a.kind!=='f'&&new Date(a.created_at)>=mon).length;
