@@ -9,11 +9,11 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 ## Part 2. Public website
 - 🟡 2 Homepage: headline, audience cards, demo/sign-up/school-demo CTAs, how it works, safety, FAQ ✅ (below the sign-in box) · ⬜ screenshots, testimonials, pricing
 - ✅ 3 Audience pages: Schools, Teachers, Students, Parents (EN/PT/ES)
-- 🟡 4 Demonstration centre: no-sign-up demo at /demo/ with made-up data for student, teacher, school and parent ✅ · ⬜ guided 2–3 minute tour of the demo
+- 🟡 4 Demonstration centre: no-sign-up demo at /demo/ with made-up data for student, teacher, school and parent ✅ · guided tour for every role and demo ribbon (switch role, restart) ✅
 
 ## Part 3. Teacher experience
 - ✅ 5 Teacher dashboard: classes, Today panel (joins, messages, approvals), quick actions · ⬜ customisable widgets, outstanding-marking count
-- 🟡 6 Classes: create, codes, approval, co-teachers (database only), roster/join slips, delete ✅ · ⬜ transfer between classes, archive, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
+- 🟡 6 Classes: create, codes, approval, co-teachers (database only), roster/join slips, delete ✅ · ⬜ move students between classes ✅, archive/restore ✅, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
 - 🟡 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges ✅ · ⬜ Foundation/Standard/Challenge versions, time limits, scheduling, reuse/copy, PDF/Word to questions (⏸ AI)
 - 🟡 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · ⬜ saved comment bank, rubrics, moderation/second marking
 - 🟡 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · ⬜ spreadsheet import of marks, comparing two mocks, comparing classes
@@ -44,8 +44,8 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ⏸ 28 Integrations (SSO, MIS, Google/Microsoft)
 
 ## Part 7. Security, privacy, safeguarding
-- 🟡 29 GDPR: privacy notice EN/PT/ES, EU storage ✅ · My account page: download my data, change password, deletion request ✅ · ⬜ DPA template
-- ✅ 30 Security: RLS, server-checked scores, rate limits, private files, backups (restore-tested nightly) · ⬜ audit log of staff actions
+- 🟡 29 GDPR: privacy notice EN/PT/ES, EU storage ✅ · My account page: download my data, change password, deletion request ✅ · DPA template (EN/PT/ES) ✅
+- ✅ 30 Security: RLS, server-checked scores, rate limits, private files, backups (restore-tested nightly) · activity log of staff actions for schools and owner ✅
 - ✅ 31 AI governance statement (no AI in use)
 - ✅ 32 Trust centre (EN/PT/ES)
 - ✅ 33 Safeguarding: no student-to-student chat, reports, school oversight · ⬜ report review screen for school admins
@@ -73,11 +73,11 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 
 ## Parts 12–15
 - 53 Wishlist: reviewed; items folded into the sections above
-- 54 Priority 0: ✅ except staff audit log
+- 54 Priority 0: ✅
 - 55 Priority 1: ✅
 - 56 Priority 2: 🟡 misconceptions and interventions ✅, AI parts ⏸
 - 57 Priority 3: 🟡 · 58 Priority 4: ⏸
-- 59–64 Procurement readiness: 🟡 trust/privacy pages ✅ · ⬜ DPA template, onboarding guide
+- 59–64 Procurement readiness: 🟡 trust/privacy pages ✅ · DPA template (EN/PT/ES) ✅, onboarding guide
 - 65 KPIs: ⬜ simple usage dashboard for the owner
 
 ## Part 16. Milestones
