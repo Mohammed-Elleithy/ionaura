@@ -182,7 +182,9 @@ const onResultFactory=(chId,mode,hid)=>({q,got,of,answer,ms,away,paste})=>{
  const fast=typeof ms==='number'&&ms<minMs(q);
  if(answer&&typeof answer==='object'&&!Array.isArray(answer)&&(q.ty==='self'||q.ty==='draw'))answer={...answer,ms:Math.round(ms||0),away:away||0,paste:paste||0};
  const rec={kind:fast?'f':isDrill(q)?'d':isLong(q)?'l':'s',chapter:ch0,question_id:qid0,got,out_of:of,first_try:first,mode,homework_id:hid||null,answer:(answer&&(q.ty==='mcq'||q.ty==='self'||q.ty==='draw'||mode==='homework'))?answer:null};
+ const qq=QM[ch0+'/'+qid0],bk=qq&&ch0+'|'+qq.s,bb=bk&&first&&!fast?(badgeList(att).find(x=>x.c.id===ch0&&x.s===qq.s)||{b:-1}).b:-1;
  att.push({...rec,created_at:new Date().toISOString()});saveAttempt(rec);
+ if(bk&&first&&!fast){const x=badgeList(att).find(x=>x.c.id===ch0&&x.s===qq.s);if(x&&x.b>=0&&(bb<0||x.b<bb))setTimeout(()=>E.toast(`${BADGE[x.b][1]} New badge: ${BADGE[x.b][2]} in ${x.c.code} ${x.n}`),900);}
  const after=weekly(att),lv1=level(xpOf(att)),gain=first&&!fast?got*5+(got===of?5:0):0;
  const strip=$('strip');if(strip)strip.innerHTML=statsStrip();
  return{gain,fast,repeat:!first,streak:streakOf(att),levelUp:lv1>lv0?LV[lv1][1]:null,counted:after.short+after.long>before.short+before.long,housePoint:after.hp>before.hp&&!after.term.holiday};};
@@ -546,6 +548,7 @@ const profileBody=({name,list,hws,subsS,teacher,uid})=>{const xp=xpOf(list),w=we
  <div class="kpis"><div><b>${list.length}</b><span>questions answered</span></div><div><b class="${pctCls(avg)}">${pctTxt(avg)}</b><span>average first-try score</span></div><div><b>${w.hp}${w.week.hp?` <small>(+${w.week.hp} this week)</small>`:''}</b><span>house points: Term ${w.term.n}</span></div><div><b>${hs.set?`${hs.done}/${hs.set}`:'–'}</b><span>homework handed in${hs.late?` · ${hs.late} late`:''}${hs.missing?` · ${hs.missing} missing`:''}</span></div><div><b>${esc(LV[level(xp)][2])} ${xp}</b><span>aura · ${esc(LV[level(xp)][1])}</span></div>${teacher?`<div><b class="${fast?'lo':''}">${fast}</b><span>answers too fast to count</span></div>`:''}</div>
  <h3>Subjects</h3><p class="note">Score = average first-try mark. Coverage = examinable questions tried at least once.</p>${subjHtml(list)}
  <h3>Topic map</h3><p class="note">Each square is one topic in the chapter. Hover or tap for details.</p>${heatHtml(list,!teacher)}
+ ${badgesHtml(list,!teacher)}
  <div class="two"><div><h3>Strengths</h3>${best.length?`<ul class="sw">${best.map(s=>`<li><span class="pc hi">${pctTxt(s.p)}</span>${esc(s.full)}</li>`).join('')}</ul>`:'<p class="note">Topics scoring 75% or more (with at least 3 answers) will show here.</p>'}</div>
  <div><h3>To improve</h3>${weak.length?`<ul class="sw">${weak.map(s=>`<li><span class="pc ${pctCls(s.p)}">${pctTxt(s.p)}</span>${esc(s.full)}</li>`).join('')}</ul>`:'<p class="note">No weak topics so far (below 60% with at least 3 answers).</p>'}</div></div>
  <h3>Progress over time</h3>${trendHtml(list)}
@@ -1209,6 +1212,17 @@ const accountView=()=>{engineOpen=false;
  $('pwx').onclick=async()=>{try{await B.reset(me.email);E.toast('Check your email for the link.');}catch(x){E.toast(x.message);}};
  const sep=async()=>{const p={messages:$('epm').checked,digest:$('epd')?$('epd').checked:((me.email_prefs||{}).digest!==false)};try{await B.setEmailPrefs(p);me.email_prefs=p;$('epok').textContent='Saved.';}catch(x){E.toast(x.message);}};$('epm').onchange=sep;if($('epd'))$('epd').onchange=sep;};
 
+
+/* ---------- topic mastery badges ---------- */
+const BADGE=[['gold','🥇','Mastered','85% or more on at least 8 different questions (or most of the topic)'],['silver','🥈','Secure','70% or more on at least 5 different questions'],['bronze','🥉','Started','50% or more on at least 3 different questions']];
+const badgeOf=(n,p,tot)=>{if(n>=Math.min(8,Math.max(Math.min(3,tot),Math.ceil(tot*0.6)))&&p>=0.85)return 0;if(n>=Math.min(5,tot)&&p>=0.7)return 1;if(n>=Math.min(3,tot)&&p>=0.5)return 2;return -1;};
+const badgeList=list=>{const by={};real(list).forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q||q.xt||q.ty==='drill')return;const k=a.chapter+'|'+q.s;const m=(by[k]=by[k]||{});const v=mark(a);if(!(a.question_id in m)||v>m[a.question_id])m[a.question_id]=v;});
+ const out=[];CHS.forEach(c=>c.sections.forEach(([s,n])=>{const tot=c.questions.filter(q=>q.s===s&&!q.xt&&q.ty!=='drill').length;const m=by[c.id+'|'+s];if(!m||!tot)return;const vs=Object.values(m),p=vs.reduce((t,x)=>t+x,0)/vs.length,b=badgeOf(vs.length,p,tot);out.push({c,s,n,tot,q:vs.length,p,b});}));return out;};
+const badgesHtml=(list,mine)=>{const L=badgeList(list),got=L.filter(x=>x.b>=0);const cnt=[0,1,2].map(i=>got.filter(x=>x.b===i).length);
+ if(!L.length)return'';
+ return`<h3>Topic badges</h3><p class="note">${mine?'Earn a badge for each topic by answering different questions well on your first try.':'Badges earned from first-try answers in each topic.'} 🥇 ${BADGE[0][2]}: ${BADGE[0][3]}. 🥈 ${BADGE[1][2]}: ${BADGE[1][3]}. 🥉 ${BADGE[2][2]}: ${BADGE[2][3]}.</p>
+ <div class="kpis bdk">${[0,1,2].map(i=>`<div><b>${BADGE[i][1]} ${cnt[i]}</b><span>${BADGE[i][2]}</span></div>`).join('')}</div>
+ <div class="bdg">${L.sort((x,y)=>(x.b<0?9:x.b)-(y.b<0?9:y.b)||y.p-x.p).map(x=>`<a class="bdi ${x.b>=0?BADGE[x.b][0]:'none'}" href="#ch-${esc(x.c.id)}~${esc(x.s)}" title="${esc(x.c.code)} ${esc(x.n)}: ${x.q} of ${x.tot} questions tried, ${Math.round(x.p*100)}%"><span>${x.b>=0?BADGE[x.b][1]:'○'}</span><b>${esc(x.c.code)}</b><small>${esc(x.n)}</small><i>${x.b>=0?BADGE[x.b][2]:'Keep going'} · ${x.q}/${x.tot} · ${Math.round(x.p*100)}%</i></a>`).join('')}</div>`;};
 /* ---------- flashcards and worked examples ---------- */
 const studyOK=(ch,s)=>{const cv=chCov(ch);return !cv||cv==='all'||isCov(ch.id,s);};
 const fcCards=ch=>((window.FLASH||{})[ch.id]||[]).filter(c=>studyOK(ch,c.s));
