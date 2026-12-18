@@ -48,11 +48,13 @@ jobs:
           /usr/lib/postgresql/17/bin/pg_dump "$DB" --no-owner --no-privileges --data-only --table=auth.users --table=auth.identities -Fc -f auth.dump 2> >(hide)
           # restore test: load the dump into an empty throw-away database and check the data is really there
           export PGPASSWORD=scratch
+          /usr/lib/postgresql/17/bin/psql -q -h localhost -U postgres -d postgres -c "create schema auth; create table auth.users(id uuid primary key, email text, raw_user_meta_data jsonb, created_at timestamptz, email_confirmed_at timestamptz); create function auth.uid() returns uuid language sql as 'select null::uuid'; create function auth.role() returns text language sql as 'select null::text'; create function auth.jwt() returns jsonb language sql as 'select null::jsonb'; create role anon; create role authenticated; create role service_role; create schema extensions;"
+          W=$(/usr/lib/postgresql/17/bin/pg_restore -l public.dump | grep -c " TABLE public ")
           /usr/lib/postgresql/17/bin/pg_restore --no-owner --no-privileges -h localhost -U postgres -d postgres public.dump 2>/dev/null || true
           T=$(/usr/lib/postgresql/17/bin/psql -h localhost -U postgres -d postgres -tAc "select count(*) from information_schema.tables where table_schema='public'")
           R=$(/usr/lib/postgresql/17/bin/psql -h localhost -U postgres -d postgres -tAc "select (select count(*) from public.profiles)+(select count(*) from public.classes)+(select count(*) from public.attempts)")
-          echo "Restore test: $T tables, $R rows in profiles+classes+attempts"
-          if [ "$T" -lt 20 ] || [ "$R" -lt 1 ]; then echo "Restore test FAILED"; exit 1; fi
+          echo "Restore test: $T of $W tables restored, $R rows in profiles+classes+attempts"
+          if [ "$T" -lt "$W" ] || [ "$R" -lt 1 ]; then echo "Restore test FAILED"; exit 1; fi
           tar czf backup.tgz public.dump auth.dump
           gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" --symmetric --cipher-algo AES256 -o "ionaura-backup-$D.tgz.gpg" backup.tgz
           rm -f public.dump auth.dump backup.tgz
