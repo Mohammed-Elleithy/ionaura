@@ -13,7 +13,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 
 ## Part 3. Teacher experience
 - ✅ 5 Teacher dashboard: classes, Today panel (joins, messages, approvals), quick actions · ⬜ customisable widgets, outstanding-marking count
-- 🟡 6 Classes: create, codes, approval, co-teachers (database only), roster/join slips, delete ✅ · ⬜ move students between classes ✅, archive/restore ✅, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
+- ✅ 6 Classes: create, codes, approval, roster/join slips, delete ✅ · move students between classes ✅, archive/restore ✅, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
 - 🟡 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges ✅ · ⬜ Foundation/Standard/Challenge versions, time limits, scheduling, reuse/copy, PDF/Word to questions (⏸ AI)
 - 🟡 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · ⬜ saved comment bank, rubrics, moderation/second marking
 - 🟡 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · ⬜ spreadsheet import of marks, comparing two mocks, comparing classes
@@ -32,8 +32,8 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ✅ 18 Parent portal (homework, progress, results, challenges) · ⬜ strengths/weak topics, reports
 - ✅ 19 Parent-friendly summary on the child page (EN/PT/ES)
 - 🟡 20 Parent–teacher messages ✅ · ⬜ meeting requests, working-hour controls
-- ⬜ 21 Parent notifications (email)
-- 🟡 22 Transparency: privacy and trust pages ✅ · ⬜ notification preferences
+- 🟡 21 Parent notifications (email): weekly parent summary (Sunday 17:00 UTC) and new-message alerts built and live (v20), trilingual, no message text in emails · ⬜ switched on once the Brevo API key is stored in Supabase Vault as `brevo_api_key` (user step)
+- ✅ 22 Transparency: privacy and trust pages, DPA template, email preferences on My account ✅
 
 ## Part 6. Schools
 - 🟡 23 School dashboard: overview, teachers, approvals, settings ✅ · ⬜ students, analytics, billing
