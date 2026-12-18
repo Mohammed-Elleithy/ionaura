@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Build /demo/: a copy of the app that runs on made-up data saved only in the visitor's browser (no sign-up, no database)."""
+import os,re,shutil,glob
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=os.path.join(R,'demo')
+shutil.rmtree(D,ignore_errors=True);os.makedirs(D)
+for f in ['app.js','engine.js','backend.js','practicals.js','calendar.js']+[os.path.basename(x) for x in glob.glob(os.path.join(R,'i18n*.js'))]:
+    shutil.copy(os.path.join(R,f),D)
+for d in ['chapters','vendor','img']:
+    if os.path.isdir(os.path.join(R,d)):shutil.copytree(os.path.join(R,d),os.path.join(D,d))
+c=open(os.path.join(R,'config.js')).read()
+c=re.sub(r'supabaseUrl: "[^"]*"','supabaseUrl: "YOUR-URL"',c);c=re.sub(r'supabaseAnonKey: "[^"]*"','supabaseAnonKey: ""',c)
+open(os.path.join(D,'config.js'),'w').write(c)
+h=open(os.path.join(R,'index.html')).read()
+h=h.replace('<head>','<head><meta name="robots" content="noindex">',1)
+h=re.sub(r'<link rel="canonical"[^>]*>','',h)
+open(os.path.join(D,'index.html'),'w').write(h)
+print('demo built')

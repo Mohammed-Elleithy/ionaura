@@ -19,9 +19,9 @@ def fn(page, l):
     return f"{page}.html" if l == 'en' else f"{page}.{l}.html"
 
 UI = {
- 'en': {'home': 'Ionaura', 'guides': 'Revision guides', 'schools': 'For schools', 'about': 'About', 'privacy': 'Privacy', 'trust': 'Trust centre', 'upd': 'Last updated: 17 December 2026', 'back': 'Back to Ionaura'},
- 'pt': {'home': 'Ionaura', 'guides': 'Guias de revisão', 'schools': 'Para escolas', 'about': 'Sobre', 'privacy': 'Privacidade', 'trust': 'Centro de confiança', 'upd': 'Última atualização: 17 de dezembro de 2026', 'back': 'Voltar ao Ionaura'},
- 'es': {'home': 'Ionaura', 'guides': 'Guías de repaso', 'schools': 'Para colegios', 'about': 'Acerca de', 'privacy': 'Privacidad', 'trust': 'Centro de confianza', 'upd': 'Última actualización: 17 de diciembre de 2026', 'back': 'Volver a Ionaura'},
+ 'en': {'home': 'Ionaura', 'guides': 'Revision guides', 'teachers': 'Teachers', 'students': 'Students', 'parents': 'Parents', 'schools': 'Schools', 'about': 'About', 'privacy': 'Privacy', 'trust': 'Trust centre', 'upd': 'Last updated: 17 December 2026', 'back': 'Back to Ionaura'},
+ 'pt': {'home': 'Ionaura', 'guides': 'Guias de revisão', 'teachers': 'Professores', 'students': 'Alunos', 'parents': 'Encarregados de educação', 'schools': 'Escolas', 'about': 'Sobre', 'privacy': 'Privacidade', 'trust': 'Centro de confiança', 'upd': 'Última atualização: 17 de dezembro de 2026', 'back': 'Voltar ao Ionaura'},
+ 'es': {'home': 'Ionaura', 'guides': 'Guías de repaso', 'teachers': 'Profesores', 'students': 'Alumnos', 'parents': 'Familias', 'schools': 'Colegios', 'about': 'Acerca de', 'privacy': 'Privacidad', 'trust': 'Centro de confianza', 'upd': 'Última actualización: 17 de diciembre de 2026', 'back': 'Volver a Ionaura'},
 }
 
 def page(name, l, title, desc, body):
@@ -29,7 +29,7 @@ def page(name, l, title, desc, body):
     alts += f'<link rel="alternate" hreflang="x-default" href="https://ionaura.app/{fn(name, "en")}">'
     sw = ''.join(f'<a href="/{fn(name, x)}" class="{"on" if x == l else ""}" lang="{HL[x]}" onclick="try{{localStorage.setItem(\'ion-lang\',\'{x}\')}}catch(e){{}}">{NAME[x]}</a>' for x in LANGS)
     u = UI[l]
-    foot = f'<a href="/">{u["home"]}</a> · <a href="/guides/">{u["guides"]}</a> · <a href="/{fn("schools", l)}">{u["schools"]}</a> · <a href="/{fn("about", l)}">{u["about"]}</a> · <a href="/{fn("privacy", l)}">{u["privacy"]}</a> · <a href="/{fn("trust", l)}">{u["trust"]}</a>'
+    foot = f'<a href="/">{u["home"]}</a> · <a href="/{fn("teachers", l)}">{u["teachers"]}</a> · <a href="/{fn("students", l)}">{u["students"]}</a> · <a href="/{fn("parents", l)}">{u["parents"]}</a> · <a href="/{fn("schools", l)}">{u["schools"]}</a> · <a href="/guides/">{u["guides"]}</a> · <a href="/{fn("about", l)}">{u["about"]}</a> · <a href="/{fn("privacy", l)}">{u["privacy"]}</a> · <a href="/{fn("trust", l)}">{u["trust"]}</a>'
     return f'''<!DOCTYPE html><html lang="{HL[l]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2e33"><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="https://ionaura.app/{fn(name, l)}">{alts}<style>{CSS}</style></head><body><header><a class="lo" href="/">Ion<span class="au">aura</span></a><nav class="lng" aria-label="Language">{sw}</nav></header><main>
 {body}
 </main><footer>{foot}</footer></body></html>
@@ -220,3 +220,83 @@ def build():
 if __name__ == '__main__':
     build()
     print('built 12 pages')
+
+# ---------------- Audience pages: teachers, students, parents ----------------
+AUD = {
+'teachers': {
+ 'en': dict(title='Ionaura for teachers', desc='Self-marking homework, one-click materials, mock exam analysis, predicted grades, reports and safe messaging. Free during the pilot.', h1='Less marking. More teaching.', lead='Ionaura does the repetitive work so you can teach: homework that marks itself, material shared in one click, mock marks turned into grades and feedback, and report drafts ready to edit.', cta='Create a free teacher account', demo='Try the demo first', t='What you can do', c=[
+  ('Share material in one click', 'Drag in slides, PDFs, worksheets, videos or links. Students see them at once; due dates go on their calendar. Any subject.'),
+  ('Homework that marks itself', 'Exam-style science questions with simulators and graphs. Mixed, personalised or challenge homework in a minute; only topics you have covered.'),
+  ('Mock exams in minutes', 'One marks grid: totals, grades, class averages, hardest questions, feedback sheets and a spreadsheet export.'),
+  ('See who needs help', 'Suggested small groups by weak topic, missing homework, falling scores, inactivity and students ready for stretch. Shared wrong answers show class misconceptions.'),
+  ('Reports and predictions', 'Term report drafts from real evidence, and predicted grades with a confidence level. You always have the final say.'),
+  ('Talk safely', 'Message students and parents or post class announcements. No student-to-student chat; every message can be reported.')]),
+ 'pt': dict(title='Ionaura para professores', desc='Trabalhos que se corrigem sozinhos, materiais num clique, análise de simulados, notas previstas, relatórios e mensagens seguras. Gratuito durante o piloto.', h1='Menos correções. Mais ensino.', lead='O Ionaura faz o trabalho repetitivo para que possa ensinar: trabalhos que se corrigem sozinhos, materiais partilhados num clique, notas de simulados transformadas em classificações e feedback, e rascunhos de relatórios prontos a editar.', cta='Criar conta de professor grátis', demo='Experimentar primeiro a demonstração', t='O que pode fazer', c=[
+  ('Partilhe materiais num clique', 'Arraste apresentações, PDF, fichas, vídeos ou links. Os alunos veem-nos logo; os prazos vão para o calendário deles. Qualquer disciplina.'),
+  ('Trabalhos que se corrigem sozinhos', 'Perguntas de ciências ao estilo do exame com simuladores e gráficos. Trabalhos mistos, personalizados ou desafios num minuto; só temas já dados.'),
+  ('Simulados em minutos', 'Uma grelha de notas: totais, classificações, médias da turma, perguntas mais difíceis, fichas de feedback e exportação para folha de cálculo.'),
+  ('Veja quem precisa de ajuda', 'Pequenos grupos sugeridos por tema fraco, trabalhos em falta, resultados a descer, inatividade e alunos prontos para mais desafio. As respostas erradas partilhadas mostram as conceções erradas da turma.'),
+  ('Relatórios e previsões', 'Rascunhos de relatórios com base em evidências reais e notas previstas com nível de confiança. A decisão final é sempre sua.'),
+  ('Comunique com segurança', 'Envie mensagens a alunos e encarregados ou publique avisos para a turma. Sem conversas entre alunos; todas as mensagens podem ser denunciadas.')]),
+ 'es': dict(title='Ionaura para profesores', desc='Deberes que se corrigen solos, materiales en un clic, análisis de simulacros, notas previstas, informes y mensajería segura. Gratis durante el piloto.', h1='Menos corregir. Más enseñar.', lead='Ionaura hace el trabajo repetitivo para que puedas enseñar: deberes que se corrigen solos, materiales compartidos en un clic, notas de simulacros convertidas en calificaciones y comentarios, y borradores de informes listos para editar.', cta='Crear una cuenta de profesor gratis', demo='Probar antes la demo', t='Qué puedes hacer', c=[
+  ('Comparte materiales en un clic', 'Arrastra presentaciones, PDF, fichas, vídeos o enlaces. Los alumnos los ven al instante; las fechas de entrega van a su calendario. Cualquier asignatura.'),
+  ('Deberes que se corrigen solos', 'Preguntas de ciencias al estilo del examen con simuladores y gráficas. Deberes mixtos, personalizados o retos en un minuto; solo temas ya vistos.'),
+  ('Simulacros en minutos', 'Una tabla de notas: totales, calificaciones, medias de la clase, preguntas más difíciles, fichas de comentarios y exportación a hoja de cálculo.'),
+  ('Mira quién necesita ayuda', 'Grupos pequeños sugeridos por tema flojo, deberes sin entregar, notas bajando, inactividad y alumnos listos para más reto. Las respuestas incorrectas compartidas muestran los errores conceptuales de la clase.'),
+  ('Informes y previsiones', 'Borradores de informes basados en evidencias reales y notas previstas con nivel de confianza. La última palabra siempre es tuya.'),
+  ('Comunica con seguridad', 'Escribe a alumnos y familias o publica avisos para la clase. Sin chat entre alumnos; todos los mensajes se pueden denunciar.')])},
+'students': {
+ 'en': dict(title='Ionaura for students', desc='Interactive IGCSE science practice with instant feedback, a revision plan, challenges, aura and house points.', h1='Practise smarter. See yourself improve.', lead='Answer exam-style questions with instant feedback, use simulators and virtual practicals, and follow a plan built from your own results. Only the topics your class has covered.', cta='Start learning', demo='Try the demo first', t='What you get', c=[
+  ('Learn by doing', 'Simulators, labelling, graph plotting and 16 interactive practicals: predict, collect kit, stay safe, try the virtual lab.'),
+  ('Know what to do next', 'A revision plan to your exam, a "fix my mistakes" list that brings wrong answers back, and timed exam papers.'),
+  ('Aura, ranks and house points', 'Every first-try answer earns aura. House points for steady effort, holiday challenges with a class race.'),
+  ('Everything in one place', 'Homework, your teacher\'s materials, your calendar and messages to your teacher.'),
+  ('Safe and private', 'Classmates only see your first name and initial on the leaderboard. No chat between students.'),
+  ('In your language', 'The site works in English, Portuguese and Spanish. Questions stay in English, like the exam.')]),
+ 'pt': dict(title='Ionaura para alunos', desc='Prática interativa de ciências IGCSE com feedback imediato, plano de revisão, desafios, aura e pontos de casa.', h1='Pratica melhor. Vê-te a melhorar.', lead='Responde a perguntas ao estilo do exame com feedback imediato, usa simuladores e práticas virtuais e segue um plano feito com os teus resultados. Só os temas que a tua turma já deu.', cta='Começar a aprender', demo='Experimentar primeiro a demonstração', t='O que tens', c=[
+  ('Aprender fazendo', 'Simuladores, legendagem, gráficos e 16 práticas interativas: prevê, junta o material, segurança, experimenta o laboratório virtual.'),
+  ('Saber o que fazer a seguir', 'Um plano de revisão até ao exame, uma lista para corrigir erros que traz de volta as respostas erradas, e provas com tempo.'),
+  ('Aura, níveis e pontos de casa', 'Cada resposta à primeira dá aura. Pontos de casa pelo esforço regular, desafios de férias com corrida da turma.'),
+  ('Tudo num só lugar', 'Trabalhos de casa, materiais do professor, o teu calendário e mensagens para o professor.'),
+  ('Seguro e privado', 'Os colegas só veem o teu primeiro nome e inicial na classificação. Sem conversas entre alunos.'),
+  ('Na tua língua', 'O site funciona em inglês, português e espanhol. As perguntas ficam em inglês, como no exame.')]),
+ 'es': dict(title='Ionaura para alumnos', desc='Práctica interactiva de ciencias IGCSE con respuesta inmediata, plan de repaso, retos, aura y puntos de casa.', h1='Practica mejor. Mírate mejorar.', lead='Responde preguntas al estilo del examen con respuesta inmediata, usa simuladores y prácticas virtuales y sigue un plan hecho con tus resultados. Solo los temas que tu clase ya ha visto.', cta='Empezar a aprender', demo='Probar antes la demo', t='Qué tienes', c=[
+  ('Aprender haciendo', 'Simuladores, etiquetado, gráficas y 16 prácticas interactivas: predice, reúne el material, seguridad, prueba el laboratorio virtual.'),
+  ('Saber qué hacer después', 'Un plan de repaso hasta tu examen, una lista para corregir errores que te devuelve las respuestas falladas, y exámenes con tiempo.'),
+  ('Aura, rangos y puntos de casa', 'Cada respuesta al primer intento da aura. Puntos de casa por el esfuerzo constante, retos de vacaciones con carrera de la clase.'),
+  ('Todo en un solo lugar', 'Deberes, materiales de tu profesor, tu calendario y mensajes a tu profesor.'),
+  ('Seguro y privado', 'Tus compañeros solo ven tu nombre e inicial en la clasificación. Sin chat entre alumnos.'),
+  ('En tu idioma', 'La web funciona en inglés, portugués y español. Las preguntas siguen en inglés, como en el examen.')])},
+'parents': {
+ 'en': dict(title='Ionaura for parents', desc='Follow your child\'s homework, progress and results, read a plain-language summary, and message their teachers.', h1='Know how your child is doing.', lead='Link to your child with a code from their Ionaura account. See homework, progress and test results in plain language, and message their teachers when you need to.', cta='Create a parent account', demo='See the parent demo', t='What you can see', c=[
+  ('Homework at a glance', 'What is set, what is handed in, what is late, and the score.'),
+  ('Progress in plain language', 'A short summary of what your child is doing well and what they are finding hard, with what would help.'),
+  ('Results and challenges', 'Test results once the teacher releases them, house points and challenge progress.'),
+  ('Message the teachers', 'Write to your child\'s teachers and read class announcements.'),
+  ('Your child\'s privacy', 'You do not see your child\'s messages or teachers\' private notes.'),
+  ('How to start', 'Your child opens My progress → Link a parent and gives you the code. You create a parent account and type it in.')]),
+ 'pt': dict(title='Ionaura para encarregados de educação', desc='Acompanhe os trabalhos, o progresso e os resultados do seu educando, leia um resumo simples e envie mensagens aos professores.', h1='Saiba como o seu educando está.', lead='Ligue-se ao seu educando com um código da conta Ionaura dele. Veja trabalhos, progresso e resultados em linguagem simples e envie mensagens aos professores quando precisar.', cta='Criar conta de encarregado de educação', demo='Ver a demonstração para encarregados', t='O que pode ver', c=[
+  ('Trabalhos num relance', 'O que foi marcado, o que foi entregue, o que está atrasado e a pontuação.'),
+  ('Progresso em linguagem simples', 'Um resumo curto do que o seu educando faz bem e do que tem mais dificuldade, com o que ajudaria.'),
+  ('Resultados e desafios', 'Resultados dos testes quando o professor os divulga, pontos de casa e progresso nos desafios.'),
+  ('Mensagens aos professores', 'Escreva aos professores do seu educando e leia os avisos da turma.'),
+  ('A privacidade do seu educando', 'Não vê as mensagens do educando nem os apontamentos privados dos professores.'),
+  ('Como começar', 'O seu educando abre O meu progresso → Ligar um encarregado de educação e dá-lhe o código. Cria uma conta de encarregado e escreve-o.')]),
+ 'es': dict(title='Ionaura para familias', desc='Sigue los deberes, el progreso y las notas de tu hijo/a, lee un resumen sencillo y escribe a sus profesores.', h1='Sabe cómo le va a tu hijo/a.', lead='Vincúlate a tu hijo/a con un código de su cuenta de Ionaura. Ve deberes, progreso y notas en lenguaje sencillo, y escribe a sus profesores cuando lo necesites.', cta='Crear una cuenta de familia', demo='Ver la demo para familias', t='Qué puedes ver', c=[
+  ('Deberes de un vistazo', 'Qué se ha puesto, qué se ha entregado, qué va con retraso y la nota.'),
+  ('Progreso en lenguaje sencillo', 'Un resumen corto de lo que a tu hijo/a se le da bien y lo que le cuesta, con lo que le ayudaría.'),
+  ('Notas y retos', 'Notas de exámenes cuando el profesor las publica, puntos de casa y progreso en los retos.'),
+  ('Escribe a los profesores', 'Escribe a los profesores de tu hijo/a y lee los avisos de la clase.'),
+  ('La privacidad de tu hijo/a', 'No ves los mensajes de tu hijo/a ni las notas privadas de los profesores.'),
+  ('Cómo empezar', 'Tu hijo/a abre Mi progreso → Vincular a tu familia y te da el código. Creas una cuenta de familia y lo escribes.')])},
+}
+
+def build_aud():
+    for name, langs in AUD.items():
+        for l in LANGS:
+            d = langs[l]
+            body = f'<div class="hero"><h1>{d["h1"]}</h1><p>{d["lead"]}</p><a class="cta" href="/">{d["cta"]}</a> <a class="cta" style="background:#fff" href="/demo/">▶ {d["demo"]}</a></div><h2>{d["t"]}</h2>{cards([("", h, t) for h, t in d["c"]])}'
+            open(fn(name, l), 'w').write(page(name, l, d['title'], d['desc'], body))
+
+build_aud()
+print('built audience pages')
