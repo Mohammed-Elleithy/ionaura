@@ -73,5 +73,11 @@ end $$;
 do $$ begin begin perform public.owner_kpis(); raise exception 'RLS: non-owner read KPIs'; exception when others then if sqlerrm like 'RLS:%' then raise; end if; end; end $$;
 select set_config('request.jwt.claim.sub','ca252cf2-b7f9-44be-a4d7-e86bf4260f65',false);
 do $$ begin if (public.owner_kpis()->>'students')::int < 1 then raise exception 'owner_kpis wrong'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+select public.set_work_hours('Mon–Fri 8:00–17:00');
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin if (select count(*) from public.thread_hours('66666666-0000-0000-0000-000000000001')) <> 1 then raise exception 'student cannot see teacher hours'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+do $$ begin if (select count(*) from public.thread_hours('66666666-0000-0000-0000-000000000001')) <> 0 then raise exception 'RLS: outsider sees hours'; end if; end $$;
 reset role;
 \echo DB TESTS PASSED
