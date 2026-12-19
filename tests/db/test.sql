@@ -112,5 +112,13 @@ insert into public.homework(class_id,title,chapter,question_ids,created_by,publi
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
 do $$ begin if exists (select 1 from public.homework where title='Later') then raise exception 'RLS: student sees scheduled homework early'; end if;
  if not exists (select 1 from public.homework where title like 'HW1%') then raise exception 'student cannot see published homework'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+insert into public.feedback(body,rating,quote_ok,show_as) values ('The challenge was fun',5,true,'Kim K.');
+do $$ begin if (select show_as from public.feedback limit 1) is not null then raise exception 'student name kept'; end if; end $$;
+update public.feedback set published=true;
+do $$ begin if (select count(*) from public.public_testimonials()) <> 0 then raise exception 'RLS: student published own quote'; end if; end $$;
+select set_config('request.jwt.claim.sub','ca252cf2-b7f9-44be-a4d7-e86bf4260f65',false);
+update public.feedback set published=true;
+do $$ begin if (select count(*) from public.public_testimonials()) <> 1 then raise exception 'owner could not publish'; end if; end $$;
 reset role;
 \echo DB TESTS PASSED
