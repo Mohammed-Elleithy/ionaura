@@ -221,7 +221,7 @@ const D=()=>{
   async myClass(cid){return db.classes.find(c=>c.id===cid)||null;},
   async myAttempts(){return delay(db.attempts.filter(a=>a.user_id===me()));},
   async addAttempt(a){const r={...a,id:db.n++,user_id:me(),teacher_got:null,created_at:new Date().toISOString()};db.attempts.push(r);save();return r;},
-  async myHomework(cid){return delay(db.homework.filter(h=>h.class_id===cid));},
+  async myHomework(cid){return delay(db.homework.filter(h=>h.class_id===cid&&(U().role==='teacher'||!h.publish_at||new Date(h.publish_at)<=new Date())));},
   async mySubmissions(){return delay(db.submissions.filter(s=>s.user_id===me()));},
   async submit(hid,score,total){if(db.submissions.some(s=>s.homework_id===hid&&s.user_id===me()))throw new Error('Already handed in');db.submissions.push({id:db.n++,homework_id:hid,user_id:me(),score,total,submitted_at:new Date().toISOString()});save();},
   async hwAttemptsMine(hid){return db.attempts.filter(a=>a.homework_id===hid&&a.user_id===me());},
