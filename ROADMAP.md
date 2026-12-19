@@ -36,7 +36,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ✅ 22 Transparency: privacy and trust pages, DPA template, email preferences on My account ✅
 
 ## Part 6. Schools
-- 🟡 23 School dashboard: overview, teachers, approvals, settings ✅ · ⬜ students, analytics, billing
+- 🟡 23 School dashboard: overview, teachers, approvals, settings, all-students list with search, analytics ✅ · ⏸ billing
 - ✅ 24 Departments: side-by-side view ✅ · curriculum coverage across classes ✅ · CSV export of the overview ✅
 - ✅ 25 Whole-school analytics: totals, weekly activity, by subject, by class, weakest topics, CSV export
 - ✅ 26 Assessment coordination: school calendar ✅ · reuse an assessment (questions, rubric, boundaries) across classes ✅ · school-wide common assessments (share, use in any class, school sees classes side by side with grade spread) ✅
