@@ -7,7 +7,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 1 Four pillars Learn / Assess / Teach / Improve: features exist; the public site does not yet present them as pillars or use the headline "Better teaching. Smarter learning. Measurable progress."
 
 ## Part 2. Public website
-- 🟡 2 Homepage: headline, audience cards, demo/sign-up/school-demo CTAs, how it works, safety, FAQ ✅ (below the sign-in box) · ⬜ screenshots, testimonials, pricing
+- 🟡 2 Homepage: headline, audience cards, demo/sign-up/school-demo CTAs, how it works, safety, FAQ ✅ (below the sign-in box), screenshots ✅ · ⬜ testimonials, pricing
 - ✅ 3 Audience pages: Schools, Teachers, Students, Parents (EN/PT/ES)
 - 🟡 4 Demonstration centre: no-sign-up demo at /demo/ with made-up data for student, teacher, school and parent ✅ · guided tour for every role and demo ribbon (switch role, restart) ✅
 

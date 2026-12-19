@@ -11,7 +11,7 @@ header{background:#0b2e33;color:#fff;padding:14px 20px;display:flex;justify-cont
 main{max-width:860px;margin:0 auto;padding:24px 20px 60px}h1{font-size:34px;line-height:1.2;margin:.4em 0}h2{margin-top:36px;border-bottom:2px solid #d6ebe2;padding-bottom:6px}
 .cta{display:inline-block;background:#ffd23f;color:#102a2e;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:10px 0}
 .tip{background:#fff7d6;border-left:4px solid #ffd23f;padding:8px 12px;border-radius:6px;margin:8px 0}.note{color:#567;font-size:14px}
-.roi{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid #d7e3e0;border-radius:16px;padding:18px;margin:10px 0 24px}.roif{display:grid;gap:10px}.roil{display:grid;gap:4px;font-size:14px}.roil input{font-size:17px;padding:8px 10px;border:1px solid #b9cbc7;border-radius:10px}.roir{display:grid;gap:10px;align-content:start}.roir div{background:#eef6f3;border-radius:12px;padding:12px 14px}.roir b{display:block;font-size:28px;color:#0b2e33}.roir span{font-size:14px;color:#33585c}@media(max-width:640px){.roi{grid-template-columns:1fr}}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:10px 0 24px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:12px;border:1px solid #d7e3e0}.shots figcaption{font-size:14px;color:#33585c;margin-top:6px}.roi{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid #d7e3e0;border-radius:16px;padding:18px;margin:10px 0 24px}.roif{display:grid;gap:10px}.roil{display:grid;gap:4px;font-size:14px}.roil input{font-size:17px;padding:8px 10px;border:1px solid #b9cbc7;border-radius:10px}.roir{display:grid;gap:10px;align-content:start}.roir div{background:#eef6f3;border-radius:12px;padding:12px 14px}.roir b{display:block;font-size:28px;color:#0b2e33}.roir span{font-size:14px;color:#33585c}@media(max-width:640px){.roi{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#fff;border:1px solid #d6ebe2;border-radius:14px;padding:16px}.card b{display:block;font-size:19px}
 footer{text-align:center;color:#567;font-size:14px;padding:30px}.hero{background:#0b2e33;color:#fff;border-radius:18px;padding:28px 24px;margin:10px 0 24px}.hero h1{color:#fff}.hero p{color:#cfe5dd;font-size:19px}
 .pill{display:inline-block;background:#e7f4ee;color:#0b7a5c;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}li{margin:6px 0}"""
@@ -219,10 +219,19 @@ def roi_html(l):
       f'</div><div class="roir"><div><b id="o1">720</b><span>{r["r1"]}</span></div><div><b id="o2">€18,000</b><span>{r["r2"]}</span></div><div><b id="o3">72</b><span>{r["r3"]}</span></div></div></div>'
       f'<script>(function(){{var L="{loc}",g=function(i){{return Math.max(0,parseFloat(document.getElementById(i).value)||0)}};function u(){{var h=g("rt")*g("rh")*g("rw");document.getElementById("o1").textContent=Math.round(h).toLocaleString(L);document.getElementById("o2").textContent=new Intl.NumberFormat(L,{{style:"currency",currency:"EUR",maximumFractionDigits:0}}).format(h*g("rc"));document.getElementById("o3").textContent=Math.round(g("rh")*g("rw")).toLocaleString(L);}}["rt","rh","rw","rc"].forEach(function(i){{document.getElementById(i).addEventListener("input",u)}});u();}})();</script>')
 
+SHOTS = {'en': ('See it in action', ['Students practise with instant feedback, flashcards and worked examples', 'Teachers see what needs doing today', 'Mock marks become grades, analysis and feedback sheets', 'Schools see every class at a glance']),
+ 'pt': ('Veja como funciona', ['Os alunos praticam com correção imediata, cartões de memorização e exemplos resolvidos', 'Os professores veem o que há para fazer hoje', 'As notas dos simulados tornam-se classificações, análise e folhas de feedback', 'As escolas veem todas as turmas num relance']),
+ 'es': ('Míralo en acción', ['Los alumnos practican con corrección inmediata, tarjetas de memoria y ejemplos resueltos', 'Los profesores ven lo que hay que hacer hoy', 'Las notas de los simulacros se convierten en calificaciones, análisis y hojas de feedback', 'Los colegios ven todas las clases de un vistazo'])}
+def shots_html(l):
+    h, caps = SHOTS[l]
+    names = ['student-practice', 'teacher-dashboard', 'assessment-grid', 'school-overview']
+    return f'<h2>{h}</h2><div class="shots">' + ''.join(f'<figure><img src="/img/{n}.webp" width="900" height="570" loading="lazy" alt="{c}"><figcaption>{c}</figcaption></figure>' for n, c in zip(names, caps)) + '</div>'
+
 def build():
     for l in LANGS:
         s = S[l]
         body = f'<div class="hero"><h1>{s["h1"]}</h1><p>{s["lead"]}</p><a class="cta" href="/">{s["cta"]}</a></div>'
+        body += shots_html(l)
         body += f'<h2>{s["t1"]}</h2>{cards(s["c1"])}<h2>{s["t2"]}</h2>{cards(s["c2"])}<h2>{s["t3"]}</h2>{cards(s["c3"])}'
         body += f'<h2>{s["t4"]}</h2><p>{s["p4"]}</p><h2>{s["t5"]}</h2><p>{s["p5"]}</p><ol>' + ''.join(f'<li>{x}</li>' for x in s['steps']) + '</ol>'
         body += roi_html(l)
