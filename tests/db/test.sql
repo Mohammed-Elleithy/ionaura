@@ -160,4 +160,49 @@ do $$ begin if exists(select 1 from public.question_sets) then raise exception '
  begin insert into public.question_sets(title) values ('nope'); raise exception 'RLS: student wrote qset'; exception when insufficient_privilege then null; when others then if sqlerrm like 'RLS:%' then raise; end if; end; end $$;
 reset role;
 do $$ begin begin update public.homework set kind='nope'; raise exception 'homework kind unchecked'; exception when check_violation then null; end; end $$;
+-- Challenge 2: create, join, answer (checked on the server), chest, finish
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+create temp table tg as select public.game_create2('treasure','33333333-0000-0000-0000-000000000001','T',null,'[{"p":"a","o":["x","y"],"a":1},{"p":"b","o":["x","y"],"a":0},{"p":"c","o":["x","y"],"a":0}]') j;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+do $$ begin if (public.game_join((select j->>'code' from tg),null,3)->>'error') is null then raise exception 'outsider joined'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ declare r jsonb; c text := (select j->>'code' from tg); begin
+  r := public.game_join(c,'Brave Atom',3); if not (r->>'ok')::boolean then raise exception 'join failed %', r; end if;
+  if jsonb_typeof(public.game_status(c,true)->'questions')='array' then raise exception 'questions visible in lobby'; end if;
+  if (public.game_answer(c,0,1)->>'over') is null then raise exception 'answer accepted in lobby'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+select public.game_start((select (j->>'id')::uuid from tg), 5);
+do $$ begin if (select count(*) from public.game_players where game_id=(select (j->>'id')::uuid from tg))<>1 then raise exception 'host cannot see players'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ declare r jsonb; c text := (select j->>'code' from tg); begin
+  r := public.game_status(c,true); if jsonb_array_length(r->'questions')<>3 or (r->'questions'->0) ? 'a' then raise exception 'questions leak answers %', r; end if;
+  if (public.game_chest(c)->>'error') is null then raise exception 'chest without answer'; end if;
+  r := public.game_answer(c,0,1); if not (r->>'ok')::boolean or not (r->>'pending')::boolean then raise exception 'right answer not marked %', r; end if;
+  if (public.game_answer(c,0,1)->>'wait') is null then raise exception 'same question twice'; end if;
+  r := public.game_chest(c); if r ? 'error' then raise exception 'chest %', r; end if;
+  if (public.game_chest(c)->>'error') is null then raise exception 'second chest'; end if;
+  if exists(select 1 from public.game_pools) then raise exception 'RLS: student reads pool'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+select public.game_finish((select (j->>'id')::uuid from tg));
+do $$ begin if not exists(select 1 from public.game_results where game_id=(select (j->>'id')::uuid from tg) and correct=1) then raise exception 'results not saved'; end if; end $$;
+reset role;
+-- Challenge 2: race winner, power plant, boss damage
+set role authenticated;
+do $$ declare m text; r jsonb; c text; gid uuid; begin
+ foreach m in array array['race','power','boss'] loop
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+  r := public.game_create2(m,'33333333-0000-0000-0000-000000000001',null,'{"goal":2}','[{"p":"a","o":["x","y"],"a":1},{"p":"b","o":["x","y"],"a":0},{"p":"c","o":["x","y"],"a":0}]');
+  c := r->>'code'; gid := (r->>'id')::uuid;
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false); perform public.game_join(c,null,1);
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false); perform public.game_start(gid,5);
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+  r := public.game_answer(c,0,1);
+  if m='power' then if (r->'st'->>'bal')::int<>10 then raise exception 'power bal %',r; end if;
+    if (public.game_buy(c,'solar')->>'error') is null then raise exception 'bought without energy'; end if; end if;
+  if m='boss' then if (r->>'hp')::int <> 2150 then raise exception 'boss not hit %',r; end if; end if;
+  if m='race' then perform pg_sleep(1); r := public.game_answer(c,1,0);
+    if (public.game_status(c)->'shared'->>'winner') is null then raise exception 'race winner not set %',r; end if; end if;
+ end loop; end $$;
+reset role;
 \echo DB TESTS PASSED

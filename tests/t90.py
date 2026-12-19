@@ -21,11 +21,9 @@ with sync_playwright() as p:
     # play live from set
     pg.evaluate("location.hash='#qsets'");pg.wait_for_timeout(800);pg.click('[data-qplay] >> nth=0');pg.wait_for_timeout(1200)
     assert pg.locator('#gsrc').input_value()!='' and pg.locator('#gchw').is_hidden()
-    pg.click('#gsf button.p');pg.wait_for_timeout(1200);pg.click('#gbots');pg.wait_for_timeout(400);pg.click('#gstart');pg.wait_for_timeout(3800)
-    for k in range(5):
-        pg.wait_for_selector('#gnext',timeout=25000);last='See results' in pg.locator('#gnext').inner_text();pg.click('#gnext');pg.wait_for_timeout(300)
-        if last: break
-    pg.wait_for_timeout(1000);t=pg.locator('#app').inner_text();assert 'Results' in t and pg.locator('#gfollow').count()==0
+    pg.click('#gcreate');pg.wait_for_selector('.g2code',timeout=3000);pg.click('#g2bots');pg.wait_for_timeout(1700);pg.click('#g2start');pg.wait_for_timeout(5000)
+    pg.click('#g2end');pg.click('#g2end');pg.wait_for_timeout(2500)
+    t=pg.locator('#app').inner_text();assert 'Results' in t and pg.locator('#gfollow').count()==0, t[:200]
     # homework as a game
     pg.evaluate("location.hash='#home'");pg.wait_for_timeout(1500)
     pg.click('.cc >> nth=0') if pg.locator('.cc').count() else None

@@ -5,11 +5,53 @@ const live=!!(C.supabaseUrl&&C.supabaseAnonKey&&!/YOUR-/.test(C.supabaseUrl)&&wi
 const ok=(r)=>{if(r.error)throw new Error(r.error.message);return r.data;};
 const code=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const b=new Uint32Array(6);crypto.getRandomValues(b);b.forEach(x=>s+=a[x%a.length]);return s;};
 
+/* Demo engine for Ionaura Challenge: mirrors migration_v38 in this browser (localStorage, so several tabs can play). */
+const G2K='ion-g2';const g2L=()=>{try{return JSON.parse(localStorage.getItem(G2K))||{games:{}};}catch(e){return{games:{}};}};
+const g2=(op,u,a)=>{const S=g2L();let r=null;const now=Date.now();const byCode=c=>Object.values(S.games).find(g=>g.code===String(c||'').toUpperCase().trim());
+ const rnd=Math.random;const ev=(g,kind,actor,target,amount)=>{g.eid=(g.eid||0)+1;g.events.push({id:g.eid,kind,actor,target:target||null,amount:amount==null?null:amount});if(g.events.length>200)g.events.shift();};
+ const P=(g)=>g&&g.players[u];
+ if(op==='create'){Object.values(S.games).forEach(g=>{if(g.host===u&&g.state!=='ended')g.state='ended';});if(!a.questions||a.questions.length<3)throw new Error('A game needs at least 3 questions');
+  let c;do{c=code();}while(byCode(c));const id='g2-'+now;S.games[id]={id,code:c,host:u,mode:a.mode,title:a.title||null,settings:a.settings||{},shared:a.mode==='boss'?{hp:0,max:0}:{},state:'lobby',pool:a.questions,players:{},answers:[],events:[],eid:0,created_at:new Date(now).toISOString()};r={id,code:c,mode:a.mode};}
+ else if(op==='join'){const g=byCode(a.code);if(!g||g.state==='ended')throw new Error('No open game with that code. Check the code on the screen.');if(g.host===u)throw new Error('You are the host of this game.');
+  const w=String(a.name||'Player').trim().split(/\s+/);const nm=w.length>1?w[0]+' '+w[w.length-1][0]+'.':w[0];
+  g.players[u]=Object.assign(g.players[u]||{user_id:u,name:nm,score:0,correct:0,answered:0,streak:0,pending:false,st:{}},{nick:a.nick||null,av:Math.max(0,Math.min(23,a.av|0)),seen_at:new Date(now).toISOString()});r={ok:true,id:g.id,mode:g.mode,state:g.state,title:g.title,names:g.settings.names||'real',name:nm};}
+ else if(op==='status'){const g=byCode(a.code);if(!g)throw new Error('Game not found');const p=P(g);if(!p)throw new Error('Not in this game');p.seen_at=new Date(now).toISOString();const L=Object.values(g.players);
+  const st=g.state==='live'&&g.ends_at&&now>Date.parse(g.ends_at)?'ended':g.state;
+  r={id:g.id,mode:g.mode,state:st,title:g.title,now:new Date(now).toISOString(),ends_at:g.ends_at||null,settings:g.settings,shared:g.shared,
+   me:{...p,rank:1+L.filter(x=>x.score>p.score).length,players:L.length},questions:a.wq&&g.state!=='lobby'?g.pool.map(q=>({p:q.p,o:q.o})):null};}
+ else if(op==='start'){const g=S.games[a.id];if(!g||g.host!==u)throw new Error('Not your game');const m=Math.max(1,Math.min(30,a.min||7));
+  if(g.mode==='boss'){const hp=Math.max(500,Object.keys(g.players).length*m*450);g.shared={hp,max:hp};}g.state='live';g.started_at=new Date(now).toISOString();g.ends_at=new Date(now+m*60000).toISOString();r={ok:true,now:new Date(now).toISOString(),ends_at:g.ends_at,shared:g.shared};}
+ else if(op==='answer'){const g=byCode(a.code);if(!g||g.state!=='live'||now>Date.parse(g.ends_at)+3000)r={over:true};else{const p=P(g);if(!p)throw new Error('Not in this game');
+  if((p.st.la&&now-p.st.la<900)||p.st.lq===a.qi)r={wait:true};else{const q=g.pool[a.qi];if(!q)throw new Error('No such question');const ok=q.a===a.c;let add=0,hp=null;g.answers.push({user_id:u,qi:a.qi,correct:ok});
+  if(g.mode==='treasure')p.pending=ok;
+  else if(g.mode==='power'){if(ok){const inc=p.st.inc||10,mult=p.st.mult||1;add=Math.round(inc*mult*(1+Math.min(p.streak,4)*0.25));p.st.bal=(p.st.bal||0)+add;p.st.inc=inc;p.score+=add;}}
+  else if(g.mode==='race'){const goal=+g.settings.goal||15;if(ok){p.score=Math.min(goal,p.score+1);add=1;if(p.score>=goal&&!g.shared.winner){g.shared.winner=u;g.shared.wname=p.nick||p.name;g.ends_at=new Date(Math.min(Date.parse(g.ends_at),now+4000)).toISOString();ev(g,'finish',u);}}}
+  else if(g.mode==='boss'){if(ok){add=100+Math.min(p.streak,4)*25;g.shared.hp=Math.max(0,(g.shared.hp||0)-add);hp=g.shared.hp;p.score+=add;if(hp===0&&!g.shared.beaten){g.shared.beaten=new Date(now).toISOString();g.ends_at=new Date(Math.min(Date.parse(g.ends_at),now+4000)).toISOString();ev(g,'beaten',u);}}}
+  p.st.la=now;p.st.lq=a.qi;p.answered++;if(ok){p.correct++;p.streak++;}else p.streak=0;p.seen_at=new Date(now).toISOString();
+  if(ok&&[5,10,15,20].includes(p.streak))ev(g,'streak',u,null,p.streak);
+  r={ok,a:q.a,ex:q.ex||null,add,score:p.score,streak:p.streak,pending:p.pending,st:p.st,hp};}}}
+ else if(op==='chest'){const g=byCode(a.code);const p=P(g);if(!g||g.state!=='live'||g.mode!=='treasure')throw new Error('Not now');if(!p||!p.pending)throw new Error('Answer a question right first');
+  const kindM=!!g.settings.kind,base=10+Math.min(p.correct,30)*4,x=rnd();let k,amt=0,t=null;
+  if(kindM){if(x<.55){k='gain';amt=base+Math.floor(rnd()*base);}else if(x<.8){k='big';amt=base*3;}else if(x<.92){k='double';amt=Math.min(Math.max(p.score,base),2000);}else{k='gift';amt=base;}}
+  else{if(x<.4){k='gain';amt=base+Math.floor(rnd()*base);}else if(x<.55){k='big';amt=base*3;}else if(x<.63){k='double';amt=Math.min(Math.max(p.score,base),2000);}else if(x<.78)k='steal';else if(x<.82)k='swap';else if(x<.92){k='lose';amt=-Math.floor(p.score*(.1+rnd()*.15));}else k='nothing';}
+  if(['steal','swap','gift'].includes(k)){const O=Object.values(g.players).filter(o=>o.user_id!==u&&(k==='gift'||o.score>0));t=O.length?O[Math.floor(rnd()*O.length)]:null;
+   if(!t){k='gain';amt=base;}else if(k==='steal'){amt=Math.max(1,Math.floor(t.score*(.1+rnd()*.15)));t.score-=amt;}else if(k==='swap'){if(t.score<=p.score){k='gain';amt=base;t=null;}else{amt=t.score-p.score;t.score=p.score;}}else if(k==='gift')t.score+=amt;}
+  p.score=Math.max(0,p.score+amt);p.pending=false;if(['steal','swap','double','big','gift'].includes(k))ev(g,k,u,t&&t.user_id,Math.abs(amt));r={kind:k,amount:amt,score:p.score,target:t?(t.nick||t.name):null};}
+ else if(op==='buy'){const g=byCode(a.code);const p=P(g);if(!g||g.state!=='live'||g.mode!=='power')throw new Error('Not now');if(!p)throw new Error('Not in this game');const lv=(p.st.lv||{})[a.item]||0;
+  const C={solar:Math.round(40*1.5**lv),wind:Math.round(150*1.6**lv),hydro:Math.round(500*1.7**lv),fusion:Math.round(2000*2.5**lv)}[a.item];if(C==null)throw new Error('Unknown upgrade');if(a.item==='fusion'&&lv>=3)throw new Error('Maximum level');
+  if((p.st.bal||0)<C)throw new Error('Not enough energy yet');p.st.bal-=C;p.st.inc=p.st.inc||10;p.st.mult=p.st.mult||1;if(a.item==='solar')p.st.inc+=5;else if(a.item==='wind')p.st.inc+=20;else if(a.item==='hydro')p.st.inc+=75;else p.st.mult*=2;
+  p.st.lv={...(p.st.lv||{}),[a.item]:lv+1};if(['hydro','fusion'].includes(a.item))ev(g,'buy_'+a.item,u,null,lv+1);r={ok:true,st:p.st};}
+ else if(op==='finish'){const g=S.games[a.id];if(!g||g.host!==u)throw new Error('Not your game');g.state='ended';r={ok:true};}
+ else if(op==='kick'){const g=S.games[a.id];if(g&&g.host===u)delete g.players[a.u];r=null;}
+ else if(op==='host'){const g=S.games[a.id];if(!g||g.host!==u)throw new Error('Not your game');r={game:{state:g.state,ends_at:g.ends_at||null,shared:g.shared,started_at:g.started_at||null},players:JSON.parse(JSON.stringify(Object.values(g.players))),events:g.events.filter(e=>e.id>(a.since||0)).slice(0,40)};}
+ localStorage.setItem(G2K,JSON.stringify(S));return Promise.resolve(r==null?null:JSON.parse(JSON.stringify(r)));};
+
 /* ---------- Supabase ---------- */
 const S=()=>{
  const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,lock:async(n,t,fn)=>await fn()}});
  const all=async(q)=>{let out=[],from=0;for(;;){const r=ok(await q().range(from,from+999));out=out.concat(r);if(r.length<1000)break;from+=1000;}return out;};
  let uid=null;
+ const rpcj=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);if(r.data&&r.data.error)throw new Error(r.data.error);return r.data;};
  return{live:true,
   async session(){const to=new Promise(r=>setTimeout(()=>r('timeout'),8000));const g=await Promise.race([sb.auth.getSession(),to]);if(g==='timeout'){try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}uid=null;return null;}const {data}=g;uid=data.session?.user?.id||null;return data.session?{id:uid,email:data.session.user.email}:null;},
   onAuth(cb){sb.auth.onAuthStateChange((ev,s)=>{uid=s?.user?.id||null;setTimeout(()=>cb(ev,s),0);});},
@@ -42,8 +84,20 @@ const S=()=>{
   async gameCreate(g){const r=await sb.from('games').insert({...g,host_id:uid}).select().single();if(r.error)throw new Error(r.error.message);return r.data;},
   async gameState(id,state){const r=await sb.from('games').update({state,...(state==='ended'?{ended_at:new Date().toISOString()}:{})}).eq('id',id);if(r.error)throw new Error(r.error.message);},
   async gameSave(id,rows){if(rows.length){const r=await sb.from('game_results').upsert(rows.map(x=>({...x,game_id:id})));if(r.error)throw new Error(r.error.message);}await this.gameState(id,'ended');},
+  async g2Create(a){return rpcj('game_create2',{p_mode:a.mode,p_class:a.class_id||null,p_title:a.title||null,p_settings:a.settings||{},p_questions:a.questions});},
+  async g2Join(code,nick,av){return rpcj('game_join',{gcode:code,p_nick:nick||null,p_av:av|0});},
+  async g2Status(code,wq){return rpcj('game_status',{gcode:code,with_questions:!!wq});},
+  async g2Start(id,min){return rpcj('game_start',{p_game:id,p_minutes:min});},
+  async g2Answer(code,qi,c){return rpcj('game_answer',{gcode:code,p_qi:qi,p_choice:c});},
+  async g2Chest(code){return rpcj('game_chest',{gcode:code});},
+  async g2Buy(code,item){return rpcj('game_buy',{gcode:code,p_item:item});},
+  async g2Finish(id){return rpcj('game_finish',{p_game:id});},
+  async g2Kick(id,u){return rpcj('game_kick',{p_game:id,p_user:u});},
+  async g2Host(id,since){const[g,p,e]=await Promise.all([sb.from('games').select('state,ends_at,shared,started_at').eq('id',id).single(),sb.from('game_players').select('user_id,name,nick,av,score,correct,answered,streak,st,seen_at').eq('game_id',id),sb.from('game_events').select('id,kind,actor,target,amount').eq('game_id',id).gt('id',since||0).order('id').limit(40)]);
+   for(const r of[g,p,e])if(r.error)throw new Error(r.error.message);return{game:g.data,players:p.data,events:e.data};},
+  async g2Answers(id){const r=await sb.from('game_answers').select('user_id,qi,correct').eq('game_id',id).limit(20000);if(r.error)throw new Error(r.error.message);return r.data;},
   async gameInfo(code){const r=await sb.rpc('game_info',{gcode:code});if(r.error)throw new Error(r.error.message);return r.data;},
-  async gameList(){const g=await sb.from('games').select('id,code,mode,title,created_at,settings').eq('host_id',uid).eq('state','ended').order('created_at',{ascending:false}).limit(10);if(g.error)throw new Error(g.error.message);if(!g.data.length)return[];const r=await sb.from('game_results').select('game_id,correct').in('game_id',g.data.map(x=>x.id));const R=r.error?[]:r.data;return g.data.map(x=>{const l=R.filter(y=>y.game_id===x.id);return{...x,players:l.length,avg:l.length?l.reduce((t,y)=>t+y.correct,0)/(l.length*((x.settings||{}).n||1)):null};});},
+  async gameList(){const g=await sb.from('games').select('id,code,mode,title,created_at,settings').eq('host_id',uid).eq('state','ended').order('created_at',{ascending:false}).limit(10);if(g.error)throw new Error(g.error.message);if(!g.data.length)return[];const r=await sb.from('game_results').select('game_id,correct,answered').in('game_id',g.data.map(x=>x.id));const R=r.error?[]:r.data;return g.data.map(x=>{const l=R.filter(y=>y.game_id===x.id);const A=l.reduce((t,y)=>t+(y.answered||0),0);return{...x,players:l.length,avg:A?l.reduce((t,y)=>t+y.correct,0)/A:null};});},
   async gameChannel(code,on){try{await sb.realtime.setAuth();}catch(e){}const ch=sb.channel('game:'+code,{config:{private:true,broadcast:{self:false}}});ch.on('broadcast',{event:'m'},p=>on(p.payload));
    await new Promise((res,rej)=>{let done=false;ch.subscribe(s=>{if(s==='SUBSCRIBED'&&!done){done=true;res();}if((s==='CHANNEL_ERROR'||s==='TIMED_OUT')&&!done){done=true;rej(new Error('Could not connect to the game. Check your internet and try again.'));}});setTimeout(()=>{if(!done){done=true;res();}},6000);});
    return{send:m=>ch.send({type:'broadcast',event:'m',payload:m}),local:m=>on(m),close:()=>{try{sb.removeChannel(ch);}catch(e){}}};},
@@ -229,8 +283,20 @@ const D=()=>{
   async gameCreate(g){const r={...g,id:id(),host_id:me(),state:'lobby',created_at:new Date().toISOString()};(db.games=db.games||[]).push(r);save();return r;},
   async gameState(i,state){const g=(db.games||[]).find(x=>x.id===i);if(g){g.state=state;save();}},
   async gameSave(i,rows){(db.gres=db.gres||[]).push(...rows.map(x=>({...x,game_id:i})));const g=(db.games||[]).find(x=>x.id===i);if(g)g.state='ended';save();},
+  async g2Create(a){return g2('create',me(),a);},
+  async g2Join(code,nick,av){return g2('join',me(),{code,nick,av,name:(db.users[me()]||{}).name});},
+  async g2Status(code,wq){return g2('status',me(),{code,wq});},
+  async g2Start(id,min){return g2('start',me(),{id,min});},
+  async g2Answer(code,qi,c,u){return g2('answer',u||me(),{code,qi,c});},
+  async g2Chest(code,u){return g2('chest',u||me(),{code});},
+  async g2Buy(code,item,u){return g2('buy',u||me(),{code,item});},
+  async g2Finish(id){const r=g2('finish',me(),{id});const G=g2L().games[id];if(G){db.games=db.games||[];db.games.push({id,code:G.code,mode:G.mode,title:G.title,host_id:G.host,state:'ended',settings:G.settings,created_at:G.created_at});db.gres=db.gres||[];Object.values(G.players).forEach(p=>db.gres.push({game_id:id,user_id:p.user_id,score:p.score,correct:p.correct,answered:p.answered}));save();}return r;},
+  async g2Kick(id,u){return g2('kick',me(),{id,u});},
+  async g2Host(id,since){return g2('host',me(),{id,since});},
+  async g2Answers(id){const G=g2L().games[id];return G?G.answers:[];},
+  async g2BotJoin(code,u,name,av){return g2('join',u,{code,nick:null,av,name});},
   async gameInfo(code){const g=(db.games||[]).find(x=>x.code===String(code).toUpperCase());return delay(g?{id:g.id,code:g.code,mode:g.mode,title:g.title,state:g.state,host:(db.users[g.host_id]||{}).name,calm:!!(g.settings||{}).calm,names:(g.settings||{}).names||'real'}:null);},
-  async gameList(){return delay((db.games||[]).filter(g=>g.host_id===me()&&g.state==='ended').map(g=>{const l=(db.gres||[]).filter(y=>y.game_id===g.id);return{...g,players:l.length,avg:l.length?l.reduce((t,y)=>t+y.correct,0)/(l.length*((g.settings||{}).n||1)):null};}).reverse());},
+  async gameList(){return delay((db.games||[]).filter(g=>g.host_id===me()&&g.state==='ended').map(g=>{const l=(db.gres||[]).filter(y=>y.game_id===g.id);const A=l.reduce((t,y)=>t+(y.answered||0),0);return{...g,players:l.length,avg:A?l.reduce((t,y)=>t+y.correct,0)/A:null};}).reverse());},
   async gameChannel(code,on){const bc=new BroadcastChannel('ionaura-game-'+code);bc.onmessage=e=>on(e.data);return{send:m=>bc.postMessage(m),local:m=>on(m),close:()=>bc.close()};},
   async allowance(){return delay({enforced:false,plan:'pilot',classes_used:db.classes.filter(c=>c.teacher_id===me()).length,classes_limit:null});},
   async setWorkHours(h){U().work_hours=(h||'').trim()||null;save();},
