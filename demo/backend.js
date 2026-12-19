@@ -226,7 +226,7 @@ const D=()=>{
   async gameCreate(g){const r={...g,id:id(),host_id:me(),state:'lobby',created_at:new Date().toISOString()};(db.games=db.games||[]).push(r);save();return r;},
   async gameState(i,state){const g=(db.games||[]).find(x=>x.id===i);if(g){g.state=state;save();}},
   async gameSave(i,rows){(db.gres=db.gres||[]).push(...rows.map(x=>({...x,game_id:i})));const g=(db.games||[]).find(x=>x.id===i);if(g)g.state='ended';save();},
-  async gameInfo(code){const g=(db.games||[]).find(x=>x.code===String(code).toUpperCase());return delay(g?{id:g.id,code:g.code,mode:g.mode,title:g.title,state:g.state,host:(db.users[g.host_id]||{}).name,calm:!!(g.settings||{}).calm}:null);},
+  async gameInfo(code){const g=(db.games||[]).find(x=>x.code===String(code).toUpperCase());return delay(g?{id:g.id,code:g.code,mode:g.mode,title:g.title,state:g.state,host:(db.users[g.host_id]||{}).name,calm:!!(g.settings||{}).calm,names:(g.settings||{}).names||'real'}:null);},
   async gameList(){return delay((db.games||[]).filter(g=>g.host_id===me()&&g.state==='ended').map(g=>{const l=(db.gres||[]).filter(y=>y.game_id===g.id);return{...g,players:l.length,avg:l.length?l.reduce((t,y)=>t+y.correct,0)/(l.length*((g.settings||{}).n||1)):null};}).reverse());},
   async gameChannel(code,on){const bc=new BroadcastChannel('ionaura-game-'+code);bc.onmessage=e=>on(e.data);return{send:m=>bc.postMessage(m),local:m=>on(m),close:()=>bc.close()};},
   async allowance(){return delay({enforced:false,plan:'pilot',classes_used:db.classes.filter(c=>c.teacher_id===me()).length,classes_limit:null});},

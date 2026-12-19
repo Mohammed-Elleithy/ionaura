@@ -1519,6 +1519,25 @@ const gCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=cry
 const gShort=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?w[0]+' '+w[w.length-1][0]+'.':(w[0]||'Player');};
 const gClean=q=>({p:plain(q.p),o:(q.o||[]).map(o=>plain(o))});
 const GCOL=['#2f6fd6','#d1495b','#e3a21a','#2a9d6f'];
+/* Ionlings: Ionaura's own characters, drawn here (no outside artwork). 24 combinations of body, colour, eyes and accessory. */
+const ION_NAMES=['Proton','Neutra','Electra','Quark','Chloro','Mito','Ribo','Nucleo','Photon','Gamma','Helix','Enzo','Ozzy','Carbo','Fluxy','Sparky','Magno','Volt','Lumen','Pixel','Cyto','Atomo','Krypto','Zinc'];
+const ION_COL=['#ff8a5b','#4cc9a0','#5b8cff','#ffcc4d','#c77dff','#ff6b9a','#38bdf8','#8bd450'];
+const ionling=(id,sz=64)=>{id=((+id||0)%24+24)%24;const c=ION_COL[id%8],body=id%3,acc=Math.floor(id/3)%8,eye=id%4;
+ const bodyP=body===0?'<circle cx="32" cy="36" r="22"/>':body===1?'<path d="M12 50 Q10 18 32 14 Q54 18 52 50 Q32 58 12 50Z"/>':'<rect x="11" y="16" width="42" height="38" rx="14"/>';
+ const eyes=eye===0?'<circle cx="24" cy="34" r="4.5" fill="#1d2b3a"/><circle cx="40" cy="34" r="4.5" fill="#1d2b3a"/><circle cx="25.5" cy="32.5" r="1.5" fill="#fff"/><circle cx="41.5" cy="32.5" r="1.5" fill="#fff"/>':eye===1?'<path d="M19 34 q5 -6 10 0 M35 34 q5 -6 10 0" stroke="#1d2b3a" stroke-width="3" fill="none" stroke-linecap="round"/>':eye===2?'<circle cx="32" cy="33" r="8" fill="#fff" stroke="#1d2b3a" stroke-width="2"/><circle cx="33" cy="34" r="4" fill="#1d2b3a"/>':'<ellipse cx="24" cy="34" rx="4" ry="5.5" fill="#1d2b3a"/><ellipse cx="40" cy="34" rx="4" ry="5.5" fill="#1d2b3a"/>';
+ const mouth='<path d="M26 44 q6 5 12 0" stroke="#1d2b3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+ const A=['<ellipse cx="32" cy="36" rx="29" ry="9" fill="none" stroke="#1d2b3a" stroke-width="1.6" transform="rotate(-20 32 36)"/><circle cx="58" cy="27" r="3" fill="#1d2b3a"/>',
+  '<path d="M30 14 q-2 -9 6 -10 q0 8 -6 10Z" fill="#3aa35b"/>','<rect x="15" y="27" width="34" height="11" rx="5" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>',
+  '<path d="M20 15 l4 -9 l8 6 l8 -6 l4 9Z" fill="#ffd23f" stroke="#1d2b3a" stroke-width="1.5"/>','<path d="M26 12 h12 v-6 h-12Z M24 12 h16" fill="#9ad1ff" stroke="#1d2b3a" stroke-width="1.5"/>',
+  '<circle cx="46" cy="18" r="6" fill="#ffd23f" stroke="#1d2b3a" stroke-width="1.5"/><path d="M46 10 v-4 M53 18 h4 M51 12 l3-3" stroke="#1d2b3a" stroke-width="1.5"/>','<path d="M15 48 q17 10 34 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>',''][acc];
+ return`<svg class="ionl" viewBox="0 0 64 64" width="${sz}" height="${sz}" role="img" aria-label="${ION_NAMES[id]}"><g fill="${c}" stroke="#1d2b3a" stroke-width="2">${bodyP}</g><ellipse cx="22" cy="44" rx="4" ry="2.5" fill="#ff9fb0" opacity=".6"/><ellipse cx="42" cy="44" rx="4" ry="2.5" fill="#ff9fb0" opacity=".6"/>${eyes}${mouth}${A}</svg>`;};
+const NICK_A=['Swift','Bright','Clever','Cosmic','Brave','Happy','Quantum','Sunny','Rapid','Mighty','Calm','Bold','Shiny','Lucky','Super','Gentle'];
+const NICK_B=['Proton','Comet','Neuron','Photon','Falcon','Atom','Nova','Quark','Orbit','Crystal','Helix','Rocket','Spark','Prism','Pulsar','Magnet'];
+const nickOpts=()=>{const s=new Set();while(s.size<3)s.add(NICK_A[Math.floor(Math.random()*16)]+' '+NICK_B[Math.floor(Math.random()*16)]);return[...s];};
+/* lobby music: a soft loop made in the browser (no audio files) */
+let gMus=null;const musicToggle=on=>{try{if(!on){if(gMus){gMus.stop();gMus=null;}return false;}if(gMus)return true;const ac=new (window.AudioContext||window.webkitAudioContext)();const notes=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2];let k=0,alive=true;
+ const step=()=>{if(!alive)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=notes[k++%notes.length];g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.06,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.42);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+0.45);setTimeout(step,300);};step();gMus={stop:()=>{alive=false;try{ac.close();}catch(e){}}};return true;}catch(e){return false;}};
+const countdown=async el=>{const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;for(const n of ['3','2','1','Go!']){el.innerHTML=`<div class="gcount${RM?' rm':''}">${n}</div>`;E.play(n==='Go!'?'lvl':'tap');await new Promise(r=>setTimeout(r,n==='Go!'?600:800));}};
 
 /* ---------- host ---------- */
 const liveHost=async()=>{engineOpen=false;busy(app);let cs=[];try{cs=(await B.classes()).filter(c=>!c.archived);}catch(e){}
@@ -1528,7 +1547,7 @@ const liveHost=async()=>{engineOpen=false;busy(app);let cs=[];try{cs=(await B.cl
  <section class="band"><div class="wrap"><form class="hwf" id="gsf"><h3>1. Choose a game</h3><div class="gmodes">${Object.entries(GMODES).map(([k,m])=>`<button type="button" class="gmode" data-gm="${k}" aria-pressed="${k===mode}"><span>${m.icon}</span><b>${m.name}</b><small>${m.desc}</small></button>`).join('')}</div>
  <h3>2. Choose the questions</h3><div class="grid2"><label>Class<select id="gcl">${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')||'<option value="">(no class yet)</option>'}</select></label><label>Title (optional)<input id="gti" maxlength="120" placeholder="e.g. Cells starter"></label></div>
  <p class="note">Multiple-choice questions from the chapters you tick. Students in the chosen class only see topics their class has covered if you tick "covered topics only".</p><div class="gchs">${chRows}</div>
- <div class="opts"><label>Questions <select id="gn"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label><label>Seconds per question <select id="gt"><option>15</option><option selected>20</option><option>30</option><option>45</option></select></label><label><input type="checkbox" id="gcov" checked> Covered topics only</label><label><input type="checkbox" id="gcalm"> Calm mode (no leaderboard for students)</label></div>
+ <div class="opts"><label>Questions <select id="gn"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label><label>Seconds per question <select id="gt"><option>15</option><option selected>20</option><option>30</option><option>45</option></select></label><label><input type="checkbox" id="gcov" checked> Covered topics only</label><label><input type="checkbox" id="gcalm"> Calm mode (no leaderboard for students)</label><label>Names on screen <select id="gnames"><option value="real">First name and initial</option><option value="nick">Fun nicknames (more privacy)</option></select></label></div>
  <div class="acts"><button class="btn p">Create game</button></div><div id="gsm"></div></form>
  ${await gamesHistory()}</div></section>`;
  app.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{mode=b.dataset.gm;app.querySelectorAll('[data-gm]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
@@ -1536,7 +1555,7 @@ const liveHost=async()=>{engineOpen=false;busy(app);let cs=[];try{cs=(await B.cl
   const cid=$('gcl').value||null;let cov=null;if(cid&&$('gcov').checked){try{const c=cs.find(x=>x.id===cid);if(c&&c.covered&&c.covered.length)cov=new Set(c.covered);}catch(e){}}
   let pool=[];chs.forEach(ch=>CHM[ch].questions.forEach(q=>{if(q.ty!=='mcq'||q.xt||q.grp||!q.o||q.o.length<2)return;if(cov&&!(cov.has(ch)||cov.has(ch+'|'+q.s)))return;pool.push({ch,q});}));
   const N=+$('gn').value;if(pool.length<3){$('gsm').innerHTML=errBox(cov?'Not enough covered multiple-choice questions in those chapters. Untick "covered topics only" or add chapters.':'Not enough multiple-choice questions in those chapters.');return;}
-  pool=shuf(pool).slice(0,N);const settings={n:pool.length,t:+$('gt').value,calm:$('gcalm').checked,chapters:chs};
+  pool=shuf(pool).slice(0,N);const settings={n:pool.length,t:+$('gt').value,calm:$('gcalm').checked,names:$('gnames').value,chapters:chs};
   let g;for(let k=0;k<4&&!g;k++){try{g=await B.gameCreate({code:gCode(),mode,class_id:cid,title:$('gti').value.trim()||null,settings});}catch(x){if(!/duplicate|unique/i.test(x.message)){$('gsm').innerHTML=/games|relation/i.test(x.message)?errBox('Live games need a database update (migration v34).'):errBox(x);return;}}}
   hostRun(g,pool);};};
 const gamesHistory=async()=>{let L=[];try{L=await B.gameList();}catch(e){return'';}if(!L.length)return'';
@@ -1547,9 +1566,9 @@ const hostRun=async(g,pool)=>{const S=g.settings,T=S.t*1000,players={},ans={};le
  const url=location.origin+location.pathname+'#play-'+g.code;let qr='';try{const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){}
  const send=m=>ch&&ch.send(m);
  const board=()=>Object.values(players).sort((a,b)=>b.score-a.score);
- const pub=()=>board().map((p,k)=>({u:p.u,n:p.n,s:p.score,r:k+1}));
+ const pub=()=>board().map((p,k)=>({u:p.u,n:p.n,av:p.av,s:p.score,r:k+1}));
  ch=await B.gameChannel(g.code,m=>{
-  if(m.t==='join'&&m.u){const p=players[m.u]||(players[m.u]={u:m.u,n:gShort(m.n),score:0,streak:0,correct:0,answered:0,missed:[]});p.on=true;
+  if(m.t==='join'&&m.u){const nm=S.names==='nick'&&m.nick&&/^[A-Za-z]+ [A-Za-z]+$/.test(m.nick)&&NICK_A.includes(m.nick.split(' ')[0])&&NICK_B.includes(m.nick.split(' ')[1])?m.nick:gShort(m.n);const p=players[m.u]||(players[m.u]={u:m.u,n:nm,real:gShort(m.n),av:0,score:0,streak:0,correct:0,answered:0,missed:[]});p.on=true;p.n=nm;p.av=((+m.av||0)%24+24)%24;if(phase==='lobby')E.play('tap');
    const cur=phase==='q'&&i>=0?{i,q:gClean(pool[i].q),left:Math.max(0,ends-Date.now()),n:pool.length,answered:!!(ans[i]&&ans[i][m.u])}:null;
    send({t:'state',to:m.u,phase,mode:g.mode,calm:S.calm,cur,score:p.score,boss:g.mode==='boss'?{hp:bossHp,max:bossMax()}:null});draw();}
   if(m.t==='ans'&&phase==='q'&&m.i===i&&players[m.u]){ans[i]=ans[i]||{};if(ans[i][m.u])return;const left=Math.max(0,ends-Date.now());ans[i][m.u]={c:m.c,left};send({t:'got',to:m.u,i});draw();if(Object.keys(ans[i]).length>=Object.values(players).filter(p=>p.on).length)reveal();}
@@ -1569,26 +1588,27 @@ const hostRun=async(g,pool)=>{const S=g.settings,T=S.t*1000,players={},ans={};le
   draw();};
  const draw=(cnt)=>{const P=Object.values(players),on=P.filter(p=>p.on);
   if(phase==='lobby'){app.innerHTML=`<section class="band gl"><div class="wrap"><div class="glob"><div><p class="note">Go to <b>${esc(location.host)}</b> → Join a game, or scan:</p><div class="gcode">${esc(g.code)}</div><div class="gqr">${qr}</div></div>
-   <div><h2>${GMODES[g.mode].icon} ${esc(g.title||GMODES[g.mode].name)}</h2><p>${pool.length} questions · ${S.t} seconds each${S.calm?' · calm mode':''}</p><h3>${on.length} joined</h3><div class="gplayers">${on.map(p=>`<span>${esc(p.n)}</span>`).join('')||'<p class="note">Waiting for students…</p>'}</div>
-   <div class="acts"><button class="btn p" id="gstart" ${on.length?'':'disabled'}>Start</button>${B.live?'':'<button class="btn g sm" id="gbots">Add 5 demo players</button>'}<button class="btn g sm" id="gcancel">Cancel</button></div></div></div></div></section>`;
-   $('gstart').onclick=async()=>{try{await B.gameState(g.id,'live');}catch(e){}bossHp=bossMax();send({t:'start',boss:g.mode==='boss'?{hp:bossHp,max:bossHp}:null});ask();};
-   $('gcancel').onclick=async()=>{try{await B.gameState(g.id,'ended');}catch(e){}send({t:'end',cancel:true});ch.close();location.hash='#live';};
+   <div><h2>${GMODES[g.mode].icon} ${esc(g.title||GMODES[g.mode].name)}</h2><p>${pool.length} questions · ${S.t} seconds each${S.calm?' · calm mode':''}</p><h3>${on.length} joined</h3><div class="gplayers lob">${on.map((p,k)=>`<span style="animation-delay:${(k%7)*0.15}s">${ionling(p.av,64)}<b>${esc(p.n)}</b></span>`).join('')||'<p class="note">Waiting for students…</p>'}</div>
+   <div class="acts"><button class="btn p" id="gstart" ${on.length?'':'disabled'}>Start</button><button class="btn g sm" id="gmus" aria-pressed="${!!gMus}">${gMus?'🔊 Music on':'🔇 Music off'}</button>${B.live?'':'<button class="btn g sm" id="gbots">Add 5 demo players</button>'}<button class="btn g sm" id="gcancel">Cancel</button></div></div></div></div></section>`;
+   $('gmus').onclick=()=>{musicToggle(!gMus);draw();};
+   $('gstart').onclick=async()=>{musicToggle(false);try{await B.gameState(g.id,'live');}catch(e){}bossHp=bossMax();send({t:'start',boss:g.mode==='boss'?{hp:bossHp,max:bossHp}:null});phase='count';await countdown(app.querySelector('.glob')||app);ask();};
+   $('gcancel').onclick=async()=>{musicToggle(false);try{await B.gameState(g.id,'ended');}catch(e){}send({t:'end',cancel:true});ch.close();location.hash='#live';};
    if($('gbots'))$('gbots').onclick=()=>demoBots(players,pool,()=>({i,phase,ends}),m=>ch.local(m));return;}
   if(phase==='q'||phase==='r'){const q=pool[i].q,A=ans[i]||{};
-   app.innerHTML=`<section class="band gl"><div class="wrap"><div class="ghead"><span>Question ${i+1} of ${pool.length}</span><span class="gcode sm">${esc(g.code)}</span>${phase==='q'?`<span class="gt" id="gtime">${Math.ceil((ends-Date.now())/1000)}</span>`:''}<span>${Object.keys(A).length}/${on.length} answered</span></div>
+   app.innerHTML=`<section class="band gl"><div class="wrap"><div class="ghead"><span>Question ${i+1} of ${pool.length}</span><span class="gcode sm">${esc(g.code)}</span>${phase==='q'?`<span class="gt" id="gtime">${Math.ceil((ends-Date.now())/1000)}</span>`:''}<span>${Object.keys(A).length}/${on.length} answered</span></div>${phase==='q'?`<div class="gans">${on.map(p=>`<span class="${A[p.u]?'in':''}" title="${esc(p.n)}">${ionling(p.av,30)}</span>`).join('')}</div>`:''}
    ${g.mode==='boss'?`<div class="gboss"><span>🐉</span><div class="gbar"><i style="width:${Math.round(100*bossHp/Math.max(1,bossMax()))}%"></i></div><b>${bossHp}</b></div>`:''}
    <h2 class="gq">${esc(plain(q.p))}</h2><div class="gopts">${q.o.map((o,k)=>`<div class="gopt ${phase==='r'?(k===q.a?'gright':'gwrong'):''}" style="--c:${GCOL[k%4]}"><b>${'ABCD'[k]}</b><span>${esc(plain(o))}</span>${phase==='r'&&cnt?`<em>${cnt[k]||0}</em>`:''}</div>`).join('')}</div>
    ${phase==='r'&&q.ex?`<p class="gex">💡 ${esc(plain(q.ex))}</p>`:''}
-   ${phase==='r'&&!S.calm&&g.mode!=='boss'?`<div class="gtop">${pub().slice(0,5).map(p=>`<span><b>${p.r}</b> ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}
+   ${phase==='r'&&!S.calm&&g.mode!=='boss'?`<div class="gtop">${pub().slice(0,5).map(p=>`<span><b>${p.r}</b>${ionling(p.av,26)} ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}
    <div class="acts">${phase==='q'?`<button class="btn g" id="gpause">${paused?'Resume':'Pause'}</button><button class="btn g" id="grev">Show answer now</button>`:`<button class="btn p" id="gnext">${i+1<pool.length?'Next question':'See results'}</button>`}<button class="btn g sm" id="gend">End game</button></div></div></section>`;
    if($('gpause'))$('gpause').onclick=()=>{paused=!paused;if(paused){pausedLeft=ends-Date.now();send({t:'pause'});}else{ends=Date.now()+pausedLeft;send({t:'resume',left:pausedLeft});}draw();};
    if($('grev'))$('grev').onclick=reveal;if($('gnext'))$('gnext').onclick=ask;$('gend').onclick=()=>{if($('gend').dataset.s!=='1'){$('gend').dataset.s='1';$('gend').textContent='Tap again to end';return;}finish();};return;}
-  if(phase==='end'){const B2=board(),hard=pool.map((x,j)=>({j,x,n:P.filter(p=>p.missed.includes(j)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n).slice(0,5);const avg=P.length?P.reduce((t,p)=>t+p.correct,0)/(P.length*pool.length):0;
+  if(phase==='end'){if(!draw.cf){draw.cf=1;E.confetti();E.play('lvl');}const B2=board(),hard=pool.map((x,j)=>({j,x,n:P.filter(p=>p.missed.includes(j)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n).slice(0,5);const avg=P.length?P.reduce((t,p)=>t+p.correct,0)/(P.length*pool.length):0;
    app.innerHTML=`<section class="band gl"><div class="wrap"><h2>${g.mode==='boss'?(bossHp<=0?'🎉 The class beat the boss!':'🐉 The boss survived this time'):'🏁 Results'}</h2>
    <div class="kpis"><div><b>${P.length}</b><span>players</span></div><div><b class="${pctCls(avg)}">${Math.round(avg*100)}%</b><span>answers correct</span></div></div>
-   ${g.mode!=='boss'?`<div class="gpod">${B2.slice(0,3).map((p,k)=>`<div class="p${k+1}"><span>${['🥇','🥈','🥉'][k]}</span><b>${esc(p.n)}</b><em>${p.score}</em></div>`).join('')}</div>`:''}
+   ${g.mode!=='boss'?`<div class="gpod">${[1,0,2].map(k=>B2[k]?`<div class="p${k+1}">${ionling(B2[k].av,k?56:76)}<span>${['🥇','🥈','🥉'][k]}</span><b>${esc(B2[k].n)}</b><em>${B2[k].score}</em></div>`:'').join('')}</div>`:''}
    ${hard.length?`<h3>Hardest questions</h3><ul class="sw">${hard.map(h=>`<li><span class="pc lo">${h.n}/${P.length}</span>${esc(plain(h.x.q.p).slice(0,110))}</li>`).join('')}</ul><div class="acts"><button class="btn p" id="gfollow">Set these as follow-up homework</button></div><div id="gfm"></div>`:''}
-   <details class="dz"><summary>All players (only you see this)</summary><div class="tw"><table class="rt"><thead><tr><th>#</th><th>Student</th><th>Score</th><th>Correct</th></tr></thead><tbody>${B2.map((p,k)=>`<tr><td>${k+1}</td><td>${esc(p.n)}</td><td>${p.score}</td><td>${p.correct}/${pool.length}</td></tr>`).join('')}</tbody></table></div></details>
+   <details class="dz"><summary>All players (only you see this)</summary><div class="tw"><table class="rt"><thead><tr><th>#</th><th>Student</th><th>Score</th><th>Correct</th></tr></thead><tbody>${B2.map((p,k)=>`<tr><td>${k+1}</td><td>${esc(p.real)}${p.n!==p.real?` <small class="note">(${esc(p.n)})</small>`:''}</td><td>${p.score}</td><td>${p.correct}/${pool.length}</td></tr>`).join('')}</tbody></table></div></details>
    <div class="acts"><a class="btn g" href="#live">New game</a><a class="btn g" href="#home">Back to classes</a></div></div></section>`;
    if($('gfollow'))$('gfollow').onclick=async()=>{if(!g.class_id){$('gfm').innerHTML=errBox('Choose a class when creating the game to set follow-up homework.');return;}const ks=[...new Set(hard.map(h=>h.x.ch+'/'+h.x.q.id))];
     try{const d=new Date(Date.now()+3*864e5);d.setHours(20,0,0,0);await B.createHomework({class_id:g.class_id,title:'Follow-up: '+(g.title||GMODES[g.mode].name),chapter:'mix',question_ids:ks,due_at:d.toISOString()});$('gfm').innerHTML='<p class="okmsg">✓ Follow-up homework set, due in 3 days.</p>';}catch(x){$('gfm').innerHTML=errBox(x);}};}};
@@ -1596,7 +1616,7 @@ const hostRun=async(g,pool)=>{const S=g.settings,T=S.t*1000,players={},ans={};le
  draw();};
 
 /* demo only: simulated players so the host screen can be tried without a class */
-const demoBots=(players,pool,st,inject)=>{const names=['Aisha K.','Ben T.','Carla M.','Dev P.','Eva R.'];names.forEach((n,k)=>{const u='bot'+k;if(players[u])return;inject({t:'join',u,n});});
+const demoBots=(players,pool,st,inject)=>{const names=['Aisha K.','Ben T.','Carla M.','Dev P.','Eva R.'];names.forEach((n,k)=>{const u='bot'+k;if(players[u])return;inject({t:'join',u,n,av:k*5+1,nick:NICK_A[k]+' '+NICK_B[k+3]});});
  if(window.__bots)return;window.__bots=setInterval(()=>{const s=st();if(s.phase!=='q')return;names.forEach((n,k)=>{const u='bot'+k;if(Math.random()<0.35&&!(window.__ba||{})[s.i+':'+u]){(window.__ba=window.__ba||{})[s.i+':'+u]=1;const q=pool[s.i].q;const c=Math.random()<0.65?q.a:Math.floor(Math.random()*q.o.length);inject({t:'ans',u,i:s.i,c});}});},700);};
 
 /* ---------- player ---------- */
@@ -1606,25 +1626,30 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase();
  busy(app);let info=null;try{info=await B.gameInfo(code);}catch(e){}
  if(!info||info.state==='ended'){app.innerHTML=`<section class="band gl"><div class="wrap gjoin"><h1>🎮 Join a game</h1>${errBox(info?'This game has ended.':'No game with this code for your class. Check the code, and make sure you are logged in with the account your teacher approved.')}<a class="btn g" href="#play">Try another code</a></div></section>`;return;}
  let st={phase:'wait',score:0,streak:0,boss:null,cur:null,mine:null,rev:null};let timer=null,deadline=0;const name=me.full_name||'Player';
+ let av=0,nick=null;try{av=+localStorage.getItem('ion-av-'+me.id)||Math.floor(Math.random()*24);}catch(e){}
+ await new Promise(res=>{const opts=nickOpts();nick=opts[0];const pick=()=>{app.innerHTML=`<section class="band gl"><div class="wrap gjoin wide"><h1>${ionling(av,96)}</h1><h2>Choose your Ionling</h2><div class="avgrid">${ION_NAMES.map((n,k)=>`<button type="button" data-av="${k}" aria-pressed="${k===av}" aria-label="${n}">${ionling(k,52)}</button>`).join('')}</div>
+   ${info.names==='nick'?`<h3>Your nickname</h3><div class="nickrow">${opts.map(o=>`<button type="button" class="btn ${o===nick?'p':'g'} sm" data-nk="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:`<p class="note">Your classmates see you as <b>${esc(gShort(name))}</b>.</p>`}<div class="acts" style="justify-content:center"><button class="btn p" id="gjgo">Join ${esc(info.title||GMODES[info.mode].name)}</button></div></div></section>`;
+   app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=+b.dataset.av;E.play('tap');pick();});app.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{nick=b.dataset.nk;pick();});
+   $('gjgo').onclick=()=>{try{localStorage.setItem('ion-av-'+me.id,String(av));}catch(e){}res();};};pick();});
  const ch=await B.gameChannel(code,m=>{if(m.to&&m.to!==me.id)return;
   if(m.t==='state'){st.calm=m.calm;st.mode=m.mode;st.score=m.score||0;if(m.boss)st.boss=m.boss;if(m.cur){st.phase=m.cur.answered?'sent':'q';st.cur=m.cur;deadline=Date.now()+m.cur.left;}else st.phase=m.phase==='lobby'?'wait':m.phase==='end'?'over':'between';draw();}
-  if(m.t==='start'){st.boss=m.boss;st.phase='between';draw();}
+  if(m.t==='start'){st.boss=m.boss;st.phase='count';countdown(app.querySelector('.gplay')||app).then(()=>{if(st.phase==='count'){st.phase='between';draw();}});}
   if(m.t==='q'){st.cur=m;st.phase='q';st.mine=null;deadline=Date.now()+m.left;draw();}
   if(m.t==='got'&&m.i===(st.cur&&st.cur.i)){st.phase='sent';draw();}
   if(m.t==='pause'){st.paused=deadline-Date.now();draw();}if(m.t==='resume'){deadline=Date.now()+m.left;st.paused=null;draw();}
-  if(m.t==='rev'){if(m.to){st.rev=m;st.score=m.score;st.streak=m.streak;}else{st.top=m.top;if(m.boss)st.boss=m.boss;}st.phase='rev';draw();}
+  if(m.t==='rev'){if(m.to){st.rev=m;st.score=m.score;st.streak=m.streak;E.play(m.mine!=null&&m.mine===m.a?'ok':'bad');}else{st.top=m.top;if(m.boss)st.boss=m.boss;}st.phase='rev';draw();}
   if(m.t==='end'){if(m.cancel){st.phase='cancel';}else if(m.to){st.final=m;st.phase='over';}else{st.endAll=m;if(st.phase!=='over')st.phase='over';}draw();}});
- ch.send({t:'join',u:me.id,n:name});
+ ch.send({t:'join',u:me.id,n:name,av,nick:info.names==='nick'?nick:null});
  window.onhashchange_game=()=>{clearInterval(timer);try{ch.send({t:'leave',u:me.id});}catch(e){}ch.close();};
- const draw=()=>{clearInterval(timer);const top=`<div class="ghead"><span>${esc(GMODES[info.mode].icon+' '+GMODES[info.mode].name)}</span><span>${esc(gShort(name))}</span>${info.mode!=='boss'?`<span>⭐ ${st.score}</span>`:''}${info.mode==='streak'&&st.streak?`<span>🔥 ×${Math.min(4,st.streak)}</span>`:''}</div>`;
+ const draw=()=>{clearInterval(timer);const top=`<div class="ghead"><span>${esc(GMODES[info.mode].icon+' '+GMODES[info.mode].name)}</span><span class="gme">${ionling(av,34)} ${esc(info.names==='nick'?nick:gShort(name))}</span>${info.mode!=='boss'?`<span>⭐ ${st.score}</span>`:''}${info.mode==='streak'&&st.streak?`<span>🔥 ×${Math.min(4,st.streak)}</span>`:''}</div>`;
   const bossBar=st.boss?`<div class="gboss"><span>🐉</span><div class="gbar"><i style="width:${Math.round(100*st.boss.hp/Math.max(1,st.boss.max))}%"></i></div></div>`:'';
   let body='';
-  if(st.phase==='wait')body=`<h2>You're in! 🎉</h2><p>Wait for ${esc(info.host||'your teacher')} to start.</p>`;
+  if(st.phase==='wait')body=`<div class="gwait">${ionling(av,120)}</div><h2>You're in! 🎉</h2><p>Wait for ${esc(info.host||'your teacher')} to start.</p>`;
   if(st.phase==='between')body=`<h2>Get ready…</h2>`;
   if(st.phase==='q'||st.phase==='sent'){const q=st.cur.q;body=`<p class="note">Question ${st.cur.i+1} of ${st.cur.n} · <span id="ptime">${Math.max(0,Math.ceil((deadline-Date.now())/1000))}</span>s${st.paused!=null?' · paused':''}</p><h2 class="gq">${esc(q.p)}</h2>
    <div class="gopts play">${q.o.map((o,k)=>`<button class="gopt" style="--c:${GCOL[k%4]}" data-gc="${k}" ${st.phase==='sent'?'disabled':''} aria-pressed="${st.mine===k}"><b>${'ABCD'[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>${st.phase==='sent'?'<p class="note">Answer sent. Waiting for the others…</p>':''}`;}
-  if(st.phase==='rev'){const r=st.rev||{},ok=r.mine!=null&&r.mine===r.a;body=`<h2>${r.mine==null?'⏱️ Time\'s up':ok?'✅ Correct!':'❌ Not this time'}</h2>${ok&&r.pts?`<p class="gpts">+${r.pts}</p>`:''}${!ok&&st.cur?`<p>Correct answer: <b>${'ABCD'[r.a]}. ${esc(st.cur.q.o[r.a]||'')}</b></p>`:''}${r.ex?`<p class="gex">💡 ${esc(r.ex)}</p>`:''}${!st.calm&&st.top?`<div class="gtop">${st.top.map(p=>`<span class="${p.u===me.id?'me':''}"><b>${p.r}</b> ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}`;}
-  if(st.phase==='over'){const f=st.final||{},bw=st.endAll&&st.endAll.boss;body=`<h2>${bw?(bw.won?'🎉 Your class beat the boss!':'🐉 The boss survived'):'🏁 Game over'}</h2>${f.n?`<p>You got <b>${f.correct} of ${f.n}</b> right${info.mode!=='boss'?` · ${f.score} points`:''}${f.rank&&!st.calm?` · ${f.rank}${['st','nd','rd'][f.rank-1]||'th'} place`:''}.</p>`:''}
+  if(st.phase==='rev'){const r=st.rev||{},ok=r.mine!=null&&r.mine===r.a;body=`<h2>${r.mine==null?'⏱️ Time\'s up':ok?'✅ Correct!':'❌ Not this time'}</h2>${ok&&r.pts?`<p class="gpts">+${r.pts}</p>`:''}${!ok&&st.cur?`<p>Correct answer: <b>${'ABCD'[r.a]}. ${esc(st.cur.q.o[r.a]||'')}</b></p>`:''}${r.ex?`<p class="gex">💡 ${esc(r.ex)}</p>`:''}${!st.calm&&st.top?`<div class="gtop">${st.top.map(p=>`<span class="${p.u===me.id?'me':''}"><b>${p.r}</b>${ionling(p.av,24)} ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}`;}
+  if(st.phase==='over'){if(!st.cf){st.cf=1;if(st.final&&(st.final.rank===1||(st.endAll&&st.endAll.boss&&st.endAll.boss.won)))E.confetti();}const f=st.final||{},bw=st.endAll&&st.endAll.boss;body=`<h2>${bw?(bw.won?'🎉 Your class beat the boss!':'🐉 The boss survived'):'🏁 Game over'}</h2>${f.n?`<p>You got <b>${f.correct} of ${f.n}</b> right${info.mode!=='boss'?` · ${f.score} points`:''}${f.rank&&!st.calm?` · ${f.rank}${['st','nd','rd'][f.rank-1]||'th'} place`:''}.</p>`:''}
    ${f.missed&&f.missed.length?`<h3>Practise what you missed</h3><ul class="sw">${f.missed.slice(0,8).map(x=>`<li><a href="#ch-${esc(x.ch)}~${esc(x.s)}">${esc(x.p)}</a></li>`).join('')}</ul>`:''}<div class="acts"><a class="btn g" href="#home">Home</a><a class="btn g" href="#play">Join another game</a></div>`;}
   if(st.phase==='cancel')body=`<h2>Your teacher ended the game.</h2><a class="btn g" href="#home">Home</a>`;
   app.innerHTML=`<section class="band gl"><div class="wrap gplay">${top}${bossBar}${body}</div></section>`;
@@ -1633,7 +1658,7 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase();
  draw();};
 
 /* ---------- routing ---------- */
-const route=async()=>{if(!me)return;window.onbeforeunload=null;if(window.onhashchange_game){try{window.onhashchange_game();}catch(e){}window.onhashchange_game=null;}if(window.__bots){clearInterval(window.__bots);window.__bots=null;window.__ba={};}const h=location.hash.slice(1);topbar();app.onchange=null;
+const route=async()=>{if(!me)return;window.onbeforeunload=null;document.body.classList.toggle('gaming',/^#(play|live)/.test(location.hash));if(window.onhashchange_game){try{window.onhashchange_game();}catch(e){}window.onhashchange_game=null;}if(window.__bots){clearInterval(window.__bots);window.__bots=null;window.__ba={};}if(typeof musicToggle==='function')musicToggle(false);const h=location.hash.slice(1);topbar();app.onchange=null;
  if(h.startsWith('fc-'))return flashView(h.slice(3));
  if(h.startsWith('we-'))return workedView(h.slice(3));
  if(h.startsWith('ch-')){const[cid,sk]=h.slice(3).split('~');return practiceView(cid,sk);}

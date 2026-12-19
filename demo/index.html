@@ -258,6 +258,19 @@ body.prall .tabs,body.prall .codebox,body.prall #app section.hero,body.prall #tb
 .gjoin{max-width:520px;text-align:center}.gjoin form{display:flex;gap:10px;justify-content:center;margin:16px 0}.gjoin input{font:800 32px Lexend,sans-serif;letter-spacing:6px;text-transform:uppercase;width:240px;text-align:center}.gplay{max-width:760px}.gpts{font:800 40px Lexend,sans-serif;color:#2a9d6f;margin:4px 0}
 @media(max-width:700px){.glob{grid-template-columns:1fr}.gopts{grid-template-columns:1fr}.gcode{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.gbar i{transition:none}}
+.gplayers.lob span{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:none;padding:4px;animation:gbob 1.6s ease-in-out infinite}.gplayers.lob b{font-size:13px}@keyframes gbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.gans{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}.gans span{opacity:.25;filter:grayscale(1);transition:all .3s}.gans span.in{opacity:1;filter:none;transform:scale(1.1)}
+.gtop span{display:inline-flex;align-items:center;gap:6px}.gpod .p1{order:2}.gpod .p2{order:1}.gpod .p3{order:3}.gpod div{align-items:center;justify-items:center}
+.gcount{font:900 min(30vw,200px) Lexend,sans-serif;text-align:center;color:#2f7d6d;animation:gpop .8s ease-out}.gcount.rm{animation:none}@keyframes gpop{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0 16px}.avgrid button{background:var(--panel);border:2px solid transparent;border-radius:14px;padding:4px;cursor:pointer}.avgrid button[aria-pressed="true"]{border-color:#2f7d6d;background:#2f7d6d22}.gjoin.wide{max-width:640px}.nickrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.gme{display:inline-flex;align-items:center;gap:6px}.gwait{animation:gbob 1.6s ease-in-out infinite;margin:10px 0}
+@media(prefers-reduced-motion:reduce){.gplayers.lob span,.gwait,.gcount{animation:none}.gans span{transition:none}}
+section.gl{background:radial-gradient(circle at 20% 10%,#2c5d9e 0,transparent 45%),radial-gradient(circle at 85% 80%,#7b3fa8 0,transparent 50%),linear-gradient(135deg,#132f57,#3b1f63);color:#fff;min-height:calc(100vh - 64px);padding:28px 0}
+section.gl h1,section.gl h2,section.gl h3,section.gl .ghead,section.gl p{color:#fff}section.gl .note{color:#d6def0}section.gl .gcode{background:#fff;color:#132f57}
+section.gl .gplayers span,section.gl .gtop span,section.gl .gex,section.gl .gpod div,section.gl .kpis>div,section.gl .avgrid button{background:#ffffff1f;color:#fff}section.gl .kpis span{color:#d6def0}section.gl .kpis b{color:#fff!important}
+section.gl .sw li{background:#ffffff14;color:#fff}section.gl .btn.g{background:#ffffff26;color:#fff;border-color:#ffffff55}section.gl .gt{background:#fff;color:#132f57}section.gl .gbar{background:#ffffff33}
+section.gl .avgrid button[aria-pressed="true"]{background:#ffffff40;border-color:#ffd23f}section.gl .gcount{color:#ffd23f}section.gl .dz{background:#ffffff10;color:#fff;border-color:#ffffff33}section.gl table{color:#fff}section.gl .gpts{color:#7ef0b8}
+body.gaming footer,body.gaming #demorib{display:none}body.gaming #nav{opacity:.85}
 .chgo{font-size:17px;padding:12px 22px}.chgo[disabled]{opacity:.75;cursor:not-allowed}.chl+.acts{margin:10px 0 4px}
 .chrw{margin:8px 0 4px;font-size:15px}.race{background:var(--panel);border-radius:14px;padding:10px 14px;margin:8px 0 18px}.race h3{margin:0 0 6px}.rr{display:grid;grid-template-columns:2.2em 8em 1fr 3em;gap:8px;align-items:center;padding:3px 0}.rr.me{font-weight:800}.rr.me .rn{color:#1d6b4f}.rr .rp{text-align:center}.rr b{text-align:right}
 .covsw{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;margin-top:8px;font-size:14px;cursor:pointer}.band .covsw{background:var(--panel)}.covb{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:#d6f2e2;color:#1d6b4f;margin:2px 0}.covb.part{background:#fdecc8;color:#8a5a00}.covb.no{background:#eef1f0;color:#7c8c87}
@@ -353,29 +366,29 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 <div id="app"><div class="loading">Loading…</div></div>
 <footer class="sitefoot"><a href="schools.html">For schools</a> · <a href="guides/">Free revision guides</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="trust.html">Trust</a> · <select id="flang" class="noi18n" aria-label="Language" onchange="I18N.set(this.value)"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></footer>
 
-<script src="config.js?v=202612192055"></script>
-<script src="i18n.js?v=202612192055"></script>
-<script src="i18n_dict.js?v=202612192055"></script>
-<script src="i18n_dict2.js?v=202612192055"></script>
-<script src="i18n_dict3.js?v=202612192055"></script>
-<script src="i18n_dict4.js?v=202612192055"></script>
-<script src="calendar.js?v=202612192055"></script>
-<script src="vendor/supabase.js?v=202612192055"></script>
-<script src="chapters/b1.js?v=202612192055"></script>
-<script src="chapters/b2.js?v=202612192055"></script>
-<script src="chapters/b3.js?v=202612192055"></script>
-<script src="chapters/b4.js?v=202612192055"></script>
-<script src="chapters/b5.js?v=202612192055"></script>
-<script src="chapters/b6.js?v=202612192055"></script>
-<script src="chapters/p1.js?v=202612192055"></script>
-<script src="chapters/c1.js?v=202612192055"></script>
-<script src="chapters/c2.js?v=202612192055"></script>
-<script src="chapters/c4.js?v=202612192055"></script>
-<script src="vendor/qrcode.js?v=202612192055"></script>
-<script src="practicals.js?v=202612192055"></script>
-<script src="study.js?v=202612192055"></script>
-<script src="engine.js?v=202612192055"></script>
-<script src="backend.js?v=202612192055"></script>
-<script src="app.js?v=202612192055"></script>
+<script src="config.js?v=202612192102"></script>
+<script src="i18n.js?v=202612192102"></script>
+<script src="i18n_dict.js?v=202612192102"></script>
+<script src="i18n_dict2.js?v=202612192102"></script>
+<script src="i18n_dict3.js?v=202612192102"></script>
+<script src="i18n_dict4.js?v=202612192102"></script>
+<script src="calendar.js?v=202612192102"></script>
+<script src="vendor/supabase.js?v=202612192102"></script>
+<script src="chapters/b1.js?v=202612192102"></script>
+<script src="chapters/b2.js?v=202612192102"></script>
+<script src="chapters/b3.js?v=202612192102"></script>
+<script src="chapters/b4.js?v=202612192102"></script>
+<script src="chapters/b5.js?v=202612192102"></script>
+<script src="chapters/b6.js?v=202612192102"></script>
+<script src="chapters/p1.js?v=202612192102"></script>
+<script src="chapters/c1.js?v=202612192102"></script>
+<script src="chapters/c2.js?v=202612192102"></script>
+<script src="chapters/c4.js?v=202612192102"></script>
+<script src="vendor/qrcode.js?v=202612192102"></script>
+<script src="practicals.js?v=202612192102"></script>
+<script src="study.js?v=202612192102"></script>
+<script src="engine.js?v=202612192102"></script>
+<script src="backend.js?v=202612192102"></script>
+<script src="app.js?v=202612192102"></script>
 </body>
 </html>

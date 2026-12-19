@@ -5,13 +5,13 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(400);pg.evaluate("localStorage.clear();localStorage.setItem('ion-tour-done','1')");pg.reload();pg.wait_for_timeout(700)
     pg.click('#dT');pg.wait_for_timeout(2000);pg.click('a[href="#live"]');pg.wait_for_timeout(1200)
     pg.click('[data-gm="boss"]');pg.click('[data-gm="quickfire"]')
-    pg.locator('[data-gch="b1"]').check();pg.select_option('#gn','10');pg.select_option('#gt','15');pg.uncheck('#gcov')
+    pg.locator('[data-gch="b1"]').check();pg.select_option('#gnames','nick');pg.select_option('#gn','10');pg.select_option('#gt','15');pg.uncheck('#gcov')
     pg.click('#gsf button.p');pg.wait_for_timeout(1500)
     code=pg.locator('.gcode').first.inner_text().strip();print('code',code);assert len(code)==6
     pg.click('#gbots');pg.wait_for_timeout(500)
     assert pg.locator('.gplayers span').count()==5
     pg.screenshot(path='/tmp/g_lobby.png')
-    pg.click('#gstart');pg.wait_for_timeout(1000)
+    pg.click('#gstart');pg.wait_for_timeout(4000)
     assert 'Question 1 of 10' in pg.locator('.ghead').inner_text()
     pg.screenshot(path='/tmp/g_q.png')
     for k in range(10):
@@ -31,6 +31,8 @@ with sync_playwright() as p:
     pg.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('triad-demo-db'));d.games.push({id:'gx',code:'PLAY22',mode:'streak',host_id:'demo-teacher',state:'lobby',settings:{n:2,t:20},created_at:new Date().toISOString()});localStorage.setItem('triad-demo-db',JSON.stringify(d));}""")
     pg.reload();pg.wait_for_timeout(1200);pg.evaluate("localStorage.setItem('ion-tour-done','1');location.hash='#play'");pg.wait_for_timeout(800)
     pg.fill('#gjc','play22');pg.click('#gjf button');pg.wait_for_timeout(1200)
+    assert pg.locator('.avgrid button').count()==24
+    pg.click('[data-av="7"]');pg.wait_for_timeout(200);pg.screenshot(path='/tmp/g_avatar.png');pg.click('#gjgo');pg.wait_for_timeout(800)
     assert "You're in" in pg.locator('#app').inner_text()
     pg.evaluate("()=>{window.__h=new BroadcastChannel('ionaura-game-PLAY22');window.__got=[];__h.onmessage=e=>__got.push(e.data);__h.postMessage({t:'q',i:0,q:{p:'Which gas do plants take in for photosynthesis?',o:['Oxygen','Carbon dioxide','Nitrogen','Hydrogen']},left:20000,n:2});}")
     pg.wait_for_timeout(500);pg.click('[data-gc="1"]');pg.wait_for_timeout(400)
