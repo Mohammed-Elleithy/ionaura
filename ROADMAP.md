@@ -12,7 +12,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 4 Demonstration centre: no-sign-up demo at /demo/ with made-up data for student, teacher, school and parent ✅ · guided tour for every role and demo ribbon (switch role, restart) ✅
 
 ## Part 3. Teacher experience
-- ✅ 5 Teacher dashboard: classes, Today panel (joins, messages, approvals), quick actions · written answers to check count in Today ✅ · ⬜ customisable widgets
+- ✅ 5 Teacher dashboard: classes, Today panel (joins, messages, approvals), quick actions · written answers to check count in Today ✅ · customisable panels (show or hide, saved per device) ✅
 - ✅ 6 Classes: create, codes, approval, roster/join slips, delete ✅ · move students between classes ✅, archive/restore ✅, co-teacher by email ✅ (CSV class-list upload ✅, class list CSV export ✅)
 - ✅ 7 Homework: question bank, mixed/personalised, deadlines, materials/attachments, challenges, reuse in another class ✅ · Foundation/Standard/Challenge levels by command word ✅ · scheduling (show to students from a date) ✅ · time limits (start screen, countdown, auto hand-in) ✅ · ⏸ PDF/Word to questions (needs AI)
 - ✅ 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · saved comment bank ✅ · rubrics ("what earns the marks" per question, on the grid and feedback sheets) ✅ · second marking (sample, blind entry, agreement stats) ✅

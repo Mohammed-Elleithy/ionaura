@@ -346,6 +346,7 @@ const teacherHome=async()=>{engineOpen=false;busy(app);let cs,arch=[];try{cs=awa
  app.querySelectorAll('[data-unarch]').forEach(b=>b.onclick=async()=>{try{await B.archiveClass(b.dataset.unarch,false);E.toast('Class restored');teacherHome();}catch(x){E.toast(x.message);}});
  $('ncf').onsubmit=async e=>{e.preventDefault();try{const c=await B.createClass($('cn').value.trim(),me.subject||me.meta_subject||null);tState.cid=c.id;teacherHome();}catch(x){E.toast(x.message);}};
  if(cs.length){$('ctabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){tState.cid=b.dataset.c;teacherHome();}};classView(cs.find(c=>c.id===tState.cid));}
+ dashCustom();
  teacherToday(cs);if($('cmpc'))$('cmpc').addEventListener('toggle',()=>{if($('cmpc').open&&!$('cmpco').innerHTML)classesOverview($('cmpco'),[],cs);});maybeTour();};
 
 const classView=async c=>{const el=$('cbody');busy(el);
@@ -1433,6 +1434,14 @@ const libraryView=async()=>{engineOpen=false;busy(app);let L,cs;try{[L,cs]=await
   $('lbf2').onsubmit=async e=>{e.preventDefault();const k=$('lbk').value,u=$('lbu').value.trim(),bd=$('lbb').value.trim();if(k==='link'&&!/^https?:\/\//i.test(u)){E.toast('Add a link starting with https://');return;}if(k==='note'&&!bd){E.toast('Write the note first.');return;}
    try{const r=await B.libAdd({kind:k,title:$('lbt').value.trim(),url:k==='link'?u:null,body:k==='note'?bd:null,description:$('lbds').value.trim()||null});L.unshift(r);el.innerHTML='';E.toast('Shared');draw();}catch(x){E.toast(x.message);}};};
  draw();};
+
+/* ---------- teacher dashboard: choose which panels to show ---------- */
+const DASHP=[['ttoday','📅 Today panel'],['libt','📚 School library'],['cmpc','📊 Compare my classes'],['arch','🗄️ Archived classes']];
+const dashCustom=()=>{const K='ion-dash-'+me.id;let H=[];try{H=JSON.parse(localStorage.getItem(K)||'[]');}catch(e){}
+ const el=(id)=>id==='libt'?document.querySelector('a.xcta[href="#library"]')?.closest('.xrow'):id==='arch'?document.querySelector('.arch'):$(id);
+ const apply=()=>DASHP.forEach(([id])=>{const e=el(id);if(e)e.hidden=H.includes(id);});apply();
+ const w=document.querySelector('#app .band .wrap');if(!w)return;w.insertAdjacentHTML('beforeend',`<details class="dz noprint" id="dcus"><summary>⚙️ Customise this page</summary><p class="note">Choose what to show. Saved on this device.</p>${DASHP.map(([id,n])=>`<label class="chk"><input type="checkbox" data-dp="${id}" ${H.includes(id)?'':'checked'}> ${n}</label>`).join('')}</details>`);
+ w.querySelectorAll('[data-dp]').forEach(c=>c.onchange=()=>{H=DASHP.map(x=>x[0]).filter(id=>!w.querySelector(`[data-dp="${id}"]`).checked);try{localStorage.setItem(K,JSON.stringify(H));}catch(e){}apply();});};
 /* ---------- weekly goal ---------- */
 const goalGet=()=>{try{return +localStorage.getItem('ion-goal-'+me.id)||0;}catch(e){return 0;}};
 const goalHtml=()=>{const g=goalGet(),mon=monday(),n=att.filter(a=>a.first_try&&a.kind!=='f'&&new Date(a.created_at)>=mon).length;
