@@ -1513,8 +1513,12 @@ const workedView=async cid=>{engineOpen=false;const ch=CHM[cid];if(!ch){location
 const GMODES={
  quickfire:{icon:'⚡',name:'Quickfire',desc:'Short timed questions. A right answer is worth 100 points, plus up to 50 for speed, so accuracy always matters most.'},
  streak:{icon:'🔥',name:'Streak',desc:'Right answers in a row multiply your points (up to ×4). A wrong answer resets the streak. Steady accuracy wins.'},
- boss:{icon:'🐉',name:'Class Boss',desc:'Everyone works together: every right answer hits the boss. Beat it before the questions run out. No individual ranking.'}
+ boss:{icon:'🐉',name:'Class Boss',desc:'Everyone works together: every right answer hits the boss. Beat it before the questions run out. No individual ranking.'},
+ race:{icon:'⚛️',name:'Atom Race',desc:'Every right answer moves your atom one step along the track. Speed does not count: the most accurate atom wins.'},
+ team:{icon:'🤝',name:'Team Battle',desc:'Players are split into fair teams. Each team scores the share of right answers its members give, so team size does not matter.'},
+ mystery:{icon:'🧪',name:'Lab Mystery',desc:'Answer right, then pick one of three mystery flasks for a small bonus. Knowledge earns the points; the flasks just add fun.'}
 };
+const TEAMS=[{n:'Team Proton',c:'#d1495b'},{n:'Team Neutron',c:'#2f6fd6'},{n:'Team Electron',c:'#e3a21a'},{n:'Team Photon',c:'#2a9d6f'}];
 const gCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(6));r.forEach(x=>s+=A[x%A.length]);return s;};
 const gShort=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?w[0]+' '+w[w.length-1][0]+'.':(w[0]||'Player');};
 const gClean=q=>({p:plain(q.p),o:(q.o||[]).map(o=>plain(o))});
@@ -1547,7 +1551,7 @@ const liveHost=async()=>{engineOpen=false;busy(app);let cs=[];try{cs=(await B.cl
  <section class="band"><div class="wrap"><form class="hwf" id="gsf"><h3>1. Choose a game</h3><div class="gmodes">${Object.entries(GMODES).map(([k,m])=>`<button type="button" class="gmode" data-gm="${k}" aria-pressed="${k===mode}"><span>${m.icon}</span><b>${m.name}</b><small>${m.desc}</small></button>`).join('')}</div>
  <h3>2. Choose the questions</h3><div class="grid2"><label>Class<select id="gcl">${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')||'<option value="">(no class yet)</option>'}</select></label><label>Title (optional)<input id="gti" maxlength="120" placeholder="e.g. Cells starter"></label></div>
  <p class="note">Multiple-choice questions from the chapters you tick. Students in the chosen class only see topics their class has covered if you tick "covered topics only".</p><div class="gchs">${chRows}</div>
- <div class="opts"><label>Questions <select id="gn"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label><label>Seconds per question <select id="gt"><option>15</option><option selected>20</option><option>30</option><option>45</option></select></label><label><input type="checkbox" id="gcov" checked> Covered topics only</label><label><input type="checkbox" id="gcalm"> Calm mode (no leaderboard for students)</label><label>Names on screen <select id="gnames"><option value="real">First name and initial</option><option value="nick">Fun nicknames (more privacy)</option></select></label></div>
+ <div class="opts"><label>Questions <select id="gn"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label><label>Seconds per question <select id="gt"><option>15</option><option selected>20</option><option>30</option><option>45</option></select></label><label><input type="checkbox" id="gcov" checked> Covered topics only</label><label><input type="checkbox" id="gcalm"> Calm mode (no leaderboard for students)</label><label>Teams (Team Battle) <select id="gteams"><option>2</option><option>3</option><option>4</option></select></label><label>Names on screen <select id="gnames"><option value="real">First name and initial</option><option value="nick">Fun nicknames (more privacy)</option></select></label></div>
  <div class="acts"><button class="btn p">Create game</button></div><div id="gsm"></div></form>
  ${await gamesHistory()}</div></section>`;
  app.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{mode=b.dataset.gm;app.querySelectorAll('[data-gm]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
@@ -1555,35 +1559,39 @@ const liveHost=async()=>{engineOpen=false;busy(app);let cs=[];try{cs=(await B.cl
   const cid=$('gcl').value||null;let cov=null;if(cid&&$('gcov').checked){try{const c=cs.find(x=>x.id===cid);if(c&&c.covered&&c.covered.length)cov=new Set(c.covered);}catch(e){}}
   let pool=[];chs.forEach(ch=>CHM[ch].questions.forEach(q=>{if(q.ty!=='mcq'||q.xt||q.grp||!q.o||q.o.length<2)return;if(cov&&!(cov.has(ch)||cov.has(ch+'|'+q.s)))return;pool.push({ch,q});}));
   const N=+$('gn').value;if(pool.length<3){$('gsm').innerHTML=errBox(cov?'Not enough covered multiple-choice questions in those chapters. Untick "covered topics only" or add chapters.':'Not enough multiple-choice questions in those chapters.');return;}
-  pool=shuf(pool).slice(0,N);const settings={n:pool.length,t:+$('gt').value,calm:$('gcalm').checked,names:$('gnames').value,chapters:chs};
+  pool=shuf(pool).slice(0,N);const settings={n:pool.length,t:+$('gt').value,calm:$('gcalm').checked,names:$('gnames').value,teams:+$('gteams').value,chapters:chs};
   let g;for(let k=0;k<4&&!g;k++){try{g=await B.gameCreate({code:gCode(),mode,class_id:cid,title:$('gti').value.trim()||null,settings});}catch(x){if(!/duplicate|unique/i.test(x.message)){$('gsm').innerHTML=/games|relation/i.test(x.message)?errBox('Live games need a database update (migration v34).'):errBox(x);return;}}}
   hostRun(g,pool);};};
 const gamesHistory=async()=>{let L=[];try{L=await B.gameList();}catch(e){return'';}if(!L.length)return'';
  return`<h3>Recent games</h3><div class="tw"><table class="rt"><thead><tr><th>Date</th><th>Game</th><th>Mode</th><th>Players</th><th>Average correct</th></tr></thead><tbody>${L.slice(0,10).map(g=>`<tr><td>${new Date(g.created_at).toLocaleDateString(LOC,{day:'numeric',month:'short'})}</td><td>${esc(g.title||g.code)}</td><td>${GMODES[g.mode]?GMODES[g.mode].icon+' '+GMODES[g.mode].name:esc(g.mode)}</td><td>${g.players??'–'}</td><td>${g.avg!=null?Math.round(g.avg*100)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>`;};
 
+const gTrack=(P,n,calm)=>`<div class="gtrack">${[...P].sort((a,b)=>(b.steps||0)-(a.steps||0)).slice(0,calm?0:12).map(p=>`<div class="lane"><span class="ln">${esc(p.n)}</span><div class="road"><i class="fin"></i><span class="atm" style="left:calc(${Math.round(100*(p.steps||0)/Math.max(1,n))}% - 18px)">${ionling(p.av,36)}</span></div></div>`).join('')}${calm?'<p class="note">Calm mode: the track is shown at the end.</p>':''}</div>`;
+const gTeams=T=>`<div class="gteams">${(T||[]).map(t=>`<div><b><i class="tdot" style="background:${TEAMS[t.k].c}"></i>${esc(TEAMS[t.k].n)}</b><div class="gbar"><i style="width:${Math.round(100*t.pct)}%;background:${TEAMS[t.k].c}"></i></div><em>${Math.round(100*t.pct)}%</em></div>`).join('')}</div>`;
 const hostRun=async(g,pool)=>{const S=g.settings,T=S.t*1000,players={},ans={};let i=-1,phase='lobby',ends=0,paused=false,pausedLeft=0,timer=null,ch=null;
  const bossMax=()=>Math.max(300,Math.round(Object.keys(players).length*pool.length*0.6)*100);let bossHp=0;
  const url=location.origin+location.pathname+'#play-'+g.code;let qr='';try{const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){}
  const send=m=>ch&&ch.send(m);
- const board=()=>Object.values(players).sort((a,b)=>b.score-a.score);
+ const board=()=>Object.values(players).sort((a,b)=>b.score-a.score||(b.steps||0)-(a.steps||0));
+ const teams=()=>{const T=[];Object.values(players).forEach(p=>{if(p.team==null)return;const t=T[p.team]=T[p.team]||{k:p.team,n:0,c:0,a:0};t.n++;t.c+=p.correct;t.a+=Math.max(1,Math.min(i+1,pool.length));});return T.filter(Boolean).map(t=>({...t,pct:t.a?t.c/t.a:0})).sort((x,y)=>y.pct-x.pct);};
  const pub=()=>board().map((p,k)=>({u:p.u,n:p.n,av:p.av,s:p.score,r:k+1}));
  ch=await B.gameChannel(g.code,m=>{
-  if(m.t==='join'&&m.u){const nm=S.names==='nick'&&m.nick&&/^[A-Za-z]+ [A-Za-z]+$/.test(m.nick)&&NICK_A.includes(m.nick.split(' ')[0])&&NICK_B.includes(m.nick.split(' ')[1])?m.nick:gShort(m.n);const p=players[m.u]||(players[m.u]={u:m.u,n:nm,real:gShort(m.n),av:0,score:0,streak:0,correct:0,answered:0,missed:[]});p.on=true;p.n=nm;p.av=((+m.av||0)%24+24)%24;if(phase==='lobby')E.play('tap');
+  if(m.t==='join'&&m.u){const nm=S.names==='nick'&&m.nick&&/^[A-Za-z]+ [A-Za-z]+$/.test(m.nick)&&NICK_A.includes(m.nick.split(' ')[0])&&NICK_B.includes(m.nick.split(' ')[1])?m.nick:gShort(m.n);const p=players[m.u]||(players[m.u]={u:m.u,n:nm,real:gShort(m.n),av:0,score:0,streak:0,correct:0,answered:0,missed:[]});p.on=true;p.n=nm;p.av=((+m.av||0)%24+24)%24;if(g.mode==='team'&&p.team==null){const cnt=Array(4).fill(0);Object.values(players).forEach(x=>{if(x.team!=null)cnt[x.team]++;});let best=0;for(let k=1;k<Math.max(2,S.teams||2);k++)if(cnt[k]<cnt[best])best=k;p.team=best;}if(phase==='lobby')E.play('tap');
    const cur=phase==='q'&&i>=0?{i,q:gClean(pool[i].q),left:Math.max(0,ends-Date.now()),n:pool.length,answered:!!(ans[i]&&ans[i][m.u])}:null;
-   send({t:'state',to:m.u,phase,mode:g.mode,calm:S.calm,cur,score:p.score,boss:g.mode==='boss'?{hp:bossHp,max:bossMax()}:null});draw();}
+   send({t:'state',to:m.u,phase,mode:g.mode,calm:S.calm,cur,score:p.score,team:p.team,boss:g.mode==='boss'?{hp:bossHp,max:bossMax()}:null});draw();}
   if(m.t==='ans'&&phase==='q'&&m.i===i&&players[m.u]){ans[i]=ans[i]||{};if(ans[i][m.u])return;const left=Math.max(0,ends-Date.now());ans[i][m.u]={c:m.c,left};send({t:'got',to:m.u,i});draw();if(Object.keys(ans[i]).length>=Object.values(players).filter(p=>p.on).length)reveal();}
-  if(m.t==='leave'&&players[m.u]){players[m.u].on=false;draw();}});
+  if(m.t==='leave'&&players[m.u]){players[m.u].on=false;draw();}
+  if(m.t==='flask'&&g.mode==='mystery'&&players[m.u]&&players[m.u].flask===m.i){const p=players[m.u];p.flask=null;const bonus=[25,50,100][Math.floor(Math.random()*3)];p.score+=bonus;send({t:'flaskres',to:m.u,f:m.f,bonus,score:p.score});draw();}});
  const ask=()=>{i++;if(i>=pool.length)return finish();phase='q';ends=Date.now()+T;ans[i]={};send({t:'q',i,q:gClean(pool[i].q),left:T,n:pool.length});tick();draw();};
  const tick=()=>{clearInterval(timer);timer=setInterval(()=>{if(paused)return;const left=ends-Date.now();const el=$('gtime');if(el)el.textContent=Math.max(0,Math.ceil(left/1000));if(left<=0)reveal();},250);};
  const reveal=()=>{if(phase!=='q')return;clearInterval(timer);phase='r';const q=pool[i].q,A=ans[i]||{},cnt=[0,0,0,0,0,0];
   Object.values(players).forEach(p=>{const a=A[p.u];if(!a){p.streak=0;if(p.on)p.missed.push(i);return;}p.answered++;cnt[a.c]=(cnt[a.c]||0)+1;
-   if(a.c===q.a){p.correct++;p.streak++;let pts=100;if(g.mode==='quickfire')pts+=Math.round(50*a.left/T);if(g.mode==='streak')pts=100*Math.min(4,p.streak);if(g.mode==='boss'){pts=100;bossHp=Math.max(0,bossHp-100);}p.score+=pts;p.last=pts;}
-   else{p.streak=0;p.last=0;p.missed.push(i);}});
-  Object.values(players).forEach(p=>send({t:'rev',to:p.u,i,a:q.a,mine:A[p.u]?A[p.u].c:null,pts:p.last||0,score:p.score,streak:p.streak,ex:q.ex?plain(q.ex).slice(0,300):null}));
-  send({t:'rev',i,a:q.a,top:S.calm||g.mode==='boss'?null:pub().slice(0,5),boss:g.mode==='boss'?{hp:bossHp,max:bossMax()}:null});
+   if(a.c===q.a){p.correct++;p.streak++;let pts=100;if(g.mode==='quickfire')pts+=Math.round(50*a.left/T);if(g.mode==='streak')pts=100*Math.min(4,p.streak);if(g.mode==='boss'){pts=100;bossHp=Math.max(0,bossHp-100);}if(g.mode==='race'){p.steps=(p.steps||0)+1;pts=100;}if(g.mode==='team')pts=100;if(g.mode==='mystery'){pts=100;p.flask=i;}p.score+=pts;p.last=pts;}
+   else{p.streak=0;p.last=0;p.missed.push(i);if(g.mode==='mystery')p.flask=null;}});
+  Object.values(players).forEach(p=>send({t:'rev',to:p.u,i,a:q.a,mine:A[p.u]?A[p.u].c:null,pts:p.last||0,score:p.score,streak:p.streak,steps:p.steps||0,flask:g.mode==='mystery'&&p.flask===i,ex:q.ex?plain(q.ex).slice(0,300):null}));
+  send({t:'rev',i,a:q.a,top:S.calm||g.mode==='boss'||g.mode==='team'?null:pub().slice(0,5),boss:g.mode==='boss'?{hp:bossHp,max:bossMax()}:null,teams:g.mode==='team'?teams().map(t=>({k:t.k,pct:t.pct})):null,n:pool.length});
   phase='r';draw(cnt);};
- const finish=async()=>{clearInterval(timer);phase='end';const B2=board();const end={t:'end',boss:g.mode==='boss'?{hp:bossHp,max:bossMax(),won:bossHp<=0}:null,top:S.calm||g.mode==='boss'?null:pub().slice(0,3)};
-  B2.forEach((p,k)=>send({t:'end',to:p.u,score:p.score,correct:p.correct,n:pool.length,rank:S.calm||g.mode==='boss'?null:k+1,missed:p.missed.map(j=>({ch:pool[j].ch,s:pool[j].q.s,p:plain(pool[j].q.p).slice(0,120)}))}));send(end);
+ const finish=async()=>{clearInterval(timer);phase='end';const B2=board();const TW=g.mode==='team'?teams():null;const end={t:'end',boss:g.mode==='boss'?{hp:bossHp,max:bossMax(),won:bossHp<=0}:null,top:S.calm||g.mode==='boss'||g.mode==='team'?null:pub().slice(0,3),team:TW&&TW.length?TW[0].k:null};
+  B2.forEach((p,k)=>send({t:'end',to:p.u,score:p.score,correct:p.correct,n:pool.length,team:p.team,rank:S.calm||g.mode==='boss'||g.mode==='team'?null:k+1,missed:p.missed.map(j=>({ch:pool[j].ch,s:pool[j].q.s,p:plain(pool[j].q.p).slice(0,120)}))}));send(end);
   try{await B.gameSave(g.id,B2.map((p,k)=>({user_id:p.u,score:p.score,correct:p.correct,answered:p.answered,rank:k+1,missed:p.missed.map(j=>pool[j].ch+'/'+pool[j].q.id)})));}catch(e){E.toast('Results could not be saved: '+e.message);}
   draw();};
  const draw=(cnt)=>{const P=Object.values(players),on=P.filter(p=>p.on);
@@ -1593,20 +1601,21 @@ const hostRun=async(g,pool)=>{const S=g.settings,T=S.t*1000,players={},ans={};le
    $('gmus').onclick=()=>{musicToggle(!gMus);draw();};
    $('gstart').onclick=async()=>{musicToggle(false);try{await B.gameState(g.id,'live');}catch(e){}bossHp=bossMax();send({t:'start',boss:g.mode==='boss'?{hp:bossHp,max:bossHp}:null});phase='count';await countdown(app.querySelector('.glob')||app);ask();};
    $('gcancel').onclick=async()=>{musicToggle(false);try{await B.gameState(g.id,'ended');}catch(e){}send({t:'end',cancel:true});ch.close();location.hash='#live';};
-   if($('gbots'))$('gbots').onclick=()=>demoBots(players,pool,()=>({i,phase,ends}),m=>ch.local(m));return;}
+   if($('gbots'))$('gbots').onclick=()=>demoBots(players,pool,()=>({i,phase:phase==='r'?'r':phase,ends}),m=>ch.local(m));return;}
   if(phase==='q'||phase==='r'){const q=pool[i].q,A=ans[i]||{};
    app.innerHTML=`<section class="band gl"><div class="wrap"><div class="ghead"><span>Question ${i+1} of ${pool.length}</span><span class="gcode sm">${esc(g.code)}</span>${phase==='q'?`<span class="gt" id="gtime">${Math.ceil((ends-Date.now())/1000)}</span>`:''}<span>${Object.keys(A).length}/${on.length} answered</span></div>${phase==='q'?`<div class="gans">${on.map(p=>`<span class="${A[p.u]?'in':''}" title="${esc(p.n)}">${ionling(p.av,30)}</span>`).join('')}</div>`:''}
    ${g.mode==='boss'?`<div class="gboss"><span>🐉</span><div class="gbar"><i style="width:${Math.round(100*bossHp/Math.max(1,bossMax()))}%"></i></div><b>${bossHp}</b></div>`:''}
    <h2 class="gq">${esc(plain(q.p))}</h2><div class="gopts">${q.o.map((o,k)=>`<div class="gopt ${phase==='r'?(k===q.a?'gright':'gwrong'):''}" style="--c:${GCOL[k%4]}"><b>${'ABCD'[k]}</b><span>${esc(plain(o))}</span>${phase==='r'&&cnt?`<em>${cnt[k]||0}</em>`:''}</div>`).join('')}</div>
    ${phase==='r'&&q.ex?`<p class="gex">💡 ${esc(plain(q.ex))}</p>`:''}
-   ${phase==='r'&&!S.calm&&g.mode!=='boss'?`<div class="gtop">${pub().slice(0,5).map(p=>`<span><b>${p.r}</b>${ionling(p.av,26)} ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}
+   ${phase==='r'&&g.mode==='race'?gTrack(Object.values(players),pool.length,S.calm):''}${phase==='r'&&g.mode==='team'?gTeams(teams()):''}${phase==='r'&&!S.calm&&!['boss','race','team'].includes(g.mode)?`<div class="gtop">${pub().slice(0,5).map(p=>`<span><b>${p.r}</b>${ionling(p.av,26)} ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}
    <div class="acts">${phase==='q'?`<button class="btn g" id="gpause">${paused?'Resume':'Pause'}</button><button class="btn g" id="grev">Show answer now</button>`:`<button class="btn p" id="gnext">${i+1<pool.length?'Next question':'See results'}</button>`}<button class="btn g sm" id="gend">End game</button></div></div></section>`;
    if($('gpause'))$('gpause').onclick=()=>{paused=!paused;if(paused){pausedLeft=ends-Date.now();send({t:'pause'});}else{ends=Date.now()+pausedLeft;send({t:'resume',left:pausedLeft});}draw();};
    if($('grev'))$('grev').onclick=reveal;if($('gnext'))$('gnext').onclick=ask;$('gend').onclick=()=>{if($('gend').dataset.s!=='1'){$('gend').dataset.s='1';$('gend').textContent='Tap again to end';return;}finish();};return;}
   if(phase==='end'){if(!draw.cf){draw.cf=1;E.confetti();E.play('lvl');}const B2=board(),hard=pool.map((x,j)=>({j,x,n:P.filter(p=>p.missed.includes(j)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n).slice(0,5);const avg=P.length?P.reduce((t,p)=>t+p.correct,0)/(P.length*pool.length):0;
-   app.innerHTML=`<section class="band gl"><div class="wrap"><h2>${g.mode==='boss'?(bossHp<=0?'🎉 The class beat the boss!':'🐉 The boss survived this time'):'🏁 Results'}</h2>
+   const TW=g.mode==='team'?teams():null;
+   app.innerHTML=`<section class="band gl"><div class="wrap"><h2>${g.mode==='boss'?(bossHp<=0?'🎉 The class beat the boss!':'🐉 The boss survived this time'):g.mode==='team'&&TW.length?`🏆 ${esc(TEAMS[TW[0].k].n)} wins!`:'🏁 Results'}</h2>${g.mode==='team'?gTeams(TW):''}${g.mode==='race'?gTrack(P,pool.length,false):''}
    <div class="kpis"><div><b>${P.length}</b><span>players</span></div><div><b class="${pctCls(avg)}">${Math.round(avg*100)}%</b><span>answers correct</span></div></div>
-   ${g.mode!=='boss'?`<div class="gpod">${[1,0,2].map(k=>B2[k]?`<div class="p${k+1}">${ionling(B2[k].av,k?56:76)}<span>${['🥇','🥈','🥉'][k]}</span><b>${esc(B2[k].n)}</b><em>${B2[k].score}</em></div>`:'').join('')}</div>`:''}
+   ${!['boss','team'].includes(g.mode)?`<div class="gpod">${[1,0,2].map(k=>B2[k]?`<div class="p${k+1}">${ionling(B2[k].av,k?56:76)}<span>${['🥇','🥈','🥉'][k]}</span><b>${esc(B2[k].n)}</b><em>${B2[k].score}</em></div>`:'').join('')}</div>`:''}
    ${hard.length?`<h3>Hardest questions</h3><ul class="sw">${hard.map(h=>`<li><span class="pc lo">${h.n}/${P.length}</span>${esc(plain(h.x.q.p).slice(0,110))}</li>`).join('')}</ul><div class="acts"><button class="btn p" id="gfollow">Set these as follow-up homework</button></div><div id="gfm"></div>`:''}
    <details class="dz"><summary>All players (only you see this)</summary><div class="tw"><table class="rt"><thead><tr><th>#</th><th>Student</th><th>Score</th><th>Correct</th></tr></thead><tbody>${B2.map((p,k)=>`<tr><td>${k+1}</td><td>${esc(p.real)}${p.n!==p.real?` <small class="note">(${esc(p.n)})</small>`:''}</td><td>${p.score}</td><td>${p.correct}/${pool.length}</td></tr>`).join('')}</tbody></table></div></details>
    <div class="acts"><a class="btn g" href="#live">New game</a><a class="btn g" href="#home">Back to classes</a></div></div></section>`;
@@ -1617,7 +1626,7 @@ const hostRun=async(g,pool)=>{const S=g.settings,T=S.t*1000,players={},ans={};le
 
 /* demo only: simulated players so the host screen can be tried without a class */
 const demoBots=(players,pool,st,inject)=>{const names=['Aisha K.','Ben T.','Carla M.','Dev P.','Eva R.'];names.forEach((n,k)=>{const u='bot'+k;if(players[u])return;inject({t:'join',u,n,av:k*5+1,nick:NICK_A[k]+' '+NICK_B[k+3]});});
- if(window.__bots)return;window.__bots=setInterval(()=>{const s=st();if(s.phase!=='q')return;names.forEach((n,k)=>{const u='bot'+k;if(Math.random()<0.35&&!(window.__ba||{})[s.i+':'+u]){(window.__ba=window.__ba||{})[s.i+':'+u]=1;const q=pool[s.i].q;const c=Math.random()<0.65?q.a:Math.floor(Math.random()*q.o.length);inject({t:'ans',u,i:s.i,c});}});},700);};
+ if(window.__bots)return;window.__bots=setInterval(()=>{const s=st();if(s.phase!=='q'&&s.phase!=='r')return;names.forEach((n,k)=>{const u='bot'+k;if(s.phase==='q'&&Math.random()<0.35&&!(window.__ba||{})[s.i+':'+u]){(window.__ba=window.__ba||{})[s.i+':'+u]=1;const q=pool[s.i].q;const c=Math.random()<0.65?q.a:Math.floor(Math.random()*q.o.length);inject({t:'ans',u,i:s.i,c});}if(s.phase==='r'&&players[u]&&players[u].flask===s.i&&Math.random()<0.5)inject({t:'flask',u,i:s.i,f:0});});},700);};
 
 /* ---------- player ---------- */
 const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase();
@@ -1632,27 +1641,30 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase();
    app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=+b.dataset.av;E.play('tap');pick();});app.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{nick=b.dataset.nk;pick();});
    $('gjgo').onclick=()=>{try{localStorage.setItem('ion-av-'+me.id,String(av));}catch(e){}res();};};pick();});
  const ch=await B.gameChannel(code,m=>{if(m.to&&m.to!==me.id)return;
-  if(m.t==='state'){st.calm=m.calm;st.mode=m.mode;st.score=m.score||0;if(m.boss)st.boss=m.boss;if(m.cur){st.phase=m.cur.answered?'sent':'q';st.cur=m.cur;deadline=Date.now()+m.cur.left;}else st.phase=m.phase==='lobby'?'wait':m.phase==='end'?'over':'between';draw();}
+  if(m.t==='state'){st.calm=m.calm;st.mode=m.mode;st.score=m.score||0;if(m.team!=null)st.team=m.team;if(m.boss)st.boss=m.boss;if(m.cur){st.phase=m.cur.answered?'sent':'q';st.cur=m.cur;deadline=Date.now()+m.cur.left;}else st.phase=m.phase==='lobby'?'wait':m.phase==='end'?'over':'between';draw();}
   if(m.t==='start'){st.boss=m.boss;st.phase='count';countdown(app.querySelector('.gplay')||app).then(()=>{if(st.phase==='count'){st.phase='between';draw();}});}
   if(m.t==='q'){st.cur=m;st.phase='q';st.mine=null;deadline=Date.now()+m.left;draw();}
   if(m.t==='got'&&m.i===(st.cur&&st.cur.i)){st.phase='sent';draw();}
   if(m.t==='pause'){st.paused=deadline-Date.now();draw();}if(m.t==='resume'){deadline=Date.now()+m.left;st.paused=null;draw();}
-  if(m.t==='rev'){if(m.to){st.rev=m;st.score=m.score;st.streak=m.streak;E.play(m.mine!=null&&m.mine===m.a?'ok':'bad');}else{st.top=m.top;if(m.boss)st.boss=m.boss;}st.phase='rev';draw();}
+  if(m.t==='flaskres'){st.flaskres=m;st.score=m.score;E.play('lvl');draw();}
+  if(m.t==='rev'&&!m.to&&m.teams)st.teams=m.teams;
+  if(m.t==='rev'){if(m.to){st.rev=m;st.score=m.score;st.streak=m.streak;st.steps=m.steps;st.flaskres=null;E.play(m.mine!=null&&m.mine===m.a?'ok':'bad');}else{st.top=m.top;if(m.boss)st.boss=m.boss;}st.phase='rev';draw();}
   if(m.t==='end'){if(m.cancel){st.phase='cancel';}else if(m.to){st.final=m;st.phase='over';}else{st.endAll=m;if(st.phase!=='over')st.phase='over';}draw();}});
  ch.send({t:'join',u:me.id,n:name,av,nick:info.names==='nick'?nick:null});
  window.onhashchange_game=()=>{clearInterval(timer);try{ch.send({t:'leave',u:me.id});}catch(e){}ch.close();};
- const draw=()=>{clearInterval(timer);const top=`<div class="ghead"><span>${esc(GMODES[info.mode].icon+' '+GMODES[info.mode].name)}</span><span class="gme">${ionling(av,34)} ${esc(info.names==='nick'?nick:gShort(name))}</span>${info.mode!=='boss'?`<span>⭐ ${st.score}</span>`:''}${info.mode==='streak'&&st.streak?`<span>🔥 ×${Math.min(4,st.streak)}</span>`:''}</div>`;
+ const draw=()=>{clearInterval(timer);const top=`<div class="ghead"><span>${esc(GMODES[info.mode].icon+' '+GMODES[info.mode].name)}</span><span class="gme">${ionling(av,34)} ${esc(info.names==='nick'?nick:gShort(name))}</span>${info.mode!=='boss'?`<span>⭐ ${st.score}</span>`:''}${info.mode==='streak'&&st.streak?`<span>🔥 ×${Math.min(4,st.streak)}</span>`:''}${info.mode==='race'?`<span>⚛️ ${st.steps||0} steps</span>`:''}${info.mode==='team'&&st.team!=null?`<span style="background:${TEAMS[st.team].c};border-radius:8px;padding:2px 10px">${esc(TEAMS[st.team].n)}</span>`:''}</div>`;
   const bossBar=st.boss?`<div class="gboss"><span>🐉</span><div class="gbar"><i style="width:${Math.round(100*st.boss.hp/Math.max(1,st.boss.max))}%"></i></div></div>`:'';
   let body='';
   if(st.phase==='wait')body=`<div class="gwait">${ionling(av,120)}</div><h2>You're in! 🎉</h2><p>Wait for ${esc(info.host||'your teacher')} to start.</p>`;
   if(st.phase==='between')body=`<h2>Get ready…</h2>`;
   if(st.phase==='q'||st.phase==='sent'){const q=st.cur.q;body=`<p class="note">Question ${st.cur.i+1} of ${st.cur.n} · <span id="ptime">${Math.max(0,Math.ceil((deadline-Date.now())/1000))}</span>s${st.paused!=null?' · paused':''}</p><h2 class="gq">${esc(q.p)}</h2>
    <div class="gopts play">${q.o.map((o,k)=>`<button class="gopt" style="--c:${GCOL[k%4]}" data-gc="${k}" ${st.phase==='sent'?'disabled':''} aria-pressed="${st.mine===k}"><b>${'ABCD'[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>${st.phase==='sent'?'<p class="note">Answer sent. Waiting for the others…</p>':''}`;}
-  if(st.phase==='rev'){const r=st.rev||{},ok=r.mine!=null&&r.mine===r.a;body=`<h2>${r.mine==null?'⏱️ Time\'s up':ok?'✅ Correct!':'❌ Not this time'}</h2>${ok&&r.pts?`<p class="gpts">+${r.pts}</p>`:''}${!ok&&st.cur?`<p>Correct answer: <b>${'ABCD'[r.a]}. ${esc(st.cur.q.o[r.a]||'')}</b></p>`:''}${r.ex?`<p class="gex">💡 ${esc(r.ex)}</p>`:''}${!st.calm&&st.top?`<div class="gtop">${st.top.map(p=>`<span class="${p.u===me.id?'me':''}"><b>${p.r}</b>${ionling(p.av,24)} ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}`;}
+  if(st.phase==='rev'){const r=st.rev||{},ok=r.mine!=null&&r.mine===r.a;body=`<h2>${r.mine==null?'⏱️ Time\'s up':ok?'✅ Correct!':'❌ Not this time'}</h2>${ok&&r.pts?`<p class="gpts">+${r.pts}</p>`:''}${!ok&&st.cur?`<p>Correct answer: <b>${'ABCD'[r.a]}. ${esc(st.cur.q.o[r.a]||'')}</b></p>`:''}${r.flask&&!st.flaskres?`<h3>Pick a mystery flask!</h3><div class="flasks">${[0,1,2].map(f=>`<button data-fl="${f}" aria-label="Flask ${f+1}">🧪</button>`).join('')}</div>`:''}${st.flaskres?`<p class="gpts">🧪 +${st.flaskres.bonus} bonus!</p>`:''}${r.ex?`<p class="gex">💡 ${esc(r.ex)}</p>`:''}${st.teams?gTeams(st.teams.map(t=>({k:t.k,pct:t.pct}))):''}${!st.calm&&st.top?`<div class="gtop">${st.top.map(p=>`<span class="${p.u===me.id?'me':''}"><b>${p.r}</b>${ionling(p.av,24)} ${esc(p.n)} <em>${p.s}</em></span>`).join('')}</div>`:''}`;}
   if(st.phase==='over'){if(!st.cf){st.cf=1;if(st.final&&(st.final.rank===1||(st.endAll&&st.endAll.boss&&st.endAll.boss.won)))E.confetti();}const f=st.final||{},bw=st.endAll&&st.endAll.boss;body=`<h2>${bw?(bw.won?'🎉 Your class beat the boss!':'🐉 The boss survived'):'🏁 Game over'}</h2>${f.n?`<p>You got <b>${f.correct} of ${f.n}</b> right${info.mode!=='boss'?` · ${f.score} points`:''}${f.rank&&!st.calm?` · ${f.rank}${['st','nd','rd'][f.rank-1]||'th'} place`:''}.</p>`:''}
    ${f.missed&&f.missed.length?`<h3>Practise what you missed</h3><ul class="sw">${f.missed.slice(0,8).map(x=>`<li><a href="#ch-${esc(x.ch)}~${esc(x.s)}">${esc(x.p)}</a></li>`).join('')}</ul>`:''}<div class="acts"><a class="btn g" href="#home">Home</a><a class="btn g" href="#play">Join another game</a></div>`;}
   if(st.phase==='cancel')body=`<h2>Your teacher ended the game.</h2><a class="btn g" href="#home">Home</a>`;
   app.innerHTML=`<section class="band gl"><div class="wrap gplay">${top}${bossBar}${body}</div></section>`;
+  app.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{if(!st.rev||!st.rev.flask)return;ch.send({t:'flask',u:me.id,i:st.rev.i,f:+b.dataset.fl});st.rev.flask=false;b.classList.add('pick');E.play('tap');});
   app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{if(st.phase!=='q')return;st.mine=+b.dataset.gc;ch.send({t:'ans',u:me.id,i:st.cur.i,c:st.mine});st.phase='sent';draw();});
   if(st.phase==='q'&&st.paused==null)timer=setInterval(()=>{const el=$('ptime');if(el)el.textContent=Math.max(0,Math.ceil((deadline-Date.now())/1000));},250);};
  draw();};

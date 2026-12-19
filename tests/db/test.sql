@@ -147,4 +147,5 @@ update public.schools set plan='school' where id='22222222-0000-0000-0000-000000
 insert into public.classes(name,join_code,teacher_id) values ('Paid','PAI001','11111111-0000-0000-0000-000000000006');
 update public.app_settings set value='false' where key='billing_enforced';
 update public.schools set plan='pilot';
+do $$ begin if not exists(select 1 from pg_constraint where conname='games_mode_check' and pg_get_constraintdef(oid) like '%mystery%') then raise exception 'games mode check missing new modes'; end if; end $$;
 \echo DB TESTS PASSED
