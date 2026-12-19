@@ -1,0 +1,42 @@
+# Checks every 30 minutes that ionaura.app and its database answer. If a check fails, the run fails
+# and GitHub emails the repository owner (Settings > Notifications > Actions: "failed workflows").
+name: Uptime
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Website pages
+        run: |
+          set -e
+          for u in https://ionaura.app/ https://ionaura.app/schools.html https://ionaura.app/demo/ https://ionaura.app/app.js; do
+            ok=0
+            for i in 1 2 3; do
+              c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u" || echo 000)
+              if [ "$c" = 200 ]; then ok=1; break; fi
+              sleep 20
+            done
+            echo "$u -> $c"; [ $ok = 1 ] || { echo "::error::$u answered $c"; exit 1; }
+          done
+      - name: Database (Supabase) answers
+        run: |
+          set -e
+          CFG=$(curl -s --max-time 20 https://ionaura.app/config.js)
+          URL=$(echo "$CFG" | grep -o 'https://[a-z0-9]*\.supabase\.co' | head -1)
+          KEY=$(echo "$CFG" | grep -o 'eyJ[A-Za-z0-9._-]*' | head -1)
+          [ -n "$URL" ] && [ -n "$KEY" ] || { echo "::error::could not read config.js"; exit 1; }
+          ok=0
+          for i in 1 2 3; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL/auth/v1/health" -H "apikey: $KEY" || echo 000)
+            if [ "$c" = 200 ]; then ok=1; break; fi
+            sleep 20
+          done
+          echo "auth health -> $c"; [ $ok = 1 ] || { echo "::error::Supabase auth answered $c"; exit 1; }
+          c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL/rest/v1/schools?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "rest -> $c"; [ "$c" = 200 ] || { echo "::error::Supabase database answered $c"; exit 1; }
