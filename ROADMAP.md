@@ -82,3 +82,18 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 
 ## Part 16. Milestones
 1 ✅ audit · 2 ✅ hardening · 3 🟡 teacher workflow (needs live walk-through) · 4 🟡 student workflow (needs live walk-through) · 5 🟡 academic intelligence · 6 🟡 parents and schools · 7 ⬜ pilot
+
+## Switch on later (paused until there is income)
+
+These are built or planned but deliberately switched off. Nothing here costs anything while it is off.
+
+| Feature | State | What switching it on needs | Rough running cost |
+|---|---|---|---|
+| AI marking of paper scripts | Built (`supabase/functions/mark-script`, button shows "ready to switch on") | An Anthropic API key stored as a Supabase Edge Function secret, deploy the function, set `ai.markScript: true` in config.js | about €0.05 per script |
+| AI study assistant, lesson planner, exam paper generator, PDF/Word to questions | Planned (§10, §15, §42) | Same AI key; then build | pay per use |
+| Free-text written-answer patterns | Planned (§39) | AI key | pay per use |
+| School subscriptions and billing | Planned (§23, §46) | A Stripe account in your name, prices agreed, invoices with Portuguese/Spanish VAT | Stripe fees only (about 1.5% + €0.25 per card payment in the EU) |
+| Staging site | Optional (§52) | A second free Supabase project, created by the owner | free |
+| SSO / MIS integrations | Planned (§28) | A pilot school that asks for it | free–low |
+
+To switch any of these on: tell Claude which one; Claude prepares everything and gives step-by-step links for the parts only the owner can do (keys, payments, accounts).
