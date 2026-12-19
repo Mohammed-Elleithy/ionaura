@@ -39,4 +39,5 @@ jobs:
           done
           echo "auth health -> $c"; [ $ok = 1 ] || { echo "::error::Supabase auth answered $c"; exit 1; }
           c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL/rest/v1/schools?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
-          echo "rest -> $c"; [ "$c" = 200 ] || { echo "::error::Supabase database answered $c"; exit 1; }
+          echo "rest -> $c"   # 200/401/403 mean the database API is up (anonymous reads are blocked on purpose); 5xx or no answer means down
+          case "$c" in 2??|401|403|406) ;; *) echo "::error::Supabase database answered $c"; exit 1;; esac
