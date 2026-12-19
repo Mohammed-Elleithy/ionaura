@@ -18,7 +18,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 8 Marking: automatic marking ✅ · self-marking with teacher override ✅ · ⏸ AI-assisted script marking · saved comment bank ✅ · rubrics ("what earns the marks" per question, on the grid and feedback sheets) ✅ · ⬜ moderation/second marking
 - ✅ 9 Exam analysis: marks grid, grades, class stats, topic and question analysis, predictions ✅ · comparing two assessments (class, topics, students, CSV) ✅ · spreadsheet import of marks (paste from Excel/Sheets or CSV, name matching) ✅ · comparing classes (teacher "Compare my classes", chapters by class in school and department views) ✅
 - ⏸ 10 Resource studio / AI lesson planner (materials upload ✅)
-- 🟡 11 Workload: report drafts, feedback sheets, cover lessons ✅ · intervention suggestions ✅ (Who needs help) · ⬜ parent-meeting summary
+- ✅ 11 Workload: report drafts, feedback sheets, cover lessons ✅ · intervention suggestions ✅ (Who needs help) · parents' evening sheet (one page: numbers, assessments, strengths, talking points, next steps) ✅
 
 ## Part 4. Student experience
 - ✅ 12 Student dashboard (Today, homework, progress, materials, calendar, messages)

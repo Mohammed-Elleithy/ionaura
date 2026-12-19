@@ -563,9 +563,10 @@ const studentReport=async uid=>{busy(app);let cs,stu,c,list,subsS,hws=[];
  try{cs=await B.classes();for(const x of cs){const l=await B.students(x.id);const f=l.find(s=>s.id===uid);if(f){stu=f;c=x;break;}}if(!stu)throw new Error('Student not found in your classes.');[list,subsS,hws]=await Promise.all([B.studentAttempts(uid),B.studentSubmissions(uid),B.classHomework(c.id)]);hws=hws.filter(h=>!isCh(h));}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}</div></section>`;return;}
  let N=null,AR=null;try{[N,AR]=await Promise.all([B.notes(uid),B.studentResults(uid)]);}catch(e){}
  const last=list.length?list[list.length-1].created_at:null;
- app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back noprint">← ${esc(c.name)}</a><h1>${esc(stu.full_name||'Student')}</h1><p>${esc(c.name)} · last active ${when(last)} · report made ${new Date().toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'})}</p></div><div class="noprint acts"><button class="btn p" id="prt">Print or save as PDF</button><button class="btn g" id="frc">Download full record</button></div></div></section>
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back noprint">← ${esc(c.name)}</a><h1>${esc(stu.full_name||'Student')}</h1><p>${esc(c.name)} · last active ${when(last)} · report made ${new Date().toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'})}</p></div><div class="noprint acts"><button class="btn p" id="prt">Print or save as PDF</button><button class="btn g" id="pes">Parents' evening sheet</button><button class="btn g" id="frc">Download full record</button></div></div></section>
  <section class="band"><div class="wrap prof" id="pbx">${profileBody({name:stu.full_name,list,hws,subsS,teacher:true,uid})}<h3>Assessments</h3>${AR?resultsHtml(AR,true):migBox}${N?notesHtml(N,stu):''}</div></section>`;
  $('prt').onclick=()=>window.print();$('frc').onclick=()=>fullRecord(stu,list,hws,subsS,AR,N);
+ $('pes').onclick=()=>{const w=$('pbx');const h=parentsEvening(stu,c,list,hws,subsS,AR);w.insertAdjacentHTML('beforeend',`<div class="fbsx" id="pesx">${h}</div>`);document.body.classList.add('prfb');window.print();setTimeout(()=>{document.body.classList.remove('prfb');const x=$('pesx');if(x)x.remove();},800);};
  if(N){bindNotes($('pbx'),stu,()=>studentReport(uid),{list,hws,subsS,AR:AR||[],N});let old='';try{old=localStorage.getItem('ion-note-'+uid)||'';}catch(e){}if(old&&$('nb')&&!$('nb').value){$('nb').value=old;try{localStorage.removeItem('ion-note-'+uid);}catch(e){}}}};
 const myProgress=async()=>{engineOpen=false;busy(app);let list,hws=[],subsS=[],MR=[],lb=[];
  try{[list,hws,subsS,MR]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions(),B.myResults().catch(()=>[])]);hws=hws.filter(h=>!isCh(h));att=list;if(me.class_id){const T0=termOf();lb=await B.board(null,T0.start,T0.end).catch(()=>[]);}}catch(e){app.innerHTML=errBox(e);return;}
@@ -1325,6 +1326,22 @@ const copyPanel=async(el,kind,obj,cid)=>{if(el.innerHTML){el.innerHTML='';return
   try{for(const k of ids){if(kind==='homework'){const d=$('cpd').value;await B.createHomework({class_id:k,title:obj.title,chapter:obj.chapter,question_ids:obj.question_ids,due_at:d?new Date(d).toISOString():null});}
    else await B.createAssessment({class_id:k,title:obj.title,kind:obj.kind,held_on:obj.held_on,questions:obj.questions,boundaries:obj.boundaries,released:false});}
    $('cpm').innerHTML=`<p class="okmsg">✓ Copied to ${ids.length} class${ids.length>1?'es':''}.</p>`;}catch(x){$('cpm').innerHTML=errBox(x);}$('cpg').disabled=false;};};
+
+/* ---------- parents' evening one-page sheet ---------- */
+const parentsEvening=(stu,c,list,hws,subsS,AR)=>{const R=real(list),p=avgOf(R),S=secList(list);const best=S.filter(s=>s.p>=0.7).sort((x,y)=>y.p-x.p).slice(0,3),weak=S.filter(s=>s.p<0.6).sort((x,y)=>x.p-y.p).slice(0,3);
+ const now=Date.now(),due=hws.filter(h=>h.due_at&&new Date(h.due_at)<now),sub=new Set(subsS.map(s=>s.homework_id)),done=due.filter(h=>sub.has(h.id)).length,late=subsS.filter(s=>{const h=hws.find(x=>x.id===s.homework_id);return h&&h.due_at&&new Date(s.submitted_at)>new Date(h.due_at);}).length;
+ const w4=R.filter(a=>now-new Date(a.created_at)<28*864e5),w8=R.filter(a=>{const d=now-new Date(a.created_at);return d>=28*864e5&&d<56*864e5;}),p4=avgOf(w4),p8=avgOf(w8);
+ const ar=(AR||[]).map(r=>r.assessments?{...r.assessments,...r}:r).filter(r=>r.questions&&!r.absent&&r.total!=null).sort((x,y)=>String(y.held_on||'').localeCompare(String(x.held_on||''))).slice(0,3).map(r=>{const mx=(r.questions||[]).reduce((t,q)=>t+(+q.max||0),0);const f=mx?r.total/mx:null;return{t:r.title,f,g:f!=null?gradeOf(f,r.boundaries):''};});
+ const pts=[];if(due.length&&done<due.length)pts.push(`${due.length-done} of ${due.length} homework tasks not handed in`);if(late)pts.push(`${late} homework task${late>1?'s':''} handed in late`);
+ if(p4!=null&&p8!=null&&Math.abs(p4-p8)>=0.08)pts.push(`First-try score ${p4>p8?'up':'down'} from ${pctTxt(p8)} to ${pctTxt(p4)} over the last month`);
+ if(w4.length<10)pts.push(`Only ${w4.length} questions practised in the last 4 weeks: aim for regular short sessions`);
+ if(weak.length)pts.push(`Revise ${weak.map(s=>s.full).join(', ')}: use Fix my mistakes and the flashcards`);
+ return`<div class="fbs pes"><div class="fbh"><div><h2>Parents' evening</h2><p>${esc(stu.full_name)} · ${esc(c.name)} · ${new Date().toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'})}</p></div><div class="fbsc"><b>${pctTxt(p)}</b><span>first-try score</span></div></div>
+ <table class="fbt"><tr><th>Questions answered</th><th>Homework handed in</th><th>Last 4 weeks</th><th>Previous 4 weeks</th></tr><tr><td>${R.length}</td><td>${due.length?`${done}/${due.length}`:'–'}</td><td>${pctTxt(p4)}</td><td>${pctTxt(p8)}</td></tr></table>
+ ${ar.length?`<h3>Recent assessments</h3><ul>${ar.map(x=>`<li>${esc(x.t)}: ${x.f==null?'–':Math.round(x.f*100)+'%'}${x.g?' · grade '+esc(x.g):''}</li>`).join('')}</ul>`:''}
+ <div class="two"><div><h3>Strengths</h3>${best.length?`<ul>${best.map(s=>`<li>${esc(s.full)} (${pctTxt(s.p)})</li>`).join('')}</ul>`:'<p>Not enough answers yet.</p>'}</div><div><h3>To work on</h3>${weak.length?`<ul>${weak.map(s=>`<li>${esc(s.full)} (${pctTxt(s.p)})</li>`).join('')}</ul>`:'<p>No weak topics so far.</p>'}</div></div>
+ <h3>Talking points</h3>${pts.length?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Going well: keep up the regular practice.</p>'}
+ <h3>Agreed next steps</h3><div class="pesl"></div><div class="pesl"></div><div class="pesl"></div></div>`;};
 /* ---------- weekly goal ---------- */
 const goalGet=()=>{try{return +localStorage.getItem('ion-goal-'+me.id)||0;}catch(e){return 0;}};
 const goalHtml=()=>{const g=goalGet(),mon=monday(),n=att.filter(a=>a.first_try&&a.kind!=='f'&&new Date(a.created_at)>=mon).length;

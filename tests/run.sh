@@ -10,6 +10,6 @@ cp "$ROOT"/tests/t*.py /tmp/
 FAIL=0
 run(){ out=$(cd /tmp && timeout 600 python3 "$@" 2>&1); if echo "$out" | grep -qE "Traceback|PAGE |TypeError|ReferenceError|SyntaxError|Error:"; then echo "FAIL $*"; echo "$out" | grep -E "Traceback|Error|PAGE" | head -5; FAIL=1; else echo "ok   $*"; fi; }
 for ch in b1 b2 b3 b4 b5 b6 c1 c2 c4 p1 p2; do run t8.py $ch; done
-for t in t14 t18 t27 t28b t29 t31 t32 t33 t35 t36 t37 t39 t40 t41 t43 t45 t47 t48 t49 t50 t51 t52 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72; do run $t.py; done
+for t in t14 t18 t27 t28b t29 t31 t32 t33 t35 t36 t37 t39 t40 t41 t43 t45 t47 t48 t49 t50 t51 t52 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73; do run $t.py; done
 pkill -f "http.server 8765" || true
 exit $FAIL
