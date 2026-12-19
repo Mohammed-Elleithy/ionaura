@@ -64,7 +64,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ⬜ 44 Teacher collaboration hub · ⏸ 45 School benchmarking
 
 ## Part 10. Commercial
-- ⏸ 46 Subscriptions · 🟡 47 Pilot programme (free pilot ✅ on Schools page) · ⬜ 48 ROI calculator
+- ⏸ 46 Subscriptions · 🟡 47 Pilot programme (free pilot ✅ on Schools page) · ✅ 48 ROI calculator (Schools page, EN/PT/ES, editable assumptions)
 
 ## Part 11. Technical
 - ✅ 49 Database (Postgres, RLS, migrations) · ✅ 50 Backend (Supabase RPCs)

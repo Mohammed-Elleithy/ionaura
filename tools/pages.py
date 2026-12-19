@@ -11,6 +11,7 @@ header{background:#0b2e33;color:#fff;padding:14px 20px;display:flex;justify-cont
 main{max-width:860px;margin:0 auto;padding:24px 20px 60px}h1{font-size:34px;line-height:1.2;margin:.4em 0}h2{margin-top:36px;border-bottom:2px solid #d6ebe2;padding-bottom:6px}
 .cta{display:inline-block;background:#ffd23f;color:#102a2e;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:10px 0}
 .tip{background:#fff7d6;border-left:4px solid #ffd23f;padding:8px 12px;border-radius:6px;margin:8px 0}.note{color:#567;font-size:14px}
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid #d7e3e0;border-radius:16px;padding:18px;margin:10px 0 24px}.roif{display:grid;gap:10px}.roil{display:grid;gap:4px;font-size:14px}.roil input{font-size:17px;padding:8px 10px;border:1px solid #b9cbc7;border-radius:10px}.roir{display:grid;gap:10px;align-content:start}.roir div{background:#eef6f3;border-radius:12px;padding:12px 14px}.roir b{display:block;font-size:28px;color:#0b2e33}.roir span{font-size:14px;color:#33585c}@media(max-width:640px){.roi{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#fff;border:1px solid #d6ebe2;border-radius:14px;padding:16px}.card b{display:block;font-size:19px}
 footer{text-align:center;color:#567;font-size:14px;padding:30px}.hero{background:#0b2e33;color:#fff;border-radius:18px;padding:28px 24px;margin:10px 0 24px}.hero h1{color:#fff}.hero p{color:#cfe5dd;font-size:19px}
 .pill{display:inline-block;background:#e7f4ee;color:#0b7a5c;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}li{margin:6px 0}"""
@@ -198,12 +199,33 @@ T = {
   ('Protección de datos y contacto', [f'Lee el <a href="/privacy.es.html">aviso de privacidad</a>. Para un contrato de encargo del tratamiento (consulta el <a href="/dpa.es.html">modelo</a>), un resumen de permisos, un cuestionario de seguridad, o para comunicar un problema de seguridad o de protección de menores, escribe a <a href="mailto:{MAIL}">{MAIL}</a>. Respondemos en dos días lectivos.'])]),
 }
 
+
+# ---------------- ROI calculator (schools pages) ----------------
+ROI = {
+'en': dict(h='What could it save your school?', p='Change the numbers to match your school. These are your own estimates, not promises: start with a cautious number of hours.',
+  t='Teachers using Ionaura', hrs='Hours saved per teacher per week (marking homework, mock grids, reports)', wk='Teaching weeks per year', cost='Cost of one teacher hour (€)',
+  r1='hours a year given back to teaching', r2='of teacher time a year', r3='hours per teacher per year'),
+'pt': dict(h='Quanto poderia poupar a sua escola?', p='Altere os números para a sua escola. São estimativas suas, não promessas: comece com um número prudente de horas.',
+  t='Professores a usar o Ionaura', hrs='Horas poupadas por professor por semana (correção de trabalhos, grelhas de testes, relatórios)', wk='Semanas de aulas por ano', cost='Custo de uma hora de professor (€)',
+  r1='horas por ano devolvidas ao ensino', r2='de tempo de professores por ano', r3='horas por professor por ano'),
+'es': dict(h='¿Cuánto podría ahorrar tu colegio?', p='Cambia los números para tu colegio. Son tus propias estimaciones, no promesas: empieza con un número prudente de horas.',
+  t='Profesores que usan Ionaura', hrs='Horas ahorradas por profesor y semana (corrección de deberes, tablas de exámenes, informes)', wk='Semanas lectivas al año', cost='Coste de una hora de profesor (€)',
+  r1='horas al año devueltas a la enseñanza', r2='de tiempo de profesorado al año', r3='horas por profesor al año'),
+}
+def roi_html(l):
+    r = ROI[l]; loc = {'en': 'en-GB', 'pt': 'pt-PT', 'es': 'es-ES'}[l]
+    f = lambda i, lab, v, st: f'<label class="roil">{lab}<input type="number" id="{i}" value="{v}" min="0" step="{st}" inputmode="decimal"></label>'
+    return (f'<h2 id="roi">{r["h"]}</h2><p>{r["p"]}</p><div class="roi"><div class="roif">' + f('rt', r['t'], 10, 1) + f('rh', r['hrs'], 2, 0.5) + f('rw', r['wk'], 36, 1) + f('rc', r['cost'], 25, 1) +
+      f'</div><div class="roir"><div><b id="o1">720</b><span>{r["r1"]}</span></div><div><b id="o2">€18,000</b><span>{r["r2"]}</span></div><div><b id="o3">72</b><span>{r["r3"]}</span></div></div></div>'
+      f'<script>(function(){{var L="{loc}",g=function(i){{return Math.max(0,parseFloat(document.getElementById(i).value)||0)}};function u(){{var h=g("rt")*g("rh")*g("rw");document.getElementById("o1").textContent=Math.round(h).toLocaleString(L);document.getElementById("o2").textContent=new Intl.NumberFormat(L,{{style:"currency",currency:"EUR",maximumFractionDigits:0}}).format(h*g("rc"));document.getElementById("o3").textContent=Math.round(g("rh")*g("rw")).toLocaleString(L);}}["rt","rh","rw","rc"].forEach(function(i){{document.getElementById(i).addEventListener("input",u)}});u();}})();</script>')
+
 def build():
     for l in LANGS:
         s = S[l]
         body = f'<div class="hero"><h1>{s["h1"]}</h1><p>{s["lead"]}</p><a class="cta" href="/">{s["cta"]}</a></div>'
         body += f'<h2>{s["t1"]}</h2>{cards(s["c1"])}<h2>{s["t2"]}</h2>{cards(s["c2"])}<h2>{s["t3"]}</h2>{cards(s["c3"])}'
         body += f'<h2>{s["t4"]}</h2><p>{s["p4"]}</p><h2>{s["t5"]}</h2><p>{s["p5"]}</p><ol>' + ''.join(f'<li>{x}</li>' for x in s['steps']) + '</ol>'
+        body += roi_html(l)
         body += f'<h2>{s["t6"]}</h2><p>{s["p6"]} <a href="mailto:{MAIL}?subject=Ionaura">{MAIL}</a></p><p class="tip">{s["tip"]}</p>'
         open(fn('schools', l), 'w').write(page('schools', l, s['title'], s['desc'], body))
         a = A[l]
