@@ -92,5 +92,13 @@ select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000004'
 do $$ begin if (select count(*) from public.shared_reports('11111111-0000-0000-0000-000000000003')) <> 1 then raise exception 'parent cannot see shared report'; end if; end $$;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
 do $$ begin if (select count(*) from public.shared_reports('11111111-0000-0000-0000-000000000003')) <> 0 then raise exception 'RLS: outsider sees report'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+insert into public.school_assessments(id,school_id,title,questions) values ('88888888-0000-0000-0000-000000000001','22222222-0000-0000-0000-000000000001','Y10 common mock','[{"l":"Total","max":10}]');
+update public.assessments set template_id='88888888-0000-0000-0000-000000000001' where id='55555555-0000-0000-0000-000000000001';
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000001',false);
+do $$ begin if (select count(*) from public.template_results('88888888-0000-0000-0000-000000000001')) <> 1 then raise exception 'school admin cannot see template results'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin if (select count(*) from public.school_assessments) <> 0 then raise exception 'RLS: student sees school assessments'; end if;
+ if (select count(*) from public.template_results('88888888-0000-0000-0000-000000000001')) <> 0 then raise exception 'RLS: student sees template results'; end if; end $$;
 reset role;
 \echo DB TESTS PASSED
