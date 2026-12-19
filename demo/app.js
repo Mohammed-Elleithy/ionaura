@@ -670,6 +670,7 @@ const assessView=async aid=>{busy(app);let a,c,st,R;
  recalc();
  const mg=$('mg');mg.addEventListener('input',e=>{if(e.target.matches('.mk,.tnote'))dirty=true;if(e.target.matches('.tnote')){const id=e.target.closest('tr').dataset.c;RM[id].comment=e.target.value;}recalc();});mg.addEventListener('change',e=>{if(e.target.matches('.ab')){dirty=true;recalc();}});
  cbPanel(app,()=>$('mg'));
+ modPanel(app,a,st,RM,mx);
  $('cpya').onclick=()=>copyPanel($('cpyo'),'assessment',a,c.id);
  $('imx').onclick=()=>importPanel($('impn'),Q,st,mg,()=>{dirty=true;recalc();});
  mg.addEventListener('click',e=>{const b=e.target.closest('.cm');if(!b)return;const id=b.closest('tr').dataset.s;const cr=mg.querySelector(`tr[data-c="${CSS.escape(id)}"]`);cr.hidden=!cr.hidden;if(!cr.hidden)cr.querySelector('textarea').focus();});
@@ -1342,6 +1343,23 @@ const parentsEvening=(stu,c,list,hws,subsS,AR)=>{const R=real(list),p=avgOf(R),S
  <div class="two"><div><h3>Strengths</h3>${best.length?`<ul>${best.map(s=>`<li>${esc(s.full)} (${pctTxt(s.p)})</li>`).join('')}</ul>`:'<p>Not enough answers yet.</p>'}</div><div><h3>To work on</h3>${weak.length?`<ul>${weak.map(s=>`<li>${esc(s.full)} (${pctTxt(s.p)})</li>`).join('')}</ul>`:'<p>No weak topics so far.</p>'}</div></div>
  <h3>Talking points</h3>${pts.length?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Going well: keep up the regular practice.</p>'}
  <h3>Agreed next steps</h3><div class="pesl"></div><div class="pesl"></div><div class="pesl"></div></div>`;};
+
+/* ---------- second marking (moderation) ---------- */
+const modPanel=(root,a,st,RM,mx)=>{const host=document.createElement('details');host.className='dz noprint';host.id='modp';host.innerHTML='<summary>⚖️ Second marking</summary><div id="modz"><div class="loading">Loading…</div></div>';
+ const g=$('mg');if(!g)return;g.closest('.tw').after(host);let SM=[],sample=new Set();
+ const tol=Math.max(1,Math.round(mx*0.05));
+ const draw=()=>{const by=Object.fromEntries(SM.map(x=>[x.student_id,x]));const done=st.filter(s=>by[s.id]&&RM[s.id]&&RM[s.id].total!=null&&!RM[s.id].absent);const diffs=done.map(s=>by[s.id].total-RM[s.id].total);
+  const agree=diffs.filter(d=>Math.abs(d)<=tol).length,mad=diffs.length?diffs.reduce((t,d)=>t+Math.abs(d),0)/diffs.length:null;
+  const show=st.filter(s=>sample.has(s.id)||by[s.id]);
+  $('modz').innerHTML=`<p class="note">A colleague (or you, later) marks a sample of scripts again without looking at the first marks. Ionaura compares the totals. Agreement means within ${tol} mark${tol>1?'s':''} (5% of ${mx}).</p>
+  <div class="acts"><button type="button" class="btn g sm" id="mods">Pick a random sample</button><span class="note">or tick students below</span></div>
+  ${diffs.length?`<div class="kpis"><div><b>${done.length}</b><span>scripts second-marked</span></div><div><b class="${agree/done.length>=0.8?'hi':'lo'}">${agree}/${done.length}</b><span>within ${tol} mark${tol>1?'s':''}</span></div><div><b>${mad.toFixed(1)}</b><span>average difference (marks)</span></div><div><b>${(diffs.reduce((t,d)=>t+d,0)/diffs.length>0?'+':'')+(diffs.reduce((t,d)=>t+d,0)/diffs.length).toFixed(1)}</b><span>second marker ${diffs.reduce((t,d)=>t+d,0)>0?'more generous':'stricter'} on average</span></div></div>`:''}
+  <div class="tw"><table class="rt"><thead><tr><th>In sample</th><th>Student</th><th>Second mark (out of ${mx})</th><th>First mark</th><th>Difference</th><th>Note</th></tr></thead><tbody>${st.map(s=>{const x=by[s.id],f=RM[s.id],d=x&&f&&f.total!=null?x.total-f.total:null,ins=sample.has(s.id)||!!x;return`<tr class="${ins?'':'modout'}"><td><input type="checkbox" data-ms="${esc(s.id)}" ${ins?'checked':''} aria-label="Include ${esc(s.full_name)}"></td><td>${esc(s.full_name)}</td><td>${ins?`<input type="number" class="modt" data-mt="${esc(s.id)}" min="0" max="${mx}" step="0.5" value="${x?x.total:''}" style="width:6em">`:''}</td><td>${ins?`<span class="modf" ${x?'':'data-hide="1"'}>${x?(f&&f.total!=null?f.total:'–'):'<i>hidden until you enter a mark</i>'}</span>`:''}</td><td>${d==null?'':`<b class="${Math.abs(d)<=tol?'hi':'lo'}">${d>0?'+':''}${d}</b>`}</td><td>${ins?`<input class="modn" data-mn="${esc(s.id)}" maxlength="500" value="${esc(x&&x.note||'')}" placeholder="optional">`:''}</td></tr>`;}).join('')}</tbody></table></div>`;
+  $('mods').onclick=()=>{const pool=st.filter(s=>RM[s.id]&&RM[s.id].total!=null&&!RM[s.id].absent&&!by[s.id]);const n=Math.max(3,Math.ceil(st.length*0.1));shuf(pool).slice(0,n).forEach(s=>sample.add(s.id));draw();};
+  $('modz').querySelectorAll('[data-ms]').forEach(c=>c.onchange=async()=>{const id=c.dataset.ms;if(c.checked)sample.add(id);else{sample.delete(id);if(by[id]){try{await B.saveSecondMark(a.id,id,null);SM=SM.filter(x=>x.student_id!==id);}catch(x){E.toast(x.message);}}}draw();});
+  const save=async id=>{const t=$('modz').querySelector(`[data-mt="${CSS.escape(id)}"]`).value,n=$('modz').querySelector(`[data-mn="${CSS.escape(id)}"]`).value;if(t===''){return;}const v=Math.min(mx,Math.max(0,+t));try{await B.saveSecondMark(a.id,id,v,n);SM=SM.filter(x=>x.student_id!==id);SM.push({student_id:id,total:v,note:n});draw();}catch(x){E.toast(x.message);}};
+  $('modz').querySelectorAll('[data-mt],[data-mn]').forEach(i=>i.onchange=()=>save(i.dataset.mt||i.dataset.mn));};
+ host.addEventListener('toggle',async()=>{if(!host.open||host.dataset.l)return;host.dataset.l=1;try{SM=await B.secondMarks(a.id);}catch(e){$('modz').innerHTML=/second_marks|schema cache|relation/i.test(e.message)?'<p class="note">Second marking needs a database update (migration v25).</p>':errBox(e);return;}draw();});};
 /* ---------- weekly goal ---------- */
 const goalGet=()=>{try{return +localStorage.getItem('ion-goal-'+me.id)||0;}catch(e){return 0;}};
 const goalHtml=()=>{const g=goalGet(),mon=monday(),n=att.filter(a=>a.first_try&&a.kind!=='f'&&new Date(a.created_at)>=mon).length;

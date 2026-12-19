@@ -79,5 +79,9 @@ select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003'
 do $$ begin if (select count(*) from public.thread_hours('66666666-0000-0000-0000-000000000001')) <> 1 then raise exception 'student cannot see teacher hours'; end if; end $$;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
 do $$ begin if (select count(*) from public.thread_hours('66666666-0000-0000-0000-000000000001')) <> 0 then raise exception 'RLS: outsider sees hours'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+insert into public.second_marks(assessment_id,student_id,total) values ('55555555-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000003',6);
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin if (select count(*) from public.second_marks) <> 0 then raise exception 'RLS: student sees second marks'; end if; end $$;
 reset role;
 \echo DB TESTS PASSED
