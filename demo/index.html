@@ -248,6 +248,16 @@ body.prall .tabs,body.prall .codebox,body.prall #app section.hero,body.prall #tb
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:10px 0 24px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 20px #0b2e3314}.shots figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .tlim{display:inline-block;background:#ffffff1f;border-radius:10px;padding:6px 12px;font:700 18px Lexend,sans-serif;margin-top:6px}.tlim.low{background:#e5484d;color:#fff}
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:8px 0 22px}.quote{margin:0;background:var(--panel);border-radius:14px;padding:14px 16px}.quote blockquote{margin:0 0 8px;font-size:16px;line-height:1.5}.quote figcaption{font-size:13px;color:var(--soft)}
+.gmodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 18px}.gmode{text-align:left;border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--bg);cursor:pointer;display:grid;gap:4px;color:var(--ink)}.gmode span{font-size:30px}.gmode[aria-pressed="true"]{border-color:#2f7d6d;box-shadow:0 0 0 3px #2f7d6d33}.gmode small{color:var(--soft);font-size:13px}.gchs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 16px;margin-bottom:10px}
+.gl .wrap{max-width:1100px}.glob{display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr;gap:28px;align-items:start}.gcode{font:800 64px Lexend,sans-serif;letter-spacing:6px;color:var(--ink);background:var(--panel);border-radius:18px;padding:10px 18px;display:inline-block}.gcode.sm{font-size:22px;letter-spacing:3px;padding:4px 10px}.gqr svg{width:200px;height:200px;margin-top:12px;background:#fff;padding:8px;border-radius:12px}.gplayers{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.gplayers span{background:var(--panel);border-radius:999px;padding:6px 12px;font-weight:600}
+.ghead{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:700;margin-bottom:10px}.gt{font:800 34px Lexend,sans-serif;background:#0b2e33;color:#fff;border-radius:50%;width:64px;height:64px;display:grid;place-items:center}.gq{font-size:clamp(20px,3vw,34px);line-height:1.3;margin:10px 0 18px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gopt{display:flex;gap:12px;align-items:center;background:var(--c);color:#fff;border:0;border-radius:16px;padding:16px 18px;font-size:clamp(16px,2vw,22px);text-align:left;min-height:72px;position:relative}.gopt b{background:#ffffff33;border-radius:10px;padding:4px 10px}.gopt em{margin-left:auto;font-style:normal;font-weight:800;background:#0003;border-radius:8px;padding:2px 10px}.gopt.gwrong{opacity:.3}.gopt.gright{outline:4px solid #fff;box-shadow:0 0 0 7px #2a9d6f;transform:scale(1.02)}.gopts.play .gopt{cursor:pointer}.gopts.play .gopt[aria-pressed="true"]{outline:4px solid #0b2e33}.gopts.play .gopt:disabled{cursor:default;opacity:.7}
+.gex{background:var(--panel);border-radius:12px;padding:10px 14px;margin:14px 0}.gtop{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.gtop span{background:var(--panel);border-radius:10px;padding:6px 12px}.gtop span.me{outline:2px solid #2f7d6d}.gtop em{font-style:normal;font-weight:800;margin-left:6px}
+.gboss{display:flex;gap:10px;align-items:center;margin:6px 0 12px}.gboss span{font-size:34px}.gbar{flex:1;height:18px;background:var(--line);border-radius:10px;overflow:hidden}.gbar i{display:block;height:100%;background:#d1495b;transition:width .6s}
+.gpod{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin:18px 0}.gpod div{background:var(--panel);border-radius:14px;padding:14px 18px;text-align:center;display:grid;gap:4px;min-width:120px}.gpod .p1{padding-top:30px}.gpod span{font-size:34px}.gpod em{font-style:normal;font-weight:800}
+.gjoin{max-width:520px;text-align:center}.gjoin form{display:flex;gap:10px;justify-content:center;margin:16px 0}.gjoin input{font:800 32px Lexend,sans-serif;letter-spacing:6px;text-transform:uppercase;width:240px;text-align:center}.gplay{max-width:760px}.gpts{font:800 40px Lexend,sans-serif;color:#2a9d6f;margin:4px 0}
+@media(max-width:700px){.glob{grid-template-columns:1fr}.gopts{grid-template-columns:1fr}.gcode{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.gbar i{transition:none}}
 .chgo{font-size:17px;padding:12px 22px}.chgo[disabled]{opacity:.75;cursor:not-allowed}.chl+.acts{margin:10px 0 4px}
 .chrw{margin:8px 0 4px;font-size:15px}.race{background:var(--panel);border-radius:14px;padding:10px 14px;margin:8px 0 18px}.race h3{margin:0 0 6px}.rr{display:grid;grid-template-columns:2.2em 8em 1fr 3em;gap:8px;align-items:center;padding:3px 0}.rr.me{font-weight:800}.rr.me .rn{color:#1d6b4f}.rr .rp{text-align:center}.rr b{text-align:right}
 .covsw{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;margin-top:8px;font-size:14px;cursor:pointer}.band .covsw{background:var(--panel)}.covb{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:#d6f2e2;color:#1d6b4f;margin:2px 0}.covb.part{background:#fdecc8;color:#8a5a00}.covb.no{background:#eef1f0;color:#7c8c87}
@@ -343,29 +353,29 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 <div id="app"><div class="loading">Loading…</div></div>
 <footer class="sitefoot"><a href="schools.html">For schools</a> · <a href="guides/">Free revision guides</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="trust.html">Trust</a> · <select id="flang" class="noi18n" aria-label="Language" onchange="I18N.set(this.value)"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></footer>
 
-<script src="config.js?v=202612192004"></script>
-<script src="i18n.js?v=202612192004"></script>
-<script src="i18n_dict.js?v=202612192004"></script>
-<script src="i18n_dict2.js?v=202612192004"></script>
-<script src="i18n_dict3.js?v=202612192004"></script>
-<script src="i18n_dict4.js?v=202612192004"></script>
-<script src="calendar.js?v=202612192004"></script>
-<script src="vendor/supabase.js?v=202612192004"></script>
-<script src="chapters/b1.js?v=202612192004"></script>
-<script src="chapters/b2.js?v=202612192004"></script>
-<script src="chapters/b3.js?v=202612192004"></script>
-<script src="chapters/b4.js?v=202612192004"></script>
-<script src="chapters/b5.js?v=202612192004"></script>
-<script src="chapters/b6.js?v=202612192004"></script>
-<script src="chapters/p1.js?v=202612192004"></script>
-<script src="chapters/c1.js?v=202612192004"></script>
-<script src="chapters/c2.js?v=202612192004"></script>
-<script src="chapters/c4.js?v=202612192004"></script>
-<script src="vendor/qrcode.js?v=202612192004"></script>
-<script src="practicals.js?v=202612192004"></script>
-<script src="study.js?v=202612192004"></script>
-<script src="engine.js?v=202612192004"></script>
-<script src="backend.js?v=202612192004"></script>
-<script src="app.js?v=202612192004"></script>
+<script src="config.js?v=202612192055"></script>
+<script src="i18n.js?v=202612192055"></script>
+<script src="i18n_dict.js?v=202612192055"></script>
+<script src="i18n_dict2.js?v=202612192055"></script>
+<script src="i18n_dict3.js?v=202612192055"></script>
+<script src="i18n_dict4.js?v=202612192055"></script>
+<script src="calendar.js?v=202612192055"></script>
+<script src="vendor/supabase.js?v=202612192055"></script>
+<script src="chapters/b1.js?v=202612192055"></script>
+<script src="chapters/b2.js?v=202612192055"></script>
+<script src="chapters/b3.js?v=202612192055"></script>
+<script src="chapters/b4.js?v=202612192055"></script>
+<script src="chapters/b5.js?v=202612192055"></script>
+<script src="chapters/b6.js?v=202612192055"></script>
+<script src="chapters/p1.js?v=202612192055"></script>
+<script src="chapters/c1.js?v=202612192055"></script>
+<script src="chapters/c2.js?v=202612192055"></script>
+<script src="chapters/c4.js?v=202612192055"></script>
+<script src="vendor/qrcode.js?v=202612192055"></script>
+<script src="practicals.js?v=202612192055"></script>
+<script src="study.js?v=202612192055"></script>
+<script src="engine.js?v=202612192055"></script>
+<script src="backend.js?v=202612192055"></script>
+<script src="app.js?v=202612192055"></script>
 </body>
 </html>

@@ -24,6 +24,6 @@ jobs:
           pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
       - name: Syntax check
-        run: for f in app.js engine.js backend.js i18n.js i18n_dict*.js chapters/*.js practicals.js calendar.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+        run: for f in app.js engine.js backend.js i18n.js i18n_dict*.js chapters/*.js practicals.js calendar.js study.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" || exit 1; done
       - name: Browser tests
         run: bash tests/run.sh

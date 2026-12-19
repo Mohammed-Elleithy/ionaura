@@ -120,6 +120,17 @@ do $$ begin if (select count(*) from public.public_testimonials()) <> 0 then rai
 select set_config('request.jwt.claim.sub','ca252cf2-b7f9-44be-a4d7-e86bf4260f65',false);
 update public.feedback set published=true;
 do $$ begin if (select count(*) from public.public_testimonials()) <> 1 then raise exception 'owner could not publish'; end if; end $$;
+-- live games: host and own students can play, outsiders cannot
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+insert into public.games(code,mode,class_id) values ('ABC123','quickfire','33333333-0000-0000-0000-000000000001');
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin if not public.can_play('abc123') then raise exception 'student cannot play'; end if;
+ if (public.game_info('ABC123')->>'mode') <> 'quickfire' then raise exception 'game_info'; end if; end $$;
+select set_config('realtime.topic','game:ABC123',false);
+insert into realtime.messages(topic,extension,payload) values ('game:ABC123','broadcast','{}');
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+do $$ begin if public.can_play('ABC123') or public.game_info('ABC123') is not null then raise exception 'RLS: outsider can play'; end if;
+ begin insert into realtime.messages(topic,extension,payload) values ('game:ABC123','broadcast','{}'); raise exception 'RLS: outsider sent'; exception when insufficient_privilege then null; when others then if sqlerrm like 'RLS:%' then raise; end if; end; end $$;
 reset role;
 -- plans: off by default, then a quick check with billing switched on
 select set_config('request.jwt.claim.role','',false), set_config('request.jwt.claim.sub','',false);
