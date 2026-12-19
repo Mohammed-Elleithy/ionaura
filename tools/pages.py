@@ -11,7 +11,7 @@ header{background:#0b2e33;color:#fff;padding:14px 20px;display:flex;justify-cont
 main{max-width:860px;margin:0 auto;padding:24px 20px 60px}h1{font-size:34px;line-height:1.2;margin:.4em 0}h2{margin-top:36px;border-bottom:2px solid #d6ebe2;padding-bottom:6px}
 .cta{display:inline-block;background:#ffd23f;color:#102a2e;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:10px 0}
 .tip{background:#fff7d6;border-left:4px solid #ffd23f;padding:8px 12px;border-radius:6px;margin:8px 0}.note{color:#567;font-size:14px}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:10px 0 24px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:12px;border:1px solid #d7e3e0}.shots figcaption{font-size:14px;color:#33585c;margin-top:6px}.roi{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid #d7e3e0;border-radius:16px;padding:18px;margin:10px 0 24px}.roif{display:grid;gap:10px}.roil{display:grid;gap:4px;font-size:14px}.roil input{font-size:17px;padding:8px 10px;border:1px solid #b9cbc7;border-radius:10px}.roir{display:grid;gap:10px;align-content:start}.roir div{background:#eef6f3;border-radius:12px;padding:12px 14px}.roir b{display:block;font-size:28px;color:#0b2e33}.roir span{font-size:14px;color:#33585c}@media(max-width:640px){.roi{grid-template-columns:1fr}}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:10px 0 24px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:12px;border:1px solid #d7e3e0}.shots figcaption{font-size:14px;color:#33585c;margin-top:6px}.plan ul{margin:8px 0 0 18px;padding:0}.plan li{margin:4px 0}.roi{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid #d7e3e0;border-radius:16px;padding:18px;margin:10px 0 24px}.roif{display:grid;gap:10px}.roil{display:grid;gap:4px;font-size:14px}.roil input{font-size:17px;padding:8px 10px;border:1px solid #b9cbc7;border-radius:10px}.roir{display:grid;gap:10px;align-content:start}.roir div{background:#eef6f3;border-radius:12px;padding:12px 14px}.roir b{display:block;font-size:28px;color:#0b2e33}.roir span{font-size:14px;color:#33585c}@media(max-width:640px){.roi{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#fff;border:1px solid #d6ebe2;border-radius:14px;padding:16px}.card b{display:block;font-size:19px}
 footer{text-align:center;color:#567;font-size:14px;padding:30px}.hero{background:#0b2e33;color:#fff;border-radius:18px;padding:28px 24px;margin:10px 0 24px}.hero h1{color:#fff}.hero p{color:#cfe5dd;font-size:19px}
 .pill{display:inline-block;background:#e7f4ee;color:#0b7a5c;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}li{margin:6px 0}"""
@@ -64,7 +64,7 @@ S = {
   ('', 'Department and school view', 'Every class side by side: activity, scores, homework completion and the weakest topics. Read-only. A shared school calendar for staff.'),
   ('', 'Privacy and safety first', 'Data stored in the EU, server-checked scores, no adverts inside the app, encrypted nightly backups. See the <a href="/trust.html">trust centre</a>.')],
  t4='Courses', p4='Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654: Biology, Chemistry and Physics, growing chapter by chapter, with 16 interactive practicals. Materials, assessments, reports, predicted grades, calendar and messages work for any subject.',
- t5='Pilot programme', p5='Ionaura is free for teachers and schools during the pilot, until July 2027. After that, individual teachers stay free with up to 3 classes, and schools that join the pilot keep a lower founding price, fixed for two years. We are looking for departments that want to help shape it.',
+ t5='Pilot programme', p5='Ionaura is free for teachers and schools during the pilot, until July 2027. After that, each teacher can keep a free class (see the plans on the Schools page), and schools that join the pilot keep a lower founding price, fixed for two years. We are looking for departments that want to help shape it.',
  steps=['Create a teacher account at <a href="/">ionaura.app</a> with your school email. We check it and approve you.', 'Create your classes and give students the code (or print join slips with a QR code).', 'Upload your first material or set your first homework. Most teachers are up and running in one lesson.'],
  t6='Contact', p6='Questions, a demo, or a pilot for your department:',
  tip='Ionaura is independent. It is not affiliated with or endorsed by Cambridge University Press &amp; Assessment. All questions are original.'),
@@ -88,7 +88,7 @@ S = {
   ('', 'Vista de departamento e de escola', 'Todas as turmas lado a lado: atividade, resultados, trabalhos entregues e temas mais fracos. Só leitura. Calendário da escola partilhado com os professores.'),
   ('', 'Privacidade e segurança primeiro', 'Dados guardados na UE, pontuações verificadas no servidor, sem publicidade dentro da aplicação, cópias de segurança encriptadas todas as noites. Veja o <a href="/trust.pt.html">centro de confiança</a>.')],
  t4='Cursos', p4='Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654: Biologia, Química e Física, a crescer capítulo a capítulo, com 16 práticas interativas. Materiais, avaliações, relatórios, notas previstas, calendário e mensagens funcionam para qualquer disciplina.',
- t5='Programa piloto', p5='O Ionaura é gratuito para professores e escolas durante o piloto, até julho de 2027. Depois disso, cada professor continua a usá-lo gratuitamente com até 3 turmas, e as escolas que entrarem no piloto mantêm um preço de fundador mais baixo, fixo durante dois anos. Procuramos departamentos que queiram ajudar a construí-lo.',
+ t5='Programa piloto', p5='O Ionaura é gratuito para professores e escolas durante o piloto, até julho de 2027. Depois disso, cada professor pode manter uma turma gratuita (veja os planos na página para escolas), e as escolas que entrarem no piloto mantêm um preço de fundador mais baixo, fixo durante dois anos. Procuramos departamentos que queiram ajudar a construí-lo.',
  steps=['Crie uma conta de professor em <a href="/">ionaura.app</a> com o email da escola. Nós verificamos e aprovamos.', 'Crie as suas turmas e dê o código aos alunos (ou imprima papéis de entrada com código QR).', 'Carregue o primeiro material ou marque o primeiro trabalho. A maioria dos professores começa numa só aula.'],
  t6='Contacto', p6='Perguntas, uma demonstração ou um piloto para o seu departamento:',
  tip='O Ionaura é independente. Não tem ligação nem é aprovado pela Cambridge University Press &amp; Assessment. Todas as perguntas são originais.'),
@@ -112,7 +112,7 @@ S = {
   ('', 'Vista de departamento y de colegio', 'Todas las clases juntas: actividad, notas, deberes entregados y temas más flojos. Solo lectura. Calendario del colegio compartido con el profesorado.'),
   ('', 'Privacidad y seguridad primero', 'Datos guardados en la UE, notas verificadas en el servidor, sin publicidad dentro de la aplicación, copias de seguridad cifradas cada noche. Consulta el <a href="/trust.es.html">centro de confianza</a>.')],
  t4='Cursos', p4='Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654: Biología, Química y Física, creciendo capítulo a capítulo, con 16 prácticas interactivas. Materiales, evaluaciones, informes, notas previstas, calendario y mensajes sirven para cualquier asignatura.',
- t5='Programa piloto', p5='Ionaura es gratis para profesores y colegios durante el piloto, hasta julio de 2027. Después, cada profesor puede seguir usándolo gratis con hasta 3 clases, y los colegios que se unan al piloto mantienen un precio de fundador más bajo, fijo durante dos años. Buscamos departamentos que quieran ayudar a darle forma.',
+ t5='Programa piloto', p5='Ionaura es gratis para profesores y colegios durante el piloto, hasta julio de 2027. Después, cada profesor puede mantener una clase gratis (mira los planes en la página para colegios), y los colegios que se unan al piloto mantienen un precio de fundador más bajo, fijo durante dos años. Buscamos departamentos que quieran ayudar a darle forma.',
  steps=['Crea una cuenta de profesor en <a href="/">ionaura.app</a> con el email de tu colegio. Lo revisamos y te aprobamos.', 'Crea tus clases y da el código a los alumnos (o imprime fichas de acceso con código QR).', 'Sube tu primer material o pon tus primeros deberes. La mayoría de profesores empieza en una sola clase.'],
  t6='Contacto', p6='Preguntas, una demostración o un piloto para tu departamento:',
  tip='Ionaura es independiente. No está afiliado ni respaldado por Cambridge University Press &amp; Assessment. Todas las preguntas son originales.'),
@@ -227,6 +227,31 @@ def shots_html(l):
     names = ['student-practice', 'teacher-dashboard', 'assessment-grid', 'school-overview']
     return f'<h2>{h}</h2><div class="shots">' + ''.join(f'<figure><img src="/img/{n}.webp" width="900" height="570" loading="lazy" alt="{c}"><figcaption>{c}</figcaption></figure>' for n, c in zip(names, caps)) + '</div>'
 
+PLANS = {
+'en': ('Plans', 'Free for everyone during the pilot, until July 2027. Students and parents never pay. Prices for schools will be agreed with each school; nothing is charged without the school agreeing first.',
+ [('Teacher', 'Free', ['1 class, up to 30 students', 'Practice, homework, marking and progress', 'One free teacher per school']),
+  ('Teacher Pro', 'Paid by the teacher', ['Only when your school does not use Ionaura', 'Up to 4 classes', 'Assessments, reports and parent messages for your own classes']),
+  ('Department', 'Paid by the school', ['Up to 8 classes, every teacher included', 'Parent accounts, messages and term reports', 'Co-teachers and the school library']),
+  ('Whole school', 'Paid by the school', ['Unlimited classes and teachers', 'Everything, plus school view, analytics and common assessments', 'Safeguarding review and second marking'])],
+ 'A school package is the best value: every teacher at the school gets all features at no cost to them, parents are included, and the school signs one data protection agreement. If a school joins while teachers already pay for Teacher Pro, their unused months are refunded.'),
+'pt': ('Planos', 'Gratuito para todos durante o piloto, até julho de 2027. Alunos e encarregados de educação nunca pagam. Os preços para escolas são acordados com cada escola; nada é cobrado sem o acordo prévio da escola.',
+ [('Professor', 'Gratuito', ['1 turma, até 30 alunos', 'Prática, trabalhos, correção e progresso', 'Um professor gratuito por escola']),
+  ('Professor Pro', 'Pago pelo professor', ['Só quando a escola não usa o Ionaura', 'Até 4 turmas', 'Avaliações, relatórios e mensagens aos pais das suas turmas']),
+  ('Departamento', 'Pago pela escola', ['Até 8 turmas, todos os professores incluídos', 'Contas de pais, mensagens e relatórios de período', 'Coadjuvantes e biblioteca da escola']),
+  ('Escola inteira', 'Pago pela escola', ['Turmas e professores ilimitados', 'Tudo, mais vista da escola, análises e avaliações comuns', 'Revisão de denúncias e segunda correção'])],
+ 'Um pacote de escola é a melhor opção: todos os professores da escola têm todas as funcionalidades sem pagar nada, os pais estão incluídos e a escola assina um único acordo de proteção de dados. Se uma escola aderir quando há professores a pagar o Professor Pro, os meses não usados são devolvidos.'),
+'es': ('Planes', 'Gratis para todos durante el piloto, hasta julio de 2027. Alumnos y familias nunca pagan. Los precios para colegios se acuerdan con cada colegio; no se cobra nada sin que el colegio lo acepte antes.',
+ [('Profesor', 'Gratis', ['1 clase, hasta 30 alumnos', 'Práctica, deberes, corrección y progreso', 'Un profesor gratis por colegio']),
+  ('Profesor Pro', 'Lo paga el profesor', ['Solo si tu colegio no usa Ionaura', 'Hasta 4 clases', 'Evaluaciones, informes y mensajes a familias de tus clases']),
+  ('Departamento', 'Lo paga el colegio', ['Hasta 8 clases, todos los profesores incluidos', 'Cuentas de familias, mensajes e informes trimestrales', 'Coprofesores y biblioteca del colegio']),
+  ('Colegio completo', 'Lo paga el colegio', ['Clases y profesores ilimitados', 'Todo, más vista del colegio, análisis y evaluaciones comunes', 'Revisión de denuncias y segunda corrección'])],
+ 'Un paquete de colegio es la mejor opción: todos los profesores del colegio tienen todas las funciones sin pagar nada, las familias están incluidas y el colegio firma un único acuerdo de protección de datos. Si un colegio se une cuando hay profesores pagando Profesor Pro, se les devuelven los meses no usados.'),
+}
+def plans_html(l):
+    h, lead, items, note = PLANS[l]
+    cards = ''.join(f'<div class="card plan"><span class=pill>{w}</span><b>{n}</b><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></div>' for n, w, li in items)
+    return f'<h2 id="plans">{h}</h2><p>{lead}</p><div class="grid">{cards}</div><p class="tip">{note}</p>'
+
 def build():
     for l in LANGS:
         s = S[l]
@@ -235,6 +260,7 @@ def build():
         body += f'<h2>{s["t1"]}</h2>{cards(s["c1"])}<h2>{s["t2"]}</h2>{cards(s["c2"])}<h2>{s["t3"]}</h2>{cards(s["c3"])}'
         body += f'<h2>{s["t4"]}</h2><p>{s["p4"]}</p><h2>{s["t5"]}</h2><p>{s["p5"]}</p><ol>' + ''.join(f'<li>{x}</li>' for x in s['steps']) + '</ol>'
         body += roi_html(l)
+        body += plans_html(l)
         body += f'<h2>{s["t6"]}</h2><p>{s["p6"]} <a href="mailto:{MAIL}?subject=Ionaura">{MAIL}</a></p><p class="tip">{s["tip"]}</p>'
         open(fn('schools', l), 'w').write(page('schools', l, s['title'], s['desc'], body))
         a = A[l]

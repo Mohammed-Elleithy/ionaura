@@ -83,11 +83,15 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 ## Part 16. Milestones
 1 ✅ audit · 2 ✅ hardening · 3 🟡 teacher workflow (needs live walk-through) · 4 🟡 student workflow (needs live walk-through) · 5 🟡 academic intelligence · 6 🟡 parents and schools · 7 ⬜ pilot
 
-## Pricing decisions (19 Dec 2026; policy published on the website without euro amounts)
+## Plans (19 Dec 2026; packages on the Schools page, no prices published)
 
-- Agreed: after the pilot, individual teachers stay free with up to 3 classes; students and parents never pay.
-- Proposed, not decided: founding schools about €490 a year fixed for 2 years; other schools about €790 a year per school.
-- Nothing is enforced or published until the owner decides and billing is switched on.
+- Pilot: everything free until July 2027. Students and parents never pay.
+- Teacher (free): 1 class, up to 30 students; one free teacher per school (shared by school email domain).
+- Teacher Pro (paid by a teacher, only when their school has no plan): up to 4 classes, own classes only. Suggested €129 a year.
+- Department (school): up to 8 classes, all teachers, parents, reports, library. Suggested €390 a year.
+- Whole school: unlimited, all features. Suggested €790 a year. Founding schools −40% for 2 years.
+- Balance: 3 Teacher Pro ≈ 1 Department, so a school package is always better value once several teachers use it; Pro months refunded if the school joins.
+- Enforcement is built (migration v33: `my_allowance`, class trigger) but OFF until `app_settings.billing_enforced = 'true'`.
 
 ## Switch on later (paused until there is income)
 

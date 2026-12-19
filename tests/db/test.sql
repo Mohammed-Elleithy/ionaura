@@ -121,4 +121,19 @@ select set_config('request.jwt.claim.sub','ca252cf2-b7f9-44be-a4d7-e86bf4260f65'
 update public.feedback set published=true;
 do $$ begin if (select count(*) from public.public_testimonials()) <> 1 then raise exception 'owner could not publish'; end if; end $$;
 reset role;
+-- plans: off by default, then a quick check with billing switched on
+select set_config('request.jwt.claim.role','',false), set_config('request.jwt.claim.sub','',false);
+insert into auth.users(id,email) values ('11111111-0000-0000-0000-000000000006','second@school.test') on conflict do nothing;
+insert into public.profiles(id,full_name,role,school_id) values ('11111111-0000-0000-0000-000000000006','Sam Second','teacher','22222222-0000-0000-0000-000000000001') on conflict (id) do update set role='teacher', school_id=excluded.school_id;
+insert into public.classes(name,join_code,teacher_id) values ('Off check','OFF001','11111111-0000-0000-0000-000000000006');
+update public.app_settings set value='true' where key='billing_enforced';
+update public.schools set plan='free' where id='22222222-0000-0000-0000-000000000001';
+do $$ begin
+  begin insert into public.classes(name,join_code,teacher_id) values ('Over','OVR001','11111111-0000-0000-0000-000000000006'); raise exception 'LIMIT NOT APPLIED';
+  exception when others then if sqlerrm not like 'PLAN_LIMIT%' then raise; end if; end;
+end $$;
+update public.schools set plan='school' where id='22222222-0000-0000-0000-000000000001';
+insert into public.classes(name,join_code,teacher_id) values ('Paid','PAI001','11111111-0000-0000-0000-000000000006');
+update public.app_settings set value='false' where key='billing_enforced';
+update public.schools set plan='pilot';
 \echo DB TESTS PASSED
