@@ -83,5 +83,12 @@ select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002'
 insert into public.second_marks(assessment_id,student_id,total) values ('55555555-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000003',6);
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
 do $$ begin if (select count(*) from public.second_marks) <> 0 then raise exception 'RLS: student sees second marks'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+insert into public.student_notes(id,student_id,kind,term,body) values ('77777777-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000003','report','Term 1','Kim works hard.');
+select public.share_report('77777777-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000004',false);
+do $$ begin if (select count(*) from public.shared_reports('11111111-0000-0000-0000-000000000003')) <> 1 then raise exception 'parent cannot see shared report'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+do $$ begin if (select count(*) from public.shared_reports('11111111-0000-0000-0000-000000000003')) <> 0 then raise exception 'RLS: outsider sees report'; end if; end $$;
 reset role;
 \echo DB TESTS PASSED
