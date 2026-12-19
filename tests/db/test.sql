@@ -107,6 +107,7 @@ do $$ begin if (select uses from public.school_library limit 1) <> 1 then raise 
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
 do $$ begin if (select count(*) from public.school_library) <> 0 then raise exception 'RLS: student sees library'; end if; end $$;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+insert into public.homework(class_id,title,chapter,question_ids,created_by,time_limit_min) values ('33333333-0000-0000-0000-000000000001','Timed','b1','{q1}','11111111-0000-0000-0000-000000000002',30);
 insert into public.homework(class_id,title,chapter,question_ids,created_by,publish_at) values ('33333333-0000-0000-0000-000000000001','Later','b1','{q1}','11111111-0000-0000-0000-000000000002',now()+interval '2 days');
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
 do $$ begin if exists (select 1 from public.homework where title='Later') then raise exception 'RLS: student sees scheduled homework early'; end if;
