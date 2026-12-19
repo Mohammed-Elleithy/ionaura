@@ -56,7 +56,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - ✅ 38 Performance: static site, cache-busting ✅ · uptime monitoring every 30 minutes (site + database, GitHub emails on failure) ✅
 
 ## Part 9. Differentiators
-- 🟡 39 Misconceptions: shared wrong answers on multiple-choice questions ✅ · ⬜ written-answer patterns
+- 🟡 39 Misconceptions: shared wrong answers on multiple-choice questions ✅ · shared wrong numbers and words on typed and drag-and-drop questions ✅ (free-text self-marked answers: ⏸ needs AI)
 - ✅ 40 Intervention planner: Who needs help ✅ · intervention records with before/after outcome ✅
 - 🟡 41 Curriculum intelligence: covered-topics tracker ✅
 - ⏸ 42 AI exam paper generator (non-AI random paper builder ✅)
