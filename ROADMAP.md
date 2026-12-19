@@ -110,7 +110,8 @@ To switch any of these on: tell Claude which one; Claude prepares everything and
 
 
 ## Additions 2 (19 Dec 2026, from IONAURA_additions_2.docx)
-- ✅ Ionaura Challenge (live class games, original, Blooket-style): 6 modes — Quickfire, Streak, Class Boss, Atom Race, Team Battle, Lab Mystery (small flask bonus, knowledge still wins). Join by code/QR, original Ionling avatars, optional nicknames, lobby music, countdown, calm mode, podium, hardest questions → follow-up homework. Migrations v34–v36.
+- ✅ Ionaura Challenge 2 (19 Dec, after Mo's feedback: v1 was slow, joins got lost, modes not exciting): rebuilt as self-paced, timed games run through the database (migration v38): Treasure Lab (chests: gold/double/steal/swap/lose, kind mode), Power Plant (upgrades shop), Atom Race (first to N), Class Boss (shared HP). Instant create, joins saved to the DB, server-checked answers, live leaderboard + event feed, chiptune music per mode with volume. To do later: bigger searchable question bank, team mode, more modes.
+- (superseded) Ionaura Challenge v1: 6 modes — Quickfire, Streak, Class Boss, Atom Race, Team Battle, Lab Mystery (small flask bonus, knowledge still wins). Join by code/QR, original Ionling avatars, optional nicknames, lobby music, countdown, calm mode, podium, hardest questions → follow-up homework. Migrations v34–v36.
 - ✅ Teacher question sets for any subject (editor + paste import, share with school, copy a colleague's set), usable in live games. Migration v37.
 - ✅ Solo challenge for students (practice vs the clock, personal best, answers count as practice).
 - ✅ Homework played as a game (multiple-choice only, hands in automatically, carries on if interrupted).
