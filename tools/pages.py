@@ -76,7 +76,7 @@ S = {
   ('Materiais', 'Partilhe materiais num clique', 'Arraste apresentações, PDF, fichas, vídeos ou links para a turma. Os alunos veem-nos logo, marcam-nos como feitos e os prazos aparecem no calendário. Funciona para qualquer disciplina.'),
   ('Trabalhos', 'Trabalhos que se corrigem sozinhos', 'Perguntas de ciências interativas ao estilo do exame, com simuladores e gráficos. Marque trabalhos mistos ou personalizados num minuto: cada aluno recebe perguntas dos seus pontos fracos.'),
   ('Avaliações', 'Simulados em minutos', 'Escreva as notas numa grelha. Totais, percentagens, classificações, médias da turma e as perguntas mais difíceis aparecem enquanto escreve, com fichas de feedback e exportação para folha de cálculo.'),
-  ('Relatórios', 'Relatórios que se escrevem sozinhos', 'Relatórios do período redigidos a partir da prática, trabalhos, avaliações e das suas notas. Você edita; o Ionaura guarda todos.'),
+  ('Relatórios', 'Relatórios que se escrevem sozinhos', 'Relatórios do período redigidos a partir da prática, trabalhos, avaliações e das suas notas. O professor edita; o Ionaura guarda todos.'),
   ('Previsões', 'Notas previstas com evidências', 'Cada previsão junta simulados, testes, trabalhos e prática, com um nível de confiança. Pode alterá-la com o seu juízo profissional e um motivo.'),
   ('Mensagens', 'Mensagens seguras', 'Envie mensagens aos alunos e encarregados de educação, ou publique avisos para a turma. Sem conversas entre alunos, todas as mensagens podem ser denunciadas e a escola pode lê-las.')],
  t2='Para alunos', c2=[
