@@ -107,3 +107,12 @@ These are built or planned but deliberately switched off. Nothing here costs any
 | SSO / MIS integrations | Planned (§28) | A pilot school that asks for it | free–low |
 
 To switch any of these on: tell Claude which one; Claude prepares everything and gives step-by-step links for the parts only the owner can do (keys, payments, accounts).
+
+
+## Additions 2 (19 Dec 2026, from IONAURA_additions_2.docx)
+- ✅ Ionaura Challenge (live class games, original, Blooket-style): 6 modes — Quickfire, Streak, Class Boss, Atom Race, Team Battle, Lab Mystery (small flask bonus, knowledge still wins). Join by code/QR, original Ionling avatars, optional nicknames, lobby music, countdown, calm mode, podium, hardest questions → follow-up homework. Migrations v34–v36.
+- ✅ Teacher question sets for any subject (editor + paste import, share with school, copy a colleague's set), usable in live games. Migration v37.
+- ✅ Solo challenge for students (practice vs the clock, personal best, answers count as practice).
+- ✅ Homework played as a game (multiple-choice only, hands in automatically, carries on if interrupted).
+- ⏳ Next: Learn reference/encyclopedia (curriculum map by objective, topic pages, glossary, formula sheets); staged hints + similar-question retry; objective progress states and confidence; lesson builder/worksheets; misconception tags; accessibility settings.
+- ⏳ Later: question sets inside homework and assessments.
