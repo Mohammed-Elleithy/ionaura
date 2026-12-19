@@ -27,6 +27,7 @@ P.push([/^([←→↺▶✓✗⚙️➕✏️✉️❓🎯🏅🏆📅📈📊�
 P.push([/^(.+?)( ›| →)$/,(m,t)=>{const r=t(m[1]);return r!==m[1]?r+m[2]:null;}]);
 P.push([/^(.+): not tried yet$/,(m,t)=>m[1]+': '+(idx?'aún sin intentar':'ainda não tentado')]);
 P.push([/^(.+): not tried$/,(m,t)=>m[1]+': '+(idx?'sin intentar':'não tentado')]);
+P.push([/^Add a note about (.+): effort in class, a conversation with parents, something you noticed in their work…$/,m=>idx?'Añade una nota sobre '+m[1]+': esfuerzo en clase, una conversación con la familia, algo que hayas notado en su trabajo…':'Acrescente uma nota sobre '+m[1]+': empenho nas aulas, uma conversa com os pais, algo que notou no trabalho…']);
 P.push([/^Hello (.+) 👋$/,m=>(idx?'Hola ':'Olá ')+m[1]+' 👋']);
 P.push([/^Hi (.+) 👋$/,m=>(idx?'Hola ':'Olá ')+m[1]+' 👋']);
 P.push([/^👪 Hello (.+)$/,m=>'👪 '+(idx?'Hola ':'Olá ')+m[1]]);
@@ -47,7 +48,7 @@ P.push([/^Joining class (\S+): create your account below\.$/,m=>idx?`Unirte a la
 // any " · "-separated text: translate each part
 P.push([/ · /,(m,t)=>{const parts=m.input.split(' · ');const r=parts.map(x=>t(x));return r.some((x,i)=>x!==parts[i])?r.join(' · '):null;}]);
 // translate a DOM subtree
-const SKIP='script,style,svg,textarea,.stem,.prompt,.opts,.lopt,.mcards,.vitems,.sfg,.bub p,.inbox span,.noi18n,[contenteditable]';
+const SKIP='script,style,svg,textarea,.stem,.prompt,.eng .opts,.lopt,.mcards,.vitems,.sfg,.bub p,.inbox span,.noi18n,[contenteditable]';
 const ATTR=['placeholder','title','aria-label'];
 let run=function(root){
  if(idx<0||!root)return;
