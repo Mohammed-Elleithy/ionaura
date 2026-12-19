@@ -86,6 +86,8 @@ do $$ begin if (select count(*) from public.second_marks) <> 0 then raise except
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
 insert into public.student_notes(id,student_id,kind,term,body) values ('77777777-0000-0000-0000-000000000001','11111111-0000-0000-0000-000000000003','report','Term 1','Kim works hard.');
 select public.share_report('77777777-0000-0000-0000-000000000001',true);
+insert into public.student_notes(student_id,kind,term,body,topic) values ('11111111-0000-0000-0000-000000000003','intervention','Term 1','Catch-up','b1|mag');
+update public.student_notes set closed_at=now() where kind='intervention';
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000004',false);
 do $$ begin if (select count(*) from public.shared_reports('11111111-0000-0000-0000-000000000003')) <> 1 then raise exception 'parent cannot see shared report'; end if; end $$;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);

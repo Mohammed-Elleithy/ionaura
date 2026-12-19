@@ -57,7 +57,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 
 ## Part 9. Differentiators
 - 🟡 39 Misconceptions: shared wrong answers on multiple-choice questions ✅ · ⬜ written-answer patterns
-- 🟡 40 Intervention planner: Who needs help ✅ · ⬜ intervention records and outcomes
+- ✅ 40 Intervention planner: Who needs help ✅ · intervention records with before/after outcome ✅
 - 🟡 41 Curriculum intelligence: covered-topics tracker ✅
 - ⏸ 42 AI exam paper generator (non-AI random paper builder ✅)
 - ✅ 43 Progress prediction with evidence and confidence
