@@ -406,11 +406,13 @@ const answerCard=(a,name)=>{const q=QM[a.chapter+'/'+a.question_id];const ans=a.
 const bindMarks=el=>el.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const inp=el.querySelector(`[data-a="${b.dataset.save}"]`);const v=parseInt(inp.value,10);if(isNaN(v))return E.toast('Enter a mark first');try{await B.setMark(+b.dataset.save,v);E.toast('Mark saved');b.insertAdjacentHTML('afterend','<span class="okmsg">Saved</span>');b.remove();}catch(x){E.toast(x.message);}});
 const copyTSV=async rows=>{const t=rows.map(r=>r.map(v=>String(v).replace(/\t|\n/g,' ')).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);E.toast('Copied. Paste into Excel or Google Sheets.');}catch(e){E.toast('Copy failed: select the table and copy it instead.');}};
 
+const qLevel=q=>{const cw=q.cw||'';if(isLong(q)||/Explain|Suggest|Evaluate|Compare|Predict/.test(cw))return'c';if(/Identify|State|Define/.test(cw))return'f';return's';};// levels follow Cambridge command words
+const LVN={f:'Foundation',s:'Standard',c:'Challenge'};
 const hwForm=(c,el)=>{
  const d=new Date(Date.now()+7*864e5);d.setHours(20,0,0,0);const local=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
  const W={};CHS.forEach(ch=>ch.sections.forEach(([k])=>W[ch.id+':'+k]=0));
  let picked=[],mode='mix';const hand=new Set();
- const unitsOf=(ch,k,core)=>{const qs=ch.questions.filter(q=>q.s===k&&q.ty!=='drill'&&!q.xt&&!(core&&q.x));const u=[],seen={};qs.forEach(q=>{if(q.grp){if(!seen[q.grp]){seen[q.grp]={keys:[],long:false,sec:ch.id+':'+k};u.push(seen[q.grp]);}seen[q.grp].keys.push(ch.id+'/'+q.id);seen[q.grp].long=seen[q.grp].long||isLong(q);}else u.push({keys:[ch.id+'/'+q.id],long:isLong(q),sec:ch.id+':'+k});});return u;};
+ const unitsOf=(ch,k,core,lv)=>{const qs=ch.questions.filter(q=>q.s===k&&q.ty!=='drill'&&!q.xt&&!(core&&q.x)&&(!lv||lv==='all'||(q.grp?qLevel(ch.questions.find(y=>y.grp===q.grp))===lv||(lv==='f'?false:qLevel(q)===lv):qLevel(q)===lv)));const u=[],seen={};qs.forEach(q=>{if(q.grp){if(!seen[q.grp]){seen[q.grp]={keys:[],long:false,sec:ch.id+':'+k};u.push(seen[q.grp]);}seen[q.grp].keys.push(ch.id+'/'+q.id);seen[q.grp].long=seen[q.grp].long||isLong(q);}else u.push({keys:[ch.id+'/'+q.id],long:isLong(q),sec:ch.id+':'+k});});return u;};
  const ORD={};let oi=0;CHS.forEach(ch=>ch.questions.forEach(q=>ORD[ch.id+'/'+q.id]=oi++));
  const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
  const chapterRows=()=>SUBJ.map(([n,k])=>{const cs=CHS.filter(ch=>subjOf(ch)===n);if(!cs.length)return'';return`<div class="wsub ${k}"><h4>${n}</h4>${cs.map(ch=>`<details class="wch"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-wch="${ch.id}"> <b>${esc(ch.code)}</b> ${esc(ch.title)}</label><span class="wsum" data-wsum="${ch.id}"></span></summary><div class="wsecs">${ch.sections.map(([sk,sn])=>{const id=ch.id+':'+sk,cnt=ch.questions.filter(q=>q.s===sk&&q.ty!=='drill').length;return cnt?`<label class="wrow"><span>${esc(sn)} <small>${cnt} q</small></span><input type="range" min="0" max="5" step="1" value="${W[id]}" data-w="${id}" aria-label="Weight for ${esc(sn)}"><output data-wo="${id}">${W[id]?W[id]+'×':'off'}</output></label>`:''}).join('')}</div></details>`).join('')}</div>`}).join('');
@@ -420,7 +422,8 @@ const hwForm=(c,el)=>{
  <div id="mixp"><p class="note">Tick the chapters to include, then open a chapter to set how much each topic counts (0 = leave out, 5 = lots).</p>${chapterRows()}
   <div class="opts"><label>Number of questions <input id="hn" type="number" min="3" max="60" value="15" style="width:5em"></label>
   <label>Long answers <input id="hl" type="range" min="0" max="100" step="10" value="30"> <output id="hlo">30%</output></label>
-  <label><input type="checkbox" id="hcore"> Core only (leave out Extended questions)</label></div>
+  <label><input type="checkbox" id="hcore"> Core only (leave out Extended questions)</label>
+  <label>Level <select id="hlv"><option value="all">Mixed</option><option value="f">Foundation: recall and one-step</option><option value="s">Standard: describe and calculate</option><option value="c">Challenge: explain, suggest, long answers</option></select></label></div>
   <div class="acts"><button type="button" class="btn g sm" id="weak">Weight towards my class's weak topics</button><button type="button" class="btn p sm" id="gen">Build homework</button></div></div>
  <div id="handp" hidden><label>Chapter<select id="hc">${SUBJ.map(([n])=>{const cs=CHS.filter(ch=>subjOf(ch)===n);return cs.length?`<optgroup label="${n}">${cs.map(x=>`<option value="${x.id}">${esc(x.code+' '+x.title)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label><p class="note">You can switch chapters: your ticks are kept, so one homework can cover several chapters.</p>
   <div class="acts"><button type="button" class="btn g sm" data-r="10">Tick 10 at random in this chapter</button><button type="button" class="btn g sm" data-r="0">Clear this chapter</button></div><div id="qp"></div></div>
@@ -430,9 +433,9 @@ const hwForm=(c,el)=>{
   CHS.forEach(ch=>{const sp=el.querySelector(`[data-wsum="${ch.id}"]`);if(sp){const on=ch.sections.filter(([k])=>W[ch.id+':'+k]>0).length;sp.textContent=on?`${on} topic${on>1?'s':''} on`:'';}});};
  const setW=(id,v)=>{W[id]=v;const r=el.querySelector(`[data-w="${id}"]`),o=el.querySelector(`[data-wo="${id}"]`);if(r)r.value=v;if(o)o.textContent=v?v+'×':'off';};
  const syncCh=chId=>{const cb=el.querySelector(`[data-wch="${chId}"]`);const ch=CHM[chId];const on=ch.sections.some(([k])=>W[chId+':'+k]>0);cb.checked=on;cb.indeterminate=on&&ch.sections.some(([k])=>W[chId+':'+k]===0&&ch.questions.some(q=>q.s===k&&q.ty!=='drill'));};
- const build=()=>{const N=Math.max(1,Math.min(60,+$('hn').value||15)),LP=+$('hl').value/100,core=$('hcore').checked;
+ const build=()=>{const N=Math.max(1,Math.min(60,+$('hn').value||15)),LV=$('hlv').value,LP=LV==='f'?0:LV==='c'?Math.max(+$('hl').value/100,0.5):+$('hl').value/100,core=$('hcore').checked;
   const secs=Object.keys(W).filter(id=>W[id]>0);if(!secs.length){$('prev').innerHTML=errBox('Tick at least one chapter (or turn up a topic) first.');return;}
-  const U={};secs.forEach(id=>{const [c,k]=id.split(':');U[id]=shuffle(unitsOf(CHM[c],k,core));});
+  const U={};secs.forEach(id=>{const [c,k]=id.split(':');U[id]=shuffle(unitsOf(CHM[c],k,core,LV));});
   const tot=secs.reduce((a,id)=>a+W[id],0);let tg=secs.map(id=>({id,t:N*W[id]/tot}));tg.forEach(x=>{x.n=Math.floor(x.t);x.r=x.t-x.n;});let left=N-tg.reduce((a,x)=>a+x.n,0);tg.sort((a,b)=>b.r-a.r).forEach(x=>{if(left>0){x.n++;left--;}});
   const out=[];let spare=0;
   const take=(id,n)=>{const us=U[id];let got=0;const wantL=Math.round(n*LP);let gl=0;const pick=u=>{us.splice(us.indexOf(u),1);out.push(...u.keys);got+=u.keys.length;if(u.long)gl++;};
