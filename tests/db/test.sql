@@ -148,4 +148,16 @@ insert into public.classes(name,join_code,teacher_id) values ('Paid','PAI001','1
 update public.app_settings set value='false' where key='billing_enforced';
 update public.schools set plan='pilot';
 do $$ begin if not exists(select 1 from pg_constraint where conname='games_mode_check' and pg_get_constraintdef(oid) like '%mystery%') then raise exception 'games mode check missing new modes'; end if; end $$;
+-- question sets: teachers own them; students cannot read or write
+set role authenticated;
+select set_config('request.jwt.claim.role','authenticated',false);
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+insert into public.question_sets(title,questions,owner_id) values ('Set A','[{"p":"Q","o":["a","b"],"a":0}]','11111111-0000-0000-0000-000000000005');
+do $$ begin if (select owner_id from public.question_sets where title='Set A') <> '11111111-0000-0000-0000-000000000002' then raise exception 'qset owner not forced'; end if;
+ if (select school_id from public.question_sets where title='Set A') is distinct from '22222222-0000-0000-0000-000000000001' then raise exception 'qset school not stamped'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin if exists(select 1 from public.question_sets) then raise exception 'RLS: student reads qsets'; end if;
+ begin insert into public.question_sets(title) values ('nope'); raise exception 'RLS: student wrote qset'; exception when insufficient_privilege then null; when others then if sqlerrm like 'RLS:%' then raise; end if; end; end $$;
+reset role;
+do $$ begin begin update public.homework set kind='nope'; raise exception 'homework kind unchecked'; exception when check_violation then null; end; end $$;
 \echo DB TESTS PASSED
