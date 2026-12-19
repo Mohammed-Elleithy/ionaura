@@ -349,6 +349,7 @@ const teacherHome=async()=>{engineOpen=false;busy(app);let cs,arch=[];try{cs=awa
  $('ncf').onsubmit=async e=>{e.preventDefault();try{const c=await B.createClass($('cn').value.trim(),me.subject||me.meta_subject||null);tState.cid=c.id;teacherHome();}catch(x){E.toast(x.message);}};
  if(cs.length){$('ctabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){tState.cid=b.dataset.c;teacherHome();}};classView(cs.find(c=>c.id===tState.cid));}
  dashCustom();
+ B.mySchool().then(S=>{if(S&&S.status==='approved'){const x=document.querySelector('a.xcta[href="#library"]');if(x)x.insertAdjacentHTML('afterend',`<a class="xcta" href="#school"><span>🏫</span><div><b>School view</b><small>Teachers, overview and reports · ${esc(S.name)}</small></div><em>Open ›</em></a>`);}}).catch(()=>{});
  teacherToday(cs);if($('cmpc'))$('cmpc').addEventListener('toggle',()=>{if($('cmpc').open&&!$('cmpco').innerHTML)classesOverview($('cmpco'),[],cs);});maybeTour();};
 
 const classView=async c=>{const el=$('cbody');busy(el);
@@ -1534,6 +1535,7 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;const h=location.
  if(h==='owner'&&me.owner)return ownerView();
  if(h==='me'&&me.role!=='teacher')return myProgress();
  if(me.role==='school')return schoolHome();
+ if(h==='school'&&me.role==='teacher')return schoolHome();
  if(me.role==='parent')return parentHome();
  if(me.role==='student'&&me._req)return pendingView(me._req.kind,me._req.info);
  return me.role==='teacher'?teacherHome():studentHome();};
