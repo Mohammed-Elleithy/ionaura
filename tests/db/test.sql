@@ -100,5 +100,11 @@ do $$ begin if (select count(*) from public.template_results('88888888-0000-0000
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
 do $$ begin if (select count(*) from public.school_assessments) <> 0 then raise exception 'RLS: student sees school assessments'; end if;
  if (select count(*) from public.template_results('88888888-0000-0000-0000-000000000001')) <> 0 then raise exception 'RLS: student sees template results'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+insert into public.school_library(school_id,kind,title,chapter,question_ids,created_by) values ('22222222-0000-0000-0000-000000000001','homework','B1 cells set','b1','{q1,q2}','11111111-0000-0000-0000-000000000002');
+select public.library_used((select id from public.school_library limit 1));
+do $$ begin if (select uses from public.school_library limit 1) <> 1 then raise exception 'library_used failed'; end if; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin if (select count(*) from public.school_library) <> 0 then raise exception 'RLS: student sees library'; end if; end $$;
 reset role;
 \echo DB TESTS PASSED

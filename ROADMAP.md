@@ -61,7 +61,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 - 🟡 41 Curriculum intelligence: covered-topics tracker ✅
 - ⏸ 42 AI exam paper generator (non-AI random paper builder ✅)
 - ✅ 43 Progress prediction with evidence and confidence
-- ⬜ 44 Teacher collaboration hub · ⏸ 45 School benchmarking
+- ✅ 44 Teacher collaboration hub (school library: share homework sets, links and notes; use in any class in one click) · ⏸ 45 School benchmarking
 
 ## Part 10. Commercial
 - ⏸ 46 Subscriptions · 🟡 47 Pilot programme (free pilot ✅ on Schools page) · ✅ 48 ROI calculator (Schools page, EN/PT/ES, editable assumptions)
