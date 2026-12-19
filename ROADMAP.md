@@ -83,7 +83,7 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 ## Part 16. Milestones
 1 ✅ audit · 2 ✅ hardening · 3 🟡 teacher workflow (needs live walk-through) · 4 🟡 student workflow (needs live walk-through) · 5 🟡 academic intelligence · 6 🟡 parents and schools · 7 ⬜ pilot
 
-## Pricing decisions (19 Dec 2026, internal, not on the website yet)
+## Pricing decisions (19 Dec 2026; policy published on the website without euro amounts)
 
 - Agreed: after the pilot, individual teachers stay free with up to 3 classes; students and parents never pay.
 - Proposed, not decided: founding schools about €490 a year fixed for 2 years; other schools about €790 a year per school.
