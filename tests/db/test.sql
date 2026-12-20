@@ -270,4 +270,32 @@ do $$ begin if (select extra_time_pct from public.student_accommodations where s
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
 do $$ begin if exists (select 1 from public.student_accommodations) then raise exception 'RLS: outsider reads accommodations'; end if; end $$;
 reset role;
+-- SCHOOL ISOLATION: a second school's head, teacher and student must see nothing of the first school
+select set_config('request.jwt.claim.sub','',false); select set_config('request.jwt.claim.role','',false);
+insert into auth.users(id,email) values ('aaaaaaaa-0000-0000-0000-000000000001','head@other.test'),('aaaaaaaa-0000-0000-0000-000000000002','teach@other.test'),('aaaaaaaa-0000-0000-0000-000000000003','kidb@gmail.test') on conflict do nothing;
+insert into public.schools(id,name,domains,status,admin_id) values ('bbbbbbbb-0000-0000-0000-000000000001','Other School','{other.test}','approved','aaaaaaaa-0000-0000-0000-000000000001') on conflict do nothing;
+insert into public.profiles(id,full_name,role,school_id) values ('aaaaaaaa-0000-0000-0000-000000000001','B Head','school','bbbbbbbb-0000-0000-0000-000000000001'),('aaaaaaaa-0000-0000-0000-000000000002','B Teacher','teacher','bbbbbbbb-0000-0000-0000-000000000001'),('aaaaaaaa-0000-0000-0000-000000000003','B Kid','student',null)
+ on conflict (id) do update set role=excluded.role, school_id=excluded.school_id, full_name=excluded.full_name;
+set role authenticated;
+do $$ declare u text; t record; n int; bad text := ''; begin
+ foreach u in array array['aaaaaaaa-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000003'] loop
+  perform set_config('request.jwt.claim.sub',u,false);
+  for t in select c.relname from pg_class c join pg_namespace s on s.oid=c.relnamespace where s.nspname='public' and c.relkind in ('r','v') order by 1 loop
+   begin execute format('select count(*) from public.%I',t.relname) into n; exception when insufficient_privilege then n:=0; end;
+   if t.relname='app_settings' then continue; end if;
+   if t.relname='schools' then execute 'select count(*) from public.schools where id <> ''bbbbbbbb-0000-0000-0000-000000000001''' into n; end if;
+   if t.relname='profiles' then execute 'select count(*) from public.profiles where coalesce(school_id::text,'''') <> ''bbbbbbbb-0000-0000-0000-000000000001'' and id::text <> current_setting(''request.jwt.claim.sub'')' into n; end if;
+   if n>0 then bad := bad || right(u,1)||':'||t.relname||'='||n||' '; end if;
+  end loop; end loop;
+ if bad <> '' then raise exception 'SCHOOL ISOLATION LEAK: %', bad; end if;
+ -- server functions must refuse the other school's data too
+ perform set_config('request.jwt.claim.sub','aaaaaaaa-0000-0000-0000-000000000002',false);
+ if jsonb_array_length(public.managed_list('33333333-0000-0000-0000-000000000001')) <> 0 then raise exception 'managed_list leaks across schools'; end if;
+ begin perform public.add_students('33333333-0000-0000-0000-000000000001', array['Intruder']); raise exception 'LEAK add_students'; exception when others then if sqlerrm like 'LEAK%' then raise; end if; end;
+ begin perform public.set_accommodation('11111111-0000-0000-0000-000000000003', 100, null); raise exception 'LEAK set_accommodation'; exception when others then if sqlerrm like 'LEAK%' then raise; end if; end;
+ begin perform public.student_signout_all('11111111-0000-0000-0000-000000000003'); raise exception 'LEAK signout'; exception when others then if sqlerrm like 'LEAK%' then raise; end if; end;
+ perform set_config('request.jwt.claim.sub','aaaaaaaa-0000-0000-0000-000000000003',false);
+ if (public.game_join('TEST01', null, 1)->>'error') is null then raise exception 'LEAK game_join'; end if;
+end $$;
+reset role;
 \echo DB TESTS PASSED
