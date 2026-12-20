@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{var lk=new URLSearchParams(location.search).get('look');if(lk==='aura'||lk==='classic')localStorage.setItem('ion-look',lk);if(localStorage.getItem('ion-look')==='aura')document.documentElement.classList.add('look-aura');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ionaura</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2e33">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://lahcoepvizlawgoijzfn.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1d20);--ink:light-dark(#0d2226,#e8f3f2);--soft:light-dark(#4a5f63,#a9bfbf);--deep:#0b2e33;--panel:light-dark(#eef6f5,#12302f);--line:light-dark(#d6e4e2,#24463f);--bio:#23a565;--bioT:light-dark(#0f6e41,#3fd08a);--acc:#ffd23f;--red:#e5484d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -360,6 +361,78 @@ section.gl .btn.g{background:#ffffff1f;color:#fff;border-color:#ffffff55}
 @media(prefers-reduced-motion:reduce){.dchip,.bubbles i,.g2fz,.rod{animation:none!important;transition:none!important}}
 .cardlog{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--panel)}.cardlog summary{cursor:pointer;font-weight:700}.cardlog form{display:grid;gap:10px;margin-top:10px}.cardlog #cdc{font-family:monospace;letter-spacing:.2em;text-transform:uppercase}
 .mgp{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.mgp textarea{width:100%}.mgp td.acts{display:flex;flex-wrap:wrap;gap:6px}
+/* ===== "Aura" look (preview): deep night background, glass cards tinted per tile, glossy icons, soft motion ===== */
+html.look-aura{color-scheme:dark;--bg:#050816;--ink:#eef2ff;--soft:#a9b3d6;--deep:#0b1030;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--bioT:#4ade80}
+html.look-aura body{background:#050816;color:var(--ink)}
+html.look-aura body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(900px 600px at 12% -10%,rgba(99,102,241,.28),transparent 60%),radial-gradient(800px 600px at 100% 0%,rgba(236,72,153,.16),transparent 60%),
+ radial-gradient(900px 700px at 50% 110%,rgba(6,182,212,.18),transparent 60%),#050816}
+html.look-aura body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:
+ radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cbd5ff,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#fff,transparent),
+ radial-gradient(1px 1px at 330px 50px,#fff,transparent),radial-gradient(1px 1px at 420px 220px,#a5f3fc,transparent),radial-gradient(1.5px 1.5px at 520px 120px,#fff,transparent);
+ background-size:560px 260px;animation:auraTw 6s ease-in-out infinite alternate}
+@keyframes auraTw{to{opacity:.25}}
+html.look-aura h1,html.look-aura h2,html.look-aura h3,html.look-aura .brand,html.look-aura .tile b,html.look-aura .xcta b,html.look-aura .btn{font-family:Outfit,Lexend,system-ui,sans-serif}
+html.look-aura h1{letter-spacing:-.01em}
+html.look-aura header.top{background:rgba(5,8,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+html.look-aura header.top a:not(.brand),html.look-aura header.top button,html.look-aura header.top select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#e6e9ff;transition:background .2s,transform .15s}
+html.look-aura header.top a:not(.brand):hover,html.look-aura header.top button:hover{background:rgba(255,255,255,.12)}
+html.look-aura .hero{background:transparent!important;color:var(--ink)}
+html.look-aura .hero h1{font-size:clamp(34px,5vw,56px);background:linear-gradient(90deg,#fff 0%,#c7d2fe 55%,#67e8f9 100%);-webkit-background-clip:text;background-clip:text}
+html.look-aura .band{background:transparent!important}
+html.look-aura .sh{font-size:clamp(24px,3vw,32px)}
+/* stats */
+html.look-aura .strip .stat,html.look-aura .sx .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px}
+html.look-aura .stat b{background:linear-gradient(90deg,#fde68a,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.look-aura .lv,html.look-aura .wk,html.look-aura .hp{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px}
+html.look-aura .wbar{background:rgba(255,255,255,.08)!important}
+/* glass panels */
+html.look-aura .today .tdo,html.look-aura .goal,html.look-aura .misc,html.look-aura .hwc,html.look-aura .roster,html.look-aura details.dz,html.look-aura .lb,html.look-aura .mgp,html.look-aura .hwf,html.look-aura .pend,html.look-aura .codebox,html.look-aura .steps3,html.look-aura .cardlog,html.look-aura .tw{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink)}
+html.look-aura .today .tdo{border-color:rgba(129,140,248,.6);background:linear-gradient(180deg,rgba(99,102,241,.22),rgba(99,102,241,.06))}
+html.look-aura .today .tdo.urgent{border-color:rgba(251,146,60,.75);background:linear-gradient(180deg,rgba(251,146,60,.22),rgba(251,146,60,.06))}
+/* tiles: each one gets its own colour */
+html.look-aura .tiles{gap:16px}
+html.look-aura .tile,html.look-aura .xcta{--t:#6366f1;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--t) 24%,transparent),color-mix(in srgb,var(--t) 6%,transparent))!important;border:1px solid color-mix(in srgb,var(--t) 70%,transparent);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07);color:var(--ink)!important;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,border-color .2s;animation:auraIn .5s both}
+html.look-aura .tile:hover,html.look-aura .xcta:hover{transform:translateY(-4px);box-shadow:0 14px 34px -10px color-mix(in srgb,var(--t) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
+html.look-aura .tile:active,html.look-aura .xcta:active{transform:scale(.97)}
+html.look-aura .tile:nth-child(7n+1),html.look-aura .xcta:nth-child(4n+1){--t:#3b82f6}html.look-aura .tile:nth-child(7n+2),html.look-aura .xcta:nth-child(4n+2){--t:#f97316}
+html.look-aura .tile:nth-child(7n+3),html.look-aura .xcta:nth-child(4n+3){--t:#10b981}html.look-aura .tile:nth-child(7n+4),html.look-aura .xcta:nth-child(4n+4){--t:#a855f7}
+html.look-aura .tile:nth-child(7n+5){--t:#ec4899}html.look-aura .tile:nth-child(7n+6){--t:#06b6d4}html.look-aura .tile:nth-child(7n+7){--t:#eab308}
+html.look-aura .tile:nth-child(2){animation-delay:.05s}html.look-aura .tile:nth-child(3){animation-delay:.1s}html.look-aura .tile:nth-child(4){animation-delay:.15s}html.look-aura .tile:nth-child(5){animation-delay:.2s}html.look-aura .tile:nth-child(6){animation-delay:.25s}html.look-aura .tile:nth-child(7){animation-delay:.3s}
+html.look-aura .tile small,html.look-aura .xcta small{color:var(--soft)}
+html.look-aura .tic,html.look-aura .xcta>span:first-child{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:17px;font-size:30px;line-height:1;
+ background:linear-gradient(150deg,color-mix(in srgb,var(--t) 55%,#fff),var(--t) 55%,color-mix(in srgb,var(--t) 70%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 8px 20px -6px color-mix(in srgb,var(--t) 70%,transparent);flex:none}
+html.look-aura .xcta em{color:#fff;background:color-mix(in srgb,var(--t) 50%,transparent);border-radius:999px;padding:4px 12px;font-style:normal}
+@keyframes auraIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+/* buttons and fields */
+html.look-aura .btn{transition:transform .15s cubic-bezier(.3,1.6,.5,1),box-shadow .2s,filter .2s}
+html.look-aura .btn:active{transform:scale(.95)}
+html.look-aura .btn.p{background:linear-gradient(135deg,#fde047,#fb923c);color:#1a1033;border:0;box-shadow:0 6px 22px -6px rgba(251,146,60,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+html.look-aura .btn.p:hover{filter:brightness(1.07);box-shadow:0 10px 28px -6px rgba(251,146,60,.85),inset 0 1px 0 rgba(255,255,255,.5)}
+html.look-aura .btn.g{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--ink)}
+html.look-aura .btn.g:hover{background:rgba(255,255,255,.12)}
+html.look-aura input,html.look-aura select,html.look-aura textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:var(--ink)}
+html.look-aura input:focus,html.look-aura select:focus,html.look-aura textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.3);outline:none}
+html.look-aura option{background:#0b1030;color:#eef2ff}
+html.look-aura .secs button,html.look-aura .seg button,html.look-aura .tabs button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:var(--ink)}
+html.look-aura .secs button[aria-pressed="true"],html.look-aura .seg button[aria-pressed="true"],html.look-aura .tabs button[aria-selected="true"]{background:linear-gradient(135deg,#6366f1,#a855f7);border-color:transparent;color:#fff}
+html.look-aura table.rt th{color:var(--soft)}html.look-aura table.rt td{border-color:var(--line)}
+html.look-aura a{color:#a5b4fc}html.look-aura .note{color:var(--soft)}
+html.look-aura .auth .ac{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(10px)}
+html.look-aura #app>section{animation:auraPage .35s ease-out both}
+@keyframes auraPage{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.look-aura .gm2c{box-shadow:0 10px 30px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+html.look-aura .gchip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:var(--ink)}html.look-aura .gchip[aria-pressed="true"]{background:linear-gradient(135deg,#10b981,#06b6d4);border-color:transparent}
+/* phones: the top menu becomes a bottom bar of tinted tiles */
+@media(max-width:700px){
+ html.look-aura header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#070a1c}
+ html.look-aura header.top nav{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;gap:6px;justify-content:space-between;padding:6px;border-radius:20px;background:rgba(8,11,30,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+ html.look-aura header.top nav>a{flex:1;text-align:center;border-radius:14px}
+ html.look-aura body{padding-bottom:84px}
+}
+html.look-aura .lvl{color:#bbf7d0;background:rgba(34,197,94,.16);border-color:rgba(74,222,128,.35)}html.look-aura .lb .on,html.look-aura .lbs .on{color:#4ade80}html.look-aura .lb>div,html.look-aura .lbs>*{border-color:var(--line)}
+@media(prefers-reduced-motion:reduce){html.look-aura body::after,html.look-aura .tile,html.look-aura .xcta,html.look-aura #app>section{animation:none!important}}
 .chgo{font-size:17px;padding:12px 22px}.chgo[disabled]{opacity:.75;cursor:not-allowed}.chl+.acts{margin:10px 0 4px}
 .chrw{margin:8px 0 4px;font-size:15px}.race{background:var(--panel);border-radius:14px;padding:10px 14px;margin:8px 0 18px}.race h3{margin:0 0 6px}.rr{display:grid;grid-template-columns:2.2em 8em 1fr 3em;gap:8px;align-items:center;padding:3px 0}.rr.me{font-weight:800}.rr.me .rn{color:#1d6b4f}.rr .rp{text-align:center}.rr b{text-align:right}
 .covsw{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;margin-top:8px;font-size:14px;cursor:pointer}.band .covsw{background:var(--panel)}.covb{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:#d6f2e2;color:#1d6b4f;margin:2px 0}.covb.part{background:#fdecc8;color:#8a5a00}.covb.no{background:#eef1f0;color:#7c8c87}
@@ -455,30 +528,30 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 <div id="app"><div class="loading">Loading…</div></div>
 <footer class="sitefoot"><a href="schools.html">For schools</a> · <a href="guides/">Free revision guides</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="trust.html">Trust</a> · <select id="flang" class="noi18n" aria-label="Language" onchange="I18N.set(this.value)"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></footer>
 
-<script src="config.js?v=202612200114"></script>
-<script src="i18n.js?v=202612200114"></script>
-<script src="i18n_dict.js?v=202612200114"></script>
-<script src="i18n_dict2.js?v=202612200114"></script>
-<script src="i18n_dict3.js?v=202612200114"></script>
-<script src="i18n_dict4.js?v=202612200114"></script>
-<script src="calendar.js?v=202612200114"></script>
-<script src="vendor/supabase.js?v=202612200114"></script>
-<script src="chapters/b1.js?v=202612200114"></script>
-<script src="chapters/b2.js?v=202612200114"></script>
-<script src="chapters/b3.js?v=202612200114"></script>
-<script src="chapters/b4.js?v=202612200114"></script>
-<script src="chapters/b5.js?v=202612200114"></script>
-<script src="chapters/b6.js?v=202612200114"></script>
-<script src="chapters/p1.js?v=202612200114"></script>
-<script src="chapters/c1.js?v=202612200114"></script>
-<script src="chapters/c2.js?v=202612200114"></script>
-<script src="chapters/c4.js?v=202612200114"></script>
-<script src="vendor/qrcode.js?v=202612200114"></script>
-<script src="practicals.js?v=202612200114"></script>
-<script src="study.js?v=202612200114"></script>
-<script src="engine.js?v=202612200114"></script>
-<script src="backend.js?v=202612200114"></script>
-<script src="app.js?v=202612200114"></script>
+<script src="config.js?v=202612200124"></script>
+<script src="i18n.js?v=202612200124"></script>
+<script src="i18n_dict.js?v=202612200124"></script>
+<script src="i18n_dict2.js?v=202612200124"></script>
+<script src="i18n_dict3.js?v=202612200124"></script>
+<script src="i18n_dict4.js?v=202612200124"></script>
+<script src="calendar.js?v=202612200124"></script>
+<script src="vendor/supabase.js?v=202612200124"></script>
+<script src="chapters/b1.js?v=202612200124"></script>
+<script src="chapters/b2.js?v=202612200124"></script>
+<script src="chapters/b3.js?v=202612200124"></script>
+<script src="chapters/b4.js?v=202612200124"></script>
+<script src="chapters/b5.js?v=202612200124"></script>
+<script src="chapters/b6.js?v=202612200124"></script>
+<script src="chapters/p1.js?v=202612200124"></script>
+<script src="chapters/c1.js?v=202612200124"></script>
+<script src="chapters/c2.js?v=202612200124"></script>
+<script src="chapters/c4.js?v=202612200124"></script>
+<script src="vendor/qrcode.js?v=202612200124"></script>
+<script src="practicals.js?v=202612200124"></script>
+<script src="study.js?v=202612200124"></script>
+<script src="engine.js?v=202612200124"></script>
+<script src="backend.js?v=202612200124"></script>
+<script src="app.js?v=202612200124"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>
