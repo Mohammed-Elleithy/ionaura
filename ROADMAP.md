@@ -123,3 +123,5 @@ To switch any of these on: tell Claude which one; Claude prepares everything and
 - ✅ Speed: profile + owner check in parallel, no network getUser, profile remembered on the device (checked quietly after drawing), 20 s in-memory read cache cleared by any change, Supabase preconnect, fonts non-blocking, service worker for versioned files. Logged-in reload: all class data in ~0.8 s.
 - ✅ VVIS school domains: vvis.org only (vvis.pt removed).
 - ⏳ Proposed, waiting for Mo: teacher-made student accounts without email (class login cards); site-wide redesign (smooth, animated, game-like); more ideas list.
+- ✅ Students without email (migration v40): teacher types names → accounts + printable login cards (username, 6-char code, QR). Code stored as bcrypt; 5 wrong tries = 15 min lock; each login sets a new random password; teacher can reset code, sign out everywhere, delete; no email ever sent to hidden addresses. Tested live end to end.
+- ✅ New look preview ("Aura", inspired by exercises.lol): Account → New look, or ?look=aura. Classic stays default until Mo approves.
