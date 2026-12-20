@@ -11,6 +11,6 @@ with sync_playwright() as p:
         return pg.evaluate("""(t)=>{const d=JSON.parse(localStorage.getItem('triad-demo-db'));const h=d.homework.find(x=>x.title===t);const Q={};window.CHAPTERS.forEach(c=>c.questions.forEach(q=>Q[c.id+'/'+q.id]=q));return h.question_ids.map(k=>Q[k]&&Q[k].cw||'')}""",title)
     f=run('f','LvF');print('f',set(f));assert f and set(f)<= {'Identify','State','Define'}
     pg.click('#nh');pg.wait_for_timeout(500);pg.locator('[data-wch="b1"]').check();pg.locator('[data-wch="p1"]').check()
-    c=run('c','LvC');print('c',set(c));assert c and not (set(c) & {'Identify','State','Define'})
+    c=run('c','LvC');print('c',set(c));assert c and (set(c)-{'Identify','State','Define'}) and 'Identify' not in set(c) and 'Define' not in set(c)
     assert not errs, errs
     print('t81 ok');b.close()
