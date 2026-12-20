@@ -205,4 +205,23 @@ do $$ declare m text; r jsonb; c text; gid uuid; begin
     if (public.game_status(c)->'shared'->>'winner') is null then raise exception 'race winner not set %',r; end if; end if;
  end loop; end $$;
 reset role;
+-- Challenge: Code Breaker and Deep Sea Lab
+set role authenticated;
+do $$ declare r jsonb; c text; gid uuid; m text; begin
+ foreach m in array array['hack','fish'] loop
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+  r := public.game_create2(m,'33333333-0000-0000-0000-000000000001',null,'{}','[{"p":"a","o":["x","y"],"a":1,"r":"b1/q1"},{"p":"b","o":["x","y"],"a":0},{"p":"c","o":["x","y"],"a":0}]');
+  c := r->>'code'; gid := (r->>'id')::uuid;
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false); perform public.game_join(c,null,1);
+  if m='hack' then if (public.game_setpw(c,'proton')->>'ok') is null then raise exception 'setpw'; end if;
+    if (public.game_setpw(c,'hello')->>'error') is null then raise exception 'setpw accepts any word'; end if; end if;
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false); perform public.game_start(gid,5);
+  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+  if (public.game_status(c,true)->'questions'->0->>'r') <> 'b1/q1' then raise exception 'figure reference missing'; end if;
+  r := public.game_answer(c,0,1); if not (r->>'pending')::boolean then raise exception '% not pending %',m,r; end if;
+  if m='hack' then r := public.game_chip(c); if r->>'kind' = 'hack' then raise exception 'hack with nobody to hack'; end if;
+  else r := public.game_cast(c); if r->>'fish' is null then raise exception 'cast %',r; end if;
+    if (public.game_cast(c)->>'error') is null then raise exception 'second cast'; end if; end if;
+ end loop; end $$;
+reset role;
 \echo DB TESTS PASSED

@@ -144,9 +144,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const statsStrip=()=>{const xp=xpOf(att),L=level(xp),a=LV[L][0],b=LV[L+1]?LV[L+1][0]:a+1000,w=weekly(att);
  return`<div class="strip"><div class="sx"><span class="stat"><b>${LV[L][1]}</b>rank</span><span class="stat"><b>${xp}</b>aura</span><span class="stat"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#ff8a3d"/></svg><b>${streakOf(att)}</b>streak</span></div><div class="lv"><i style="width:${Math.min(100,(xp-a)/(b-a)*100)}%"></i></div>
  <div class="wk"><b>House points: Term ${w.term.n}</b>${w.term.holiday?`<p class="hol">🏖️ ${esc(w.term.holiday.name)}: house points are paused until ${fmtD(w.term.holiday.to)}. Practice still earns aura.</p>`:''}<div class="wr"><span>Short answers</span><div class="wbar"><i style="width:${w.ps/RULE.short*100}%"></i></div><b>${w.ps}/${RULE.short}</b></div><div class="wr"><span>Long answers</span><div class="wbar"><i style="width:${w.pl/RULE.long*100}%"></i></div><b>${w.pl}/${RULE.long}</b></div>${(()=>{w.hp+=chBonus;return'';})()}<div class="hp">${w.hp?Array.from({length:Math.min(8,w.hp)},()=>`<span class="on">HP</span>`).join('')+(w.hp>8?`<b>+${w.hp-8}</b>`:''):'🏅'}<small>${w.hp?`${w.hp} house point${w.hp>1?'s':''} this term`:'No house points yet this term: fill both bars to earn your first one'}${w.week.hp?` · +${w.week.hp} this week`:''}${chBonus?` · includes +${chBonus} from a challenge`:''}</small></div></div></div>`;};
-const stuLoad=async()=>{[att,hw,subs]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions()]);cls=await B.myClass(me.class_id);await chLoad();};
+const stuLoad=async()=>{[att,hw,subs,cls]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions(),B.myClass(me.class_id)]);await chLoad();};
 const chReward=r=>r&&r.place?(2+(r.place<=3?1:0)):0;
-const chLoad=async()=>{chBonus=0;const T=termOf();for(const h of (hw||[]).filter(isCh)){const b=await B.challengeBoard(h.id).catch(()=>null);chBoards[h.id]=b;const mine=b&&b.find(r=>r.is_me);const credit=h.due_at?new Date(new Date(h.due_at).getTime()+864e5):null;if(mine&&mine.place&&credit&&credit>=T.start&&credit<T.end)chBonus+=chReward(mine);}};
+const chLoad=async()=>{chBonus=0;const T=termOf();const CHL=(hw||[]).filter(isCh),CHB=await Promise.all(CHL.map(h=>B.challengeBoard(h.id).catch(()=>null)));for(const[ci,h]of CHL.entries()){const b=CHB[ci];chBoards[h.id]=b;const mine=b&&b.find(r=>r.is_me);const credit=h.due_at?new Date(new Date(h.due_at).getTime()+864e5):null;if(mine&&mine.place&&credit&&credit>=T.start&&credit<T.end)chBonus+=chReward(mine);}};
 const hwCards=(list,sub)=>list.length?list.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${h.publish_at&&new Date(h.publish_at)>new Date()?`<span class="tag late">Scheduled: shows ${new Date(h.publish_at).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span> `:''}${esc(hwLabel(h))} · ${hwCount(h)} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
 const tile=(href,ic,t,sub,badge,id)=>`<a class="tile" href="${href}"${id?` id="${id}"`:''}><span class="tic">${ic}</span><b>${t}</b><small>${sub}</small>${badge?`<em>${badge}</em>`:''}</a>`;
 const studentHome=async()=>{engineOpen=false;busy(app);let pcls=null;
@@ -212,7 +212,7 @@ const homeworkView=async hid=>{busy(app);
   app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>Handed in ${when(done.submitted_at)}</p></div><div class="bigscore">${done.score}<span>/${done.total}</span></div></div></section>
   <section class="band"><div class="wrap"><table class="rt"><thead><tr><th>Question</th><th>Mark</th></tr></thead><tbody>${pool.map(q=>`<tr><td><small>${esc(CHM[q._ch].code)}</small> ${esc(plain(q.p)).slice(0,120)}</td><td>${run[q.id]?`${run[q.id].got}/${run[q.id].out_of}`:'0'}</td></tr>`).join('')}</tbody></table><p class="note">Your teacher may adjust marks for written answers.</p></div></section>`;return;}
  const run={};mine.forEach(a=>run[key(a)]={got:a.got,of:a.out_of,fb:`<div class="f-info">Already answered: ${a.got}/${a.out_of} marks.</div>`});
- if(h.kind==='game'){const GP=pool.filter(q=>q.ty==='mcq'&&q.o),left=GP.filter(q=>!run[q.id]);
+ if(h.kind==='game'){const GP=pool.filter(q=>gOK(q)),left=GP.filter(q=>!run[q.id]);
   app.innerHTML=`<section class="band gl"><div class="wrap gjoin"><h1>🎮 ${esc(h.title)}</h1><p>${dueText(h.due_at)} · ${GP.length} questions · 30 seconds each</p><p>Your teacher set this homework as a game. Only right answers count towards your mark; speed just adds bonus points.</p>${left.length<GP.length?`<p class="note">You already answered ${GP.length-left.length}. You will carry on from where you stopped.</p>`:''}<div class="acts"><button class="btn p" id="ggo">Start</button><a class="btn g" href="#homework">Back</a></div></div></section>`;
   $('ggo').onclick=()=>soloRun(left.map(q=>({ch:q._ch,q})),{t:30,back:'#homework',backText:'Back to homework',
    onAnswer:(x,c,ok,ms)=>onResultFactory(x.ch,'homework',hid)({q:x.q,got:ok?(x.q.m||1):0,of:x.q.m||1,answer:c>=0?'ABCD'[c]:null,ms}),
@@ -485,7 +485,7 @@ const hwForm=(c,el)=>{
   let chs=CHS.filter(ch=>ch.sections.some(([k])=>W[ch.id+':'+k]>0));if(!chs.length)chs=CHS.filter(ch=>ch.sections.some(([k])=>m[ch.id+'|'+k]));if(!chs.length){E.toast('No class answers yet: tick the chapters you want instead.');return;}
   chs.forEach(ch=>{ch.sections.forEach(([k])=>{if(!ch.questions.some(q=>q.s===k&&q.ty!=='drill'))return;const v=m[ch.id+'|'+k];setW(ch.id+':'+k,v&&v.n>=3?Math.max(1,Math.min(5,Math.round(1+4*(1-v.s/v.n)))):2);});syncCh(ch.id);});sum();E.toast('Weights set: weaker topics get more questions');}catch(x){E.toast(x.message);}finally{$('weak').disabled=false;}};
  sum();
- $('hwf').onsubmit=async e=>{e.preventDefault();let ks=chosen();const asGame=$('hgame')&&$('hgame').checked;if(asGame&&ks.length){ks=ks.filter(k=>{const q=QM[k];return q&&q.ty==='mcq'&&q.o;});if(!ks.length)return $('hm').innerHTML=errBox('A game needs multiple-choice questions. Choose some, or untick "Play as a game".');}if(!ks.length)return $('hm').innerHTML=errBox(mode==='mix'?'Press "Build homework" first.':'Choose at least one question.');
+ $('hwf').onsubmit=async e=>{e.preventDefault();let ks=chosen();const asGame=$('hgame')&&$('hgame').checked;if(asGame&&ks.length){ks=ks.filter(k=>{const q=QM[k];return q&&gOK(q);});if(!ks.length)return $('hm').innerHTML=errBox('A game needs multiple-choice questions. Choose some, or untick "Play as a game".');}if(!ks.length)return $('hm').innerHTML=errBox(mode==='mix'?'Press "Build homework" first.':'Choose at least one question.');
   const cs=[...new Set(ks.map(k=>k.split('/')[0]))];const single=cs.length===1;
   try{await B.createHomework({class_id:c.id,title:$('ht').value.trim()||'Homework',chapter:single?cs[0]:'mix',question_ids:single?ks.map(k=>k.slice(cs[0].length+1)):ks,due_at:$('hd').value?new Date($('hd').value).toISOString():null,...($('hpub').value&&new Date($('hpub').value)>new Date()?{publish_at:new Date($('hpub').value).toISOString()}:{}),...(+$('htl').value>0?{time_limit_min:Math.min(300,Math.round(+$('htl').value))}:{}),...(asGame?{kind:'game'}:{})});E.toast($('hpub').value&&new Date($('hpub').value)>new Date()?'Homework scheduled':'Homework set');classView(c);}catch(x){$('hm').innerHTML=errBox(x);}};};
 
@@ -1523,15 +1523,23 @@ const GMODES={
  power:{icon:'⚡',name:'Power Plant',desc:'Right answers make energy. Build solar panels, wind turbines and reactors so every answer earns more.',bg:'linear-gradient(135deg,#06d6a0,#118ab2)',unit:'⚡'},
  race:{icon:'⚛️',name:'Atom Race',desc:'Every right answer moves your atom forward. First across the finish line wins, live on the big screen.',bg:'linear-gradient(135deg,#ef476f,#7b2cbf)',unit:'🏁'},
  boss:{icon:'👾',name:'Class Boss',desc:'The whole class against the Mutagen. Every right answer hits it. Beat it before the time runs out!',bg:'linear-gradient(135deg,#3a0ca3,#4cc9f0)',unit:'💥'},
+ hack:{icon:'💻',name:'Code Breaker',desc:'Right answers unlock data chips worth bits. Some chips let you hack a classmate: guess their secret password to steal their bits!',bg:'linear-gradient(135deg,#0f172a,#16a34a)',unit:'💾'},
+ fish:{icon:'🐟',name:'Deep Sea Lab',desc:'Right answers cast your line. Catch sardines, sharks and blue whales. Hook the golden axolotl to start a FRENZY for everyone!',bg:'linear-gradient(135deg,#0077b6,#00b4d8)',unit:'🐟'},
  quickfire:{icon:'⚡',name:'Quickfire'},streak:{icon:'🔥',name:'Streak'},team:{icon:'🤝',name:'Team Battle'},mystery:{icon:'🧪',name:'Lab Mystery'}
 };
-const G2NEW=['treasure','power','race','boss'];
+const G2NEW=['treasure','hack','fish','power','race','boss'];
 const gCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(6));r.forEach(x=>s+=A[x%A.length]);return s;};
 const gShort=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?w[0]+' '+w[w.length-1][0]+'.':(w[0]||'Player');};
 const gClean=q=>({p:plain(q.p),o:(q.o||[]).map(o=>plain(o))});
 const GCOL=['#2f6fd6','#d1495b','#e3a21a','#2a9d6f'];
 const gFmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':String(n);};
-const gOK=q=>q.ty==='mcq'&&!q.xt&&!q.grp&&q.o&&q.o.length>=2&&q.o.length<=6;
+/* games and solo play show text only, so leave out anything that needs a picture, graph, table or simulator */
+const GVIS=/\b(simulator|diagram|shown|graph|figure|photo|photomicrograph|table|drawing|picture|image|press start|the model|below|above|this circuit|the circuit|the apparatus|the set-?up)\b/i;
+const gArt=q=>!!q&&typeof q.art==='string'&&q.art.trim().startsWith('<svg');
+const gOK=q=>q.ty==='mcq'&&!q.xt&&!q.grp&&!q.graph&&!q.img&&!q.data&&!q.rows&&q.o&&q.o.length>=2&&q.o.length<=6&&!/<(img|svg|table|canvas)/i.test(String(q.p||'')+(q.o||[]).join(''))&&(gArt(q)||!GVIS.test(String(q.p||'')))&&!/\b(simulator|press start|restart)\b/i.test(String(q.p||''));
+/* a game question can point at a bank question ("b1/q3"); the player's own copy of the bank supplies the figure, so only Ionaura's figures are ever shown */
+const gRef=r=>{if(!r||typeof r!=='string')return null;const k=r.indexOf('/');const ch=CHM[r.slice(0,k)];return ch?ch.questions.find(x=>x.id===r.slice(k+1))||null:null;};
+const gFig=r=>{const q=gRef(r);return gArt(q)?`<div class="gfig">${q.art}</div>`:'';};
 /* Ionlings: Ionaura's own characters, drawn here (no outside artwork). 24 combinations of body, colour, eyes and accessory. */
 const ION_NAMES=['Proton','Neutra','Electra','Quark','Chloro','Mito','Ribo','Nucleo','Photon','Gamma','Helix','Enzo','Ozzy','Carbo','Fluxy','Sparky','Magno','Volt','Lumen','Pixel','Cyto','Atomo','Krypto','Zinc'];
 const ION_COL=['#ff8a5b','#4cc9a0','#5b8cff','#ffcc4d','#c77dff','#ff6b9a','#38bdf8','#8bd450'];
@@ -1606,7 +1614,7 @@ const liveHost=async(again)=>{engineOpen=false;busy(app);let cs=[],sets=[];try{c
  const covOf=()=>{const c=cs.find(x=>x.id===$('gcl').value);return c&&c.covered&&c.covered.length?new Set(c.covered):null;};
  const inCov=(cov,ch,q)=>!cov||cov.has(ch)||cov.has(ch+'|'+q.s)||![...cov].some(x=>x.startsWith(ch+'|'));
  const buildPool=()=>{const S=P.src&&sets.find(s=>s.id===P.src);if(S)return S.questions.map((q,k)=>({p:String(q.p),o:q.o.map(String),a:q.a,ex:q.ex||null,_set:k}));
-  const cov=P.cov?covOf():null,out=[];sel.forEach(ch=>CHM[ch].questions.forEach(q=>{if(gOK(q)&&inCov(cov,ch,q)){const c=gClean(q);out.push({p:c.p,o:c.o,a:q.a,ex:q.ex?plain(q.ex).slice(0,300):null,_ch:ch,_id:q.id});}}));return out;};
+  const cov=P.cov?covOf():null,out=[];sel.forEach(ch=>CHM[ch].questions.forEach(q=>{if(gOK(q)&&inCov(cov,ch,q)){const c=gClean(q);out.push({p:c.p,o:c.o,a:q.a,ex:q.ex?plain(q.ex).slice(0,300):null,r:ch+'/'+q.id,_ch:ch,_id:q.id});}}));return out;};
  app.innerHTML=`<section class="band g2set"><div class="wrap"><a href="#home" class="back">← Classes</a><h1>🎮 Ionaura Challenge</h1><p class="lead">Students join on any phone or laptop and play at their own pace. You watch it all live on the big screen.</p>
  <h3>1. Pick a game</h3><div class="gm2">${G2NEW.map(k=>`<button type="button" class="gm2c" data-gm="${k}" aria-pressed="${k===P.mode}" style="--bg:${GMODES[k].bg}"><span class="ic">${GMODES[k].icon}</span><b>${GMODES[k].name}</b><small>${GMODES[k].desc}</small></button>`).join('')}</div>
  <h3>2. Pick the questions</h3><div class="grid2"><label>Class<select id="gcl">${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===P.cls?'selected':''}>${esc(c.name)}</option>`).join('')||'<option value="">(no class yet)</option>'}</select></label>
@@ -1636,16 +1644,19 @@ const liveHost=async(again)=>{engineOpen=false;busy(app);let cs=[],sets=[];try{c
   P.chs=[...sel];P.cls=$('gcl').value;try{localStorage.setItem('ion-g2set-'+me.id,JSON.stringify({mode:P.mode,mins:P.mins,goal:P.goal,kind:P.kind,names:P.names,chs:P.chs,cls:P.cls,cov:P.cov}));}catch(e){}
   const b=$('gcreate');b.disabled=true;b.textContent='Creating…';if(gMusicOn())musicToggle(true,'lobby');
   const SET=P.src&&sets.find(s=>s.id===P.src);const settings={t:P.mins,goal:P.goal,kind:P.kind,names:P.names,n:pool.length,chapters:P.src?[]:P.chs,...(SET?{set_id:SET.id,set_title:SET.title}:{})};
-  try{const g=await B.g2Create({mode:P.mode,class_id:P.cls||null,title:SET?SET.title:null,settings,questions:pool.map(q=>({p:q.p,o:q.o,a:q.a,...(q.ex?{ex:q.ex}:{})}))});
+  try{const g=await B.g2Create({mode:P.mode,class_id:P.cls||null,title:SET?SET.title:null,settings,questions:pool.map(gStrip)});
    hostRun({...g,class_id:P.cls||null,title:SET?SET.title:null,settings},pool,P);}
   catch(x){b.disabled=false;b.textContent='Create game';$('gsm').innerHTML=/game_create2|function|schema cache/i.test(x.message)?errBox('Live games need a database update (migration v38).'):errBox(x);}};};
 
 const gamesHistory=async()=>{let L=[];try{L=await B.gameList();}catch(e){return'';}if(!L.length)return'';
  return`<h3>Recent games</h3><div class="tw"><table class="rt"><thead><tr><th>Date</th><th>Game</th><th>Mode</th><th>Players</th><th>Correct answers</th></tr></thead><tbody>${L.slice(0,10).map(g=>`<tr><td>${new Date(g.created_at).toLocaleDateString(LOC,{day:'numeric',month:'short'})}</td><td>${esc(g.title||g.code)}</td><td>${GMODES[g.mode]?GMODES[g.mode].icon+' '+GMODES[g.mode].name:esc(g.mode)}</td><td>${g.players??'–'}</td><td>${g.avg!=null?Math.round(g.avg*100)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>`;};
 
+const gStrip=q=>({p:q.p,o:q.o,a:q.a,...(q.ex?{ex:q.ex}:{}),...(q.r?{r:q.r}:{})});
 const G2EV={steal:(a,t,n)=>`🦹 <b>${a}</b> stole ${gFmt(n)} gold from <b>${t}</b>!`,swap:(a,t)=>`🔄 <b>${a}</b> swapped gold with <b>${t}</b>!`,double:(a)=>`✨ <b>${a}</b> doubled their gold!`,big:(a,t,n)=>`💎 <b>${a}</b> found a big treasure: +${gFmt(n)}!`,
  gift:(a,t)=>`🎁 <b>${a}</b> sent <b>${t}</b> a gift!`,streak:(a,t,n)=>`🔥 <b>${a}</b> is on a ${n}-answer streak!`,buy_hydro:(a)=>`🌊 <b>${a}</b> built a hydro dam!`,buy_fusion:(a)=>`☀️ <b>${a}</b> switched on a fusion core!`,
- finish:(a)=>`🏁 <b>${a}</b> crossed the finish line!`,beaten:(a)=>`💥 <b>${a}</b> landed the final hit!`};
+ finish:(a)=>`🏁 <b>${a}</b> crossed the finish line!`,beaten:(a)=>`💥 <b>${a}</b> landed the final hit!`,
+ hack:(a,t,n)=>`💻 <b>${a}</b> hacked <b>${t}</b> and took ${gFmt(n)} bits!`,triple:(a,t,n)=>`🚀 <b>${a}</b> tripled their bits!`,frenzy:(a)=>`✨ <b>${a}</b> hooked the golden axolotl: FRENZY!`,
+ catch_shark:(a,t,n)=>`🦈 <b>${a}</b> caught a ${n} kg shark!`,catch_whale:(a,t,n)=>`🐋 <b>${a}</b> landed a ${n} kg blue whale!`};
 
 const hostRun=async(g,pool,P)=>{const S=g.settings,M=GMODES[g.mode],nick=S.names==='nick';let alive=true,phase='lobby',players={},last=0,offset=0,endsAt=0,shared={},polling=false,errN=0,ended=false,bossPrev=null;
  const dn=p=>esc(nick?(p.nick||p.name):p.name);const song=()=>phase==='lobby'?'lobby':g.mode;
@@ -1668,7 +1679,7 @@ const hostRun=async(g,pool,P)=>{const S=g.settings,M=GMODES[g.mode],nick=S.names
  /* live screen */
  const liveScreen=()=>{app.innerHTML=`<section class="band gl g2 m-${g.mode}"><div class="wrap"><div class="g2bar"><div class="g2timer" id="g2t" role="timer">--:--</div><div class="g2title">${M.icon} ${esc(g.title||M.name)} <small>code ${g.code}</small></div>
    <div class="g2stat"><span id="g2ans">0</span> answers · <span id="g2acc">–</span> right</div><span class="g2tools">${tools()}<button type="button" class="btn g sm" id="g2end">End game</button></span></div>
-   <div class="g2main"><div id="g2stage" class="g2stage"></div><aside class="g2feed" id="g2feed" aria-live="polite" aria-label="What is happening"><h3>Live</h3><ul id="g2fl"></ul></aside></div></div></section>`;
+   <div class="g2fz" id="g2fz" hidden>✨ FRENZY! Every catch counts double ✨</div><div class="g2main"><div id="g2stage" class="g2stage"></div><aside class="g2feed" id="g2feed" aria-live="polite" aria-label="What is happening"><h3>Live</h3><ul id="g2fl"></ul></aside></div></div></section>`;
   bindTools();$('g2end').onclick=()=>{if($('g2end').dataset.s!=='1'){$('g2end').dataset.s='1';$('g2end').textContent='Tap again to end';setTimeout(()=>{if($('g2end')){$('g2end').dataset.s='';$('g2end').textContent='End game';}},3000);return;}finish();};
   const st=$('g2stage');
   if(g.mode==='boss')st.innerHTML=`<div class="g2boss"><div class="bossw" id="bossw">${MUTAGEN(260)}</div><div class="hpbar"><i id="hpb"></i><span id="hpt"></span></div><div id="bossdmg" class="dmgs"></div><h3>Top hitters</h3><ol class="g2top5" id="g2top5"></ol></div>`;
@@ -1676,7 +1687,7 @@ const hostRun=async(g,pool,P)=>{const S=g.settings,M=GMODES[g.mode],nick=S.names
   else st.innerHTML=`<ol class="g2board" id="g2board"></ol>`;
   const tick=()=>{if(!alive||phase!=='live')return;const left=Math.max(0,endsAt-(Date.now()+offset));const s=Math.ceil(left/1000);if($('g2t')){$('g2t').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('g2t').classList.toggle('low',s<=30);}
    if(left<=0&&!ended)finish();else setTimeout(tick,250);};tick();};
- const draw=(L)=>{const T=L.reduce((t,p)=>t+p.answered,0),C=L.reduce((t,p)=>t+p.correct,0);if($('g2ans'))$('g2ans').textContent=T;if($('g2acc'))$('g2acc').textContent=T?Math.round(100*C/T)+'%':'–';
+ const draw=(L)=>{if(g.mode==='fish'&&$('g2fz'))$('g2fz').hidden=!(shared.fz&&Date.parse(shared.fz)>Date.now()+offset);const T=L.reduce((t,p)=>t+p.answered,0),C=L.reduce((t,p)=>t+p.correct,0);if($('g2ans'))$('g2ans').textContent=T;if($('g2acc'))$('g2acc').textContent=T?Math.round(100*C/T)+'%':'–';
   if(g.mode==='boss'){const hp=+shared.hp||0,mx=+shared.max||1;$('hpb').style.width=(100*hp/mx)+'%';$('hpt').textContent=`${gFmt(hp)} / ${gFmt(mx)} HP`;
    if(bossPrev!=null&&hp<bossPrev){const w=$('bossw');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');const d=document.createElement('span');d.textContent='-'+(bossPrev-hp);d.style.left=(20+Math.random()*60)+'%';$('bossdmg').appendChild(d);setTimeout(()=>d.remove(),1200);gSfx('hit');}
    bossPrev=hp;$('g2top5').innerHTML=[...L].sort((a,b)=>b.score-a.score).slice(0,5).map(p=>`<li>${ionling(p.av,36)}<b>${dn(p)}</b><em>${gFmt(p.score)}</em></li>`).join('');return;}
@@ -1686,10 +1697,10 @@ const hostRun=async(g,pool,P)=>{const S=g.settings,M=GMODES[g.mode],nick=S.names
   const box=$('g2board'),top=[...L].sort((a,b)=>b.score-a.score).slice(0,10),mx=Math.max(1,top[0]?top[0].score:1);box.style.height=(top.length*58)+'px';
   top.forEach((p,k)=>{let el=box.querySelector(`[data-u="${p.user_id}"]`);if(!el){el=document.createElement('li');el.dataset.u=p.user_id;el.innerHTML=`<span class="rk"></span><span class="av">${ionling(p.av,44)}</span><b></b><span class="gbr"><i></i></span><em></em>`;box.appendChild(el);}
    el.style.transform=`translateY(${k*58}px)`;el.querySelector('.rk').textContent=k+1;el.querySelector('b').textContent=nick?(p.nick||p.name):p.name;el.querySelector('.gbr i').style.width=(100*p.score/mx)+'%';
-   const em=el.querySelector('em'),v=M.unit+' '+gFmt(p.score);if(em.textContent!==v){em.textContent=v;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}});
+   const em=el.querySelector('em'),v=M.unit+' '+gFmt(p.score)+(g.mode==='fish'?' kg':'');if(em.textContent!==v){em.textContent=v;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}});
   box.querySelectorAll('li').forEach(el=>{if(!top.some(p=>p.user_id===el.dataset.u))el.remove();});};
  const feed=(E2)=>{const ul=$('g2fl');if(!ul)return;E2.forEach(e=>{const f=G2EV[e.kind];if(!f)return;const A=players[e.actor],T=players[e.target];const li=document.createElement('li');li.className='ev-'+e.kind;li.innerHTML=f(A?dn(A):'Someone',T?dn(T):'someone',e.amount);ul.prepend(li);
-  if(['steal','swap','finish','beaten'].includes(e.kind))gSfx(e.kind==='steal'||e.kind==='swap'?'steal':'win');while(ul.children.length>8)ul.lastChild.remove();});};
+  if(['steal','swap','hack','finish','beaten','frenzy'].includes(e.kind))gSfx(['steal','swap','hack'].includes(e.kind)?'steal':e.kind==='frenzy'?'big':'win');while(ul.children.length>8)ul.lastChild.remove();});};
  const poll=async()=>{if(!alive||ended)return;if(!polling){polling=true;try{const r=await B.g2Host(g.id,last);errN=0;players={};r.players.forEach(p=>players[p.user_id]=p);shared=r.game.shared||{};
    if(r.game.ends_at&&phase==='live')endsAt=Date.parse(r.game.ends_at);
    if(phase==='lobby')lobbyDraw(r.players);else{draw(r.players);if(r.events.length){last=r.events[r.events.length-1].id;feed(r.events);}}
@@ -1698,7 +1709,7 @@ const hostRun=async(g,pool,P)=>{const S=g.settings,M=GMODES[g.mode],nick=S.names
   setTimeout(poll,phase==='lobby'?1500:1200);};poll();
  /* demo players for the demo site and tests */
  const botsRun=()=>{const go=async k=>{if(!alive||ended)return;const u='bot'+k;try{const qi=Math.floor(Math.random()*pool.length);const right=Math.random()<0.7;const c=right?pool[qi].a:(pool[qi].a+1)%pool[qi].o.length;
-   const r=await B.g2Answer(g.code,qi,c,u);if(r&&r.pending)await B.g2Chest(g.code,u);
+   const r=await B.g2Answer(g.code,qi,c,u);if(r&&r.pending){if(g.mode==='treasure')await B.g2Chest(g.code,u);else if(g.mode==='fish')await B.g2Cast(g.code,u);else if(g.mode==='hack'){const x=await B.g2Chip(g.code,u);if(x.kind==='hack'&&x.targets){const h=await B.g2Hack(g.code,x.targets[0].u,u);await B.g2Guess(g.code,h.options[Math.floor(Math.random()*3)],u);}}}
    if(g.mode==='power'&&r&&r.st){for(const it of['fusion','hydro','wind','solar']){try{await B.g2Buy(g.code,it,u);break;}catch(e){}}}}catch(e){}setTimeout(()=>go(k),1300+Math.random()*1800);};G2BOTS.forEach((n,k)=>setTimeout(()=>go(k),900+k*300));};
  /* end */
  const finish=async()=>{if(ended)return;ended=true;phase='end';try{await B.g2Finish(g.id);}catch(e){}let r=null,A=[];try{r=await B.g2Host(g.id,last);}catch(e){}try{A=await B.g2Answers(g.id);}catch(e){}
@@ -1708,12 +1719,13 @@ const hostRun=async(g,pool,P)=>{const S=g.settings,M=GMODES[g.mode],nick=S.names
   const head=g.mode==='boss'?(shared.beaten?`<h1>🎉 The class beat the Mutagen!</h1>`:`<h1>👾 The Mutagen survived… this time</h1><p>${gFmt(shared.hp)} HP left. Rematch?</p>`):g.mode==='race'&&shared.wname?`<h1>🏁 ${esc(nick?shared.wname:(L.find(p=>p.user_id===shared.winner)||{}).name||shared.wname)} wins the race!</h1>`:`<h1>🏆 Results</h1>`;
   const pod=L.slice(0,3);
   app.innerHTML=`<section class="band gl g2 m-${g.mode}"><div class="wrap">${head}
-   <div class="gpod2">${[1,0,2].map(k=>pod[k]?`<div class="pd p${k+1}"><span class="av">${ionling(pod[k].av,k?72:96)}</span><b>${dn(pod[k])}</b><em>${M.unit} ${gFmt(pod[k].score)}</em><div class="blk">${k+1}</div></div>`:'').join('')}</div>
+   <div class="gpod2">${[1,0,2].map(k=>pod[k]?`<div class="pd p${k+1}"><span class="av">${ionling(pod[k].av,k?72:96)}</span><b>${dn(pod[k])}</b><em>${M.unit} ${gFmt(pod[k].score)}${g.mode==='fish'?' kg':''}</em><div class="blk">${k+1}</div></div>`:'').join('')}</div>
    <div class="kpis"><div><b>${L.length}</b><small>players</small></div><div><b>${T}</b><small>answers</small></div><div><b>${T?Math.round(100*C/T)+'%':'–'}</b><small>right</small></div></div>
    ${hard.length?`<h3>Questions to go over together</h3><ul class="sw">${hard.map(h=>`<li><span class="pc ${h.pct<0.5?'l':'m'}">${Math.round(h.pct*100)}%</span> ${esc(h.x.p.slice(0,160))}<br><small>✅ ${esc(h.x.o[h.x.a])}</small></li>`).join('')}</ul>`:''}
-   <div class="acts">${hard.length&&hard.some(h=>h.x._ch)?'<button class="btn p" id="gfollow">Set these as follow-up homework</button>':''}<button class="btn p" id="gagain">Play again</button><a class="btn g" href="#live" id="gnew">New game</a></div><div id="gfm"></div>
+   <div class="acts">${hard.length&&hard.some(h=>h.x._ch)?'<button class="btn p" id="gfollow">Set these as follow-up homework</button>':''}<button class="btn p" id="gagain">Play again</button><button type="button" class="btn g" id="gnew">New game</button></div><div id="gfm"></div>
    <details class="dz"><summary>All players</summary><div class="tw"><table class="rt"><thead><tr><th>#</th><th>Student</th>${nick?'<th>Nickname</th>':''}<th>Score</th><th>Right</th><th>Answered</th></tr></thead><tbody>${L.map((p,k)=>`<tr><td>${k+1}</td><td>${esc(p.name)}</td>${nick?`<td>${esc(p.nick||'')}</td>`:''}<td>${gFmt(p.score)}</td><td>${p.correct}</td><td>${p.answered}</td></tr>`).join('')}</tbody></table></div></details></div></section>`;
-  $('gagain').onclick=()=>{musicToggle(false);liveHost(P);};$('gnew').onclick=()=>musicToggle(false);
+  $('gagain').onclick=async()=>{const b=$('gagain');b.disabled=true;b.textContent='Creating…';try{const p2=shuf(pool);const ng=await B.g2Create({mode:g.mode,class_id:g.class_id||null,title:g.title||null,settings:S,questions:p2.map(gStrip)});hostRun({...ng,class_id:g.class_id,title:g.title,settings:S},p2,P);}catch(x){b.disabled=false;b.textContent='Play again';$('gfm').innerHTML=errBox(x);}};
+  $('gnew').onclick=e=>{e.preventDefault();musicToggle(false);liveHost(P);};
   if($('gfollow'))$('gfollow').onclick=async()=>{if(!g.class_id){$('gfm').innerHTML=errBox('Choose a class when creating the game to set follow-up homework.');return;}const ks=[...new Set(hard.filter(h=>h.x._ch).map(h=>h.x._ch+'/'+h.x._id))];
    try{const d=new Date(Date.now()+3*864e5);d.setHours(20,0,0,0);await B.createHomework({class_id:g.class_id,title:'Follow-up: '+(g.title||M.name),chapter:'mix',question_ids:ks,due_at:d.toISOString()});$('gfm').innerHTML='<p class="okmsg">✓ Follow-up homework set, due in 3 days.</p>';}catch(x){$('gfm').innerHTML=errBox(x);}};};};
 const G2BOTS=['Aisha Khan','Ben Torres','Carla Mendes','Dev Patel','Eva Rossi','Filipe Sousa'];
@@ -1769,7 +1781,7 @@ const soloRun=async(pool,o)=>{engineOpen=false;document.body.classList.add('gami
   ${R.some(x=>!x.c)?`<h3>To look at again</h3><ul class="sw">${R.filter(x=>!x.c).map(x=>`<li>${esc(plain(x.q.p).slice(0,140))}<br><small>✅ ${esc(plain(x.q.o[x.q.a]))}</small></li>`).join('')}</ul>`:''}
   <div class="acts">${o.again?'<button class="btn p" id="sag">Play again</button>':''}<a class="btn g" href="${o.back||'#home'}">${o.backText||'Back'}</a></div>`;if($('sag'))$('sag').onclick=o.again;};
  const next=()=>{k++;if(k>=pool.length)return end();const q=pool[k].q;t0=Date.now();
-  el.innerHTML=`<div class="ghead"><span>Question ${k+1} of ${pool.length}</span><span>⭐ ${score}${streak>1?` · 🔥 ${streak}`:''}</span><span id="stm" role="timer" aria-live="off"></span></div><div class="gbar tm"><i id="stb"></i></div><h2 class="gq">${esc(plain(q.p))}</h2>
+  el.innerHTML=`<div class="ghead"><span>Question ${k+1} of ${pool.length}</span><span>⭐ ${score}${streak>1?` · 🔥 ${streak}`:''}</span><span id="stm" role="timer" aria-live="off"></span></div><div class="gbar tm"><i id="stb"></i></div><h2 class="gq">${esc(plain(q.p))}</h2>${gArt(q)?`<div class="gfig">${q.art}</div>`:''}
   <div class="gopts play">${q.o.map((x,j)=>`<button class="gopt" style="--c:${GCOL[j%4]}" data-so="${j}"><b>${'ABCD'[j]}</b><span>${esc(plain(x))}</span></button>`).join('')}</div><div id="sfb"></div>`;
   const tick=()=>{const left=Math.max(0,T-(Date.now()-t0));if($('stm'))$('stm').textContent=Math.ceil(left/1000)+'s';if($('stb'))$('stb').style.width=(100*left/T)+'%';if(!left)pick(-1);};clearInterval(timer);timer=setInterval(tick,200);tick();
   app.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>pick(+b.dataset.so));};
@@ -1779,9 +1791,9 @@ const soloRun=async(pool,o)=>{engineOpen=false;document.body.classList.add('gami
   R.push({q,c:ok,pick:c,ms,ch:pool[k].ch});try{o.onAnswer&&o.onAnswer(pool[k],c,ok,ms);}catch(e){}
   $('sfb').innerHTML=`<p class="gpts">${ok?`✅ +${pts}`:c<0?'⏱ Time is up':'❌ Not this time'}</p>${q.ex?`<p class="gex">💡 ${esc(plain(q.ex))}</p>`:''}<div class="acts"><button class="btn p" id="snx">${k+1<pool.length?'Next':'See my score'}</button></div>`;$('snx').focus();$('snx').onclick=next;};
  next();};
-const soloPool=(chs,n)=>{let p=[];chs.forEach(ch=>(CHM[ch]?CHM[ch].questions:[]).forEach(q=>{if(q.ty==='mcq'&&!q.xt&&!q.grp&&q.o&&q.o.length>=2)p.push({ch,q});}));return shuf(p).slice(0,n);};
+const soloPool=(chs,n)=>{let p=[];chs.forEach(ch=>(CHM[ch]?CHM[ch].questions:[]).forEach(q=>{if(gOK(q))p.push({ch,q});}));return shuf(p).slice(0,n);};
 const soloView=async()=>{engineOpen=false;const PB='ion-solo-best-'+me.id;let pb=0;try{pb=+localStorage.getItem(PB)||0;}catch(e){}
- const rows=CHS.filter(c=>c.questions.some(q=>q.ty==='mcq'&&!q.xt&&!q.grp)).map(c=>`<label class="chk"><input type="checkbox" data-sch="${esc(c.id)}"> <b>${esc(c.code)}</b> ${esc(c.title)}</label>`).join('');
+ const rows=CHS.filter(c=>c.questions.some(gOK)).map(c=>`<label class="chk"><input type="checkbox" data-sch="${esc(c.id)}"> <b>${esc(c.code)}</b> ${esc(c.title)}</label>`).join('');
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>⚡ Solo challenge</h1><p>Beat the clock on your own. Right answers score the most points; quick answers and streaks add a little extra.${pb?` Your best: <b>${pb}</b> points.`:''}</p></div></div></section>
  <section class="band"><div class="wrap"><form class="hwf" id="ssf"><h3>Choose topics</h3><div class="gchs">${rows}</div><div class="opts"><label>Questions <select id="ssn"><option>5</option><option selected>10</option><option>15</option></select></label><label>Seconds per question <select id="sst"><option>15</option><option selected>20</option><option>30</option></select></label></div><div class="acts"><button class="btn p">Play</button><button type="button" class="btn g" id="ssr">Surprise me</button></div><div id="ssm"></div></form></div></section>`;
  const go=chs=>{const n=+$('ssn').value,t=+$('sst').value,pool=soloPool(chs,n);if(pool.length<3){$('ssm').innerHTML=errBox('Not enough multiple-choice questions in those topics. Add another topic.');return;}
@@ -1794,6 +1806,10 @@ const soloView=async()=>{engineOpen=false;const PB='ion-solo-best-'+me.id;let pb
 
 /* ---------- player ---------- */
 const PWR=[{k:'solar',i:'☀️',n:'Solar panel',d:'+5 per answer',c:l=>Math.round(40*1.5**l)},{k:'wind',i:'🌬️',n:'Wind turbine',d:'+20 per answer',c:l=>Math.round(150*1.6**l)},{k:'hydro',i:'🌊',n:'Hydro dam',d:'+75 per answer',c:l=>Math.round(500*1.7**l)},{k:'fusion',i:'⚛️',n:'Fusion core',d:'×2 everything',c:l=>Math.round(2000*2.5**l),max:3}];
+const G2W=['PROTON','NEUTRON','ELECTRON','PHOTON','QUARK','ISOTOPE','ENZYME','NUCLEUS','PLASMA','CATALYST','GENOME','OSMOSIS','MITOSIS','ALKALI','NEURON','VECTOR'];
+const FISH={boot:['🥾','Old boot'],sardine:['🐟','Sardine'],clown:['🐠','Clownfish'],crab:['🦀','Crab'],puffer:['🐡','Pufferfish'],squid:['🦑','Squid'],octopus:['🐙','Octopus'],shark:['🦈','Shark'],whale:['🐋','Blue whale'],axolotl:['✨','Golden axolotl'],jelly:['🪼','Moon jellyfish']};
+const CHIP={gain:['💾','+{n} bits'],big:['💎','Big data! +{n} bits'],double:['✨','Double! +{n} bits'],triple:['🚀','TRIPLE! +{n} bits']};
+const NOTE={steal:'🦹 {b} stole {n} gold from you!',swap:'🔄 {b} swapped gold with you!',gift:'🎁 {b} sent you {n} gold!',hack:'💻 {b} hacked you and took {n} bits!',blocked:'🛡️ {b} tried to hack you, but guessed the wrong password!'};
 const CHEST={gain:['💰','You found {n} gold!'],big:['💎','Big treasure! +{n} gold'],double:['✨','Double! +{n} gold'],steal:['🦹','You stole {n} gold from {t}!'],swap:['🔄','You swapped gold with {t}! +{n}'],lose:['💸','Oh no! You lost {n} gold'],nothing:['🫙','Empty… better luck next time'],gift:['🎁','You sent {t} a gift and got {n} gold too!']};
 const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');document.body.classList.add('gaming');
  if(code.length!==6){app.innerHTML=`<section class="band gl g2p"><div class="wrap gjoin"><h1>🎮 Join a game</h1><p>Type the code on your teacher's screen.</p><form id="gjf"><input id="gjc" maxlength="6" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="CODE" aria-label="Game code" value="${esc(code)}"><button class="btn p big">Join</button></form><div id="gjm"></div></div></section>`;
@@ -1804,16 +1820,20 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().repla
  if(info.state==='ended'){app.innerHTML=`<section class="band gl g2p"><div class="wrap gjoin"><h1>This game has ended</h1><a class="btn g" href="#play">Try another code</a></div></section>`;return;}
  const M=GMODES[info.mode]||GMODES.treasure;let alive=true,nick=null,offset=0,endsAt=0,Q=null,order=[],oi=0,lastQ=-1,me2={score:0,st:{}},busyA=false,stTimer=null,over=false;
  window.onhashchange_game=()=>{alive=false;clearTimeout(stTimer);};
- const opts=info.names==='nick'?nickOpts():[];if(opts.length)nick=opts[0];
+ const opts=info.names==='nick'?nickOpts():[];if(opts.length)nick=opts[0];const pwOpts=shuf(G2W).slice(0,4);let pw=pwOpts[0],lastNt=null;
  /* 1) pick an Ionling while waiting: the teacher already sees you */
  const waitScreen=()=>{app.innerHTML=`<section class="band gl g2p m-${info.mode}"><div class="wrap gjoin wide"><p class="g2in">✅ You're in! Look at the big screen.</p><div class="bobme">${ionling(av,110)}</div>
    ${info.names==='nick'?`<h3>Your nickname</h3><div class="nickrow">${opts.map(o=>`<button type="button" class="btn ${o===nick?'p':'g'} sm" data-nk="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:`<p class="note">Your classmates see you as <b>${esc(info.name||gShort(me.full_name))}</b>.</p>`}
+   ${info.mode==='hack'?`<h3>🔐 Choose your secret password</h3><p class="note">Keep it secret! Hackers have to guess it to steal your bits.</p><div class="nickrow">${pwOpts.map(w=>`<button type="button" class="btn ${w===pw?'p':'g'} sm" data-pw="${w}">${w}</button>`).join('')}</div>`:''}
    <h3>Choose your Ionling</h3><div class="avgrid">${ION_NAMES.map((n,k)=>`<button type="button" data-av="${k}" aria-pressed="${k===av}" aria-label="${n}">${ionling(k,48)}</button>`).join('')}</div>
    <p class="g2wt">${M.icon} <b>${esc(info.title||M.name)}</b> starts when your teacher presses Start.</p></div></section>`;
   app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=+b.dataset.av;try{localStorage.setItem('ion-av-'+me.id,String(av));}catch(e){}gSfx('join');B.g2Join(code,nick,av).catch(()=>{});waitScreen();});
-  app.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{nick=b.dataset.nk;B.g2Join(code,nick,av).catch(()=>{});waitScreen();});};
- waitScreen();if(nick)B.g2Join(code,nick,av).catch(()=>{});
- const status=async wq=>{const s=await B.g2Status(code,wq);offset=Date.parse(s.now)-Date.now();if(s.ends_at)endsAt=Date.parse(s.ends_at);me2={...me2,...s.me};return s;};
+  app.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{nick=b.dataset.nk;B.g2Join(code,nick,av).catch(()=>{});waitScreen();});
+  app.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{pw=b.dataset.pw;B.g2SetPw(code,pw).catch(()=>{});gSfx('tap');waitScreen();});};
+ waitScreen();if(nick)B.g2Join(code,nick,av).catch(()=>{});if(info.mode==='hack')B.g2SetPw(code,pw).catch(()=>{});
+ const status=async wq=>{const s=await B.g2Status(code,wq);offset=Date.parse(s.now)-Date.now();if(s.ends_at)endsAt=Date.parse(s.ends_at);me2={...me2,...s.me};shared=s.shared||{};
+  const nt=s.me&&s.me.st&&s.me.st.nt;if(nt&&lastNt===null)lastNt=nt.at;else if(nt&&nt.at!==lastNt){lastNt=nt.at;note(nt);}else if(lastNt===null)lastNt='';return s;};
+ let shared={};const note=nt=>{const t=NOTE[nt.k];if(!t)return;const d=document.createElement('div');d.className='g2note k-'+nt.k;d.setAttribute('role','status');d.textContent=t.replace('{b}',nt.by||'Someone').replace('{n}',gFmt(nt.n));document.body.appendChild(d);gSfx(nt.k==='gift'||nt.k==='blocked'?'coin':'steal');setTimeout(()=>d.remove(),4200);};
  while(alive){let s=null;try{s=await status(false);}catch(e){}if(s&&s.state!=='lobby')break;if(s&&s.error){app.innerHTML=`<section class="band gl g2p"><div class="wrap gjoin"><h1>You were removed from this game</h1><a class="btn g" href="#play">Join again</a></div></section>`;return;}await new Promise(r=>setTimeout(r,1500));}
  if(!alive)return;
  let s0;try{s0=await status(true);}catch(e){}if(!s0||!s0.questions){app.innerHTML=`<section class="band gl g2p"><div class="wrap gjoin">${errBox('Could not load the questions. Check your internet and tap Retry.')}<button class="btn p" onclick="location.reload()">Retry</button></div></section>`;return;}
@@ -1823,12 +1843,13 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().repla
  const nextQi=()=>{if(oi>=order.length){order=shuf(Q.map((_,k)=>k));oi=0;if(order[0]===lastQ&&order.length>1)order.push(order.shift());}return order[oi++];};
  const left=()=>Math.max(0,endsAt-(Date.now()+offset));
  const hud=()=>{const s=Math.ceil(left()/1000);const goal=+(s0.settings||{}).goal||15;
-  const main=info.mode==='power'?`⚡ ${gFmt(me2.st.bal||0)} <small>energy</small>`:info.mode==='race'?`🏁 ${me2.score||0}/${goal}`:info.mode==='boss'?`💥 ${gFmt(me2.score||0)} <small>damage</small>`:`💰 ${gFmt(me2.score||0)} <small>gold</small>`;
-  return`<div class="g2hud"><span class="sc">${main}</span>${me2.streak>1?`<span class="stk">🔥 ${me2.streak}</span>`:''}<span class="tm${s<=30?' low':''}" id="g2pt">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span></div>`;};
+  const main=info.mode==='power'?`⚡ ${gFmt(me2.st.bal||0)} <small>energy</small>`:info.mode==='race'?`🏁 ${me2.score||0}/${goal}`:info.mode==='boss'?`💥 ${gFmt(me2.score||0)} <small>damage</small>`:info.mode==='hack'?`💾 ${gFmt(me2.score||0)} <small>bits</small>`:info.mode==='fish'?`🐟 ${gFmt(me2.score||0)} <small>kg</small>`:`💰 ${gFmt(me2.score||0)} <small>gold</small>`;
+  const fz=info.mode==='fish'&&shared.fz&&Date.parse(shared.fz)>Date.now()+offset;
+  return`${fz?'<div class="g2fz sm">✨ FRENZY! Catches count double ✨</div>':''}<div class="g2hud"><span class="sc">${main}</span>${me2.streak>1?`<span class="stk">🔥 ${me2.streak}</span>`:''}<span class="tm${s<=30?' low':''}" id="g2pt">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span></div>`;};
  const clock=()=>{if(!alive||over)return;const t=$('g2pt');const s=Math.ceil(left()/1000);if(t){t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');t.classList.toggle('low',s<=30);}if(left()<=0){finishP();return;}setTimeout(clock,300);};
  const refresh=async()=>{if(!alive||over)return;try{const s=await status(false);if(s.state==='ended'){finishP();return;}if(info.mode==='boss'&&$('g2php')){const sh=s.shared||{};$('g2php').style.width=(100*(+sh.hp||0)/Math.max(1,+sh.max||1))+'%';}}catch(e){}stTimer=setTimeout(refresh,4000);};
  const ask=()=>{if(!alive||over)return;const qi=nextQi();lastQ=qi;const q=Q[qi];
-  el().innerHTML=`${hud()}${info.mode==='boss'?`<div class="g2bossm">${MUTAGEN(64)}<div class="hpbar sm"><i id="g2php" style="width:${100*(+(s0.shared||{}).hp||1)/Math.max(1,+(s0.shared||{}).max||1)}%"></i></div></div>`:''}<h2 class="gq">${esc(q.p)}</h2>
+  el().innerHTML=`${hud()}${info.mode==='boss'?`<div class="g2bossm">${MUTAGEN(64)}<div class="hpbar sm"><i id="g2php" style="width:${100*(+(s0.shared||{}).hp||1)/Math.max(1,+(s0.shared||{}).max||1)}%"></i></div></div>`:''}<h2 class="gq">${esc(q.p)}</h2>${gFig(q.r)}
    <div class="gopts play ${q.o.length>4?'six':''}">${q.o.map((x,j)=>`<button class="gopt" style="--c:${GCOL[j%4]}" data-c="${j}"><b>${'ABCDEF'[j]}</b><span>${esc(x)}</span></button>`).join('')}</div><div id="g2fb" aria-live="polite"></div>`;
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>pick(qi,+b.dataset.c,b));};
  const pick=async(qi,c,btn)=>{if(busyA)return;busyA=true;app.querySelectorAll('[data-c]').forEach(b=>b.disabled=true);btn.classList.add('picked');let r;
@@ -1839,6 +1860,8 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().repla
   if(!r.ok){gSfx('no');$('g2fb').innerHTML=`<p class="gpts bad">❌ Not quite</p>${r.ex?`<p class="gex">💡 ${esc(r.ex)}</p>`:''}<div class="acts center"><button class="btn p big" id="g2nx">Next question</button></div>`;$('g2nx').onclick=ask;$('g2nx').focus();return;}
   gSfx('ok');
   if(info.mode==='treasure'&&r.pending){setTimeout(chests,450);return;}
+  if(info.mode==='hack'&&r.pending){setTimeout(chips,450);return;}
+  if(info.mode==='fish'&&r.pending){setTimeout(castScr,400);return;}
   if(info.mode==='power'){$('g2fb').innerHTML=`<p class="gpts">✅ +${gFmt(r.add)} energy</p>`;setTimeout(shop,500);return;}
   if(info.mode==='boss'){if(r.hp!=null&&$('g2php'))$('g2php').style.width=(100*r.hp/Math.max(1,+(s0.shared||{}).max||1))+'%';gSfx('hit');$('g2fb').innerHTML=`<p class="gpts big">💥 -${r.add} HP</p>`;}
   if(info.mode==='race'){const goal=+(s0.settings||{}).goal||15;$('g2fb').innerHTML=`<p class="gpts">⚛️ ${r.score}/${goal}</p><div class="road2 me"><i class="fin"></i><span class="atm2" style="left:calc(${100*r.score/goal}% - ${r.score/goal*40}px)">${ionling(av,40)}</span></div>`;}
@@ -1848,6 +1871,23 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().repla
    me2.score=r.score;b.innerHTML=gChest(+b.dataset.k,true);const C=CHEST[r.kind]||CHEST.gain;gSfx(r.kind==='lose'?'lose':r.kind==='steal'||r.kind==='swap'?'steal':r.kind==='big'||r.kind==='double'?'big':r.kind==='nothing'?'no':'chest');
    $('g2fb').innerHTML=`<div class="cres k-${r.kind}"><span>${C[0]}</span><b>${esc(C[1].replace('{n}',gFmt(Math.abs(r.amount))).replace('{t}',r.target||'someone'))}</b><small>You have 💰 ${gFmt(r.score)}</small></div><div class="acts center"><button class="btn p big" id="g2nx">Next question</button></div>`;
    if(r.kind==='big'||r.kind==='double')E.confetti();$('g2nx').onclick=ask;$('g2nx').focus();});};
+ const nextBtn=()=>`<div class="acts center"><button class="btn p big" id="g2nx">Next question</button></div>`;
+ const bindNext=()=>{$('g2nx').onclick=ask;$('g2nx').focus();};
+ const chips=()=>{if(!alive||over)return;el().innerHTML=`${hud()}<h2 class="gq">Pick a data chip!</h2><div class="chips">${[0,1,2].map(k=>`<button type="button" class="dchip c${k}" data-k="${k}" aria-label="Chip ${k+1}"><span>💾</span></button>`).join('')}</div><div id="g2fb" aria-live="polite"></div>`;
+  app.querySelectorAll('.dchip').forEach(b=>b.onclick=async()=>{app.querySelectorAll('.dchip').forEach(x=>x.disabled=true);b.classList.add('opening');let r;try{r=await B.g2Chip(code);}catch(x){$('g2fb').innerHTML=errBox(x.message);setTimeout(ask,1500);return;}
+   me2.score=r.score;if(r.kind==='hack'){gSfx('big');b.innerHTML='<span>💻</span>';setTimeout(()=>hackPick(r.targets),700);return;}
+   const C=CHIP[r.kind]||CHIP.gain;gSfx(r.kind==='gain'?'chest':'big');if(r.kind!=='gain')E.confetti();b.innerHTML=`<span>${C[0]}</span>`;
+   $('g2fb').innerHTML=`<div class="cres k-${r.kind}"><span>${C[0]}</span><b>${C[1].replace('{n}',gFmt(r.amount))}</b><small>You have 💾 ${gFmt(r.score)}</small></div>${nextBtn()}`;bindNext();});};
+ const hackPick=T=>{if(!alive||over)return;el().innerHTML=`${hud()}<h2 class="gq">💻 HACK! Who do you want to hack?</h2><div class="hackt">${T.map(t=>`<button type="button" class="hkt" data-u="${esc(t.u)}">${ionling(t.av,64)}<b>${esc(t.n)}</b><small>💾 ${gFmt(t.s)}</small></button>`).join('')}</div><div id="g2fb" aria-live="polite"></div>`;
+  app.querySelectorAll('.hkt').forEach(b=>b.onclick=async()=>{app.querySelectorAll('.hkt').forEach(x=>x.disabled=true);let r;try{r=await B.g2Hack(code,b.dataset.u);}catch(x){$('g2fb').innerHTML=errBox(x.message)+nextBtn();bindNext();return;}
+   el().innerHTML=`${hud()}<h2 class="gq">🔐 Guess ${esc(r.name)}'s password</h2><div class="pwg">${r.options.map(w=>`<button type="button" class="btn g big" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><div id="g2fb" aria-live="polite"></div>`;
+   app.querySelectorAll('[data-w]').forEach(x=>x.onclick=async()=>{app.querySelectorAll('[data-w]').forEach(y=>y.disabled=true);let g2;try{g2=await B.g2Guess(code,x.dataset.w);}catch(e){$('g2fb').innerHTML=errBox(e.message)+nextBtn();bindNext();return;}
+    me2.score=g2.score;x.classList.add(g2.ok?'gright':'gwrong');gSfx(g2.ok?'steal':'no');if(g2.ok)E.confetti();
+    $('g2fb').innerHTML=`<div class="cres k-${g2.ok?'big':'lose'}"><span>${g2.ok?'🔓':'🔒'}</span><b>${g2.ok?`Hacked! You took ${gFmt(g2.amount)} bits from ${esc(r.name)}`:`Wrong password. ${esc(r.name)}'s data is safe.`}</b><small>You have 💾 ${gFmt(g2.score)}</small></div>${nextBtn()}`;bindNext();});});};
+ const castScr=()=>{if(!alive||over)return;el().innerHTML=`${hud()}<div class="sea"><div class="rod" id="g2rod">🎣</div><div class="bubbles"><i></i><i></i><i></i><i></i></div></div><div class="acts center"><button class="btn p big" id="g2cast">Cast your line!</button></div><div id="g2fb" aria-live="polite"></div>`;
+  $('g2cast').focus();$('g2cast').onclick=async()=>{$('g2cast').disabled=true;$('g2rod').classList.add('cast');gSfx('tap');await new Promise(z=>setTimeout(z,700));let r;try{r=await B.g2Cast(code);}catch(x){$('g2fb').innerHTML=errBox(x.message)+nextBtn();bindNext();return;}
+   me2.score=r.score;if(r.fz)shared.fz=r.fz;const F=FISH[r.fish]||FISH.sardine;gSfx(r.fish==='boot'?'no':['shark','whale','axolotl'].includes(r.fish)?'big':'coin');if(['shark','whale','axolotl'].includes(r.fish))E.confetti();
+   $('g2cast').parentNode.remove();$('g2fb').innerHTML=`<div class="cres fishc k-${r.fish}"><span class="fishe">${F[0]}</span><b>${r.fish==='boot'?'An old boot… nothing this time':`${F[1]}: ${r.kg} kg`}${r.frenzy?' (FRENZY ×2)':''}</b>${r.fish==='axolotl'?'<b>✨ FRENZY! Everyone\'s catches count double for 30 seconds!</b>':''}<small>Your catch: 🐟 ${gFmt(r.score)} kg</small></div>${nextBtn()}`;bindNext();};};
  const shop=()=>{if(!alive||over)return;const st=me2.st||{},lv=st.lv||{};
   el().innerHTML=`${hud()}<h2 class="gq">⚡ Power Plant</h2><p class="g2inc">Each right answer makes <b>${gFmt(Math.round((st.inc||10)*(st.mult||1)))}</b> energy${(st.mult||1)>1?` (×${st.mult})`:''}.</p>
    <div class="shop">${PWR.map(u=>{const l=lv[u.k]||0,c=u.c(l),mx=u.max&&l>=u.max;return`<button type="button" class="upg" data-u="${u.k}" ${mx||(st.bal||0)<c?'disabled':''}><span>${u.i}</span><b>${u.n}${l?` <small>Lv ${l}</small>`:''}</b><small>${u.d}</small><em>${mx?'Max':'⚡ '+gFmt(c)}</em></button>`;}).join('')}</div>
@@ -1857,7 +1897,7 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().repla
  async function endScreen(){let s=null;for(let k=0;k<3&&!s;k++){try{s=await status(false);}catch(e){await new Promise(r=>setTimeout(r,1000));}}const m=s?s.me:me2;const top=m.rank<=3;if(top){E.confetti();gSfx('win');}
   const sh=(s&&s.shared)||{};const bossLine=info.mode==='boss'?(sh.beaten?'<h2>🎉 Your class beat the Mutagen!</h2>':'<h2>👾 The Mutagen survived. Next time!</h2>'):'';
   app.innerHTML=`<section class="band gl g2p m-${info.mode}"><div class="wrap gjoin"><h1>${info.mode==='boss'?'Game over':top?['🥇','🥈','🥉'][m.rank-1]+' You came '+['1st','2nd','3rd'][m.rank-1]+'!':'🏁 Game over'}</h1>${bossLine}<div class="bobme">${ionling(av,100)}</div>
-   <div class="kpis"><div><b>${M.unit} ${gFmt(m.score)}</b><small>${info.mode==='race'?'steps':info.mode==='boss'?'damage':info.mode==='power'?'energy made':'gold'}</small></div>${info.mode!=='boss'?`<div><b>#${m.rank}</b><small>of ${m.players}</small></div>`:''}<div><b>${m.correct}/${m.answered}</b><small>right</small></div></div>
+   <div class="kpis"><div><b>${M.unit} ${gFmt(m.score)}</b><small>${info.mode==='race'?'steps':info.mode==='boss'?'damage':info.mode==='power'?'energy made':info.mode==='hack'?'bits':info.mode==='fish'?'kg caught':'gold'}</small></div>${info.mode!=='boss'?`<div><b>#${m.rank}</b><small>of ${m.players}</small></div>`:''}<div><b>${m.correct}/${m.answered}</b><small>right</small></div></div>
    <div class="acts center"><a class="btn p" href="#play">Join another game</a><a class="btn g" href="#home">Home</a></div></div></section>`;}
  ask();clock();refresh();};
 
@@ -1908,7 +1948,12 @@ const boot1=async()=>{bootWatch();
  {const jq=new URLSearchParams(location.search).get('join');if(jq){try{localStorage.setItem('triad-pending-code',jq.trim().toUpperCase())}catch(e){}history.replaceState(null,'',location.pathname+location.hash);}}
  if(new URLSearchParams(location.search).get('reset')){const s=await B.session();if(s)return resetView();}
  const s=await B.session();if(!s){me=null;return authView();}
+ /* fast start: draw straight away with the profile remembered on this device, then check it quietly */
+ const PK='ion-me-'+s.id,pkey=x=>[x.role,x.class_id,x.school_id,x.pending_class_id,x.owner,x.subject].join('|');let cached=null;try{cached=JSON.parse(localStorage.getItem(PK)||'null');}catch(e){}
+ if(B.live&&cached&&cached.id===s.id&&!(cached.role==='student'&&!cached.class_id)&&!localStorage.getItem('triad-pending-code')){me=cached;flush();route();
+  B.profile().then(p=>{try{localStorage.setItem(PK,JSON.stringify(p));}catch(e){}const ch=pkey(p)!==pkey(me);Object.assign(me,p);if(ch)route();else topbar();}).catch(()=>{});return;}
  try{me=await B.profile();}catch(e){app.innerHTML=errBox(e);return;}
+ if(B.live)try{localStorage.setItem(PK,JSON.stringify(me));}catch(e){}
  if(!me.subject&&me.meta_subject){B.setSubject(me.meta_subject).then(()=>{me.subject=me.meta_subject;}).catch(()=>{});}
  if(me.role==='student'&&!me.class_id){const[tr,sc]=await Promise.all([B.myTeacherRequest().catch(()=>null),B.mySchool().catch(()=>null)]);me._req=sc?{kind:'school',info:sc}:tr?{kind:'teacher',info:tr}:null;}
  const pc=(()=>{try{return localStorage.getItem('triad-pending-code')}catch(e){return null}})();

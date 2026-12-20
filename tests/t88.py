@@ -22,6 +22,8 @@ with sync_playwright() as p:
     pg.click('#g2end');pg.click('#g2end');pg.wait_for_timeout(2500)
     t=pg.locator('#app').inner_text();assert 'Results' in t and 'All players' in t, t[:300]
     pg.screenshot(path='/tmp/c2_end.png')
-    pg.click('#gagain');pg.wait_for_timeout(1500);assert pg.locator('[data-gch="b1"]').get_attribute('aria-pressed')=='true'
+    pg.click('#gagain');pg.wait_for_selector('.g2code',timeout=3000);c2=pg.locator('.g2code').inner_text().strip();assert c2!=code, 'play again should make a new game'
+    pg.click('#g2bots');pg.wait_for_timeout(1700);pg.click('#g2start');pg.wait_for_timeout(3000);pg.click('#g2end');pg.click('#g2end');pg.wait_for_timeout(2500)
+    pg.click('#gnew');pg.wait_for_timeout(1500);assert pg.locator('#gcreate').count()==1 and pg.locator('[data-gch="b1"]').get_attribute('aria-pressed')=='true'
     assert not errs, errs
     print('t88 ok');b.close()

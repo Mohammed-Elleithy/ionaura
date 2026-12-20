@@ -7,7 +7,7 @@ with sync_playwright() as p:
     s=ctx.new_page();s.set_viewport_size({'width':420,'height':860});s.on('pageerror',lambda e:errs.append('student '+str(e)))
     s.goto('file:///tmp/demo/index.html');s.wait_for_timeout(500);s.evaluate("()=>{const d=JSON.parse(localStorage.getItem('triad-demo-db'));d.me=null;localStorage.setItem('triad-demo-db',JSON.stringify(d));}");s.reload();s.wait_for_timeout(800);s.click('#dS');s.wait_for_timeout(2000)
     right="""()=>{const q=document.querySelector('.gq').textContent.trim();const S=JSON.parse(localStorage.getItem('ion-g2'));const g=Object.values(S.games).find(x=>x.state==='live');const k=g.pool.find(x=>x.p.trim()===q);return k?k.a:0}"""
-    for mode in ['treasure','power','race','boss']:
+    for mode in ['treasure','hack','fish','power','race','boss']:
         h.evaluate("location.hash='#home'");h.wait_for_timeout(500);h.evaluate("location.hash='#live'");h.wait_for_timeout(1200)
         h.click(f'[data-gm="{mode}"]');h.click('#gallb');h.click('[data-seg="mins"] [data-v="3"]')
         if mode=='race': h.click('[data-seg="goal"] [data-v="10"]')
@@ -26,6 +26,15 @@ with sync_playwright() as p:
                 s.wait_for_selector('.chest',timeout=4000);s.locator('.chest').nth(1).click(force=True);s.wait_for_selector('.cres',timeout=4000)
                 if k==0: s.screenshot(path='/tmp/c2p_chest.png')
                 s.click('#g2nx')
+            elif mode=='hack':
+                s.wait_for_selector('.dchip',timeout=4000);s.locator('.dchip').nth(0).click(force=True);s.wait_for_timeout(900)
+                if s.locator('.hkt').count():
+                    s.screenshot(path='/tmp/c2p_hack.png');s.click('.hkt >> nth=0');s.wait_for_selector('[data-w]',timeout=4000);s.click('[data-w] >> nth=0');s.wait_for_timeout(500)
+                s.wait_for_selector('#g2nx',timeout=4000);s.click('#g2nx')
+            elif mode=='fish':
+                s.wait_for_selector('#g2cast',timeout=4000);s.click('#g2cast');s.wait_for_selector('.fishc',timeout=6000)
+                if k==1: s.screenshot(path='/tmp/c2p_fish.png')
+                s.click('#g2nx')
             elif mode=='power':
                 s.wait_for_selector('.shop',timeout=4000)
                 if s.locator('.upg:not([disabled])').count(): s.click('.upg:not([disabled]) >> nth=0');s.wait_for_timeout(400)
@@ -41,6 +50,7 @@ with sync_playwright() as p:
         h.wait_for_timeout(1500)
         if mode=='race': h.screenshot(path='/tmp/c2_race.png')
         if mode=='boss': h.screenshot(path='/tmp/c2_boss.png')
+        if mode in('hack','fish'): h.screenshot(path=f'/tmp/c2_{mode}.png')
         h.click('#g2end');h.click('#g2end');h.wait_for_timeout(2500)
         s.wait_for_selector('text=Game over' if mode=='boss' else '.kpis',timeout=12000);s.wait_for_timeout(500)
         if mode=='treasure': s.screenshot(path='/tmp/c2p_end.png')
