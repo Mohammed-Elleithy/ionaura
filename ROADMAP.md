@@ -126,3 +126,20 @@ To switch any of these on: tell Claude which one; Claude prepares everything and
 - ✅ Students without email (migration v40): teacher types names → accounts + printable login cards (username, 6-char code, QR). Code stored as bcrypt; 5 wrong tries = 15 min lock; each login sets a new random password; teacher can reset code, sign out everywhere, delete; no email ever sent to hidden addresses. Tested live end to end.
 - ✅ New look preview ("Aura", inspired by exercises.lol): Account → New look, or ?look=aura. Classic stays default until Mo approves.
 - ✅ 20 Dec: night design is the default for everyone (classic in Account → Design). tools/aura_overrides.py runs on every bump and makes dark versions of any light hard-coded box. Next: restyle the public pages (schools, about, guides) to match.
+
+## Additions 3: pre-launch master plan (received 20 Dec 2026), status
+Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 needs Mo
+
+**P0 launch blockers**
+- Workflows: ✅ ~75 automated browser checks + database tests on every change · 👤 live run-through with real accounts on phones/iPhone/Safari/whiteboard · ⏳ slow-network and refresh-during-game tests
+- ✅ School isolation proven by test (every table + key functions; mutation-checked) · ✅ RLS everywhere · ✅ login card lockout · 🟡 audit log, safeguarding reports, data export exist · ⏳ verified school-data deletion flow · ⏳ breach + data-request procedures (documents)
+- 👤 Staging: a second free Supabase project (Mo creates it; Claude wires it up) · 👤 backups: Supabase Free has daily backups but no self-restore; test restore needs the DB password in a GitHub secret (Mo types it) · ✅ rollback = git revert + migrations are additive
+- ✅ Public site: new headline + Learn/Assess/Teach/Improve, Features, FAQ, Contact, Terms (draft: Mo to have it checked), Status, share image, metadata, sitemap fixed; EN/PT/ES · 👤 professional email (e.g. hello@ionaura.app forwarding) · ⏳ short videos/GIFs
+- ✅ Onboarding: teacher getting-started checklist, guided tours per role, login cards + CSV import, demo for every role, help panel with FAQ/status/contact · ⏳ school admin onboarding guide
+- ✅ Accessibility settings (text size, easy-to-read font, reduce motion), extra time per student, calm game mode · 👤 manual screen-reader test
+**P1 next**
+- ⏳ Content: complete all 0654 topics (biggest gap; 11 topics / 478 questions today) · ⏳ searchable question bank with filters · ⏳ ready-made weekly homework sets · ⏳ mock paper per topic
+- 🟡 Mastery by objective, misconception engine, staged hints · 🟡 games→academic records (follow-up homework done) · ⏳ team games, image questions in games
+- ✅ Random student picker, exit tickets · ⏳ live polls · 🟡 PDF exports (print) · ⏳ Excel exports everywhere
+- 👤 Google/Microsoft sign-in (needs Google Cloud + Azure app registration by Mo) · ⏳ CSV class export
+**Not building yet** (per plan §14): MIS replacement, attendance/behaviour, AI tutor before content, marketplace, student-to-student chat.
