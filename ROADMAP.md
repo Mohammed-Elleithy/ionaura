@@ -117,3 +117,9 @@ To switch any of these on: tell Claude which one; Claude prepares everything and
 - ✅ Homework played as a game (multiple-choice only, hands in automatically, carries on if interrupted).
 - ⏳ Next: Learn reference/encyclopedia (curriculum map by objective, topic pages, glossary, formula sheets); staged hints + similar-question retry; objective progress states and confidence; lesson builder/worksheets; misconception tags; accessibility settings.
 - ⏳ Later: question sets inside homework and assessments.
+
+## 20 Dec 2026
+- ✅ Challenge: Code Breaker (hack passwords) and Deep Sea Lab (fishing + frenzy) modes; figures shown in game questions (from the player's own bank copy); simulator questions left out; Play again / New game fixed; roomier setup (migration v39).
+- ✅ Speed: profile + owner check in parallel, no network getUser, profile remembered on the device (checked quietly after drawing), 20 s in-memory read cache cleared by any change, Supabase preconnect, fonts non-blocking, service worker for versioned files. Logged-in reload: all class data in ~0.8 s.
+- ✅ VVIS school domains: vvis.org only (vvis.pt removed).
+- ⏳ Proposed, waiting for Mo: teacher-made student accounts without email (class login cards); site-wide redesign (smooth, animated, game-like); more ideas list.
