@@ -9,12 +9,16 @@ CSS = """*{box-sizing:border-box}body{margin:0;font:17px/1.65 Inter,system-ui,sa
 header{background:#0b2e33;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}header a.lo{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header .au{color:#ffd23f}
 .lng a{color:#cfe5dd;margin-left:10px;font-weight:600;text-decoration:none}.lng a.on{color:#ffd23f}
 main{max-width:860px;margin:0 auto;padding:24px 20px 60px}h1{font-size:34px;line-height:1.2;margin:.4em 0}h2{margin-top:36px;border-bottom:2px solid #d6ebe2;padding-bottom:6px}
-.cta{display:inline-block;background:#ffd23f;color:#102a2e;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:10px 0}
+.cta.alt{background:#fff}.cta{display:inline-block;background:#ffd23f;color:#102a2e;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:10px 0}
 .tip{background:#fff7d6;border-left:4px solid #ffd23f;padding:8px 12px;border-radius:6px;margin:8px 0}.note{color:#567;font-size:14px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:10px 0 24px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:12px;border:1px solid #d7e3e0}.shots figcaption{font-size:14px;color:#33585c;margin-top:6px}.plan ul{margin:8px 0 0 18px;padding:0}.plan li{margin:4px 0}.roi{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid #d7e3e0;border-radius:16px;padding:18px;margin:10px 0 24px}.roif{display:grid;gap:10px}.roil{display:grid;gap:4px;font-size:14px}.roil input{font-size:17px;padding:8px 10px;border:1px solid #b9cbc7;border-radius:10px}.roir{display:grid;gap:10px;align-content:start}.roir div{background:#eef6f3;border-radius:12px;padding:12px 14px}.roir b{display:block;font-size:28px;color:#0b2e33}.roir span{font-size:14px;color:#33585c}@media(max-width:640px){.roi{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#fff;border:1px solid #d6ebe2;border-radius:14px;padding:16px}.card b{display:block;font-size:19px}
 footer{text-align:center;color:#567;font-size:14px;padding:30px}.hero{background:#0b2e33;color:#fff;border-radius:18px;padding:28px 24px;margin:10px 0 24px}.hero h1{color:#fff}.hero p{color:#cfe5dd;font-size:19px}
 .pill{display:inline-block;background:#e7f4ee;color:#0b7a5c;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}li{margin:6px 0}"""
+
+import os as _os
+CSS += open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'pub_night.css')).read()
+HEADX = '''<script>document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.className='thm';b.type='button';function s(){var c=document.documentElement.classList.contains('classic');b.textContent=c?'🌙':'☀️';b.setAttribute('aria-label',c?'Switch to dark mode':'Switch to light mode');b.title=b.getAttribute('aria-label');}s();b.onclick=function(){var c=!document.documentElement.classList.contains('classic');document.documentElement.classList.toggle('classic',c);try{localStorage.setItem('ion-look',c?'classic':'aura')}catch(e){}s();};document.body.appendChild(b);});</script><script>try{if(localStorage.getItem('ion-look')==='classic')document.documentElement.classList.add('classic')}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">'''
 
 def fn(page, l):
     return f"{page}.html" if l == 'en' else f"{page}.{l}.html"
@@ -31,7 +35,7 @@ def page(name, l, title, desc, body):
     sw = ''.join(f'<a href="/{fn(name, x)}" class="{"on" if x == l else ""}" lang="{HL[x]}" onclick="try{{localStorage.setItem(\'ion-lang\',\'{x}\')}}catch(e){{}}">{NAME[x]}</a>' for x in LANGS)
     u = UI[l]
     foot = f'<a href="/">{u["home"]}</a> · <a href="/{fn("teachers", l)}">{u["teachers"]}</a> · <a href="/{fn("students", l)}">{u["students"]}</a> · <a href="/{fn("parents", l)}">{u["parents"]}</a> · <a href="/{fn("schools", l)}">{u["schools"]}</a> · <a href="/guides/">{u["guides"]}</a> · <a href="/{fn("about", l)}">{u["about"]}</a> · <a href="/{fn("privacy", l)}">{u["privacy"]}</a> · <a href="/{fn("trust", l)}">{u["trust"]}</a>'
-    return f'''<!DOCTYPE html><html lang="{HL[l]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2e33"><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="https://ionaura.app/{fn(name, l)}">{alts}<style>{CSS}</style></head><body><header><a class="lo" href="/">Ion<span class="au">aura</span></a><nav class="lng" aria-label="Language">{sw}</nav></header><main>
+    return f'''<!DOCTYPE html><html lang="{HL[l]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#050816"><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="https://ionaura.app/{fn(name, l)}">{alts}{HEADX}<style>{CSS}</style></head><body><header><a class="lo" href="/">Ion<span class="au">aura</span></a><nav class="lng" aria-label="Language">{sw}</nav></header><main>
 {body}
 </main><footer>{foot}</footer></body></html>
 '''
@@ -310,13 +314,13 @@ AUD = {
   ('Everything in one place', 'Homework, your teacher\'s materials, your calendar and messages to your teacher.'),
   ('Safe and private', 'Classmates only see your first name and initial on the leaderboard. No chat between students.'),
   ('In your language', 'The site works in English, Portuguese and Spanish. Questions stay in English, like the exam.')]),
- 'pt': dict(title='Ionaura para alunos', desc='Prática interativa de ciências IGCSE com feedback imediato, plano de revisão, desafios, aura e pontos de casa.', h1='Pratica melhor. Vê-te a melhorar.', lead='Responde a perguntas ao estilo do exame com feedback imediato, usa simuladores e práticas virtuais e segue um plano feito com os teus resultados. Só os temas que a tua turma já deu.', cta='Começar a aprender', demo='Experimentar primeiro a demonstração', t='O que tens', c=[
-  ('Aprender fazendo', 'Simuladores, legendagem, gráficos e 16 práticas interativas: prevê, junta o material, segurança, experimenta o laboratório virtual.'),
+ 'pt': dict(title='Ionaura para alunos', desc='Prática interativa de ciências IGCSE com feedback imediato, plano de revisão, desafios, aura e pontos de casa.', h1='Pratique melhor. Veja-se a melhorar.', lead='Responda a perguntas ao estilo do exame com feedback imediato, use simuladores e práticas virtuais e siga um plano feito a partir dos seus resultados. Só os temas que a sua turma já deu.', cta='Começar a aprender', demo='Experimentar primeiro a demonstração', t='O que encontra', c=[
+  ('Aprender fazendo', 'Simuladores, legendagem, gráficos e 16 práticas interativas: previsão, material, segurança e laboratório virtual.'),
   ('Saber o que fazer a seguir', 'Um plano de revisão até ao exame, uma lista para corrigir erros que traz de volta as respostas erradas, e provas com tempo.'),
   ('Aura, níveis e pontos de casa', 'Cada resposta à primeira dá aura. Pontos de casa pelo esforço regular, desafios de férias com corrida da turma.'),
-  ('Tudo num só lugar', 'Trabalhos de casa, materiais do professor, o teu calendário e mensagens para o professor.'),
-  ('Seguro e privado', 'Os colegas só veem o teu primeiro nome e inicial na classificação. Sem conversas entre alunos.'),
-  ('Na tua língua', 'O site funciona em inglês, português e espanhol. As perguntas ficam em inglês, como no exame.')]),
+  ('Tudo num só lugar', 'Trabalhos de casa, materiais do professor, o seu calendário e mensagens para o professor.'),
+  ('Seguro e privado', 'Os colegas só veem o seu primeiro nome e inicial na classificação. Sem conversas entre alunos.'),
+  ('Na sua língua', 'O site funciona em inglês, português e espanhol. As perguntas ficam em inglês, como no exame.')]),
  'es': dict(title='Ionaura para alumnos', desc='Práctica interactiva de ciencias IGCSE con respuesta inmediata, plan de repaso, retos, aura y puntos de casa.', h1='Practica mejor. Mírate mejorar.', lead='Responde preguntas al estilo del examen con respuesta inmediata, usa simuladores y prácticas virtuales y sigue un plan hecho con tus resultados. Solo los temas que tu clase ya ha visto.', cta='Empezar a aprender', demo='Probar antes la demo', t='Qué tienes', c=[
   ('Aprender haciendo', 'Simuladores, etiquetado, gráficas y 16 prácticas interactivas: predice, reúne el material, seguridad, prueba el laboratorio virtual.'),
   ('Saber qué hacer después', 'Un plan de repaso hasta tu examen, una lista para corregir errores que te devuelve las respuestas falladas, y exámenes con tiempo.'),
@@ -352,7 +356,7 @@ def build_aud():
     for name, langs in AUD.items():
         for l in LANGS:
             d = langs[l]
-            body = f'<div class="hero"><h1>{d["h1"]}</h1><p>{d["lead"]}</p><a class="cta" href="/">{d["cta"]}</a> <a class="cta" style="background:#fff" href="/demo/">▶ {d["demo"]}</a></div><h2>{d["t"]}</h2>{cards([("", h, t) for h, t in d["c"]])}'
+            body = f'<div class="hero"><h1>{d["h1"]}</h1><p>{d["lead"]}</p><a class="cta" href="/">{d["cta"]}</a> <a class="cta alt" href="/demo/">▶ {d["demo"]}</a></div><h2>{d["t"]}</h2>{cards([("", h, t) for h, t in d["c"]])}'
             open(fn(name, l), 'w').write(page(name, l, d['title'], d['desc'], body))
 
 build_aud()

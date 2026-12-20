@@ -92,7 +92,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .bell{width:44px;justify-content:center;padding:0}
 .nl,.nb{color:#fff;text-decoration:none;font-weight:600;background:#ffffff14;border:0;border-radius:10px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;cursor:pointer}
 </style>
-<header class="top"><div class="in"><a class="brand" href="#home" aria-label="Ionaura home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#ffd23f" stroke-width="2" opacity=".55"/><circle cx="15" cy="15" r="8.5" fill="#23a565"/><path d="M15 10.5v9M10.5 15h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>Ion<span class="au">aura</span></span></a><nav id="nav" aria-label="Main"></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="#home" aria-label="Ionaura home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#ffd23f" stroke-width="2" opacity=".55"/><circle cx="15" cy="15" r="8.5" fill="#23a565"/><path d="M15 10.5v9M10.5 15h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>Ion<span class="au">aura</span></span></a><nav id="nav" aria-label="Main"></nav><button type="button" id="thm" class="thmb" aria-label="Light or dark mode"></button></div></header>
+<script>(function(){var b=document.getElementById('thm');function set(){var d=document.documentElement.classList.contains('look-aura');b.textContent=d?'☀️':'🌙';b.title=d?'Light mode':'Dark mode';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}set();b.onclick=function(){var d=!document.documentElement.classList.contains('look-aura');document.documentElement.classList.toggle('look-aura',d);try{localStorage.setItem('ion-look',d?'aura':'classic');}catch(e){}set();};window.ionLookSync=set;})();</script>
 
 <style>
 .auth{min-height:calc(100vh - 60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--deep)}
@@ -485,6 +486,9 @@ html.look-aura input[type=checkbox],html.look-aura input[type=radio]{accent-colo
 html.look-aura .cday.sel{background:rgba(129,140,248,.25);border-color:#818cf8}html.look-aura .cday.today{border-color:#fbbf24}
 html.look-aura .pcode{background:rgba(255,255,255,.06);border-color:rgba(129,140,248,.6);color:#e0e7ff}
 html.look-aura .hwc{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border-color:var(--line)}
+.thmb{margin-left:8px;width:40px;height:40px;min-height:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;flex:none;transition:transform .2s}.thmb:hover{transform:rotate(-15deg) scale(1.08)}.thmb:active{transform:scale(.92)}
+header.top .in{display:flex;align-items:center}#nav{margin-left:auto}
+@media(max-width:700px){html:not(.look-aura) header.top .in{flex-wrap:wrap;row-gap:6px}html:not(.look-aura) #nav{order:3;width:100%;overflow-x:auto;margin-left:0}html:not(.look-aura) .thmb{margin-left:auto}html.look-aura .thmb{margin-left:auto}}
 .chgo{font-size:17px;padding:12px 22px}.chgo[disabled]{opacity:.75;cursor:not-allowed}.chl+.acts{margin:10px 0 4px}
 .chrw{margin:8px 0 4px;font-size:15px}.race{background:var(--panel);border-radius:14px;padding:10px 14px;margin:8px 0 18px}.race h3{margin:0 0 6px}.rr{display:grid;grid-template-columns:2.2em 8em 1fr 3em;gap:8px;align-items:center;padding:3px 0}.rr.me{font-weight:800}.rr.me .rn{color:#1d6b4f}.rr .rp{text-align:center}.rr b{text-align:right}
 .covsw{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;margin-top:8px;font-size:14px;cursor:pointer}.band .covsw{background:var(--panel)}.covb{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:#d6f2e2;color:#1d6b4f;margin:2px 0}.covb.part{background:#fdecc8;color:#8a5a00}.covb.no{background:#eef1f0;color:#7c8c87}
@@ -580,30 +584,30 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 <div id="app"><div class="loading">Loading…</div></div>
 <footer class="sitefoot"><a href="schools.html">For schools</a> · <a href="guides/">Free revision guides</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="trust.html">Trust</a> · <select id="flang" class="noi18n" aria-label="Language" onchange="I18N.set(this.value)"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></footer>
 
-<script src="config.js?v=202612201714"></script>
-<script src="i18n.js?v=202612201714"></script>
-<script src="i18n_dict.js?v=202612201714"></script>
-<script src="i18n_dict2.js?v=202612201714"></script>
-<script src="i18n_dict3.js?v=202612201714"></script>
-<script src="i18n_dict4.js?v=202612201714"></script>
-<script src="calendar.js?v=202612201714"></script>
-<script src="vendor/supabase.js?v=202612201714"></script>
-<script src="chapters/b1.js?v=202612201714"></script>
-<script src="chapters/b2.js?v=202612201714"></script>
-<script src="chapters/b3.js?v=202612201714"></script>
-<script src="chapters/b4.js?v=202612201714"></script>
-<script src="chapters/b5.js?v=202612201714"></script>
-<script src="chapters/b6.js?v=202612201714"></script>
-<script src="chapters/p1.js?v=202612201714"></script>
-<script src="chapters/c1.js?v=202612201714"></script>
-<script src="chapters/c2.js?v=202612201714"></script>
-<script src="chapters/c4.js?v=202612201714"></script>
-<script src="vendor/qrcode.js?v=202612201714"></script>
-<script src="practicals.js?v=202612201714"></script>
-<script src="study.js?v=202612201714"></script>
-<script src="engine.js?v=202612201714"></script>
-<script src="backend.js?v=202612201714"></script>
-<script src="app.js?v=202612201714"></script>
+<script src="config.js?v=202612201955"></script>
+<script src="i18n.js?v=202612201955"></script>
+<script src="i18n_dict.js?v=202612201955"></script>
+<script src="i18n_dict2.js?v=202612201955"></script>
+<script src="i18n_dict3.js?v=202612201955"></script>
+<script src="i18n_dict4.js?v=202612201955"></script>
+<script src="calendar.js?v=202612201955"></script>
+<script src="vendor/supabase.js?v=202612201955"></script>
+<script src="chapters/b1.js?v=202612201955"></script>
+<script src="chapters/b2.js?v=202612201955"></script>
+<script src="chapters/b3.js?v=202612201955"></script>
+<script src="chapters/b4.js?v=202612201955"></script>
+<script src="chapters/b5.js?v=202612201955"></script>
+<script src="chapters/b6.js?v=202612201955"></script>
+<script src="chapters/p1.js?v=202612201955"></script>
+<script src="chapters/c1.js?v=202612201955"></script>
+<script src="chapters/c2.js?v=202612201955"></script>
+<script src="chapters/c4.js?v=202612201955"></script>
+<script src="vendor/qrcode.js?v=202612201955"></script>
+<script src="practicals.js?v=202612201955"></script>
+<script src="study.js?v=202612201955"></script>
+<script src="engine.js?v=202612201955"></script>
+<script src="backend.js?v=202612201955"></script>
+<script src="app.js?v=202612201955"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>
