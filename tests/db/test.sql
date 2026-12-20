@@ -224,4 +224,40 @@ do $$ declare r jsonb; c text; gid uuid; m text; begin
     if (public.game_cast(c)->>'error') is null then raise exception 'second cast'; end if; end if;
  end loop; end $$;
 reset role;
+-- students without email: add, log in with the code, lockout, reset
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+create temp table tms as select public.add_students('33333333-0000-0000-0000-000000000001', array['Maria Silva','  João   Pereira ','']) j;
+grant select on tms to anon;
+do $$ declare j jsonb := (select j from tms); r jsonb; u text := j->0->>'username'; c text := j->0->>'code'; begin
+  if jsonb_array_length(j) <> 2 then raise exception 'add_students count %', j; end if;
+  if u !~ '^maria[0-9]{4}$' or (j->1->>'username') !~ '^joao[0-9]{4}$' then raise exception 'usernames %', j; end if;
+  if (select class_id from public.profiles where id = (j->0->>'user_id')::uuid) <> '33333333-0000-0000-0000-000000000001' then raise exception 'not in class'; end if;
+  if jsonb_array_length(public.managed_list('33333333-0000-0000-0000-000000000001')) <> 2 then raise exception 'managed_list'; end if;
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub','',false);
+set role anon;
+do $$ declare j jsonb := (select j from tms); r jsonb; u text := j->0->>'username'; c text := j->0->>'code'; k int; begin
+  r := public.student_login(u, lower(c), 'test'); if r ? 'error' then raise exception 'login with right code failed %', r; end if;
+  if (r->>'password') is null or length(r->>'password') < 20 then raise exception 'no strong password'; end if;
+  perform set_config('test.em', r->>'email', false); perform set_config('test.pw', r->>'password', false);
+  for k in 1..5 loop r := public.student_login(u, 'WRONG1', 'test'); end loop;
+  r := public.student_login(u, c, 'test'); if (r->>'error') not like 'Too many%' then raise exception 'no lockout %', r; end if;
+  r := public.student_login('nobody1234', 'AAAAAA'); if (r->>'error') is null then raise exception 'unknown user'; end if;
+end $$;
+do $$ begin begin perform public.add_students('33333333-0000-0000-0000-000000000001', array['X']); raise exception 'anon added'; exception when insufficient_privilege then null; end; end $$;
+reset role;
+do $$ begin if (select encrypted_password from auth.users where email = current_setting('test.em')) <> crypt(current_setting('test.pw'), (select encrypted_password from auth.users where email = current_setting('test.em'))) then raise exception 'password not set'; end if; end $$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+do $$ begin if exists (select 1 from public.managed_students) then raise exception 'RLS: outsider sees managed students'; end if;
+  begin perform public.reset_student_code(((select j from tms)->0->>'user_id')::uuid); raise exception 'outsider reset'; exception when others then if sqlerrm like 'outsider%' then raise; end if; end; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+do $$ declare j jsonb := (select j from tms); r jsonb; begin
+  r := public.reset_student_code((j->0->>'user_id')::uuid);
+  if (select locked_until from public.managed_students where user_id = (j->0->>'user_id')::uuid) is not null then raise exception 'reset kept lock'; end if;
+  perform public.delete_managed_student((j->1->>'user_id')::uuid);
+  if exists (select 1 from public.profiles where id = (j->1->>'user_id')::uuid) then raise exception 'not deleted'; end if; end $$;
+reset role;
 \echo DB TESTS PASSED
