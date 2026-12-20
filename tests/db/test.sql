@@ -260,4 +260,14 @@ do $$ declare j jsonb := (select j from tms); r jsonb; begin
   perform public.delete_managed_student((j->1->>'user_id')::uuid);
   if exists (select 1 from public.profiles where id = (j->1->>'user_id')::uuid) then raise exception 'not deleted'; end if; end $$;
 reset role;
+-- access arrangements: teacher sets, student reads own, outsider cannot
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+select public.set_accommodation('11111111-0000-0000-0000-000000000003', 25, 'Reading support');
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+do $$ begin if (select extra_time_pct from public.student_accommodations where student_id='11111111-0000-0000-0000-000000000003') <> 25 then raise exception 'student cannot read own'; end if;
+  begin perform public.set_accommodation('11111111-0000-0000-0000-000000000003', 100, null); raise exception 'student set own extra time'; exception when others then if sqlerrm like 'student set%' then raise; end if; end; end $$;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+do $$ begin if exists (select 1 from public.student_accommodations) then raise exception 'RLS: outsider reads accommodations'; end if; end $$;
+reset role;
 \echo DB TESTS PASSED

@@ -103,6 +103,8 @@ const S=()=>{
   async gameCreate(g){const r=await sb.from('games').insert({...g,host_id:uid}).select().single();if(r.error)throw new Error(r.error.message);return r.data;},
   async gameState(id,state){const r=await sb.from('games').update({state,...(state==='ended'?{ended_at:new Date().toISOString()}:{})}).eq('id',id);if(r.error)throw new Error(r.error.message);},
   async gameSave(id,rows){if(rows.length){const r=await sb.from('game_results').upsert(rows.map(x=>({...x,game_id:id})));if(r.error)throw new Error(r.error.message);}await this.gameState(id,'ended');},
+  async accGet(uid){const r=await sb.from('student_accommodations').select('extra_time_pct,note').eq('student_id',uid).maybeSingle();if(r.error){if(/student_accommodations|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data||{extra_time_pct:0,note:null};},
+  async accSet(uid,pct,note){return rpcj('set_accommodation',{p_student:uid,p_pct:pct,p_note:note||null});},
   async studentLogin(u,c){const r=await rpcj('student_login',{p_username:u,p_code:c,p_ua:(navigator.userAgent||'').slice(0,200)});const s=await sb.auth.signInWithPassword({email:r.email,password:r.password});if(s.error)throw new Error(s.error.message);uid=s.data.user.id;sUser=s.data.user;return true;},
   async addStudents(cid,names){return rpcj('add_students',{p_class:cid,p_names:names});},
   async managedList(cid){return rpcj('managed_list',{p_class:cid});},
@@ -313,6 +315,8 @@ const D=()=>{
   async gameCreate(g){const r={...g,id:id(),host_id:me(),state:'lobby',created_at:new Date().toISOString()};(db.games=db.games||[]).push(r);save();return r;},
   async gameState(i,state){const g=(db.games||[]).find(x=>x.id===i);if(g){g.state=state;save();}},
   async gameSave(i,rows){(db.gres=db.gres||[]).push(...rows.map(x=>({...x,game_id:i})));const g=(db.games||[]).find(x=>x.id===i);if(g)g.state='ended';save();},
+  async accGet(uid){db.acc=db.acc||{};return db.acc[uid]||{extra_time_pct:0,note:null};},
+  async accSet(uid,pct,note){db.acc=db.acc||{};db.acc[uid]={extra_time_pct:pct,note:note||null};save();},
   async studentLogin(u,c){const M=db.managed||{};const k=String(u||'').trim().toLowerCase();const m=M[k];if(!m||m.code!==String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''))throw new Error('Check your username and code, or ask your teacher.');db.me=m.user_id;(m.log=m.log||[]).unshift({at:new Date().toISOString(),ok:true,ua:'this browser'});save();return true;},
   async addStudents(cid,names){db.managed=db.managed||{};const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';const out=[];names.map(n=>String(n||'').replace(/\s+/g,' ').trim()).filter(Boolean).slice(0,60).forEach(n=>{let base=n.split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g,'').slice(0,10);if(base.length<2)base='student';let u;do{u=base+String(Math.floor(Math.random()*1e4)).padStart(4,'0');}while(db.managed[u]);
    let code='';for(let i=0;i<6;i++)code+=A[Math.floor(Math.random()*A.length)];const id='m-'+u;db.users[id]={email:'',name:n,role:'student',class_id:cid,managed:true};db.managed[u]={user_id:id,username:u,code,class_id:cid,log:[]};out.push({user_id:id,name:n,username:u,code});});save();return out;},

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta name="robots" content="noindex">
-<script>try{var lk=new URLSearchParams(location.search).get('look');if(lk==='aura'||lk==='classic')localStorage.setItem('ion-look',lk);if(localStorage.getItem('ion-look')!=='classic')document.documentElement.classList.add('look-aura');}catch(e){}</script>
+<script>try{var lk=new URLSearchParams(location.search).get('look');if(lk==='aura'||lk==='classic')localStorage.setItem('ion-look',lk);if(localStorage.getItem('ion-look')!=='classic')document.documentElement.classList.add('look-aura');var ax=JSON.parse(localStorage.getItem('ion-ax')||'{}');if(ax.size)document.documentElement.classList.add('ax-'+ax.size);if(ax.font){document.documentElement.classList.add('ax-font');var lf=document.createElement('link');lf.id='axfont';lf.rel='stylesheet';lf.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap';document.head.appendChild(lf);}if(ax.calm)document.documentElement.classList.add('ax-calm');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ionaura</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2e33">
@@ -495,6 +495,16 @@ html.look-aura .pil4 a{background:linear-gradient(160deg,color-mix(in srgb,var(-
 html.look-aura .obk{background:linear-gradient(160deg,rgba(16,185,129,.16),rgba(6,182,212,.05));border-color:rgba(16,185,129,.5)}
 @media(max-width:1100px){.nic{display:inline!important}.nlb{display:none!important}}
 @media(min-width:701px) and (max-width:1320px){#nav{flex-wrap:nowrap;gap:5px}.nb{padding:0 9px;font-size:14px;min-height:36px;white-space:nowrap}.thmb{width:36px;height:36px;font-size:17px}header.top .in{gap:8px}}
+html.ax-lg body{zoom:1.12}html.ax-xl body{zoom:1.25}
+html.ax-font body,html.ax-font body :not(code):not(.mono):not(svg *){font-family:'Atkinson Hyperlegible',Verdana,Tahoma,sans-serif!important;letter-spacing:.015em;word-spacing:.06em}html.ax-font p,html.ax-font li{line-height:1.7}
+html.ax-calm *,html.ax-calm *::before,html.ax-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.ax-calm body::after{display:none}
+.axrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.axrow>span{min-width:120px;font-weight:600}
+.ctools{display:inline-flex;gap:6px;margin-left:auto;flex-wrap:wrap}.codebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pickov{position:fixed;inset:0;z-index:200;background:rgba(5,8,22,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.pickc{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:720px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}.pickc.left{text-align:left;max-width:520px}
+.pickn{font:800 clamp(48px,9vw,110px)/1.1 Outfit,Lexend,sans-serif;margin:20px 0;min-height:1.2em}.pickn.done{animation:pkpop .5s cubic-bezier(.3,1.6,.5,1);background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes pkpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+html.look-aura .pickc{background:linear-gradient(160deg,#141a3a,#0b1030)}
 .chgo{font-size:17px;padding:12px 22px}.chgo[disabled]{opacity:.75;cursor:not-allowed}.chl+.acts{margin:10px 0 4px}
 .chrw{margin:8px 0 4px;font-size:15px}.race{background:var(--panel);border-radius:14px;padding:10px 14px;margin:8px 0 18px}.race h3{margin:0 0 6px}.rr{display:grid;grid-template-columns:2.2em 8em 1fr 3em;gap:8px;align-items:center;padding:3px 0}.rr.me{font-weight:800}.rr.me .rn{color:#1d6b4f}.rr .rp{text-align:center}.rr b{text-align:right}
 .covsw{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;margin-top:8px;font-size:14px;cursor:pointer}.band .covsw{background:var(--panel)}.covb{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:#d6f2e2;color:#1d6b4f;margin:2px 0}.covb.part{background:#fdecc8;color:#8a5a00}.covb.no{background:#eef1f0;color:#7c8c87}
@@ -590,30 +600,30 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 <div id="app"><div class="loading">Loading…</div></div>
 <footer class="sitefoot"><a href="features.html">Features</a> · <a href="schools.html">For schools</a> · <a href="faq.html">FAQ</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="status.html">Status</a> · <a href="guides/">Free revision guides</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="trust.html">Trust</a> · <select id="flang" class="noi18n" aria-label="Language" onchange="I18N.set(this.value)"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></footer>
 
-<script src="config.js?v=202612202123"></script>
-<script src="i18n.js?v=202612202123"></script>
-<script src="i18n_dict.js?v=202612202123"></script>
-<script src="i18n_dict2.js?v=202612202123"></script>
-<script src="i18n_dict3.js?v=202612202123"></script>
-<script src="i18n_dict4.js?v=202612202123"></script>
-<script src="calendar.js?v=202612202123"></script>
-<script src="vendor/supabase.js?v=202612202123"></script>
-<script src="chapters/b1.js?v=202612202123"></script>
-<script src="chapters/b2.js?v=202612202123"></script>
-<script src="chapters/b3.js?v=202612202123"></script>
-<script src="chapters/b4.js?v=202612202123"></script>
-<script src="chapters/b5.js?v=202612202123"></script>
-<script src="chapters/b6.js?v=202612202123"></script>
-<script src="chapters/p1.js?v=202612202123"></script>
-<script src="chapters/c1.js?v=202612202123"></script>
-<script src="chapters/c2.js?v=202612202123"></script>
-<script src="chapters/c4.js?v=202612202123"></script>
-<script src="vendor/qrcode.js?v=202612202123"></script>
-<script src="practicals.js?v=202612202123"></script>
-<script src="study.js?v=202612202123"></script>
-<script src="engine.js?v=202612202123"></script>
-<script src="backend.js?v=202612202123"></script>
-<script src="app.js?v=202612202123"></script>
+<script src="config.js?v=202612202129"></script>
+<script src="i18n.js?v=202612202129"></script>
+<script src="i18n_dict.js?v=202612202129"></script>
+<script src="i18n_dict2.js?v=202612202129"></script>
+<script src="i18n_dict3.js?v=202612202129"></script>
+<script src="i18n_dict4.js?v=202612202129"></script>
+<script src="calendar.js?v=202612202129"></script>
+<script src="vendor/supabase.js?v=202612202129"></script>
+<script src="chapters/b1.js?v=202612202129"></script>
+<script src="chapters/b2.js?v=202612202129"></script>
+<script src="chapters/b3.js?v=202612202129"></script>
+<script src="chapters/b4.js?v=202612202129"></script>
+<script src="chapters/b5.js?v=202612202129"></script>
+<script src="chapters/b6.js?v=202612202129"></script>
+<script src="chapters/p1.js?v=202612202129"></script>
+<script src="chapters/c1.js?v=202612202129"></script>
+<script src="chapters/c2.js?v=202612202129"></script>
+<script src="chapters/c4.js?v=202612202129"></script>
+<script src="vendor/qrcode.js?v=202612202129"></script>
+<script src="practicals.js?v=202612202129"></script>
+<script src="study.js?v=202612202129"></script>
+<script src="engine.js?v=202612202129"></script>
+<script src="backend.js?v=202612202129"></script>
+<script src="app.js?v=202612202129"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>
