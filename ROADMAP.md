@@ -138,7 +138,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 - ✅ Onboarding: teacher getting-started checklist, guided tours per role, login cards + CSV import, demo for every role, help panel with FAQ/status/contact · ⏳ school admin onboarding guide
 - ✅ Accessibility settings (text size, easy-to-read font, reduce motion), extra time per student, calm game mode · 👤 manual screen-reader test
 **P1 next**
-- ⏳ Content: complete all 0654 topics (biggest gap; 11 topics / 478 questions today) · ⏳ searchable question bank with filters · ⏳ ready-made weekly homework sets · ⏳ mock paper per topic
+- ⏳ Content: complete all 0654 topics (biggest gap; 11 topics / 478 questions today) · ✅ searchable question bank (search every chapter; filters for subject, chapter, type, level, Core/Extended, diagrams; preview with answer and explanation; set as homework, print worksheet with or without answers; search inside hand-picked homework) · ⏳ ready-made weekly homework sets · ✅ mock paper per chapter (about 30 marks, every section, multi-part questions kept together; print or set)
 - 🟡 Mastery by objective, misconception engine, staged hints · 🟡 games→academic records (follow-up homework done) · ⏳ team games, image questions in games
 - ✅ Random student picker, exit tickets · ⏳ live polls · 🟡 PDF exports (print) · ⏳ Excel exports everywhere
 - 👤 Google/Microsoft sign-in (needs Google Cloud + Azure app registration by Mo) · ⏳ CSV class export
