@@ -27,9 +27,9 @@ def fn(page, l):
     return f"{page}.html" if l == 'en' else f"{page}.{l}.html"
 
 UI = {
- 'en': {'home': 'Ionaura', 'guides': 'Revision guides', 'teachers': 'Teachers', 'students': 'Students', 'parents': 'Parents', 'schools': 'Schools', 'about': 'About', 'privacy': 'Privacy', 'trust': 'Trust centre', 'upd': 'Last updated: 17 December 2026', 'back': 'Back to Ionaura'},
- 'pt': {'home': 'Ionaura', 'guides': 'Guias de revisão', 'teachers': 'Professores', 'students': 'Alunos', 'parents': 'Encarregados de educação', 'schools': 'Escolas', 'about': 'Sobre', 'privacy': 'Privacidade', 'trust': 'Centro de confiança', 'upd': 'Última atualização: 17 de dezembro de 2026', 'back': 'Voltar ao Ionaura'},
- 'es': {'home': 'Ionaura', 'guides': 'Guías de repaso', 'teachers': 'Profesores', 'students': 'Alumnos', 'parents': 'Familias', 'schools': 'Colegios', 'about': 'Acerca de', 'privacy': 'Privacidad', 'trust': 'Centro de confianza', 'upd': 'Última actualización: 17 de diciembre de 2026', 'back': 'Volver a Ionaura'},
+ 'en': {'home': 'Ionaura', 'guides': 'Revision guides', 'teachers': 'Teachers', 'students': 'Students', 'parents': 'Parents', 'schools': 'Schools', 'about': 'About', 'privacy': 'Privacy', 'trust': 'Trust centre', 'upd': 'Last updated: 22 December 2026', 'back': 'Back to Ionaura'},
+ 'pt': {'home': 'Ionaura', 'guides': 'Guias de revisão', 'teachers': 'Professores', 'students': 'Alunos', 'parents': 'Encarregados de educação', 'schools': 'Escolas', 'about': 'Sobre', 'privacy': 'Privacidade', 'trust': 'Centro de confiança', 'upd': 'Última atualização: 22 de dezembro de 2026', 'back': 'Voltar ao Ionaura'},
+ 'es': {'home': 'Ionaura', 'guides': 'Guías de repaso', 'teachers': 'Profesores', 'students': 'Alumnos', 'parents': 'Familias', 'schools': 'Colegios', 'about': 'Acerca de', 'privacy': 'Privacidad', 'trust': 'Centro de confianza', 'upd': 'Última actualización: 22 de diciembre de 2026', 'back': 'Volver a Ionaura'},
 }
 
 def page(name, l, title, desc, body):

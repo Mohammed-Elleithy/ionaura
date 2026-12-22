@@ -103,6 +103,11 @@ const S=()=>{
   async gameCreate(g){const r=await sb.from('games').insert({...g,host_id:uid}).select().single();if(r.error)throw new Error(r.error.message);return r.data;},
   async gameState(id,state){const r=await sb.from('games').update({state,...(state==='ended'?{ended_at:new Date().toISOString()}:{})}).eq('id',id);if(r.error)throw new Error(r.error.message);},
   async gameSave(id,rows){if(rows.length){const r=await sb.from('game_results').upsert(rows.map(x=>({...x,game_id:id})));if(r.error)throw new Error(r.error.message);}await this.gameState(id,'ended');},
+  async behList(o){let q=sb.from('behaviour_points').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).limit(1000);if(o.ids){if(!o.ids.length)return[];q=q.in('student_id',o.ids);}if(o.since)q=q.gte('created_at',o.since.toISOString());const r=await q;if(r.error){if(/behaviour_points|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data;},
+  async behGive(ids,reason,points,note){return rpcj('give_behaviour',{p_students:ids,p_reason:reason,p_points:points,p_note:note||null});},
+  async behRemove(id){return rpcj('remove_behaviour',{p_id:id});},
+  async behReasons(){try{return await rpcj('behaviour_reasons',{});}catch(e){return null;}},
+  async behSetReasons(l){return rpcj('set_behaviour_reasons',{p_list:l});},
   async accGet(uid){const r=await sb.from('student_accommodations').select('extra_time_pct,note').eq('student_id',uid).maybeSingle();if(r.error){if(/student_accommodations|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data||{extra_time_pct:0,note:null};},
   async accSet(uid,pct,note){return rpcj('set_accommodation',{p_student:uid,p_pct:pct,p_note:note||null});},
   async studentLogin(u,c){const r=await rpcj('student_login',{p_username:u,p_code:c,p_ua:(navigator.userAgent||'').slice(0,200)});const s=await sb.auth.signInWithPassword({email:r.email,password:r.password});if(s.error)throw new Error(s.error.message);uid=s.data.user.id;sUser=s.data.user;return true;},
@@ -315,6 +320,12 @@ const D=()=>{
   async gameCreate(g){const r={...g,id:id(),host_id:me(),state:'lobby',created_at:new Date().toISOString()};(db.games=db.games||[]).push(r);save();return r;},
   async gameState(i,state){const g=(db.games||[]).find(x=>x.id===i);if(g){g.state=state;save();}},
   async gameSave(i,rows){(db.gres=db.gres||[]).push(...rows.map(x=>({...x,game_id:i})));const g=(db.games||[]).find(x=>x.id===i);if(g)g.state='ended';save();},
+  async behList(o){if(!db.beh){const L=db.classes[0]?Object.entries(db.users).filter(([,u])=>u.role==='student'&&u.class_id===db.classes[0].id).map(([i])=>i):[];db.beh=[['Late to lesson',1,2],['No homework',1,5],['Using a phone',2,9]].map(([r,p,d],k)=>({id:k+1,student_id:L[k+1]||L[0],class_id:db.classes[0]&&db.classes[0].id,given_by:'demo-teacher',given_name:'Demo Teacher',reason:r,points:p,note:null,created_at:new Date(Date.now()-d*864e5).toISOString(),removed_at:null}));if(L.includes('demo-you'))db.beh.push({id:9,student_id:'demo-you',class_id:db.classes[0].id,given_by:'demo-teacher',given_name:'Demo Teacher',reason:'No equipment',points:1,note:'Calculator missing',created_at:new Date(Date.now()-3*864e5).toISOString(),removed_at:null});save();}
+   const staff=['teacher','school'].includes(U().role);return delay(db.beh.filter(b=>(!o.ids||o.ids.includes(b.student_id))&&(!o.since||new Date(b.created_at)>=o.since)&&(staff||!b.removed_at)).sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(b=>({...b})));},
+  async behGive(ids,reason,points,note){await this.behList({});ids.forEach(i=>db.beh.push({id:Date.now()+Math.random(),student_id:i,class_id:(db.users[i]||{}).class_id,given_by:'demo-teacher',given_name:'Demo Teacher',reason,points,note:note||null,created_at:new Date().toISOString(),removed_at:null}));save();return ids.length;},
+  async behRemove(id){const b=(db.beh||[]).find(x=>String(x.id)===String(id));if(b){b.removed_at=new Date().toISOString();save();}},
+  async behReasons(){return db.behReasons||null;},
+  async behSetReasons(l){db.behReasons=l;save();},
   async accGet(uid){db.acc=db.acc||{};return db.acc[uid]||{extra_time_pct:0,note:null};},
   async accSet(uid,pct,note){db.acc=db.acc||{};db.acc[uid]={extra_time_pct:pct,note:note||null};save();},
   async studentLogin(u,c){const M=db.managed||{};const k=String(u||'').trim().toLowerCase();const m=M[k];if(!m||m.code!==String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''))throw new Error('Check your username and code, or ask your teacher.');db.me=m.user_id;(m.log=m.log||[]).unshift({at:new Date().toISOString(),ok:true,ua:'this browser'});save();return true;},
@@ -471,7 +482,7 @@ const D=()=>{
  };};
 /* Short in-memory cache for read calls: moving between pages does not fetch the same data again.
    Any other call (a change) clears it, and nothing is kept across a reload, so a reload always shows fresh data. */
-const READS=new Set(['classes','students','totals','classHomework','myClass','myAttempts','myHomework','mySubmissions','materials','assessments','results','studentResults','myResults',
+const READS=new Set(['behList','behReasons','classes','students','totals','classHomework','myClass','myAttempts','myHomework','mySubmissions','materials','assessments','results','studentResults','myResults',
  'peopleNames','coteachers','libList','schoolAssessments','sharedReports','gameList','qsList','cbList','myChildren','childData','mySchool','myTeacherRequest','classById','classesOf',
  'submissionsFor','hwAttempts','hwAttemptsMine','classAttempts','studentAttempts','studentSubmissions','attemptsSince','calEvents','schoolTeachers','myDepts','deptMembers','notesFor','notes',
  'templateResults','secondMarks','allowance','images','board','leaderboard','challengeBoard','myParentCode','myParentCount','integrityFlags','writtenToReview']);

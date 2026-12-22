@@ -270,6 +270,35 @@ do $$ begin if (select extra_time_pct from public.student_accommodations where s
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
 do $$ begin if exists (select 1 from public.student_accommodations) then raise exception 'RLS: outsider reads accommodations'; end if; end $$;
 reset role;
+-- behaviour points: teacher gives, student + parent + head read, other students cannot; removal hides it from the family but keeps the record
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+select public.give_behaviour(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Late to lesson', 1, null);
+select public.give_behaviour(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Unsafe in the lab', 3, 'Ran with a beaker');
+do $$ declare u text; n int; begin
+ if (select count(*) from public.behaviour_points) <> 2 then raise exception 'teacher cannot read behaviour'; end if;
+ foreach u in array array['1','3','4'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  select count(*) into n from public.behaviour_points; if n <> 2 then raise exception 'behaviour: user % sees % rows', u, n; end if; end loop;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+ if exists (select 1 from public.behaviour_points) then raise exception 'RLS: outsider reads behaviour points'; end if;
+ foreach u in array array['3','4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  begin perform public.give_behaviour(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Hacked', 5, null); raise exception 'BAD give by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.remove_behaviour((select max(id) from public.behaviour_points)); raise exception 'BAD remove by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin insert into public.behaviour_points(student_id,reason,points) values ('11111111-0000-0000-0000-000000000003','x y',1); raise exception 'BAD direct insert'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.set_behaviour_reasons('[{"r":"Late","p":1}]'); raise exception 'BAD reasons by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ begin perform public.give_behaviour(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Too many', 9, null); raise exception 'BAD points'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform public.remove_behaviour((select min(id) from public.behaviour_points));
+ if (select count(*) from public.behaviour_points) <> 2 then raise exception 'record lost'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+ if (select count(*) from public.behaviour_points) <> 1 then raise exception 'removed point still shown to student'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000001',false);
+ perform public.set_behaviour_reasons('[{"r":"Late","p":1},{"r":"Phone","p":2}]');
+ begin perform public.set_behaviour_reasons('[{"r":"Late","p":7}]'); raise exception 'BAD list'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ if jsonb_array_length(public.behaviour_reasons()) <> 2 then raise exception 'teacher does not get the school list'; end if;
+end $$;
+reset role;
 -- SCHOOL ISOLATION: a second school's head, teacher and student must see nothing of the first school
 select set_config('request.jwt.claim.sub','',false); select set_config('request.jwt.claim.role','',false);
 insert into auth.users(id,email) values ('aaaaaaaa-0000-0000-0000-000000000001','head@other.test'),('aaaaaaaa-0000-0000-0000-000000000002','teach@other.test'),('aaaaaaaa-0000-0000-0000-000000000003','kidb@gmail.test') on conflict do nothing;
@@ -282,7 +311,8 @@ do $$ declare u text; t record; n int; bad text := ''; begin
   perform set_config('request.jwt.claim.sub',u,false);
   for t in select c.relname from pg_class c join pg_namespace s on s.oid=c.relnamespace where s.nspname='public' and c.relkind in ('r','v') order by 1 loop
    begin execute format('select count(*) from public.%I',t.relname) into n; exception when insufficient_privilege then n:=0; end;
-   if t.relname='app_settings' then continue; end if;
+   if t.relname in ('app_settings','question_bank') then continue; -- shared by every school, holds no personal data
+   end if;
    if t.relname='schools' then execute 'select count(*) from public.schools where id <> ''bbbbbbbb-0000-0000-0000-000000000001''' into n; end if;
    if t.relname='profiles' then execute 'select count(*) from public.profiles where coalesce(school_id::text,'''') <> ''bbbbbbbb-0000-0000-0000-000000000001'' and id::text <> current_setting(''request.jwt.claim.sub'')' into n; end if;
    if n>0 then bad := bad || right(u,1)||':'||t.relname||'='||n||' '; end if;
@@ -293,6 +323,7 @@ do $$ declare u text; t record; n int; bad text := ''; begin
  if jsonb_array_length(public.managed_list('33333333-0000-0000-0000-000000000001')) <> 0 then raise exception 'managed_list leaks across schools'; end if;
  begin perform public.add_students('33333333-0000-0000-0000-000000000001', array['Intruder']); raise exception 'LEAK add_students'; exception when others then if sqlerrm like 'LEAK%' then raise; end if; end;
  begin perform public.set_accommodation('11111111-0000-0000-0000-000000000003', 100, null); raise exception 'LEAK set_accommodation'; exception when others then if sqlerrm like 'LEAK%' then raise; end if; end;
+ begin perform public.give_behaviour(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Leak', 1, null); raise exception 'LEAK give_behaviour'; exception when others then if sqlerrm like 'LEAK%' then raise; end if; end;
  begin perform public.student_signout_all('11111111-0000-0000-0000-000000000003'); raise exception 'LEAK signout'; exception when others then if sqlerrm like 'LEAK%' then raise; end if; end;
  perform set_config('request.jwt.claim.sub','aaaaaaaa-0000-0000-0000-000000000003',false);
  if (public.game_join('TEST01', null, 1)->>'error') is null then raise exception 'LEAK game_join'; end if;
