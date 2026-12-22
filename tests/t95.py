@@ -54,7 +54,7 @@ with sync_playwright() as p:
     go('#papers');pg.click('#ptier [data-v=c]');pg.wait_for_timeout(400);assert 'Paper 1' in pg.inner_text('.pcard.p2') and 'Paper 3' in pg.inner_text('.pcard.p4');go('#pe-2');pg.click('#pgo');pg.wait_for_selector('.xpaper');assert not any(q.get('x') for q in X()['items']);print('core paper 1 questions',len(X()['items']))
     # virtual labs
     for i in ('p1-pend','p1-dens','c2-chrom','c2-salt'):
-        go('#lab-'+i);pg.click('[data-ls="5"]');pg.wait_for_timeout(500);assert pg.locator('#lsimB .vls').count()==1,i
+        go('#lab-'+i);pg.click('[data-ls="5"]');pg.locator('.lexp summary').count() and pg.click('.lexp summary');pg.wait_for_timeout(500);assert pg.locator('#lsimB .vls').count()==1,i
         if i=='c2-chrom': pg.click('#lsimB #vcg');pg.wait_for_timeout(2500)
         if i=='p1-dens': pg.click('#lsimB #vdb');assert pg.inner_text('#lsimB #vdl')=='62'
         if i=='p1-pend': pg.click('#lsimB #vpg');pg.wait_for_timeout(2500);pg.click('#lsimB #vpg');assert 'period' in pg.inner_text('#lsimB #vpo')

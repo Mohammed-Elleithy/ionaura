@@ -177,11 +177,13 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24d2. ✅ Set a full exam paper for a class (Homework > Set a full exam paper; v76, t108)
 24e. ✅ Installable app for all four roles (pwa.js, sw.js, manifest.webmanifest, t113, t114): bottom menu on phones, Get the app page, offline practice and homework, answers sent later with their own time (v79)
 26. ✅ Paper 6 sets for B3, B5, B6, C1, C3, C4, P2 (14 new, 50 in all, every chapter covered, t115); the results table now stays visible next to every part
+27. ✅ Hands-on labs (bench.js, t117): nine experiments where the student plans, measures, reads the instruments, calculates and concludes: spring, pendulum, wire resistance, osmosis, lipase, pondweed, cooling curve, lens, titration. Small PT/ES labels (t116)
+28. 💡 More hands-on labs: potometer, two cans, reaction time, electrolysis of copper, density, salts
 24f. ⏳ Store builds and notifications: see APP_STORES.md (needs Mo's developer accounts)
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: hands-on labs (main session) 22 Dec
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec)

@@ -1,0 +1,67 @@
+# Hands-on labs: a robot does all nine experiments from plan to report, takes every reading, and the results land in the results table. Also: wrong readings, bad plan, phone width.
+from playwright.sync_api import sync_playwright
+import os,sys,time
+SH=os.environ.get('SHOT','/tmp/t117_')
+ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light']
+IDS=sys.argv[1:] or ALL
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(500);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(700);pg.click('#dS');pg.wait_for_timeout(1300)
+    J=pg.evaluate
+    def rd():
+        for _ in range(3):
+            pg.wait_for_selector('#bi',timeout=8000);t=J("document.getElementById('lbench').dataset.t");pg.fill('#bi',t);pg.click('#bf .btn');pg.wait_for_timeout(60)
+            if not pg.locator('#bpan #bi').count():return
+    for id in IDS:
+        J(f"location.hash='#lab-{id}'");pg.wait_for_selector('.lsteps');pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
+        n=pg.locator('.bplan').count();assert pg.locator('#bgo').is_disabled()
+        for i in range(n): pg.click(f'[data-p="{i}~{J(f"IonBench.X[`{id}`].plan[{i}].a")}"]')
+        pg.screenshot(path=SH+id+'_1.png');pg.click('#bgo')
+        X=J(f"(()=>{{const c=IonBench.X['{id}'];return{{mode:c.mode,vals:c.vals,min:c.min,seq:!!c.seq,split:!!c.split,fade:!!c.fade,ni:c.inst?c.inst.length:0}}}})()")
+        vals=X['vals'] if X['seq'] or X['mode']!='count' else X['vals'][:X['min']]
+        for k,v in enumerate(vals):
+            if not X['seq']: pg.click(f'[data-v="{v}"]')
+            if X['mode']=='tap':
+                rd() if False else None
+                pg.wait_for_selector('#bi');pg.fill('#bi',J("document.getElementById('lbench').dataset.t"));pg.click('#bf .btn');E=float(J("document.getElementById('lbench').dataset.e"))
+                pg.click('#bop');pg.wait_for_timeout(int((E-1.0)/2.4*1000) if k else int(E/2.4*1000)+300);pg.click('#bop')
+                if k==1: pg.screenshot(path=SH+id+'_2.png')
+                for _ in range(120):
+                    if 'colour changed' in pg.text_content('#bsc svg'):break
+                    pg.click('#bdr')
+                pg.click('#bst');pg.wait_for_selector('#bi');pg.fill('#bi',J("document.getElementById('lbench').dataset.t"));pg.click('#bf .btn');pg.wait_for_timeout(100);continue
+            if X['mode']=='focus':
+                V=J(f"IonBench.X['{id}'].V({v})")
+                if k==0: pg.click('#brun');assert 'Not sharp' in pg.inner_text('#bmsg')
+                pg.fill('#bsl',str(round(V,1)));pg.wait_for_timeout(60)
+                if k==1: pg.screenshot(path=SH+id+'_2.png')
+                pg.click('#brun');pg.wait_for_timeout(80);continue
+            pg.click('#brun')
+            if X['mode']=='read':
+                if k==1: pg.wait_for_selector('#bi');pg.fill('#bi','999');pg.click('#bf .btn');assert 'Look again' in pg.inner_text('#bmsg');pg.screenshot(path=SH+id+'_2.png')
+                for i in range(X['ni']):
+                    pg.wait_for_selector('#bi',timeout=8000);pg.fill('#bi',J("document.getElementById('lbench').dataset.t"));pg.click('#bf .btn');pg.wait_for_timeout(60)
+            elif X['mode']=='time':
+                T=J(f"IonBench.X['{id}'].T({v})")
+                if X['fade']:
+                    if T>300: pg.wait_for_function("!document.querySelector('#brun')||document.querySelector('#brun').textContent!=='Stop the clock'",timeout=30000)
+                    else: pg.wait_for_function(f"parseInt(document.querySelector('#bsc svg text').textContent)>={T*1.03}",timeout=30000);pg.click('#brun')
+                else:
+                    pg.wait_for_timeout(300);pg.click('#brun');pg.wait_for_function(f"parseFloat([...document.querySelectorAll('#bsc svg text')].pop().textContent)>={10*T-.05}",timeout=30000)
+                    pg.screenshot(path=SH+id+'_2.png') if False else None;pg.click('#brun')
+                pg.wait_for_timeout(120)
+            elif X['mode']=='count':
+                if k==0: pg.wait_for_timeout(3000);pg.screenshot(path=SH+id+'_2.png')
+                pg.wait_for_selector('#bi',timeout=30000);pg.fill('#bi',J("document.getElementById('lbench').dataset.t"));pg.click('#bf .btn');pg.wait_for_timeout(80)
+        assert pg.locator('#bnx').is_enabled(),(id,pg.inner_text('#lbench')[:900])
+        pg.click('#bnx');pg.wait_for_selector('#bcon');pg.screenshot(path=SH+id+'_3.png',full_page=True)
+        if pg.locator('#bf').count(): pg.fill('#bi','1');pg.click('#bf .btn');assert pg.inner_text('#bmsg')
+        pg.locator(f'[data-c="{J(f"IonBench.X[`{id}`].con.a")}"]').click();pg.click('#bnx');pg.wait_for_selector('.brep');sc=pg.inner_text('.bsco');pg.screenshot(path=SH+id+'_4.png')
+        t=pg.inner_text('#lbench');assert 'NaN' not in t and 'undefined' not in t,t
+        pg.click('#bsv');pg.wait_for_selector('.rin');R=pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)');f=sum(1 for r in R if r);print(id,sc,f,'/',len(R));assert f>=len(R)*.5 and not any('NaN' in r or 'undefined' in r for r in R),R
+        assert pg.locator('#lgr svg').count() or id in('c7-titr',),id
+    # phone: no sideways scroll in any phase
+    pg.set_viewport_size({'width':390,'height':800});J("location.hash='#lab-p1-spring'");pg.wait_for_timeout(500);pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
+    for i in range(2): pg.click(f'[data-p="{i}~1"]')
+    pg.click('#bgo');assert not J("document.documentElement.scrollWidth>innerWidth+1");pg.click('#brun');pg.wait_for_selector('#bi');pg.screenshot(path=SH+'phone.png');assert not J("document.documentElement.scrollWidth>innerWidth+1")
+    assert not errs,errs;print('t117 ok')

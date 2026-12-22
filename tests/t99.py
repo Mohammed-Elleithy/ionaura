@@ -8,7 +8,7 @@ with sync_playwright() as p:
     c=pg.evaluate("()=>{const c=CHAPTERS.find(c=>c.id==='c7');return {n:c.questions.length,mcq:c.questions.filter(q=>q.ty==='mcq').length,grp:new Set(c.questions.filter(q=>q.grp).map(q=>q.grp)).size,help:c.sections.every(s=>HELPME.S['c7/'+s[0]]),fl:FLASH.c7.length}}")
     assert c['n']>=50 and c['mcq']>=14 and c['grp']>=5 and c['help'] and c['fl']>=15,c
     # titration: careful run, end-point colour, concordant results
-    go('#lab-c7-titr');pg.click('[data-ls="5"]');pg.wait_for_timeout(400);
+    go('#lab-c7-titr');pg.click('[data-ls="5"]');pg.locator('.lexp summary').count() and pg.click('.lexp summary');pg.wait_for_timeout(400);
     def run():
         for _ in range(60):
             t=pg.inner_text('#tiM')
