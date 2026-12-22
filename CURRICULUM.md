@@ -17,7 +17,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B6 Human nutrition | B6.01 Diet · B6.02 Digestive system · B6.03 Digestion | ✅ 60 |
 | B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ✅ 60 (syllabus B8 and B9) |
 | B8 Diseases and immunity | B8.01 Pathogens and transmissible diseases · B8.02 The immune response | ✅ 40 |
-| B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ⏳ |
+| B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ✅ 39 |
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ⏳ |
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ⏳ |
 | B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ⏳ |
@@ -36,7 +36,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | C6 Chemical reactions | C6.01 Physical and chemical changes · C6.02 Rate of reaction · C6.03 Redox reactions | ✅ 38 |
 | C7 Acids, bases and salts | C7.01 Characteristic properties of acids and bases · C7.02 Oxides · C7.03 Preparation of salts | ✅ 55 |
 | C8 The Periodic Table | C8.01 Arrangement of elements · C8.02 Group I properties · C8.03 Group VII properties · C8.04 Transition elements · C8.05 The noble gases | ✅ 42 |
-| C9 Metals | C9.01 Properties of metals · C9.02 Uses of metals · C9.03 Alloys and their properties · C9.04 Reactivity series · C9.05 Corrosion of metals · C9.06 Extraction of metals | ⏳ |
+| C9 Metals | C9.01 Properties of metals · C9.02 Uses of metals · C9.03 Alloys and their properties · C9.04 Reactivity series · C9.05 Corrosion of metals · C9.06 Extraction of metals | ✅ 41 |
 | C10 Chemistry of the environment | C10.01 Air quality and climate · C10.02 Water | ⏳ |
 | C11 Organic chemistry | C11.01 Formulae and terminology · C11.02 Naming organic compounds · C11.03 Alkanes · C11.04 Alkenes · C11.05 Alcohols · C11.06 Fuels · C11.07 Polymers | ⏳ |
 | C12 Experimental techniques and chemical analysis | C12.01 Experimental design · C12.02 Separation and purification · C12.03 Chromatography · C12.04 Identification of ions and gases · C12.05 Acid–base titrations | ⏳ |
@@ -47,7 +47,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | P1 Motion | P1.01 Measuring length and volume · P1.02 Density · P1.03 Measuring time · P1.04 Speed · P1.05 Acceleration · P1.06 Mass, weight and gravity · P1.07 Forces · P1.08 Force, mass and acceleration · P1.09 Stretching springs · P1.10 Turning forces · P1.11 Pressure | ✅ 64 |
 | P2 Energy, work and power | P2.01 Energy stores, transfers and conservation · P2.02 Energy calculations · P2.03 Energy resources · P2.04 Doing work · P2.05 Power | ✅ 59 (syllabus P1.6) |
 | P3 Thermal physics | P3.01 Kinetic particle model of matter · P3.02 Pressure changes · P3.03 Matter and thermal properties · P3.04 Thermal processes | ✅ 53 |
-| P4 Properties of waves | P4.01 General wave properties · P4.02 Light · P4.03 Electromagnetic spectrum · P4.04 Sound | ⏳ |
+| P4 Properties of waves | P4.01 General wave properties · P4.02 Light · P4.03 Electromagnetic spectrum · P4.04 Sound | ✅ 50 |
 | P5 Electricity and magnetism | P5.01 Electric charge · P5.02 Current, voltage and resistance · P5.03 Electrical energy and electrical power · P5.04 Magnetism | ⏳ |
 | P6 Electric circuits | P6.01 Describing circuits · P6.02 Resistors · P6.03 Circuit calculations · P6.04 Electrical safety | ⏳ |
 | P7 Electromagnetic effects | P7.01 Magnetic effect of current · P7.02 Force on a current-carrying conductor · P7.03 The d.c. motor · P7.04 Electromagnetic induction · P7.05 The a.c. generator · P7.06 The transformer | ⏳ |

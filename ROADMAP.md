@@ -152,10 +152,9 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 4. ✅ P3 Thermal physics (53 questions; t100)
 5. ✅ B8 Diseases and immunity (40; t100)
 6. ✅ C8 The Periodic Table (42; t100)
-WIP: P4, B9 and C9 (main session) 22 Dec
-7. ⏳ P4 Properties of waves
-8. ⏳ B9 Gas exchange and respiration
-9. ⏳ C9 Metals
+7. ✅ P4 Properties of waves (50; t101)
+8. ✅ B9 Gas exchange and respiration (39; t101)
+9. ✅ C9 Metals (41; t101)
 10. ⏳ P5 Electricity and magnetism
 11. ⏳ B10 Coordination and response
 12. ⏳ C10 Chemistry of the environment
@@ -178,7 +177,7 @@ WIP: P4, B9 and C9 (main session) 22 Dec
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v55 were run live on 22 Dec)
+migration_v56.sql (P4), migration_v57.sql (B9), migration_v58.sql (C9)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
