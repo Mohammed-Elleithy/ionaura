@@ -34,7 +34,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | 🟡 27 (top up to 40) |
 | C5 Chemical energetics | C5.01 Exothermic and endothermic reactions | ✅ 39 |
 | C6 Chemical reactions | C6.01 Physical and chemical changes · C6.02 Rate of reaction · C6.03 Redox reactions | ✅ 38 |
-| C7 Acids, bases and salts | C7.01 Characteristic properties of acids and bases · C7.02 Oxides · C7.03 Preparation of salts | ⏳ |
+| C7 Acids, bases and salts | C7.01 Characteristic properties of acids and bases · C7.02 Oxides · C7.03 Preparation of salts | ✅ 55 |
 | C8 The Periodic Table | C8.01 Arrangement of elements · C8.02 Group I properties · C8.03 Group VII properties · C8.04 Transition elements · C8.05 The noble gases | ⏳ |
 | C9 Metals | C9.01 Properties of metals · C9.02 Uses of metals · C9.03 Alloys and their properties · C9.04 Reactivity series · C9.05 Corrosion of metals · C9.06 Extraction of metals | ⏳ |
 | C10 Chemistry of the environment | C10.01 Air quality and climate · C10.02 Water | ⏳ |
@@ -54,7 +54,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ⏳ |
 | P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ⏳ |
 
-Totals on 22 Dec 2026: 15 of 36 chapters exist (729 questions). 21 chapters missing, 4 to top up (C1, C4, B3, B4).
+Totals on 22 Dec 2026: 16 of 36 chapters exist (784 questions). 20 chapters missing, 4 to top up.
 
 ## Notes for writing content
 - Chapter ids: `b7`…`b15`, `c7`…`c12`, `p3`…`p9`. Section names use the subtopic codes above (e.g. "C7.03 Preparation of salts").

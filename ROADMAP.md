@@ -148,8 +148,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
 2. ✅ B7 Transport: 60 questions (20 MCQ; potometer, heart-rate and blood-vessel structured questions), 10 diagrams, potometer simulator and heartbeat simulator, 24 flashcards, 4 worked examples, 3 practicals (potometer, stain, exercise and heart rate) with 2 new virtual labs, Paper 6 potometer set; t98 (22 Dec)
-3. ⏳ C7 Acids, bases and salts
-WIP: C7 (main session) 22 Dec 06:45
+3. ✅ C7 Acids, bases and salts: 55 questions (22 MCQ; soil, titration, copper sulfate, lead sulfate and indicator structured questions), 9 diagrams, 3 simulators (pH, titration, name the salt), 18 flashcards, 4 worked examples, 3 practicals with virtual labs, 2 Paper 6 sets (22 Dec)
 4. ⏳ P3 Thermal physics
 5. ⏳ B8 Diseases and immunity
 6. ⏳ C8 The Periodic Table
@@ -178,7 +177,7 @@ WIP: C7 (main session) 22 Dec 06:45
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-- migration_v51.sql: question_bank rows for B7 Transport (60 rows; the site works without it, answers are just not mark-capped until it runs)
+(none: v42-v45, v50, v51 and v52 were run live on 22 Dec)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
