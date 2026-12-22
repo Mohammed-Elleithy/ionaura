@@ -26,7 +26,7 @@ with sync_playwright() as p:
     pg.locator('#t98').screenshot(path=SH+'heart.png');pg.click('[data-ph=atria]')
     # practicals and virtual labs
     for i in ('b7-pot','b7-stain','b7-hr'):
-        go('#lab-'+i);assert i.split('-')[1] in pg.url or True;pg.click('[data-ls="5"]');pg.wait_for_timeout(500);assert pg.locator('#lsimB svg').count()>=1,i
+        go('#lab-'+i);assert i.split('-')[1] in pg.url or True;pg.click('[data-ls="5"]');pg.locator('.lexp summary').count() and pg.click('.lexp summary');pg.wait_for_timeout(500);assert pg.locator('#lsimB svg').count()>=1,i
         if i=='b7-stain': pg.fill('#lsimB #vsr','45');pg.dispatch_event('#lsimB #vsr','input');assert pg.inner_text('#lsimB #vsh')=='162'
         if i=='b7-hr':
             pg.click('#lsimB [data-a="2"]');pg.wait_for_timeout(4000);pg.click('#lsimB #vhc');pg.wait_for_timeout(15800);t=pg.inner_text('#lsimB #vho');assert 'beats per minute' in t,t

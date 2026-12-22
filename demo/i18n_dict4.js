@@ -605,5 +605,7 @@ I18N.add({
 "Correct first time.":["Certo à primeira.", "Correcto a la primera."],
 "You repeated every value you need.":["Repetiu todos os valores necessários.", "Repitió todos los valores necesarios."],
 "Repeat each value and use the mean: it makes the results more reliable.":["Repita cada valor e use a média: os resultados ficam mais fiáveis.", "Repita cada valor y use la media: los resultados son más fiables."],
-"All values measured.":["Todos os valores medidos.", "Todos los valores medidos."]
+"All values measured.":["Todos os valores medidos.", "Todos los valores medidos."],
+"Measure each one three times":["Meça cada um três vezes", "Mida cada uno tres veces"],
+"Odd result":["Resultado anómalo", "Resultado anómalo"]
 });

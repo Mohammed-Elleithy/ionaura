@@ -9,7 +9,7 @@ with sync_playwright() as p:
         c=pg.evaluate("(id)=>{const c=CHAPTERS.find(c=>c.id===id);return {n:c.questions.length,mcq:c.questions.filter(q=>q.ty==='mcq').length,grp:new Set(c.questions.filter(q=>q.grp).map(q=>q.grp)).size,help:c.sections.every(s=>HELPME.S[id+'/'+s[0]]),fl:FLASH[id].length,wk:WORKED[id].length}}",ch);print(ch,c);assert c['n']>=mn and c['mcq']>=12 and c['help'] and c['wk']>=3
     # Paper 6 sets: always 10 marks; generated MCQs always 4 different options
     r=pg.evaluate("()=>{const bad=[];for(let k=0;k<200;k++){P6.SETS.forEach(s=>{const [,it]=s.make();const m=it.reduce((a,q)=>a+(q.max?q.max:(q.m||(q.ty==='plot'?2:1))),0);if(m!==10)bad.push(s.id+m);it.forEach(q=>{if(q.ty==='self'&&q.scheme.length<q.max)bad.push(s.id+q.p)});});P6.G2.forEach((g,i)=>{const q=g();if(new Set(q.o.map(String)).size!==4)bad.push('G2 '+i+q.o)});}return [...new Set(bad)]}");print('sets',r);assert not r
-    def lab(i): go('#lab-'+i);pg.click('[data-ls="5"]');pg.wait_for_timeout(400)
+    def lab(i): go('#lab-'+i);pg.click('[data-ls="5"]');pg.locator('.lexp summary').count() and pg.click('.lexp summary');pg.wait_for_timeout(400)
     lab('p3-rad');[pg.click('#vrg1') for _ in range(5)];t=pg.inner_text('#vrd');print(t.split('\n')[-1]);assert '46' in t and '59' in t;pg.screenshot(path=SH+'rad.png');pg.click('#vrs [data-k="1"]');[pg.click('#vrg1') for _ in range(5)];assert 'absorber' in pg.inner_text('#vrq');pg.screenshot(path=SH+'rad2.png')
     lab('p3-cond');pg.click('#vqg');pg.wait_for_timeout(8000);pg.screenshot(path=SH+'cond.png');assert 'aluminium' in pg.inner_text('#vqd')
     lab('b8-hand')

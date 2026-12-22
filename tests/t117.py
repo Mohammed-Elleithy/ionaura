@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 import os,sys,time
 SH=os.environ.get('SHOT','/tmp/t117_')
-ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light']
+ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens']
 IDS=sys.argv[1:] or ALL
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
@@ -17,9 +17,9 @@ with sync_playwright() as p:
         n=pg.locator('.bplan').count();assert pg.locator('#bgo').is_disabled()
         for i in range(n): pg.click(f'[data-p="{i}~{J(f"IonBench.X[`{id}`].plan[{i}].a")}"]')
         pg.screenshot(path=SH+id+'_1.png');pg.click('#bgo')
-        X=J(f"(()=>{{const c=IonBench.X['{id}'];return{{mode:c.mode,vals:c.vals,min:c.min,seq:!!c.seq,split:!!c.split,fade:!!c.fade,ni:c.inst?c.inst.length:0}}}})()")
+        X=J(f"(()=>{{const c=IonBench.X['{id}'];return{{mode:c.mode,vals:c.vals,min:c.min,seq:!!c.seq,split:!!c.split,fade:!!c.fade,minR:c.minR||1,ni:c.inst?c.inst.length:0}}}})()")
         vals=X['vals'] if X['seq'] or X['mode']!='count' else X['vals'][:X['min']]
-        for k,v in enumerate(vals):
+        for k,v in enumerate([v for v in vals for _ in range(X['minR'])]):
             if not X['seq']: pg.click(f'[data-v="{v}"]')
             if X['mode']=='tap':
                 rd() if False else None
@@ -39,7 +39,10 @@ with sync_playwright() as p:
             pg.click('#brun')
             if X['mode']=='read':
                 if k==1: pg.wait_for_selector('#bi');pg.fill('#bi','999');pg.click('#bf .btn');assert 'Look again' in pg.inner_text('#bmsg');pg.screenshot(path=SH+id+'_2.png')
-                for i in range(X['ni']):
+                for i in range(4):
+                    try: pg.wait_for_function("document.querySelector('#bi')||document.querySelector('#bmsg.ok')",timeout=8000)
+                    except Exception: break
+                    if not pg.locator('#bi').count():break
                     pg.wait_for_selector('#bi',timeout=8000);pg.fill('#bi',J("document.getElementById('lbench').dataset.t"));pg.click('#bf .btn');pg.wait_for_timeout(60)
             elif X['mode']=='time':
                 T=J(f"IonBench.X['{id}'].T({v})")
@@ -54,12 +57,18 @@ with sync_playwright() as p:
                 if k==0: pg.wait_for_timeout(3000);pg.screenshot(path=SH+id+'_2.png')
                 pg.wait_for_selector('#bi',timeout=30000);pg.fill('#bi',J("document.getElementById('lbench').dataset.t"));pg.click('#bf .btn');pg.wait_for_timeout(80)
         assert pg.locator('#bnx').is_enabled(),(id,pg.inner_text('#lbench')[:900])
+        if X['minR']==3:  # leave out the odd result
+            for v in X['vals']:
+                q=[float(x) for x in pg.locator(f'[data-ax^="{v}~"]').all_inner_texts()];m=sorted(q)[1]
+                for i,x in enumerate(q):
+                    if x>m*1.35: pg.click(f'[data-ax="{v}~{i}"]')
+            assert pg.locator('.brd.out').count()==1
         pg.click('#bnx');pg.wait_for_selector('#bcon');pg.screenshot(path=SH+id+'_3.png',full_page=True)
         if pg.locator('#bf').count(): pg.fill('#bi','1');pg.click('#bf .btn');assert pg.inner_text('#bmsg')
         pg.locator(f'[data-c="{J(f"IonBench.X[`{id}`].con.a")}"]').click();pg.click('#bnx');pg.wait_for_selector('.brep');sc=pg.inner_text('.bsco');pg.screenshot(path=SH+id+'_4.png')
-        t=pg.inner_text('#lbench');assert 'NaN' not in t and 'undefined' not in t,t
+        t=pg.inner_text('#lbench');assert X['minR']<3 or 'You left it out' in t,t;assert 'NaN' not in t and 'undefined' not in t,t
         pg.click('#bsv');pg.wait_for_selector('.rin');R=pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)');f=sum(1 for r in R if r);print(id,sc,f,'/',len(R));assert f>=len(R)*.5 and not any('NaN' in r or 'undefined' in r for r in R),R
-        assert pg.locator('#lgr svg').count() or id in('c7-titr',),id
+        assert pg.locator('#lgr svg').count() or id in('c7-titr','b7-pot','c4-cu','p1-dens'),id
     # phone: no sideways scroll in any phase
     pg.set_viewport_size({'width':390,'height':800});J("location.hash='#lab-p1-spring'");pg.wait_for_timeout(500);pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
     for i in range(2): pg.click(f'[data-p="{i}~1"]')
