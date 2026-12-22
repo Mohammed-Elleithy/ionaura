@@ -37,3 +37,6 @@ Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): ev
 
 ## Waiting on Mo
 B7 was "on hold" (never confirmed since); topic order for Year 11; staging Supabase project; DB password as a GitHub secret (backup test); hello@ionaura.app; real-device testing; legal review of Terms; Google/Microsoft sign-in registrations; VVIS pilot. Mo offered to upload the IGCSE textbook (use only to match coverage and depth).
+
+## Registering a new chapter
+`python3 tools/register.py <id> <previous chapter id> <migration number>` adds the script tag, bank.js, run.sh, guide page and question_bank migration. Then add flashcards, worked examples, help.js, practicals.js, paper6.js entries and a test (t100 is a good model).
