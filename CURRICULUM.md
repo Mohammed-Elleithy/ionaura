@@ -45,7 +45,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | Ch | Subtopics | Status |
 |---|---|---|
 | P1 Motion | P1.01 Measuring length and volume · P1.02 Density · P1.03 Measuring time · P1.04 Speed · P1.05 Acceleration · P1.06 Mass, weight and gravity · P1.07 Forces · P1.08 Force, mass and acceleration · P1.09 Stretching springs · P1.10 Turning forces · P1.11 Pressure | ✅ 64 |
-| P2 Energy, work and power | P2.01 Energy stores, transfers and conservation · P2.02 Energy calculations · P2.03 Energy resources · P2.04 Doing work · P2.05 Power | 🟡 12 (needs 30+ more) |
+| P2 Energy, work and power | P2.01 Energy stores, transfers and conservation · P2.02 Energy calculations · P2.03 Energy resources · P2.04 Doing work · P2.05 Power | ✅ 59 (syllabus P1.6) |
 | P3 Thermal physics | P3.01 Kinetic particle model of matter · P3.02 Pressure changes · P3.03 Matter and thermal properties · P3.04 Thermal processes | ⏳ |
 | P4 Properties of waves | P4.01 General wave properties · P4.02 Light · P4.03 Electromagnetic spectrum · P4.04 Sound | ⏳ |
 | P5 Electricity and magnetism | P5.01 Electric charge · P5.02 Current, voltage and resistance · P5.03 Electrical energy and electrical power · P5.04 Magnetism | ⏳ |
@@ -54,7 +54,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ⏳ |
 | P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ⏳ |
 
-Totals on 22 Dec 2026: 14 of 36 chapters exist (622 questions). 22 chapters missing, 5 to top up.
+Totals on 22 Dec 2026: 14 of 36 chapters exist (669 questions). 22 chapters missing, 4 to top up (C1, C4, B3, B4).
 
 ## Notes for writing content
 - Chapter ids: `b7`…`b15`, `c7`…`c12`, `p3`…`p9`. Section names use the subtopic codes above (e.g. "C7.03 Preparation of salts").

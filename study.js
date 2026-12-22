@@ -213,7 +213,13 @@ p2:[
 {s:'res',t:'Non-renewable resource',d:'Will run out: fossil fuels (coal, oil, gas) and nuclear fuel.'},
 {s:'res',t:'Main source of Earth\'s energy',d:'The Sun (nuclear fusion), apart from geothermal, nuclear and tidal energy.'},
 {s:'work',t:'Work done',d:'W = F × d = ΔE. Work done equals the energy transferred (J).'},
-{s:'power',t:'Power',d:'The work done or energy transferred per unit time: P = W ÷ t = ΔE ÷ t (W).'}]
+{s:'power',t:'Power',d:'The work done or energy transferred per unit time: P = W ÷ t = ΔE ÷ t (W).'},
+{s:'stores',t:'Dissipated energy',d:'Energy that spreads out into the thermal store of the surroundings (often by friction or sound). It is not destroyed, but it is no longer useful.'},
+{s:'res',t:'Nuclear fusion',d:'Light nuclei (such as hydrogen) join to form heavier nuclei, releasing energy. This happens in the Sun.'},
+{s:'res',t:'Nuclear fission',d:'A large nucleus (such as uranium-235) splits into smaller nuclei, releasing energy. Used in nuclear power stations.'},
+{s:'res',t:'Thermal power station',d:'Fuel (or fission, or hot rocks) heats water to steam → steam turns a turbine → turbine turns a generator → electricity to the grid.'},
+{s:'res',t:'Judging a resource',d:'Renewability, availability, reliability, scale (how much power) and environmental impact.'},
+{s:'work',t:'When is no work done?',d:'When the object does not move in the direction of the force, e.g. holding a heavy bag still.'}]
 };
 
 window.WORKED={
@@ -247,5 +253,7 @@ p2:[{s:'calc',t:'Kinetic energy',q:'Calculate the kinetic energy of a 0.50 kg ba
 {s:'calc',t:'Falling object',q:'A 2.0 kg book falls 1.5 m. Ignoring air resistance, calculate its speed just before it lands (g = 9.8 N/kg).',steps:['Ep lost = mgh = 2.0 × 9.8 × 1.5 = 29.4 J.','Ep lost = Ek gained, so ½ × 2.0 × v² = 29.4.','v² = 29.4, so v = 5.4 m/s.'],a:'5.4 m/s',tip:'The mass cancels, so every object falling 1.5 m reaches the same speed without air resistance.'},
 {s:'calc',t:'Efficiency',q:'A motor uses 500 J of electrical energy and gives 350 J of useful kinetic energy. Calculate its efficiency.',steps:['efficiency = useful output ÷ total input × 100%.','= 350 ÷ 500 × 100%.','= 70%.'],a:'70%',tip:'The other 150 J is wasted, mostly heating the surroundings.'},
 {s:'work',t:'Work done',q:'A force of 40 N pushes a box 3.0 m along the floor. Calculate the work done.',steps:['W = F × d.','= 40 × 3.0.','= 120 J.'],a:'120 J',tip:'Use the distance moved in the direction of the force.'},
-{s:'power',t:'Power',q:'A student climbs stairs, gaining 2400 J of gravitational potential energy in 8.0 s. Calculate the useful power.',steps:['P = ΔE ÷ t.','= 2400 ÷ 8.0.','= 300 W.'],a:'300 W',tip:'1 W = 1 J/s. Convert minutes to seconds first.'}]
+{s:'power',t:'Power',q:'A student climbs stairs, gaining 2400 J of gravitational potential energy in 8.0 s. Calculate the useful power.',steps:['P = ΔE ÷ t.','= 2400 ÷ 8.0.','= 300 W.'],a:'300 W',tip:'1 W = 1 J/s. Convert minutes to seconds first.'},
+{s:'work',t:'Braking force from energy',q:'A car with 150 000 J of kinetic energy stops in 30 m. Calculate the average braking force.',steps:['The brakes do work equal to the kinetic energy removed: F × d = ΔE.','F × 30 = 150 000.','F = 150 000 ÷ 30 = 5000 N.'],a:'5000 N',tip:'W = F × d = ΔE connects forces and energy.'},
+{s:'power',t:'Stair-climb power',q:'A 60 kg student runs up stairs with a vertical height of 3.0 m in 4.0 s. Calculate her power (g = 9.8 N/kg).',steps:['Weight = mg = 60 × 9.8 = 588 N.','Work done = weight × vertical height = 588 × 3.0 = 1764 J.','P = W ÷ t = 1764 ÷ 4.0 = 441 W.'],a:'441 W',tip:'Use the vertical height, not the length of the stairs.'}]
 };
