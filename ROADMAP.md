@@ -164,6 +164,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 16. ✅ P7 Electromagnetic effects (38; t104)
 17. ✅ B12 Inheritance (38; t104)
 18. ✅ C12 Experimental techniques and chemical analysis (38; t104)
+WIP: P8, B13 and P9 (main session) 22 Dec
 19. ⏳ P8 Nuclear physics
 20. ⏳ B13 Variation and selection
 21. ⏳ P9 Space physics
@@ -177,7 +178,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-migration_v65.sql (P7), migration_v66.sql (B12), migration_v67.sql (C12)
+(none: v42-v45 and v50-v67 were run live on 22 Dec)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
