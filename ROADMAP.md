@@ -167,8 +167,8 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 19. ✅ P8 Nuclear physics (38; t105)
 20. ✅ B13 Variation and selection (38; t105)
 21. ✅ P9 Space physics (38; t105)
-22. ⏳ B14 Organisms and their environment
-23. ⏳ B15 Human influences on ecosystems
+22. ✅ B14 Organisms and their environment (37; t106)
+23. ✅ B15 Human influences on ecosystems (39; t106)
 24. ⏳ Top-ups to 40+: C1 (22), C4 (27), B3 (31), B4 (37)
 24b. ✅ Behaviour points (v50, 22 Dec): teacher gives to one or many students, school edits the reasons, student/parent/school see them, take back keeps the record; t97 + DB tests
 24c. ⏳ More Paper 6 sets (aim for 8 per subject) and virtual labs that let students do every step by hand (pour, heat, read, record)
@@ -176,8 +176,10 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24e. ⏳ Mobile app (after the content is complete): installable web app first, then iOS/Android store builds for students, teachers, parents and schools
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
+WIP: full test run, top-ups C1 C4 B3 B4, coverage audit (main session) 22 Dec
+
 ## Waiting to run live (SQL)
-v68, v69, v70 (P8, B13, P9 answers)
+v71, v72 (B14, B15 answers)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.

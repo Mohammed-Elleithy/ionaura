@@ -22,8 +22,8 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
 | B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 38 |
 | B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 38 |
-| B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ⏳ |
-| B15 Human influences on ecosystems | B15.01 Habitat destruction · B15.02 Conservation | ⏳ |
+| B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ✅ 37 |
+| B15 Human influences on ecosystems | B15.01 Habitat destruction · B15.02 Conservation | ✅ 39 |
 
 ## Chemistry
 | Ch | Subtopics | Status |
