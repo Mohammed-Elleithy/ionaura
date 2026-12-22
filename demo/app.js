@@ -219,7 +219,7 @@ const homeworkView=async hid=>{busy(app);
  if(h.kind==='game'){const GP=pool.filter(q=>gOK(q)),left=GP.filter(q=>!run[q.id]);
   app.innerHTML=`<section class="band gl"><div class="wrap gjoin"><h1>🎮 ${esc(h.title)}</h1><p>${dueText(h.due_at)} · ${GP.length} questions · 30 seconds each</p><p>Your teacher set this homework as a game. Only right answers count towards your mark; speed just adds bonus points.</p>${left.length<GP.length?`<p class="note">You already answered ${GP.length-left.length}. You will carry on from where you stopped.</p>`:''}<div class="acts"><button class="btn p" id="ggo">Start</button><a class="btn g" href="#homework">Back</a></div></div></section>`;
   $('ggo').onclick=async()=>soloRun(left.map(q=>({ch:q._ch,q})),{t:Math.round(30*(await extraF())),back:'#homework',backText:'Back to homework',
-   onAnswer:(x,c,ok,ms)=>onResultFactory(x.ch,'homework',hid)({q:x.q,got:ok?(x.q.m||1):0,of:x.q.m||1,answer:c>=0?'ABCD'[c]:null,ms}),
+   onAnswer:(x,c,ok,ms)=>onResultFactory(x.ch,'homework',hid)({q:x.q,got:ok?(x.q.m||1):0,of:x.q.m||1,answer:c>=0?qLetter(x.q,c):null,ms}),
    onEnd:async({R})=>{let got=0,of=0;GP.forEach(q=>{const n=q.m||1;of+=n;if(run[q.id])got+=run[q.id].got;else{const r=R.find(x=>x.q===q);if(r&&r.c)got+=n;}});
     try{await flush();await B.submit(hid,got,of);return{html:`<p class="gpts">📬 Homework handed in: ${got}/${of}</p>`};}catch(e){return{html:errBox(e)};}}});
   return;}
@@ -515,7 +515,7 @@ const hwResults=async hid=>{busy(app);let cs,h,c,st,ss,as;
  $('del').onclick=async()=>{if($('del').dataset.sure){await B.deleteHomework(hid);location.hash='#home';}else{$('del').dataset.sure=1;$('del').textContent='Click again to delete for everyone';}};
  const show=u=>{const s=st.find(x=>x.id===u),mine=as.filter(a=>a.user_id===u);$('det').innerHTML=`<h3 style="margin-top:28px">${esc(s.full_name)}'s answers</h3>${qsOf(u).map(q=>{const a=mine.find(x=>x.chapter===q._ch&&x.question_id===q._id);if(!a)return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p class="note">Not answered</p></div>`;
   if(a.answer&&(a.answer.text||a.answer.img))return answerCard(a,s.full_name);
-  return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p>Answer: ${esc(JSON.stringify(a.answer??'')).slice(0,200)}</p><div class="mk">Mark: <b>${a.got}/${a.out_of}</b></div></div>`}).join('')}`;bindMarks($('det'));$('det').scrollIntoView({behavior:'smooth'});};
+  return`<div class="ansc"><p class="aq">${esc(plain(q.p))}</p><p>Answer: ${esc(q.ty==='mcq'&&typeof a.answer==='string'&&q.o[qPos(q,a.answer)]?plain(q.o[qPos(q,a.answer)]):JSON.stringify(a.answer??'')).slice(0,200)}</p><div class="mk">Mark: <b>${a.got}/${a.out_of}</b></div></div>`}).join('')}`;bindMarks($('det'));$('det').scrollIntoView({behavior:'smooth'});};
  app.querySelectorAll('.clk').forEach(r=>{r.onclick=()=>show(r.dataset.u);r.onkeydown=e=>{if(e.key==='Enter')show(r.dataset.u);};});};
 
 /* ---------- tracking: mastery, activity, reports ---------- */
@@ -1220,7 +1220,7 @@ const firstName=n=>(n||'').trim().split(/\s+/)[0]||'Student';
 const misconceptionsTab=async(c,st,tb)=>{busy(tb,'Looking for common wrong answers…');let ca;try{ca=await B.classAttempts(st.map(s=>s.id));}catch(e){tb.innerHTML=errBox(e);return;}
  const nm=Object.fromEntries(st.map(s=>[s.id,s.full_name]));const by={};
  ca.filter(a=>a.first_try&&a.kind!=='f').forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q||q.ty!=='mcq')return;const k=a.chapter+'/'+a.question_id;const o=by[k]=by[k]||{q,ch:a.chapter,n:0,wrong:{}};o.n++;const L=typeof a.answer==='string'?a.answer:null;if(L&&a.got<a.out_of){(o.wrong[L]=o.wrong[L]||new Set()).add(a.user_id);}});
- const rows=[];Object.entries(by).forEach(([k,o])=>Object.entries(o.wrong).forEach(([L,set])=>{const i='ABCD'.indexOf(L);if(i<0||!o.q.o)return;if(set.size>=2||(o.n>=3&&set.size/o.n>=0.3))rows.push({k,o,L,i,set,share:set.size/o.n});}));
+ const rows=[];Object.entries(by).forEach(([k,o])=>Object.entries(o.wrong).forEach(([L,set])=>{const i=qPos(o.q,L);if(i<0||!o.q.o)return;if(set.size>=2||(o.n>=3&&set.size/o.n>=0.3))rows.push({k,o,L,i,set,share:set.size/o.n});}));
  rows.sort((a,b)=>b.set.size-a.set.size||b.share-a.share);
  const by2={};ca.filter(a=>a.first_try&&a.kind!=='f'&&a.got<a.out_of&&a.answer!=null).forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q)return;const k=a.chapter+'/'+a.question_id;const add=(slot,val,right)=>{const key=k+'#'+slot+'#'+val;const o=by2[key]=by2[key]||{q,ch:a.chapter,slot,val,right,set:new Set()};o.set.add(a.user_id);};
   if(q.ty==='num'&&typeof a.answer==='number'){add(0,String(+a.answer.toPrecision(4)),q.a+(q.u?' '+q.u:''));}
@@ -1930,7 +1930,7 @@ const soloView=async()=>{engineOpen=false;const PB='ion-solo-best-'+me.id;let pb
  <section class="band"><div class="wrap"><form class="hwf" id="ssf"><h3>Choose topics</h3><div class="gchs">${rows}</div><div class="opts"><label>Questions <select id="ssn"><option>5</option><option selected>10</option><option>15</option></select></label><label>Seconds per question <select id="sst"><option>15</option><option selected>20</option><option>30</option></select></label></div><div class="acts"><button class="btn p">Play</button><button type="button" class="btn g" id="ssr">Surprise me</button></div><div id="ssm"></div></form></div></section>`;
  const go=async chs=>{const n=+$('ssn').value,t=Math.round(+$('sst').value*(await extraF())),pool=soloPool(chs,n);if(pool.length<3){$('ssm').innerHTML=errBox('Not enough multiple-choice questions in those topics. Add another topic.');return;}
   const run=()=>soloRun(soloPool(chs,n),{t,back:'#solo',backText:'Choose new topics',again:run,
-   onAnswer:(x,c,ok,ms)=>onResultFactory(x.ch,'practice')({q:x.q,got:ok?(x.q.m||1):0,of:x.q.m||1,answer:c>=0?'ABCD'[c]:null,ms}),
+   onAnswer:(x,c,ok,ms)=>onResultFactory(x.ch,'practice')({q:x.q,got:ok?(x.q.m||1):0,of:x.q.m||1,answer:c>=0?qLetter(x.q,c):null,ms}),
    onEnd:({score})=>{let html='';if(score>pb){if(pb)html='<p class="gpts">🏆 New personal best!</p>';pb=score;try{localStorage.setItem(PB,String(score));}catch(e){}}return{html};}});
   run();};
  $('ssf').onsubmit=e=>{e.preventDefault();const chs=[...app.querySelectorAll('[data-sch]:checked')].map(x=>x.dataset.sch);if(!chs.length){$('ssm').innerHTML=errBox('Tick at least one topic, or press Surprise me.');return;}go(chs);};

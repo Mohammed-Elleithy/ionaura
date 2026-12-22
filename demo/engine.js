@@ -157,7 +157,7 @@ const mount=(root,o)=>{
  box.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){e.target.classList.remove('bad','ok');play('tap');}});
 
  const grade=q=>{const c=cur,v=k=>$('f'+k).value;
-  if(q.ty==='mcq')return{ready:c.sel>=0,items:[c.sel===q.a],all:1,ans:'ABCD'[c.sel]};
+  if(q.ty==='mcq')return{ready:c.sel>=0,items:[c.sel===q.a],all:1,ans:window.qLetter?qLetter(q,c.sel):'ABCD'[c.sel]};
   if(q.ty==='label'){const a=q.ans.map((_,k)=>v(k));return{ready:a.every(Boolean),items:a.map((x,k)=>x===q.ans[k]),ans:a};}
   if(q.ty==='match'){const a=q.pairs.map((_,k)=>v(k));return{ready:a.every(Boolean),items:a.map((x,k)=>x===q.pairs[k][1]),ans:a};}
   if(q.ty==='cloze'){const a=c.g.map((_,k)=>v(k));return{ready:a.every(Boolean),items:a.map((x,k)=>x===c.g[k]),ans:a};}
