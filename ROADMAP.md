@@ -177,12 +177,12 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24d2. ✅ Set a full exam paper for a class (Homework > Set a full exam paper; v76, t108)
 24e. ⏳ Mobile app (after the content is complete): installable web app first, then iOS/Android store builds for students, teachers, parents and schools
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
-25. ⏳ Team mode for Ionaura Challenge · School admin onboarding guide · Staged hints
+25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: team mode for Ionaura Challenge (25, main session) 22 Dec
+WIP: full page-test run, then the installable app (24e, main session) 22 Dec
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v77 were run live on 22 Dec)
+(none: v42-v45 and v50-v78 were run live on 22 Dec)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.

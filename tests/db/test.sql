@@ -423,3 +423,24 @@ do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; p uuid; p2 uuid;
  perform public.poll_delete(p); perform public.poll_delete(p2);
 end $$;
 reset role;
+
+-- teams in Ionaura Challenge
+do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; k uuid := '11111111-0000-0000-0000-000000000003'; gid uuid; j jsonb; begin
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ gid := (public.game_create2('treasure', c, 'Teams', '{"teams":3}', '[{"p":"a","o":["x","y"],"a":1},{"p":"b","o":["x","y"],"a":0},{"p":"c","o":["x","y"],"a":0}]')->>'id')::uuid;
+ insert into public.game_players(game_id, user_id, name, score) select gid, id, 'P', 100 from public.profiles where id::text like '11111111-0000-0000-0000-00000000000%' and id not in (k, '11111111-0000-0000-0000-000000000002');
+ perform set_config('request.jwt.claim.sub', k::text, false);
+ perform public.game_join((select code from public.games where id = gid), null, 1); perform public.game_join((select code from public.games where id = gid), 'Nick', 2);
+ if (select max(n) - min(n) from (select count(*) n from public.game_players where game_id = gid group by team) x) > 1 or exists (select 1 from public.game_players where game_id = gid and team is null) then raise exception 'teams are not balanced'; end if;
+ j := public.game_status((select code from public.games where id = gid), false);
+ if j->'me'->>'team' is null or jsonb_array_length(j->'teams') <> 3 then raise exception 'player does not see the teams %', j; end if;
+ if (public.game_set_team(gid, k, 1)->>'error') is null then raise exception 'student changed the team'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ perform public.game_set_team(gid, k, 2); if (select team from public.game_players where game_id = gid and user_id = k) <> 2 then raise exception 'not moved'; end if;
+ if (public.game_set_team(gid, k, 3)->>'error') is null then raise exception 'team outside the range'; end if;
+ perform public.game_set_team(gid, null, null); perform public.game_start(gid, 3);
+ if (public.game_set_team(gid, k, 1)->>'error') is null then raise exception 'team changed after the start'; end if;
+ delete from public.games where id = gid;
+ gid := (public.game_create2('treasure', c, 'Solo', '{}', '[{"p":"a","o":["x","y"],"a":1},{"p":"b","o":["x","y"],"a":0},{"p":"c","o":["x","y"],"a":0}]')->>'id')::uuid;
+ insert into public.game_players(game_id, user_id, name) values (gid, k, 'P'); if (select team from public.game_players where game_id = gid) is not null then raise exception 'team without teams'; end if; delete from public.games where id = gid;
+end $$;

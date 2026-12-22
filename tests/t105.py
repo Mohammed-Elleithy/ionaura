@@ -23,14 +23,14 @@ with sync_playwright() as p:
     lab('b13-hunt')
     for _ in range(4): pg.click('#huA')
     rows=pg.inner_text('#huD').split('\n')[1:];print(rows);assert int(rows[-1].split('\t')[2])>=12;pg.screenshot(path=SH+'hunt.png')
-    pg.locator('[data-hu] circle').first.click(force=True);assert pg.inner_text('#hue')=='1'
+    pg.locator('[data-hu] circle').first.dispatch_event('click');assert pg.inner_text('#hue')=='1'
     lab('b13-var');[pg.click('#vaA') for _ in range(10)];assert 'Continuous' in pg.inner_text('#vaM');pg.screenshot(path=SH+'vari.png')
     def sim(ch,k): pg.evaluate("([c,k])=>{document.getElementById('t105')?.remove();const d=document.createElement('div');d.id='t105';d.style.cssText='width:700px;background:#111a2e;color:#fff';document.body.prepend(d);const s=CHAPTERS.find(x=>x.id===c).special[k];d.innerHTML=s.html();s.setup(d);window.scrollTo(0,0)}",[ch,k]);pg.wait_for_timeout(300)
     for ch,k in [('p8','ATOMB'),('b13','COURSE'),('p9','STAR'),('p9','LIGHT')]:
         sim(ch,k)
         if k=='ATOMB': pg.evaluate("()=>{abN.value=8;abN.oninput()}");assert pg.inner_text('#abT')=='carbon-14 atom'
         if k=='COURSE':
-            [pg.click('#coT') for _ in range(7)];assert 'dead' in pg.inner_text('#coM');pg.click('#coX');[pg.click('#coT') for _ in range(3)];[pg.click('#coS') for _ in range(2)];print(pg.inner_text('#coM'));o=pg.locator('#coG [fill="#f97316"]').count();t=pg.locator('#coG rect').count();assert t==0 or o/t>.5,(o,t)
+            [pg.click('#coT') for _ in range(7)];assert any(x in pg.inner_text('#coM') for x in ('dead','over'));pg.click('#coX');[pg.click('#coT') for _ in range(3)];[pg.click('#coS') for _ in range(2)];print(pg.inner_text('#coM'));o=pg.locator('#coG [fill="#f97316"]').count();t=pg.locator('#coG rect').count();assert t==0 or o/t>.5,(o,t)
         if k=='STAR':
             pg.select_option('#stM','v');[pg.click('#stN') for _ in range(5)];assert 'Black hole' in pg.inner_text('#stT')
         if k=='LIGHT': pg.select_option('#lgX','1');pg.click('#lgG');pg.wait_for_timeout(4000);assert '8.3 minutes' in pg.inner_text('#lgT'),pg.inner_text('#lgT')

@@ -138,7 +138,7 @@ const mount=(root,o)=>{
   $('cwb').onclick=e=>{const d=$('cwd'),op=d.style.display==='block';d.style.display=op?'none':'block';e.currentTarget.setAttribute('aria-expanded',!op);};
   $('chk').onclick=()=>{if(Date.now()<(cur.lockUntil||0))return;if(!cur.done)return check();if(q.ty==='drill'&&cur.again){render();return;}i++;render();};
   if($('huh'))$('huh').onclick=()=>{const k=$('kid');if(!k.hidden){k.hidden=true;$('huh').setAttribute('aria-expanded',false);return;}helpMe(q,k);if(window.ionHelp)window.ionHelp(q._ch||CH.id,q._id||q.id);$('huh').setAttribute('aria-expanded',true);};
-  if($('hnt'))$('hnt').onclick=()=>fb('info','Hint: '+q.h);
+  if($('hnt')){let hs=0;$('hnt').onclick=()=>{const b=$('hnt');if(!hs){hs=1;fb('info','💡 Hint: '+q.h);if(hint2(q,true))b.textContent='Another hint';else b.disabled=true;return;}const t=hint2(q);if(t)fb('info','💡 Hint: '+q.h+'<br>💡 '+t);b.disabled=true;};}
   if($('bk'))$('bk').onclick=()=>{i--;render();};
   $('skp').onclick=()=>{i++;render();};
   if($('nv'))$('nv').addEventListener('keydown',e=>{if(e.key==='Enter')$('chk').click();});
@@ -146,6 +146,16 @@ const mount=(root,o)=>{
    if(!HW){const t=document.createElement('button');t.className='btn g';t.textContent='Try again (practice)';t.onclick=()=>render(true);$('chk').after(t);}
    box.querySelectorAll('.qcard input,.qcard select,.qcard textarea,[data-o],[data-sb],[data-qc],[data-u],[data-d],#undo,#clr').forEach(el=>el.disabled=true);}
   const top=box.getBoundingClientRect().top;if(top<0||top>innerHeight*0.6)box.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});};
+ /* second, stronger hint: starts the answer but never gives all of it. try=true only checks that there is one */
+ const hint2=(q,test)=>{if(q.ty==='mcq'){const w=q.o.map((_,k)=>k).filter(k=>k!==q.a);if(test)return true;const k=w[Math.floor(Math.random()*w.length)],b=box.querySelector(`[data-o="${k}"]`);if(!b)return'';b.disabled=true;b.classList.add('hout');if(cur.sel===k){cur.sel=null;b.setAttribute('aria-pressed',false);}return`It is not <b>${'ABCD'[k]}</b>. Now choose from the other three.`;}
+  if(q.ty==='num'){const x=String(q.ex||''),i=x.lastIndexOf('='),l=x.slice(0,i).trim();if(i<4||!/[×÷+−\-*/]/.test(l)||new RegExp('(^|[^0-9.])'+String(q.a).replace('.','\\.')+'([^0-9]|$)').test(l))return'';return`Start of the working: ${l} = <b>?</b>`;}
+  if(q.ty==='self'&&q.max>1&&q.scheme.length>1)return`Here is one of the ${q.max} points: <i>${q.scheme[0][0]}</i>`;
+  if(q.ty==='order')return`The first one is: <i>${q.steps[0]}</i>`;
+  if(q.ty==='match'&&q.pairs.length>2)return`One pair is: <b>${q.pairs[0][0]}</b> → ${q.pairs[0][1]}`;
+  if(q.ty==='sort'&&q.items.length>2)return`One to start you off: <b>${q.items[0][0]}</b> → ${q.bins[q.items[0][1]]}`;
+  if(q.ty==='cloze'){const g=[...q.text.matchAll(/\[\[(.+?)\]\]/g)];return g.length>1?`The first gap is: <b>${g[0][1].split('|')[0]}</b>`:'';}
+  if(q.ty==='label'&&q.ans.length>1)return`Part ${(q.keys&&q.keys[0])||1} is: <b>${q.ans[0]}</b>`;
+  if(q.ty==='plot'&&q.data.length>2)return`The first cross goes at (${q.data[0][0]}, ${q.data[0][1]}).`;return'';};
  /* "I don't understand": simple story, hard words, what to do, first step, an example. Never shows the answer. */
  const helpMe=(q,el)=>{const H=window.HELPME,cid=q._ch||CH.id,k=cid+'/'+String(q._ch?q.s:q.s).split(':').pop(),story=H.S[k]||H.S[q.s]||(cid==='p6'?H.S.st:null);
   const txt=(' '+[q.stem,q.p,...(q.o||[]),...(q.bins||[]),...(q.choices||[])].join(' ')+' ').replace(/<[^>]+>/g,' ').toLowerCase();const seen=[];Object.keys(H.W).sort((a,b)=>b.length-a.length).forEach(w=>{if(new RegExp('[^a-z]'+w.replace(/[^a-z ]/g,'.')+'(s|es)?[^a-z]').test(txt)&&!seen.some(x=>x.includes(w)||w===x+'s'))seen.push(w);});
