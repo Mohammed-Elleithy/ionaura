@@ -177,5 +177,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-- migration_v45.sql: question_bank rows for P2 (59 questions). Until it runs, new P2 answers are saved but not mark-capped.
-(none: v42 C3, v43 C5, v44 C6 question_bank rows were run live on 22 Dec)
+(none: v42-v45 question_bank rows and v50 behaviour points were run live on 22 Dec)
+
+## When Mo uploads mock questions
+Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
