@@ -48,7 +48,7 @@ const mount=(root,o)=>{
  const box=$('qbox');if(HW)root.classList.add('exam');if(o.paper)root.classList.add('paper');
  const grpNo=g=>[...new Set(CH.questions.filter(q=>q.grp).map(q=>q.grp))].indexOf(g)+1;
  const best=q=>o.best?o.best(q.id):null;
- const drawSecs=()=>{if(NOBAR)return;$('secs').innerHTML=[['all','Whole chapter'],...SEC].map(([k,n])=>{const qs=Q.filter(q=>k==='all'||q.s===k);if(!qs.length)return'';const d=qs.filter(q=>{const b=best(q);return b&&b.got===b.of}).length;return`<button data-k="${k}" aria-pressed="${k===sec}">${n}<small>${d}/${qs.length}</small></button>`}).join('');};
+ const drawSecs=()=>{if(NOBAR)return;if(SEC.length<2){$('secs').innerHTML='';return;}$('secs').innerHTML=[['all','Whole chapter'],...SEC].map(([k,n])=>{const qs=Q.filter(q=>k==='all'||q.s===k);if(!qs.length)return'';const d=qs.filter(q=>{const b=best(q);return b&&b.got===b.of}).length;return`<button data-k="${k}" aria-pressed="${k===sec}">${n}<small>${d}/${qs.length}</small></button>`}).join('');};
  const prog=()=>{$('pg').style.width=(pool.length?Math.min(i,pool.length)/pool.length*100:0)+'%';$('pos').textContent=i<pool.length?`Question ${i+1} of ${pool.length}`:'Finished';};
  const start=()=>{pool=Q.filter(q=>(sec==='all'||q.s===sec)&&(!onlyMissed||!run[q.id]||run[q.id].got<run[q.id].of));if(!pool.length){onlyMissed=false;pool=Q.filter(q=>sec==='all'||q.s===sec);}i=0;if(!HW)run={};drawSecs();render();};
  if(!NOBAR){
@@ -129,7 +129,7 @@ const mount=(root,o)=>{
   const stem=q.stem?`<div class="stem"><b class="qn">${grpNo(q.grp)}</b>${q.stem}</div>`:'';
   const hint=mode==='p'&&q.h&&!NOBAR;
   box.innerHTML=`<div class="qcard">${vis}<div>${stem}<div class="meta">${part}<button class="chip cw" id="cwb" aria-expanded="false">${q.cw}</button><span class="chip mk">[${m}] mark${m>1?'s':''}</span>${q.x?'<span class="chip x">Extended</span>':''}${q.xt?'<span class="chip xt" title="Not in your syllabus: answer it for interest or skip it">Extra: not examinable</span>':''}<span class="chip">${(SEC.find(s=>s[0]===q.s)||['',''])[1]}</span></div><p class="cwd" id="cwd"><b>${q.cw}:</b> ${CW[q.cw]||''}</p>
-  <h3>${q.p}</h3>${ui(q)}<div class="acts"><button class="btn p" id="chk" ${q.ty==='quick'?'hidden':''}>${q.ty==='self'||q.ty==='draw'?'Show mark scheme':'Check'}</button>${hint?'<button class="btn g" id="hnt">Hint</button>':''}${i?'<button class="btn g" id="bk">Back</button>':''}<button class="btn g" id="skp">${HW?'Leave for now':'Skip'}</button></div><div id="fb" role="status"></div></div></div>`;
+  <h3>${q.p}</h3>${ui(q)}<div class="acts"><button class="btn p" id="chk" ${q.ty==='quick'?'hidden':''}>${q.ty==='self'||q.ty==='draw'?'Show mark scheme':'Check'}</button>${hint?'<button class="btn g" id="hnt">Hint</button>':''}${window.HELPME&&!o.paper&&!CHL&&(mode==='p'||HW)?'<button class="btn g huh" id="huh" type="button" aria-expanded="false">🤔 I don\'t understand</button>':''}${i?'<button class="btn g" id="bk">Back</button>':''}<button class="btn g" id="skp">${HW?'Leave for now':'Skip'}</button></div><div id="kid" class="kid" hidden></div><div id="fb" role="status"></div></div></div>`;
   if(q.ty==='order')drawOrd(q);if(q.ty==='quick')drawQuick(q);if(q.ty==='plot')plotSetup(q);if(q.graph)readSetup(q);if(q.ty==='draw')padSetup();
   if(sp&&sp.setup)sp.setup(box,q);
   box.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{const p=b.dataset.vt==='p';box.querySelector('.vpic').hidden=!p;box.querySelector('.vdia').hidden=p;box.querySelectorAll('[data-vt]').forEach(x=>x.setAttribute('aria-pressed',x===b));play('tap');});
@@ -137,6 +137,7 @@ const mount=(root,o)=>{
   if($('updel'))$('updel').onclick=async()=>{try{await o.onDeleteImage(q);delete o.images[q.id];toast('Picture removed');render(cur.retry);}catch(x){toast(x.message);}};
   $('cwb').onclick=e=>{const d=$('cwd'),op=d.style.display==='block';d.style.display=op?'none':'block';e.currentTarget.setAttribute('aria-expanded',!op);};
   $('chk').onclick=()=>{if(Date.now()<(cur.lockUntil||0))return;if(!cur.done)return check();if(q.ty==='drill'&&cur.again){render();return;}i++;render();};
+  if($('huh'))$('huh').onclick=()=>{const k=$('kid');if(!k.hidden){k.hidden=true;$('huh').setAttribute('aria-expanded',false);return;}helpMe(q,k);$('huh').setAttribute('aria-expanded',true);};
   if($('hnt'))$('hnt').onclick=()=>fb('info','Hint: '+q.h);
   if($('bk'))$('bk').onclick=()=>{i--;render();};
   $('skp').onclick=()=>{i++;render();};
@@ -145,6 +146,19 @@ const mount=(root,o)=>{
    if(!HW){const t=document.createElement('button');t.className='btn g';t.textContent='Try again (practice)';t.onclick=()=>render(true);$('chk').after(t);}
    box.querySelectorAll('.qcard input,.qcard select,.qcard textarea,[data-o],[data-sb],[data-qc],[data-u],[data-d],#undo,#clr').forEach(el=>el.disabled=true);}
   const top=box.getBoundingClientRect().top;if(top<0||top>innerHeight*0.6)box.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});};
+ /* "I don't understand": simple story, hard words, what to do, first step, an example. Never shows the answer. */
+ const helpMe=(q,el)=>{const H=window.HELPME,cid=q._ch||CH.id,k=cid+'/'+String(q._ch?q.s:q.s).split(':').pop(),story=H.S[k]||H.S[q.s]||(cid==='p6'?H.S.st:null);
+  const txt=(' '+[q.stem,q.p,...(q.o||[]),...(q.bins||[]),...(q.choices||[])].join(' ')+' ').replace(/<[^>]+>/g,' ').toLowerCase();const seen=[];Object.keys(H.W).sort((a,b)=>b.length-a.length).forEach(w=>{if(new RegExp('[^a-z]'+w.replace(/[^a-z ]/g,'.')+'(s|es)?[^a-z]').test(txt)&&!seen.some(x=>x.includes(w)||w===x+'s'))seen.push(w);});
+  const T={mcq:'Read all the answers. Cross out the ones that cannot be right. Then choose from what is left.',num:'Find the numbers in the question. Choose the equation. Put the numbers in. Type only the number.',table:'Do one row at a time. Type a number in each box.',plot:'For each pair of numbers: go along first, then up. Tap to put a cross there.',self:`It is worth ${N(q)} mark${N(q)>1?'s':''}, so write ${N(q)} separate thing${N(q)>1?'s':''}. Short, simple sentences are fine.`,draw:'Draw with your finger or mouse. Make it big, with clear lines.',match:'Start with the one you are sure about. Then there are fewer left to choose from.',sort:'Look at one thing at a time and ask: which group does it belong to?',order:'Ask: what must happen first? Move that to the top, then find the next one.',label:'Look at each number on the picture and choose its name.',cloze:'Read the whole sentence first. Then try each word in the gap and see which one makes sense.',quick:'You will see one thing at a time. Choose the answer that matches it.',drill:'It is one small sum. Take your time.'};
+  const ex=!HW&&((window.WORKED||{})[cid]||[]).find(w=>w.s===k.split('/')[1]);const S=[];
+  if(story)S.push(['🧒 What is this about?',`<ol class="kst">${story.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`]);
+  if(seen.length)S.push(['📖 The hard words',`<dl class="kwd">${seen.slice(0,8).map(w=>`<dt>${esc(w)}</dt><dd>${esc(H.W[w])}</dd>`).join('')}</dl>`]);
+  S.push(['🎯 What do I have to do?',`${q.cw&&H.C[q.cw]?`<p><b>${esc(q.cw)}</b> means: ${esc(H.C[q.cw])}.</p>`:''}<p>${T[q.ty]||''}</p>`]);
+  if(!HW&&q.h)S.push(['👣 Your first step',`<p>${q.h}</p>`]);
+  if(ex)S.push(['👀 Watch one being done',`<p><b>${ex.q}</b></p><ol class="kst">${ex.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>${ex.a}</b></p>`]);
+  let i=0;const show=()=>{const[t,h]=S[i];el.innerHTML=`<div class="khd"><b>${t}</b><button type="button" class="kx" aria-label="Close help">✕</button></div><div class="kbd">${h}</div><div class="kft">${i?'<button type="button" class="btn g sm" data-k="-1">Back</button>':''}${i<S.length-1?'<button type="button" class="btn p sm" data-k="1">Next, please</button>':'<button type="button" class="btn p sm" data-k="0">I get it now!</button>'}${window.speechSynthesis?'<button type="button" class="btn g sm" data-k="say">🔊 Read it to me</button>':''}<span class="kdots" aria-hidden="true">${S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span></div>`;el.hidden=false;};show();
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(window.speechSynthesis)speechSynthesis.cancel();const v=b.dataset.k;if(v==='say'){const u=new SpeechSynthesisUtterance(el.querySelector('.kbd').innerText.replace(/[^\p{L}\p{N}\p{P}\s=×÷+−%]/gu,''));u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u);return;}if(b.classList.contains('kx')||v==='0'){el.hidden=true;$('huh')&&$('huh').setAttribute('aria-expanded',false);if(v==='0'){play('ok');box.querySelector('h3').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});}return;}i+=+v;play('tap');show();};
+  play('tap');el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});};
  const fb=(k,h)=>{$('fb').innerHTML=`<div class="f-${k}">${h}</div>`;};
  const flash=c=>{const q=box.querySelector('.qcard');if(!q||RM)return;q.classList.remove('sh','gl');void q.offsetWidth;q.classList.add(c);};
 

@@ -8,6 +8,7 @@ if p=='index.html':
     subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'aura_overrides.py')])
 s=open(p).read()
 s=re.sub(r'<script src="((?!https?:)[^"?]+)(\?v=\d+)?"',lambda m:f'<script src="{m.group(1)}?v={v}"',s)
+s=re.sub(r'(<link rel="stylesheet" href="(?!https?:)[^"?]+)(\?v=\d+)?"',lambda m:f'{m.group(1)}?v={v}"',s)
 open(p,'w').write(s);print('version',v)
 if p=='index.html':
     subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_demo.py')])

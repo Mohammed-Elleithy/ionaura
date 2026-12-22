@@ -14,7 +14,7 @@ with sync_playwright() as p:
         for t in pg.evaluate(JS):
             if len(EN.findall(t))>=2: found[(h,t[:140])]+=1
     login('#dS')
-    for h in ['#home','#learn','#homework','#me','#plan','#fix','#exam','#account','#messages','#calendar','#ch-b1','#fc-b1','#we-p1','#diag','#practicals','#help']: grab(h)
+    for h in ['#home','#learn','#homework','#me','#plan','#fix','#exam','#account','#messages','#calendar','#ch-b1','#fc-b1','#we-p1','#diag','#practicals','#help','#papers','#pp-2','#pe-4']: grab(h)
     login('#dT')
     for h in ['#home','#as-demo-as2','#hwr-demo-hw','#st-demo-s0','#library','#account','#messages','#calendar','#owner','#dept','#help']: grab(h)
     pg.evaluate("location.hash='#home'");pg.wait_for_timeout(1500)
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     for h in ['#home','#child-demo-you','#account','#new-msg']: grab(h)
     b.close()
 ALLOW=('tab progress','#hwr-demo-hw')
-bad=[(h,t) for (h,t) in found if not h.startswith(ALLOW) and not re.search(r'C\d\.\d|demo student|has answered|command word carefully|every step of your working',t)]
+bad=[(h,t) for (h,t) in found if not h.startswith(ALLOW) and h!='#pe-4' and not re.search(r'C\d\.\d|demo student|has answered|command word carefully|every step of your working',t)]
 for x in bad: print(x)
 assert not bad, f'{len(bad)} untranslated interface strings in {LANG}'
 print('t86 ok',LANG)

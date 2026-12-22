@@ -48,7 +48,7 @@ P.push([/^Joining class (\S+): create your account below\.$/,m=>idx?`Unirte a la
 // any " · "-separated text: translate each part
 P.push([/ · /,(m,t)=>{const parts=m.input.split(' · ');const r=parts.map(x=>t(x));return r.some((x,i)=>x!==parts[i])?r.join(' · '):null;}]);
 // translate a DOM subtree
-const SKIP='script,style,svg,textarea,.stem,.prompt,.eng .opts,.lopt,.mcards,.vitems,.sfg,.bub p,.inbox span,.noi18n,[contenteditable]';
+const SKIP='script,style,svg,textarea,.kbd,.stem,.prompt,.eng .opts,.lopt,.mcards,.vitems,.sfg,.bub p,.inbox span,.noi18n,[contenteditable]';
 const ATTR=['placeholder','title','aria-label'];
 let run=function(root){
  if(idx<0||!root)return;

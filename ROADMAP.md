@@ -171,6 +171,10 @@ WIP: P2 Energy top-up 22 Dec 02:35 (scheduled session)
 22. ⏳ B14 Organisms and their environment
 23. ⏳ B15 Human influences on ecosystems
 24. ⏳ Top-ups to 40+: C1 (22), C4 (27), B3 (31), B4 (37)
+24b. ⏳ Behaviour points (being built in the main session on 22 Dec: skip)
+24c. ⏳ More Paper 6 sets (aim for 8 per subject) and virtual labs that let students do every step by hand (pour, heat, read, record)
+24d. ⏳ Teacher view: which questions students pressed "I don't understand" on; set a full paper for a class
+24e. ⏳ Mobile app (after the content is complete): installable web app first, then iOS/Android store builds for students, teachers, parents and schools
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
