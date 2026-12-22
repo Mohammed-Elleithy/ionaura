@@ -176,10 +176,10 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24e. ⏳ Mobile app (after the content is complete): installable web app first, then iOS/Android store builds for students, teachers, parents and schools
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
-WIP: full test run, top-ups C1 C4 B3 B4, coverage audit (main session) 22 Dec
+WIP: coverage audit of all 36 chapters against the 0654 syllabus, line by line (main session) 22 Dec. Full test run after B15: all page tests OK.
 
 ## Waiting to run live (SQL)
-v73 (C1, C4, B3, B4 answers)
+(none: v42-v45 and v50-v73 were run live on 22 Dec)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
