@@ -11,8 +11,8 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 |---|---|---|
 | B1 Cells and organisms | B1.01 Characteristics of living organisms · B1.02 Cell structure · B1.03 Specialised cells · B1.04 Sizes of specimens | ✅ 74 |
 | B2 Movement into and out of cells | B2.01 Diffusion · B2.02 Osmosis · B2.03 Active transport | ✅ 45 |
-| B3 Biological molecules | B3.01 Carbohydrates, fats and proteins | 🟡 31 (top up to 40) |
-| B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | 🟡 37 |
+| B3 Biological molecules | B3.01 Carbohydrates, fats and proteins | ✅ 40 |
+| B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | ✅ 41 |
 | B5 Plant nutrition | B5.01 Photosynthesis · B5.02 Leaves · B5.03 Factors affecting photosynthesis | ✅ 57 |
 | B6 Human nutrition | B6.01 Diet · B6.02 Digestive system · B6.03 Digestion | ✅ 60 |
 | B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ✅ 60 (syllabus B8 and B9) |
@@ -28,10 +28,10 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 ## Chemistry
 | Ch | Subtopics | Status |
 |---|---|---|
-| C1 States of matter | C1.01 Solids, liquids and gases · C1.02 Diffusion | 🟡 22 (top up to 40) |
+| C1 States of matter | C1.01 Solids, liquids and gases · C1.02 Diffusion | ✅ 39 |
 | C2 Atoms, elements and compounds | C2.01 Elements, compounds and mixtures · C2.02 Atomic structure and the Periodic Table · C2.03 Isotopes · C2.04 Chemical bonding · C2.05 Ions and ionic bonds · C2.06 Simple molecules and covalent bonds · C2.07 Giant covalent structures · C2.08 Metallic bonding | ✅ 49 |
 | C3 Stoichiometry | C3.01 Chemical formulae and equations · C3.02 Relative masses of atoms and molecules · C3.03 The mole and the Avogadro constant | ✅ 67 |
-| C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | 🟡 27 (top up to 40) |
+| C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | ✅ 40 |
 | C5 Chemical energetics | C5.01 Exothermic and endothermic reactions | ✅ 39 |
 | C6 Chemical reactions | C6.01 Physical and chemical changes · C6.02 Rate of reaction · C6.03 Redox reactions | ✅ 38 |
 | C7 Acids, bases and salts | C7.01 Characteristic properties of acids and bases · C7.02 Oxides · C7.03 Preparation of salts | ✅ 55 |
