@@ -146,6 +146,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 
 ## Work queue for each session (top first; tick off and move on)
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
+WIP: P2 Energy top-up 22 Dec 02:35 (scheduled session)
 1. ⏳ P2 Energy, work and power: top up from 12 to 40+ (all five subtopics)
 2. ⏳ B7 Transport
 3. ⏳ C7 Acids, bases and salts
