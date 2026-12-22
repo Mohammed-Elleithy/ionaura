@@ -80,4 +80,11 @@ with sync_playwright() as p:
     # still signed in; logging out removes what was kept
     pg.evaluate("location.hash='#home'");pg.wait_for_selector('#today');pg.click('#bmoreb');pg.click('.bmo');pg.wait_for_selector('#tL')
     k=pg.evaluate("new Promise(y=>{const r=indexedDB.open('ion-offline',1);r.onsuccess=()=>{const q=r.result.transaction('k').objectStore('k').count();q.onsuccess=()=>y(q.result)}})");assert k==0,k
+    # word lists load only when needed; the log-in page does not wait for the lessons
+    pg.evaluate("localStorage.setItem('ion-lang','pt')");pg.goto(B+'/');pg.wait_for_selector('#tL');assert pg.inner_text('#tL')!='Log in' and pg.evaluate("document.documentElement.lang")=='pt-PT'
+    cx2=b.new_context(service_workers='block');cx2.route(SB+'/**',fake);cx2.route('https://fonts.*/**',lambda r:r.abort());got=[];hold=[]
+    p2=cx2.new_page();p2.on('request',lambda r:got.append(r.url));cx2.route('**/chapters/b1.js*',lambda r:hold.append(r));p2.goto(B+'/',wait_until='commit');p2.wait_for_selector('#tL',timeout=8000);assert not any('i18n_dict' in u for u in got)
+    p2.evaluate("s=>localStorage.setItem('sb-lahcoepvizlawgoijzfn-auth-token',JSON.stringify(s))",sess(3600));p2.wait_for_timeout(300);assert hold;[h.abort() for h in hold]
+    # a lesson file that cannot be loaded gives a clear message with a button, not an endless wait
+    cx2.unroute('**/chapters/b1.js*');cx2.route('**/chapters/b1.js*',lambda r:r.abort());p2.goto(B+'/');p2.wait_for_selector('#app .loading button',timeout=9000);cx2.unroute('**/chapters/b1.js*');p2.goto(B+'/');p2.wait_for_selector('#today',timeout=9000);assert p2.evaluate("CHAPTERS.length")>=36
     assert not errs,errs;print('t114 OK')

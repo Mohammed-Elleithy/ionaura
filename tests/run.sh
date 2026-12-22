@@ -5,6 +5,7 @@ set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 rm -rf /tmp/demo && cp -r "$ROOT" /tmp/demo && rm -rf /tmp/demo/.git
 sed -i 's#supabaseUrl: "[^"]*"#supabaseUrl: "YOUR-URL"#' /tmp/demo/config.js
+python3 "$ROOT/tools/expand.py" /tmp/demo/index.html
 cp "$ROOT"/tests/t*.py /tmp/
 (cd /tmp/demo && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 1
 FAIL=0

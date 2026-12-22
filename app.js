@@ -2,7 +2,7 @@ const LOC=(window.I18N&&I18N.lang!=='en')?I18N.locale:undefined;
 /* Ionaura app: logins, student home, practice, homework, teacher dashboard. */
 (()=>{
 const B=window.Backend,E=window.Engine,esc=E.esc,$=id=>document.getElementById(id);
-const CHS=window.CHAPTERS||[],CHM=Object.fromEntries(CHS.map(c=>[c.id,c]));
+const CHS=window.CHAPTERS=window.CHAPTERS||[],CHM={};
 const SUBJ=[['Biology','bio','🧬','Cells, nutrition, transport, disease, reproduction, inheritance, ecology'],['Chemistry','chem','⚗️','Atoms, bonding, reactions, acids, metals, organic chemistry'],['Physics','phys','⚡','Motion, energy, waves, electricity, magnetism, space']];
 const subjOf=c=>c.subject||'Biology';
 const chCard=(c,extra)=>{const cv=me&&me.role==='student'?chCov(c):null;const done=c.questions.filter(q=>att.some(a=>a.chapter===c.id&&a.question_id===q.id&&a.got===a.out_of)).length;return`<a class="chc ${SUBJ.find(x=>x[0]===subjOf(c))?.[1]||''}" href="#ch-${c.id}"><span class="cc">${esc(c.code)}</span>${cv==='all'?'<span class="covb">✓ covered</span>':cv==='part'?'<span class="covb part">◐ partly covered</span>':cv==='none'?'<span class="covb no">not yet</span>':''}<b>${esc(c.title)}</b><span>${c.questions.length} questions${extra||''}</span><span class="secl">${c.sections.filter(([k])=>k!=='drill').map(([k,n])=>esc(n)).join(' · ')}</span>${me&&me.role!=='teacher'?`<div class="wbar"><i style="width:${done/c.questions.length*100}%"></i></div><small>${done} solved with full marks</small>`:''}</a>`;};
@@ -17,7 +17,14 @@ const adSlot=()=>{if(!adsOn())return'';if(!adsLoaded){adsLoaded=true;const sc=do
  setTimeout(()=>{document.querySelectorAll('ins.adsbygoogle:not([data-done])').forEach(i=>{i.dataset.done=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});},50);
  return`<aside class="adbox" aria-label="Advertisement"><small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.client}" data-ad-slot="${String(ADS.slot).replace(/\D/g,'')}" data-ad-format="horizontal" data-full-width-responsive="true"></ins></aside>`;};
 window.ionauraAdSlot=adSlot;
-const QM={};CHS.forEach(c=>c.questions.forEach(q=>QM[c.id+'/'+q.id]=q));
+const QM={},PRA=[],PRM={};
+/* lessons and labs load after the log-in page is on screen (see index.html); route() waits for them */
+let ready=false;const lessonsIn=()=>{CHS.forEach(c=>{CHM[c.id]=c;c.questions.forEach(q=>QM[c.id+'/'+q.id]=q);});(window.PRACTICALS||[]).forEach(p=>{PRA.push(p);PRM[p.id]=p;});ready=true;};
+const lessons=(()=>{if(window.PRACTICALS){lessonsIn();return null;}const L=[...document.getElementById('lessons').content.querySelectorAll('script')];
+ const get=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.async=false;s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Failed to fetch'));document.body.appendChild(s);});
+ /* started together, run in order */
+ return Promise.all(L.map(x=>get(x.getAttribute('src')))).then(lessonsIn);})();
+if(lessons)lessons.catch(()=>{});
 const RULE={short:20,long:10,drillCap:10};
 const LV=[[0,'NPC','🙂'],[250,'Aura Rookie','🌱'],[1000,'Aura Farmer','🌾'],[2500,'Main Character','🎬'],[5000,'Aura Legend','⚡'],[10000,'Beast Mode','🦁'],[20000,'Infinite Aura','🌌']];
 const ladderHtml=xp=>{const L=level(xp),nx=LV[L+1];return`<details class="ladder"><summary>🏅 Aura ranks: how to level up${nx?` <span class="note">· ${nx[0]-xp} aura to ${nx[1]}</span>`:''}</summary><ol>${LV.map((l,k)=>`<li class="${k===L?'now':k<L?'got':''}"><span>${l[2]}</span><b>${l[1]}</b><em>${l[0].toLocaleString()} aura</em><small>${k?`about ${Math.round(l[0]/10).toLocaleString()} questions`:'everyone starts here'}</small></li>`).join('')}</ol><p class="note">You earn 5 aura for every mark plus 5 bonus for full marks, on your <b>first try</b> only. Repeats, skipped questions and answers that are too fast earn nothing. Reaching Beast Mode is a big deal: your teacher may award bonus house points, confirmed by how well you do in class tests.</p></details>`;};
@@ -1009,7 +1016,6 @@ const deptClassView=async cid=>{busy(app);let c,st,D;try{c=await B.classById(cid
  <h3>Assessments</h3>${D.A.length?`<ul class="sw">${D.A.map((a,k)=>{const r=D.R[k].filter(x=>!x.absent&&x.total!=null),mx=aMax(a),p=r.length&&mx?r.reduce((t,x)=>t+x.total,0)/r.length/mx:null;return`<li><span class="pc ${pctCls(p)}">${pctTxt(p)}</span>${esc(a.title)} <small class="note">${r.length} marked</small></li>`;}).join('')}</ul>`:'<p class="note">No assessments recorded.</p>'}</div></section>`;};
 
 /* ---------- practicals hub ---------- */
-const PRA=window.PRACTICALS||[];const PRM=Object.fromEntries(PRA.map(p=>[p.id,p]));
 const labReq=()=>{try{return JSON.parse(localStorage.getItem('ion-labreq')||'[]').filter(i=>PRM[i]);}catch(e){return[];}};
 const setLabReq=a=>{try{localStorage.setItem('ion-labreq',JSON.stringify([...new Set(a)]));}catch(e){}};
 const labHome=()=>{const T=me.role==='teacher',R=labReq();
@@ -2141,7 +2147,7 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().repla
  ask();clock();refresh();};
 
 /* ---------- routing ---------- */
-const route=async()=>{if(!me)return;window.onbeforeunload=null;document.body.classList.toggle('gaming',/^#(play|live)/.test(location.hash));document.body.classList.remove('sitting');if(window.onhashchange_game){try{window.onhashchange_game();}catch(e){}window.onhashchange_game=null;}if(window.__bots){clearInterval(window.__bots);window.__bots=null;window.__ba={};}if(typeof musicToggle==='function')musicToggle(false);const h=location.hash.slice(1);topbar();app.onchange=null;
+const route=async()=>{if(!me)return;if(!ready){topbar();busy(app);try{await lessons;}catch(e){stuck(e);return;}if(!me)return;}window.onbeforeunload=null;document.body.classList.toggle('gaming',/^#(play|live)/.test(location.hash));document.body.classList.remove('sitting');if(window.onhashchange_game){try{window.onhashchange_game();}catch(e){}window.onhashchange_game=null;}if(window.__bots){clearInterval(window.__bots);window.__bots=null;window.__ba={};}if(typeof musicToggle==='function')musicToggle(false);const h=location.hash.slice(1);topbar();app.onchange=null;
  if(h.startsWith('fc-'))return flashView(h.slice(3));
  if(h.startsWith('we-'))return workedView(h.slice(3));
  if(h.startsWith('ch-')){const[cid,sk]=h.slice(3).split('~');return practiceView(cid,sk);}

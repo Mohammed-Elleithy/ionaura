@@ -179,6 +179,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 26. ✅ Paper 6 sets for B3, B5, B6, C1, C3, C4, P2 (14 new, 50 in all, every chapter covered, t115); the results table now stays visible next to every part
 27. ✅ Hands-on labs (bench.js, t117): nine experiments where the student plans, measures, reads the instruments, calculates and concludes: spring, pendulum, wire resistance, osmosis, lipase, pondweed, cooling curve, lens, titration. Small PT/ES labels (t116)
 28. ✅ Four more hands-on labs (13 in all): potometer with repeats and an odd result, two cans, copper electrolysis, density. 💡 Later: salts, food tests, ion tests
+29. ✅ Faster first load: the log-in page no longer waits for lessons, labs and word lists (about 6.5 s to 2.1 s on a simulated slow phone); see the two <template> lists in index.html and tools/expand.py
 24f. ⏳ Store builds and notifications: see APP_STORES.md (needs Mo's developer accounts)
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
