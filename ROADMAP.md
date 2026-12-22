@@ -149,6 +149,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
 2. ✅ B7 Transport: 60 questions (20 MCQ; potometer, heart-rate and blood-vessel structured questions), 10 diagrams, potometer simulator and heartbeat simulator, 24 flashcards, 4 worked examples, 3 practicals (potometer, stain, exercise and heart rate) with 2 new virtual labs, Paper 6 potometer set; t98 (22 Dec)
 3. ⏳ C7 Acids, bases and salts
+WIP: C7 (main session) 22 Dec 06:45
 4. ⏳ P3 Thermal physics
 5. ⏳ B8 Diseases and immunity
 6. ⏳ C8 The Periodic Table
