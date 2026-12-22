@@ -736,5 +736,14 @@ I18N.add({
 "📄 Lab sheet and expected results":["📄 Ficha e resultados esperados", "📄 Ficha y resultados esperados"],
 "In technician request":["No pedido ao técnico", "En la solicitud al técnico"],
 "This is exactly what your students see: predict, collect the kit, pass the safety check, follow the method in pictures, try it in the virtual lab, record results and see the graph. You also get the lab sheet, the expected results and a technician request.":["É exatamente o que os seus alunos veem: prever, reunir o material, passar a verificação de segurança, seguir o método em imagens, experimentar no laboratório virtual, registar resultados e ver o gráfico. Tem também a ficha, os resultados esperados e o pedido ao técnico.", "Es exactamente lo que ven sus alumnos: predecir, reunir el material, superar el control de seguridad, seguir el método en imágenes, probarlo en el laboratorio virtual, anotar resultados y ver el gráfico. También tiene la ficha, los resultados esperados y la solicitud al técnico."],
-"includes +# from your teachers":["inclui +# dos seus professores", "incluye +# de sus profesores"]
+"includes +# from your teachers":["inclui +# dos seus professores", "incluye +# de sus profesores"],
+"▶ Do this step":["▶ Fazer este passo", "▶ Hacer este paso"],
+"Do this step":["Fazer este passo", "Hacer este paso"],
+"Drag to do the step slowly":["Arraste para fazer o passo devagar", "Arrastra para hacer el paso despacio"],
+"← Step":["← Passo", "← Paso"],
+"Next step →":["Passo seguinte →", "Paso siguiente →"],
+"↻ Play again":["↻ Ver de novo", "↻ Ver otra vez"],
+"Step # of #":["Passo # de #", "Paso # de #"],
+"See all the steps together":["Ver todos os passos juntos", "Ver todos los pasos juntos"],
+"One question per topic shows what to revise first":["Uma pergunta por tópico mostra o que rever primeiro", "Una pregunta por tema muestra qué repasar primero"]
 });

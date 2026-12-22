@@ -254,7 +254,7 @@ window.PRACTICALS=[
 {id:'c9-disp',ch:'c9',sec:'rs',subj:'Chemistry',title:'Displacement reactions of metals',mins:45,
  aim:'Use displacement reactions to put four metals in order of reactivity.',
  kit:[['Strips of magnesium, zinc, iron and copper','4 each'],['Solutions of magnesium, zinc, iron(II) and copper(II) sulfate','20 cm³ each'],['Spotting tile or test tubes',16],['Dropping pipettes',4],['Sandpaper',1]],
- method:['Clean each metal strip with sandpaper.','Put a little of each solution into four wells of the tile.','Put a different metal into each well.','Wait 5 minutes and look for a new solid on the metal or a change in the colour of the solution.','Record a tick for a reaction and a cross for no reaction.'],
+ method:['Clean each metal strip with sandpaper.','Put a little of each solution into four wells of the tile.','Put a piece of the same metal into each solution. Then repeat with the other metals.','Wait 5 minutes and look for a new solid on the metal or a change in the colour of the solution.','Record a tick for a reaction and a cross for no reaction.'],
  safety:[['Copper(II) and zinc solutions','Harmful if swallowed; harm the environment','Wash your hands; put waste in the bottle provided'],['Sharp metal strips','Cuts','Handle with tweezers']],
  vars:{iv:'Metal and solution used',dv:'Reaction or no reaction',cv:['Volume of solution','Concentration of solution','Size of metal','Time']},
  cols:['Metal','Magnesium sulfate','Zinc sulfate','Iron(II) sulfate','Copper(II) sulfate'],rows:['Magnesium','Zinc','Iron','Copper'],

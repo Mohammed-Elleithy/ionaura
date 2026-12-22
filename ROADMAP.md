@@ -185,10 +185,13 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: curriculum menu + house point reasons (main session) 22 Dec evening
+WIP: none
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v79 were run live on 22 Dec)
+(none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
+
+
+22 Dec (evening): labsteps.js = a playable picture for each of the 369 method steps (67 practicals), equipment pictures, same for students and teachers; tests/t119.py. When a method step is added or reordered in practicals.js, change the scene list in labsteps.js too (t119 checks the count). Public pages now say 67 practicals, 15 hands-on labs, Papers 2/4/6, install on phone.

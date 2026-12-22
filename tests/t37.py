@@ -4,7 +4,7 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(500);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(600);pg.click('#dT');pg.wait_for_timeout(900)
     pg.click('a[href="#lab"]');pg.wait_for_timeout(800);print('cards',pg.locator('.hwc').count())
     for pid in ['b4-temp','c4-cu','p1-spring']:
-        pg.evaluate(f"location.hash='#lab-{pid}'");pg.wait_for_timeout(600);pg.click('#lrq');pg.wait_for_timeout(300)
+        pg.evaluate(f"location.hash='#lab-{pid}'");pg.wait_for_timeout(600);pg.click('#lrq2');pg.wait_for_timeout(300)
     pg.screenshot(path='/tmp/lab1.png',full_page=True)
     pg.evaluate("location.hash='#labreq'");pg.wait_for_timeout(900);pg.fill('#tqg','6');pg.fill('#tqp','Period 3');pg.wait_for_timeout(300)
     print(pg.locator('.treq').inner_text()[:900])
