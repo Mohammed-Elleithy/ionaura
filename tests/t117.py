@@ -3,7 +3,8 @@ from playwright.sync_api import sync_playwright
 import os,sys,time
 SH=os.environ.get('SHOT','/tmp/t117_')
 QUAL=['b3-food','c12-ions']
-ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens']
+PREP=['c7-cuso4','c2-salt']
+ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens','p7-emag','c2-chrom']
 IDS=sys.argv[1:] or ALL
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
@@ -31,7 +32,17 @@ with sync_playwright() as p:
         for s in pg.locator('[data-q]').all(): s.select_option(index=1)
         pg.click('#bnx');t=pg.inner_text('.brep');print(id,good,pg.inner_text('.bsco'));assert ('Both decisions were right' in t)==bool(good) and 'undefined' not in t,t
         if good: pg.screenshot(path=SH+id+'_4.png');pg.click('#bsv');pg.wait_for_selector('.rin');assert sum(1 for r in pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)') if r)>=5
-    for id in [i for i in IDS if i not in QUAL]:
+    for id in PREP if not sys.argv[1:] else [i for i in IDS if i in PREP]:
+      for good in (1,0):
+        J("location.hash='#lab'");pg.wait_for_timeout(300);J(f"location.hash='#lab-{id}'");pg.wait_for_selector('.lsteps');pg.click('[data-ls="5"]')
+        for i in range(6):
+            pg.wait_for_selector(f'[data-p="{i}~0"]');a=J(f"IonBench.X[`{id}`].st[{i}].a");pg.click(f'[data-p="{i}~{a if good else 1-a}"]');pg.wait_for_selector('#bnx',timeout=8000)
+            if i==1: pg.screenshot(path=SH+id+'_1.png')
+            pg.click('#bnx')
+        for _ in range(3): pg.wait_for_selector('#bi');pg.fill('#bi',J("document.getElementById('lbench').dataset.t"));pg.click('#bf .btn');pg.wait_for_timeout(60)
+        assert 'Correct' in pg.inner_text('#bmsg');pg.click('#bnx');sc=pg.inner_text('.bsco');print(id,good,sc);assert (sc=='100%')==bool(good);pg.screenshot(path=SH+id+f'_{good}.png')
+        pg.click('#bsv');pg.wait_for_selector('.rin');assert all(pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)'))
+    for id in [i for i in IDS if i not in QUAL+PREP]:
         J(f"location.hash='#lab-{id}'");pg.wait_for_selector('.lsteps');pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
         n=pg.locator('.bplan').count();assert pg.locator('#bgo').is_disabled()
         for i in range(n): pg.click(f'[data-p="{i}~{J(f"IonBench.X[`{id}`].plan[{i}].a")}"]')
@@ -87,7 +98,7 @@ with sync_playwright() as p:
         pg.locator(f'[data-c="{J(f"IonBench.X[`{id}`].con.a")}"]').click();pg.click('#bnx');pg.wait_for_selector('.brep');sc=pg.inner_text('.bsco');pg.screenshot(path=SH+id+'_4.png')
         t=pg.inner_text('#lbench');assert X['minR']<3 or 'You left it out' in t,t;assert 'NaN' not in t and 'undefined' not in t,t
         pg.click('#bsv');pg.wait_for_selector('.rin');R=pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)');f=sum(1 for r in R if r);print(id,sc,f,'/',len(R));assert f>=len(R)*.5 and not any('NaN' in r or 'undefined' in r for r in R),R
-        assert pg.locator('#lgr svg').count() or id in('c7-titr','b7-pot','c4-cu','p1-dens'),id
+        assert pg.locator('#lgr svg').count() or id in('c7-titr','b7-pot','c4-cu','p1-dens','c2-chrom'),id
     # phone: no sideways scroll in any phase
     pg.set_viewport_size({'width':390,'height':800});J("location.hash='#lab-p1-spring'");pg.wait_for_timeout(500);pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
     for i in range(2): pg.click(f'[data-p="{i}~1"]')

@@ -745,5 +745,13 @@ I18N.add({
 "↻ Play again":["↻ Ver de novo", "↻ Ver otra vez"],
 "Step # of #":["Passo # de #", "Paso # de #"],
 "See all the steps together":["Ver todos os passos juntos", "Ver todos los pasos juntos"],
-"One question per topic shows what to revise first":["Uma pergunta por tópico mostra o que rever primeiro", "Una pregunta por tema muestra qué repasar primero"]
+"One question per topic shows what to revise first":["Uma pergunta por tópico mostra o que rever primeiro", "Una pregunta por tema muestra qué repasar primero"],
+"Make it":["Fazer", "Hacer"],
+"Weigh it":["Pesar", "Pesar"],
+"Good choice.":["Boa escolha.", "Buena elección."],
+"This changes your result.":["Isto altera o seu resultado.", "Esto cambia su resultado."],
+"The picture shows the correct way.":["A imagem mostra a forma correta.", "La imagen muestra la forma correcta."],
+"Weigh the product":["Pesar o produto", "Pesar el producto"],
+"Every decision was right.":["Todas as decisões estavam certas.", "Todas las decisiones fueron correctas."],
+"Not quite.":["Quase.", "Casi."]
 });
