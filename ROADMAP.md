@@ -181,7 +181,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 WIP: live polls in class (25, main session) 22 Dec
 
 ## Waiting to run live (SQL)
-v76 (full papers for a class)
+(none: v42-v45 and v50-v76 were run live on 22 Dec)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
