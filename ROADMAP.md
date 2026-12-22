@@ -155,10 +155,9 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 7. ✅ P4 Properties of waves (50; t101)
 8. ✅ B9 Gas exchange and respiration (39; t101)
 9. ✅ C9 Metals (41; t101)
-WIP: P5, B10 and C10 (main session) 22 Dec
-10. ⏳ P5 Electricity and magnetism
-11. ⏳ B10 Coordination and response
-12. ⏳ C10 Chemistry of the environment
+10. ✅ P5 Electricity and magnetism (40; t102)
+11. ✅ B10 Coordination and response (38; t102)
+12. ✅ C10 Chemistry of the environment (39; t102)
 13. ⏳ P6 Electric circuits
 14. ⏳ B11 Reproduction
 15. ⏳ C11 Organic chemistry
@@ -178,7 +177,7 @@ WIP: P5, B10 and C10 (main session) 22 Dec
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v58 were run live on 22 Dec)
+migration_v59.sql (P5), migration_v60.sql (B10), migration_v61.sql (C10)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
