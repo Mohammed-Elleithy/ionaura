@@ -352,3 +352,43 @@ do $$ declare u text; c uuid := (select class_id from public.profiles where id =
  if (select count(*) from public.class_confused(c)) <> 0 then raise exception 'still listed'; end if;
 end $$;
 reset role;
+
+-- full papers for a class: hidden until Start, one hand-in, marks capped, only the teacher corrects, outsiders and parents see nothing
+set role authenticated;
+do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; k uuid := '11111111-0000-0000-0000-000000000003'; h uuid; h2 uuid; u text; s1 timestamptz; begin
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ h := public.set_paper(c, 'Mock paper 4', null, null, array['4','x','120','40','120','now'], '[{"r":"b1/c1"}]');
+ h2 := public.set_paper(c, 'Later', now() + interval '3 days', now() + interval '1 day', array['2','x','40','40','45','due'], '[{"r":"b1/c1"}]');
+ begin perform public.set_paper(c, 'x', null, null, array['9','x','1','1','45','now'], '[{}]'); raise exception 'BAD paper number'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ foreach u in array array['3','4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  if exists (select 1 from public.class_papers) then raise exception 'user % reads the paper before the start', u; end if;
+  begin perform public.set_paper(c, 'x', null, null, array['4','x','120','40','120','now'], '[{}]'); raise exception 'BAD set by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ foreach u in array array['4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  begin perform public.start_paper(h); raise exception 'BAD start by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ perform set_config('request.jwt.claim.sub',k::text,false);
+ begin perform public.start_paper(h2); raise exception 'BAD start before publish'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ begin perform public.hand_in_paper(h, '{}', '{}', 5, 0); raise exception 'BAD hand-in without start'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ s1 := public.start_paper(h); perform pg_sleep(0.05); if public.start_paper(h) <> s1 then raise exception 'clock restarted'; end if;
+ if (select count(*) from public.class_papers) <> 1 then raise exception 'student cannot read the started paper'; end if;
+ begin perform public.hand_in_paper(h, '{}', '{}', 121, 0); raise exception 'BAD score'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ begin perform public.mark_paper(h, k, '{}', 100); raise exception 'BAD mark before hand-in'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform public.hand_in_paper(h, '{"a":1}', '{"a":{"got":1}}', 50, 2);
+ begin perform public.hand_in_paper(h, '{}', '{}', 90, 0); raise exception 'BAD second hand-in'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ if (select score from public.submissions where homework_id = h) <> 50 then raise exception 'no submission'; end if;
+ perform public.mark_paper(h, k, '{}', 60);
+ begin perform public.mark_paper(h, k, '{}', 120); raise exception 'BAD second self-mark'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ begin update public.paper_scripts set score = 120; raise exception 'BAD direct update'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ foreach u in array array['4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  if exists (select 1 from public.paper_scripts) or exists (select 1 from public.class_papers) then raise exception 'user % reads scripts', u; end if;
+  begin perform public.mark_paper(h, k, '{}', 1); raise exception 'BAD mark by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.reset_paper(h, k); raise exception 'BAD reset by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ if (select count(*) from public.paper_scripts) <> 1 then raise exception 'teacher cannot read scripts'; end if;
+ perform public.mark_paper(h, k, '{}', 72);
+ if (select score from public.submissions where homework_id = h) <> 72 or (select marked_at from public.paper_scripts) is null then raise exception 'teacher mark not saved'; end if;
+ perform public.reset_paper(h, k);
+ if exists (select 1 from public.paper_scripts) or exists (select 1 from public.submissions where homework_id = h) then raise exception 'not reset'; end if;
+ delete from public.homework where id in (h, h2);
+ if exists (select 1 from public.class_papers) then raise exception 'paper left behind'; end if;
+end $$;
+reset role;

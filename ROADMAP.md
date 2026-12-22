@@ -174,14 +174,14 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24b. ✅ Behaviour points (v50, 22 Dec): teacher gives to one or many students, school edits the reasons, student/parent/school see them, take back keeps the record; t97 + DB tests
 24c. ✅ (sets: Biology 14, Chemistry 11, Physics 11; 67 practicals) Later: More Paper 6 sets (aim for 8 per subject) and virtual labs that let students do every step by hand (pour, heat, read, record)
 24d. ✅ Teacher view of "I don't understand" presses (Progress > Didn't understand; v75, t107)
-24d2. ⏳ Set a full paper for a class (plan: homework row with chapter '__paper'; store question ids for bank questions and full JSON only for generated ones; keep the marked paper in a new submissions.paper jsonb column so the teacher can open it)
+24d2. ✅ Set a full exam paper for a class (Homework > Set a full exam paper; v76, t108)
 24e. ⏳ Mobile app (after the content is complete): installable web app first, then iOS/Android store builds for students, teachers, parents and schools
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
-WIP: set a full paper for a class (24d2, main session) 22 Dec
+WIP: live polls in class (25, main session) 22 Dec
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v75 were run live on 22 Dec)
+v76 (full papers for a class)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.

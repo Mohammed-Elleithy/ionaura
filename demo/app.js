@@ -207,7 +207,7 @@ const practiceView=async(chId,sec)=>{const ch=CHM[chId];if(!ch){location.hash='#
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
 const homeworkView=async hid=>{busy(app);
- let h,mine,s;try{const list=me.role==='teacher'?[]:await B.myHomework(me.class_id);h=list.find(x=>x.id===hid);if(!h)throw new Error('Homework not found.');if(isCh(h)){location.replace('#homework');return;}[mine,s]=await Promise.all([B.hwAttemptsMine(hid),B.mySubmissions()]);if(!att.length)att=await B.myAttempts();}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}<a class="btn g" href="#home">Back</a></div></section>`;return;}
+ let h,mine,s;try{const list=me.role==='teacher'?[]:await B.myHomework(me.class_id);h=list.find(x=>x.id===hid);if(!h)throw new Error('Homework not found.');if(isCh(h)){location.replace('#homework');return;}if(isPaper(h)){location.replace('#paper-'+hid);return;}[mine,s]=await Promise.all([B.hwAttemptsMine(hid),B.mySubmissions()]);if(!att.length)att=await B.myAttempts();}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}<a class="btn g" href="#home">Back</a></div></section>`;return;}
  const items=isPers(h)?persPick(h,me.id,att):hwItems(h),ch=virtCh(items),pool=ch.questions;
  if(!pool.length){app.innerHTML=`<section class="band"><div class="wrap"><div class="psum"><p>This homework has no questions that Ionaura can show, so there is nothing to hand in. Please tell your teacher.</p></div><a class="btn g" href="#homework">Back to homework</a></div></section>`;return;}
  const key=a=>a.chapter+'/'+a.question_id;
@@ -254,7 +254,8 @@ const chalView=async hid=>{engineOpen=false;busy(app);try{await stuLoad();}catch
 /* ---------- homework items (single chapter or mixed 'mix' with "ch/id" keys) ---------- */
 const hwItems=h=>(h.chapter==='mix'?h.question_ids.map(k=>{const i=k.indexOf('/');return{c:k.slice(0,i),id:k.slice(i+1)};}):h.question_ids.map(id=>({c:h.chapter,id}))).map(x=>({...x,q:QM[x.c+'/'+x.id]})).filter(x=>x.q);
 const hwLabel=h=>(h.kind==='game'?'🎮 Game · ':'')+hwLabel0(h);
-const hwLabel0=h=>{if(isPers(h))return'Personalised: '+h.question_ids.slice(1).map(c=>CHM[c]?.code||c).join(', ');if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;const cs=[...new Set(hwItems(h).map(x=>CHM[x.c].code))];return'Mixed: '+cs.join(', ');};
+const isPaper=h=>h&&h.chapter==='__paper';
+const hwLabel0=h=>{if(isPaper(h)){const P=papersUI();return'🎓 '+P.pName(P.pInfo(h));}if(isPers(h))return'Personalised: '+h.question_ids.slice(1).map(c=>CHM[c]?.code||c).join(', ');if(h.chapter!=='mix')return CHM[h.chapter]?.code||h.chapter;const cs=[...new Set(hwItems(h).map(x=>CHM[x.c].code))];return'Mixed: '+cs.join(', ');};
 const virtCh=items=>{const used=[...new Set(items.map(x=>x.c))];return{id:'mix',code:'Mix',title:'Mixed',subject:'Mixed',
  sections:used.flatMap(c=>CHM[c].sections.map(([k,n])=>[c+':'+k,CHM[c].code+' · '+n])),special:Object.assign({},...used.map(c=>CHM[c].special||{})),
  questions:items.map(x=>({...x.q,_code:CHM[x.c].code,_title:CHM[x.c].title,_subj:CHM[x.c].subject,id:x.c+'/'+x.id,s:x.c+':'+x.q.s,grp:x.q.grp?x.c+'/'+x.q.grp:x.q.grp,_ch:x.c,_id:x.id}))};};
@@ -274,7 +275,7 @@ const persPick=(h,uid,list)=>{const N=Math.max(3,Math.min(60,+h.question_ids[0]|
  units.sort((a,b)=>b.pr-a.pr||a.r-b.r);
  const out=[];let n=0;for(const u of units){if(n>=N)break;if(n+u.keys.length>N+2&&n>0)continue;out.push(u);n+=u.keys.length;}
  return out.flatMap(u=>u.keys.map(k=>{const i=k.indexOf('/');return{c:k.slice(0,i),id:k.slice(i+1),q:QM[k],why:u.why};})).filter(x=>x.q);};
-const hwCount=h=>isPers(h)?(+h.question_ids[0]||10):h.question_ids.length;
+const hwCount=h=>isPaper(h)?+h.question_ids[3]:isPers(h)?(+h.question_ids[0]||10):h.question_ids.length;
 const persForm=(c,el)=>{const d=new Date(Date.now()+7*864e5);d.setHours(20,0,0,0);const local=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
  el.innerHTML=`<form class="hwf" id="pf"><h3>Personalised homework</h3><p class="note">Every student gets their own questions, chosen from their own data: first questions they got wrong, then their weakest topics, then questions they have not tried yet. Questions they already have full marks on are left out. You set it once for the whole class.</p>
  <div class="grid2"><label>Title<input id="pt" maxlength="100" required value="Personalised practice"></label><label>Due<input id="pd" type="datetime-local" value="${local}"></label><label>Questions per student<input id="pn" type="number" min="3" max="60" value="12"></label></div>
@@ -351,7 +352,7 @@ const examRun=async(items,sel)=>{const ch=virtCh(items),pool=ch.questions,marks=
  E.mount($('eng'),{ch,pool,mode:'exam',paper:true,images,extra,onResult:me.role==='teacher'?null:onResultFactory(null,'exam')});};
 
 /* ---------- papers 2, 4, 6: see papers.js ---------- */
-let PUI=null;const papersUI=()=>PUI=PUI||window.IonPapers({E,CHM,CHS,esc,plain,app,$,SUBJ,subjOf,isCov,chCov,cov:()=>COV,covLoad,me:()=>me,onResult:m=>onResultFactory(null,m),extra:extraF,imagesFor,virtCh,gradeOf,DEFB,LOC,engineOn:()=>{engineOpen=true;},engineOff:()=>{engineOpen=false;}});
+let PUI=null;const papersUI=()=>PUI=PUI||window.IonPapers({B,busy,when,dueText,copyTSV,E,CHM,CHS,esc,plain,app,$,SUBJ,subjOf,isCov,chCov,cov:()=>COV,covLoad,me:()=>me,onResult:m=>onResultFactory(null,m),extra:extraF,imagesFor,virtCh,gradeOf,DEFB,LOC,engineOn:()=>{engineOpen=true;},engineOff:()=>{engineOpen=false;}});
 
 /* ---------- teacher ---------- */
 let tState={cid:null,tab:'students'};
@@ -418,8 +419,8 @@ const classView=async c=>{const el=$('cbody');busy(el);
   if($('csvw'))$('csvw').onclick=()=>copyTSV([['Student',...wks.map(d=>'w/c '+new Date(d).toLocaleDateString(LOC)),'Term total'],...rows.map(r=>[r.name,...wks.map(d=>r.weeks[d]?.hp||0),r.hp])]);}
  if(tState.tab==='homework'){
   const subsAll=await Promise.all(hws.map(h=>B.submissionsFor(h.id)));
-  tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button><button class="btn g" id="nph">Personalised homework</button><button class="btn g" id="ncv">Cover lesson</button></div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${h.publish_at&&new Date(h.publish_at)>new Date()?`<span class="tag late">Scheduled: shows ${new Date(h.publish_at).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span> `:''}${esc(hwLabel(h))} · ${hwCount(h)} questions${h.time_limit_min?` · ⏱ ${h.time_limit_min} min`:''} · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;
-  $('nh').onclick=()=>hwForm(c,$('hf'));if(tState.bank){const pk=tState.bank;tState.bank=null;try{sessionStorage.removeItem('ion-bank');}catch(e){}hwForm(c,$('hf'),pk);$('hf').scrollIntoView({block:'start'});}$('nph').onclick=()=>persForm(c,$('hf'));$('ncv').onclick=()=>coverForm(c,$('hf'));}
+  tb.innerHTML=`<div class="acts"><button class="btn p" id="nh">Set new homework</button><button class="btn g" id="nph">Personalised homework</button><button class="btn g" id="ncv">Cover lesson</button>${isSci()?'<button class="btn g" id="npp">🎓 Set a full exam paper</button>':''}</div><div id="hf"></div><div class="hwl">${hws.map((h,k)=>{const ss=subsAll[k],avg=ss.length?Math.round(ss.reduce((a,s)=>a+s.score/s.total,0)/ss.length*100):null;return`<a class="hwc" href="#hwr-${esc(h.id)}"><b>${esc(h.title)}</b><span>${h.publish_at&&new Date(h.publish_at)>new Date()?`<span class="tag late">Scheduled: shows ${new Date(h.publish_at).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span> `:''}${esc(hwLabel(h))} · ${hwCount(h)} questions${h.time_limit_min?` · ⏱ ${h.time_limit_min} min`:''} · ${dueText(h.due_at)}</span><em>${ss.length}/${st.length} handed in${avg!==null?` · average ${avg}%`:''}</em></a>`}).join('')||'<p class="note">No homework set yet.</p>'}</div>`;
+  $('nh').onclick=()=>hwForm(c,$('hf'));if(tState.bank){const pk=tState.bank;tState.bank=null;try{sessionStorage.removeItem('ion-bank');}catch(e){}hwForm(c,$('hf'),pk);$('hf').scrollIntoView({block:'start'});}$('nph').onclick=()=>persForm(c,$('hf'));$('ncv').onclick=()=>coverForm(c,$('hf'));if($('npp'))$('npp').onclick=()=>papersUI().setForm(c,$('hf'),()=>classView(c));}
  if(tState.tab==='progress'){busy(tb,'Working out class progress…');let ca;try{ca=await B.classAttempts(st.map(s=>s.id));}catch(e){tb.innerHTML=errBox(e);return;}tb.innerHTML=classProgress(ca,st);}
  if(tState.tab==='written'){
   const since=new Date(Date.now()-14*864e5);let ws;try{ws=await B.writtenToReview(st.map(s=>s.id),since);}catch(e){tb.innerHTML=errBox(e);return;}
@@ -503,6 +504,7 @@ const hwForm=(c,el,preset)=>{
 
 const hwResults=async hid=>{busy(app);let cs,h,c,st,ss,as;
  try{cs=await B.classes();for(const x of cs){const l=await B.classHomework(x.id);h=l.find(y=>y.id===hid);if(h){c=x;break;}}if(!h)throw new Error('Homework not found.');[st,ss,as]=await Promise.all([B.students(c.id),B.submissionsFor(hid),B.hwAttempts(hid)]);}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}</div></section>`;return;}
+ if(isPaper(h))return papersUI().teacherPaper(h,c,st);
  const P=isPers(h);let ca=[];if(P){try{ca=await B.classAttempts(st.map(x=>x.id));}catch(e){}}
  const QS={};const qsOf=u=>QS[u]||(QS[u]=virtCh(P?persPick(h,u,ca):hwItems(h)).questions);
  const items=P?[]:hwItems(h),qs=P?[]:virtCh(items).questions,S=Object.fromEntries(ss.map(s=>[s.user_id,s]));
@@ -2088,6 +2090,7 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;document.body.cla
  if(h.startsWith('sub-'))return subjectView(decodeURIComponent(h.slice(4)));
  {const PM=h==='papers'?'hub':h==='sit'?'sit':h.startsWith('pp-')?'practice':h.startsWith('pe-')?'setup':null;if(PM&&me.role!=='parent'&&me.role!=='school')return papersUI()[PM](h.slice(3));}
  if(h==='exam'||h==='exam-paper'){clearInterval(examTimer);return examSetup();}
+ if(h.startsWith('paper-')&&me.role==='student')return papersUI().classPaper(h.slice(6));
  if(h.startsWith('hw-')&&me.role!=='teacher')return homeworkView(h.slice(3));
  if(h.startsWith('chq-')&&me.role!=='teacher')return chalView(h.slice(4));
  if(h.startsWith('hwr-')&&me.role==='teacher')return hwResults(h.slice(4));
