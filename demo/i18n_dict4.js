@@ -607,5 +607,14 @@ I18N.add({
 "Repeat each value and use the mean: it makes the results more reliable.":["Repita cada valor e use a média: os resultados ficam mais fiáveis.", "Repita cada valor y use la media: los resultados son más fiables."],
 "All values measured.":["Todos os valores medidos.", "Todos los valores medidos."],
 "Measure each one three times":["Meça cada um três vezes", "Mida cada uno tres veces"],
-"Odd result":["Resultado anómalo", "Resultado anómalo"]
+"Odd result":["Resultado anómalo", "Resultado anómalo"],
+"✓ Test":["✓ Testar", "✓ Probar"],
+"Do this test":["Fazer este teste", "Hacer esta prueba"],
+"What do you see?":["O que observa?", "¿Qué observa?"],
+"# of # tests done":["# de # testes feitos", "# de # pruebas hechas"],
+"Observations":["Observações", "Observaciones"],
+"Do it again with new samples":["Repetir com novas amostras", "Repetir con nuevas muestras"],
+"Look at the tube again.":["Observe o tubo outra vez.", "Observe el tubo otra vez."],
+"Now add excess":["Adicione agora em excesso", "Añada ahora en exceso"],
+"That was a few drops.":["Foram apenas algumas gotas.", "Han sido solo unas gotas."]
 });

@@ -87,4 +87,7 @@ with sync_playwright() as p:
     p2.evaluate("s=>localStorage.setItem('sb-lahcoepvizlawgoijzfn-auth-token',JSON.stringify(s))",sess(3600));p2.wait_for_timeout(300);assert hold;[h.abort() for h in hold]
     # a lesson file that cannot be loaded gives a clear message with a button, not an endless wait
     cx2.unroute('**/chapters/b1.js*');cx2.route('**/chapters/b1.js*',lambda r:r.abort());p2.goto(B+'/');p2.wait_for_selector('#app .loading button',timeout=9000);cx2.unroute('**/chapters/b1.js*');p2.goto(B+'/');p2.wait_for_selector('#today',timeout=9000);assert p2.evaluate("CHAPTERS.length")>=36
+    # the demo opens at once too; its made-up class is ready when a role is chosen
+    slow=[];cx3=b.new_context(service_workers='block');cx3.route('https://fonts.*/**',lambda r:r.abort());cx3.route('**/chapters/b1.js*',lambda r:slow.append(r));p3=cx3.new_page();e3=[];p3.on('pageerror',lambda e:e3.append(str(e)))
+    p3.goto(B+'/demo/index.html',wait_until='commit');p3.wait_for_selector('#dT',timeout=8000);p3.click('#dT');p3.wait_for_timeout(500);assert p3.locator('#dT').is_disabled();[r.continue_() for r in slow];p3.wait_for_selector('.tabs [data-t="students"]',timeout=15000);assert not e3,e3
     assert not errs,errs;print('t114 OK')

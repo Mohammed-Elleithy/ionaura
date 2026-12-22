@@ -309,13 +309,15 @@ const D=()=>{
   db.ares=[];const M1=[[8,6,7],[4,5,3],[6,7,5],[3,2,4],[7,5,6]],M2=[[9,7,8],[6,5,5],[6,8,7],[2,3,3],[8,7,7]];
   names.forEach((n,k)=>{[[M1,'demo-as1'],[M2,'demo-as2']].forEach(([M,aid])=>{const m=M[k];db.ares.push({assessment_id:aid,student_id:'demo-s'+k,marks:m,total:m.reduce((a,b)=>a+b,0),absent:false,comment:''});});});
   save();};
- if(!db)seed();
+ /* the made-up class is built from chapter B1, so on a first visit it waits for the lessons */
+ const need=()=>{if(!db&&((window.CHAPTERS||[])[0]||{}).questions)seed();};need();
  const me=()=>db.me;const U=()=>db.users[db.me];
  const delay=v=>new Promise(r=>setTimeout(()=>r(v),60));
  let cb=null;
  const teachesStudent=u=>{const s=db.users[u];return s&&db.classes.some(c=>c.id===s.class_id&&c.teacher_id===me());};
  return{live:false,
-  async session(){return me()?{id:me(),email:U().email}:null;},
+  lessonsIn(){need();},
+  async session(){return db&&me()?{id:me(),email:U().email}:null;},
   onAuth(f){cb=f;},
   async demoLogin(role){if(role==='parent'){if(!db.users['demo-you'])db.users['demo-you']={email:'you@demo',name:'You (demo student)',role:'student',class_id:'demo-class'};db.users['demo-parent']=db.users['demo-parent']||{email:'parent@demo',name:'Pat Parent (demo)',role:'parent',kids:['demo-you']};db.me='demo-parent';save();cb&&cb('SIGNED_IN');return;}if(role==='teacher')db.me='demo-teacher';else if(role==='school')db.me='demo-admin';else{if(!db.users['demo-you'])db.users['demo-you']={email:'you@demo',name:'You (demo student)',role:'student',class_id:'demo-class'};db.me='demo-you';}save();cb&&cb('SIGNED_IN');},
   async signUp(email,password,name){const u='u-'+id();db.users[u]={email,name,role:'student',class_id:null};db.me=u;save();cb&&cb('SIGNED_IN');return{needsConfirm:false};},

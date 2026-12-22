@@ -2,6 +2,7 @@
 from playwright.sync_api import sync_playwright
 import os,sys,time
 SH=os.environ.get('SHOT','/tmp/t117_')
+QUAL=['b3-food','c12-ions']
 ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens']
 IDS=sys.argv[1:] or ALL
 with sync_playwright() as p:
@@ -12,7 +13,25 @@ with sync_playwright() as p:
         for _ in range(3):
             pg.wait_for_selector('#bi',timeout=8000);t=J("document.getElementById('lbench').dataset.t");pg.fill('#bi',t);pg.click('#bf .btn');pg.wait_for_timeout(60)
             if not pg.locator('#bpan #bi').count():return
-    for id in IDS:
+    for id in QUAL if not sys.argv[1:] else [i for i in IDS if i in QUAL]:
+      for good in (1,0):
+        J("location.hash='#lab'");pg.wait_for_timeout(300);J(f"location.hash='#lab-{id}'");pg.wait_for_selector('.lsteps');pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
+        for i in range(2):
+            a=J(f"IonBench.X[`{id}`].plan[{i}].a");pg.click(f'[data-p="{i}~{a if good else 1-a}"]')
+        pg.click('#bgo');n=0
+        while pg.locator('#brun').count():
+            pg.click('#brun');pg.wait_for_selector('#bex,[data-o]',timeout=6000)
+            if n==0 and id=='c12-ions' or n==1: pg.screenshot(path=SH+id+'_2.png')
+            if pg.locator('#bex').count(): pg.click('#bex');pg.wait_for_selector('[data-o]')
+            v=J("document.getElementById('lbench').dataset.t")
+            if n==0: pg.locator(f'[data-o]:not([data-o="{v}"])').first.click();assert 'again' in pg.inner_text('#bmsg')
+            pg.click(f'[data-o="{v}"]');n+=1;pg.wait_for_timeout(50)
+            if n==3: pg.screenshot(path=SH+id+'_3.png')
+        assert n==(12 if id=='b3-food' else 10),n;pg.click('#bnx');assert pg.locator('#bnx').is_disabled()
+        for s in pg.locator('[data-q]').all(): s.select_option(index=1)
+        pg.click('#bnx');t=pg.inner_text('.brep');print(id,good,pg.inner_text('.bsco'));assert ('Both decisions were right' in t)==bool(good) and 'undefined' not in t,t
+        if good: pg.screenshot(path=SH+id+'_4.png');pg.click('#bsv');pg.wait_for_selector('.rin');assert sum(1 for r in pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)') if r)>=5
+    for id in [i for i in IDS if i not in QUAL]:
         J(f"location.hash='#lab-{id}'");pg.wait_for_selector('.lsteps');pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
         n=pg.locator('.bplan').count();assert pg.locator('#bgo').is_disabled()
         for i in range(n): pg.click(f'[data-p="{i}~{J(f"IonBench.X[`{id}`].plan[{i}].a")}"]')

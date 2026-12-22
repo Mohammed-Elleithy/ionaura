@@ -14,8 +14,5 @@ h=open(os.path.join(R,'index.html')).read()
 h=h.replace('<head>','<head><meta name="robots" content="noindex">',1)
 h=re.sub(r'<link rel="canonical"[^>]*>','',h)
 h=h.replace('<link rel="manifest" href="/manifest.webmanifest">','')
-import sys;sys.path.insert(0,os.path.join(R,'tools'))
-from expand import expand
-h=expand(h,'lessons')
 open(os.path.join(D,'index.html'),'w').write(h)
 print('demo built')

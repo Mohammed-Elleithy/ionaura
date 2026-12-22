@@ -19,7 +19,7 @@ const adSlot=()=>{if(!adsOn())return'';if(!adsLoaded){adsLoaded=true;const sc=do
 window.ionauraAdSlot=adSlot;
 const QM={},PRA=[],PRM={};
 /* lessons and labs load after the log-in page is on screen (see index.html); route() waits for them */
-let ready=false;const lessonsIn=()=>{CHS.forEach(c=>{CHM[c.id]=c;c.questions.forEach(q=>QM[c.id+'/'+q.id]=q);});(window.PRACTICALS||[]).forEach(p=>{PRA.push(p);PRM[p.id]=p;});ready=true;};
+let ready=false;const lessonsIn=()=>{CHS.forEach(c=>{CHM[c.id]=c;c.questions.forEach(q=>QM[c.id+'/'+q.id]=q);});if(B.lessonsIn)B.lessonsIn();(window.PRACTICALS||[]).forEach(p=>{PRA.push(p);PRM[p.id]=p;});ready=true;};
 const lessons=(()=>{if(window.PRACTICALS){lessonsIn();return null;}const L=[...document.getElementById('lessons').content.querySelectorAll('script')];
  const get=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.async=false;s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Failed to fetch'));document.body.appendChild(s);});
  /* started together, run in order */
@@ -145,7 +145,7 @@ ${B.live?'':'<!--'} <section class="band land"><div class="wrap">
  $('pwt').onclick=()=>{const on=$('pw').type==='password';$('pw').type=on?'text':'password';$('pwt').textContent=on?'Hide':'Show';$('pwt').setAttribute('aria-pressed',on);$('pwt').setAttribute('aria-label',on?'Hide password':'Show password');};
  $('tL').onclick=()=>setTab(false);$('tR').onclick=()=>setTab(true);{const g=$('lgo');if(g)g.onclick=e=>{e.preventDefault();setTab(true);scrollTo({top:0,behavior:'smooth'});};}
  {let pc='';try{pc=localStorage.getItem('triad-pending-code')||'';}catch(e){}if(pc){setTab(true);$('cc').value=pc;$('am').innerHTML=`<p class="okmsg">Joining class <b>${esc(pc)}</b>: create your account below.</p>`;}}
- if($('dS')){$('dS').onclick=()=>B.demoLogin('student');$('dT').onclick=()=>B.demoLogin('teacher');$('dSc').onclick=()=>B.demoLogin('school');$('dPa').onclick=()=>B.demoLogin('parent');}
+ if($('dS'))[['dS','student'],['dT','teacher'],['dSc','school'],['dPa','parent']].forEach(([i,r])=>$(i).onclick=async()=>{if(!ready){const b=$(i),t=b.textContent;b.disabled=true;b.textContent='Loading…';try{await lessons;}catch(e){b.disabled=false;b.textContent=t;E.toast('You are offline. This needs the internet.');return;}}B.demoLogin(r);});
  $('fg').onclick=async()=>{const e=$('em').value.trim();if(!e)return $('am').innerHTML=errBox('Type your email above first.');try{await B.reset(e);$('am').innerHTML='<p class="okmsg">Check your email for a link to set a new password.</p>';}catch(x){$('am').innerHTML=errBox(x);}};
  const cardGo=async(u,c)=>{$('cdm').innerHTML='';const bt=$('cdf').querySelector('button');bt.disabled=true;bt.textContent='Logging in…';try{await B.studentLogin(u,c);if(/^#card=/.test(location.hash))history.replaceState(null,'',location.pathname);boot();}catch(x){bt.disabled=false;bt.textContent='Log in';$('cdm').innerHTML=errBox(/student_login|schema cache/i.test(x.message)?'Login cards need a database update (migration v40).':x.message);}};
  $('cdf').onsubmit=e=>{e.preventDefault();const u=$('cdu').value.trim(),c=$('cdc').value.trim();if(!u||c.replace(/[^A-Za-z0-9]/g,'').length<6){$('cdm').innerHTML=errBox('Type the username and the 6-character code from your card.');return;}cardGo(u,c);};
