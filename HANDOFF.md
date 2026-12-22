@@ -40,3 +40,4 @@ B7 was "on hold" (never confirmed since); topic order for Year 11; staging Supab
 
 ## Registering a new chapter
 `python3 tools/register.py <id> <previous chapter id> <migration number>` adds the script tag, bank.js, run.sh, guide page and question_bank migration. Then add flashcards, worked examples, help.js, practicals.js, paper6.js entries and a test (t100 is a good model).
+Start a new chapter file with the shared drawing helpers in `tools/chapter_head.js` (paste them at the top of the block; see p6, b11, c11).
