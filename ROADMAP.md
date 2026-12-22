@@ -195,3 +195,4 @@ Use them only as a model for level, style, mark allocation and topic spread; wri
 
 
 22 Dec (evening): labsteps.js = a playable picture for each of the 369 method steps (67 practicals), equipment pictures, same for students and teachers; tests/t119.py. When a method step is added or reordered in practicals.js, change the scene list in labsteps.js too (t119 checks the count). Public pages now say 67 practicals, 15 hands-on labs, Papers 2/4/6, install on phone.
+Note: tools/pages.py is behind the live public pages (school guide links, privacy and about edits were made by hand). Edit the .html files directly; do not run it without comparing.
