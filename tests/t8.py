@@ -6,6 +6,8 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1200,'height':900})
     errs=[];pg.on('pageerror',lambda e:errs.append('PAGE '+str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
     pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(700);pg.click('#dS');pg.wait_for_timeout(800)
+    pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('triad-demo-db'));d.classes.forEach(c=>c.covered=null);localStorage.setItem('triad-demo-db',JSON.stringify(d))}")
+    pg.reload();pg.wait_for_timeout(900)
     pg.goto('file:///tmp/demo/index.html#ch-'+ch);pg.wait_for_timeout(900)
     n=0;shots=0
     while pg.locator('#skp').count() and n<120:
@@ -18,3 +20,4 @@ with sync_playwright() as p:
         pg.click('#skp') if pg.locator('#skp').count() else None
         pg.wait_for_timeout(150)
     print('answered',n,'errors',errs[:8]);b.close()
+    assert n>0, 'Error: no questions answered in '+ch

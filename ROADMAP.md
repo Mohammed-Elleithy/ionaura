@@ -138,8 +138,24 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 - ✅ Onboarding: teacher getting-started checklist, guided tours per role, login cards + CSV import, demo for every role, help panel with FAQ/status/contact · ⏳ school admin onboarding guide
 - ✅ Accessibility settings (text size, easy-to-read font, reduce motion), extra time per student, calm game mode · 👤 manual screen-reader test
 **P1 next**
-- ⏳ Content: complete all 0654 topics (biggest gap; 11 topics / 478 questions today) · ✅ searchable question bank (search every chapter; filters for subject, chapter, type, level, Core/Extended, diagrams; preview with answer and explanation; set as homework, print worksheet with or without answers; search inside hand-picked homework) · ⏳ ready-made weekly homework sets · ✅ mock paper per chapter (about 30 marks, every section, multi-part questions kept together; print or set)
+- 🟡 Content: complete all 0654 topics (22 Dec: added C3 Stoichiometry 67 q, C5 Chemical energetics 39 q, C6 Chemical reactions 38 q; now 14 chapters / 622 questions, all live in question_bank) · ✅ searchable question bank (search every chapter; filters for subject, chapter, type, level, Core/Extended, diagrams; preview with answer and explanation; set as homework, print worksheet with or without answers; search inside hand-picked homework) · ⏳ ready-made weekly homework sets · ✅ mock paper per chapter (about 30 marks, every section, multi-part questions kept together; print or set)
 - 🟡 Mastery by objective, misconception engine, staged hints · 🟡 games→academic records (follow-up homework done) · ⏳ team games, image questions in games
 - ✅ Random student picker, exit tickets · ⏳ live polls · 🟡 PDF exports (print) · ⏳ Excel exports everywhere
 - 👤 Google/Microsoft sign-in (needs Google Cloud + Azure app registration by Mo) · ⏳ CSV class export
 **Not building yet** (per plan §14): MIS replacement, attendance/behaviour, AI tutor before content, marketplace, student-to-student chat.
+
+## Work queue for each session (top first; tick off and move on)
+Rule: one finished, tested, pushed item per session. Read HANDOFF.md first.
+1. ⏳ C7 Acids, bases and salts (0654 syllabus numbering; include salt preparation practicals and tests for ions if in C7 of 0654)
+2. ⏳ C8 The Periodic Table · ⏳ C9 Metals · ⏳ C10 Chemistry of the environment · ⏳ C11 Organic chemistry (check the 0654 list of chemistry topics first)
+3. ⏳ P2 Energy, work and power: only 12 questions, bring to 40+ · ⏳ P3 Thermal physics · ⏳ P4 Waves · ⏳ P5 Electricity and magnetism · ⏳ P6 Space physics (only if in 0654)
+4. ⏳ Biology after B6 (B7 onwards; B7 had been "on hold" by Mo, so do the later topics first and B7 last unless he says otherwise)
+5. ⏳ C1 States of matter (22 q) and C4 Electrochemistry (27 q): top up to 40+
+6. ⏳ Live polls in class (teacher asks, students answer on phones, results bar chart)
+7. ⏳ Team mode for Ionaura Challenge
+8. ⏳ Ready-made weekly homework sets per chapter (one click from the question bank)
+9. ⏳ School admin onboarding guide page (EN/PT/ES)
+10. ⏳ Staged hints (hint 1 nudge, hint 2 method, then worked answer)
+
+## Waiting to run live (SQL)
+(none: v42 C3, v43 C5, v44 C6 question_bank rows were run live on 22 Dec)
