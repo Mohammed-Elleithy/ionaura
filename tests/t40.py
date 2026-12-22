@@ -5,6 +5,7 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(500);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(600);pg.click('#dS');pg.wait_for_timeout(1200)
     pg.screenshot(path='/tmp/shome.png',clip={'x':0,'y':0,'width':1150,'height':900})
     ids=pg.evaluate("window.PRACTICALS.map(p=>p.id)")
+    if len(sys.argv)>1: k,n=map(int,sys.argv[1].split('/'));ids=ids[k-1::n]   # e.g. "1/3" does a third of the practicals
     for pid in ids:
         pg.evaluate(f"location.hash='#lab-{pid}'");pg.wait_for_timeout(500)
         pg.locator('[data-pr="0"]').click();pg.wait_for_timeout(150)

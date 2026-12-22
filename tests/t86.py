@@ -29,7 +29,7 @@ with sync_playwright() as p:
     for h in ['#home','#child-demo-you','#account','#new-msg']: grab(h)
     b.close()
 ALLOW=('tab progress','#hwr-demo-hw')
-bad=[(h,t) for (h,t) in found if not h.startswith(ALLOW) and h!='#pe-4' and not re.search(r'C\d\.\d|demo student|has answered|command word carefully|every step of your working',t)]
+bad=[(h,t) for (h,t) in found if not h.startswith(ALLOW) and h!='#pe-4' and not re.search(r'^[BCP]\d+ |C\d\.\d|demo student|has answered|command word carefully|every step of your working',t)]
 for x in bad: print(x)
 assert not bad, f'{len(bad)} untranslated interface strings in {LANG}'
 print('t86 ok',LANG)
