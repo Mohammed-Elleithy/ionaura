@@ -174,6 +174,19 @@ const Q=[
 ];
 const IMG=['f1','f3','f4','f10','f11','f12','f13','f15','p1','p2','p3','m2','m3','m8','v2','v14','v12','w1','w3','w4','w5'];
 Q.forEach(q=>{if(IMG.includes(q.id))q.pic='img/p1/'+q.id+'.jpg';});
+/* audit */
+{
+const K='#1b1f27',T=(x,y,t,s=12,a='middle',o='')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${K}" font-family="Arial,sans-serif" ${o}>${t}</text>`;
+const SV=(w,h,l,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}"><rect width="${w}" height="${h}" rx="10" fill="#fff"/>${b}</svg>`;
+const B7='font-weight="700"',L=(x1,y1,x2,y2,t,a='start')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${K}" stroke-width="1.4"/>`+T(x2+(a==='start'?6:-6),y2+5,t,15,a,B7);
+const arr=(x1,y1,x2,y2,c=K,w=2.4)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return`<path d="M${(+x1).toFixed(1)} ${(+y1).toFixed(1)}L${(+x2).toFixed(1)} ${(+y2).toFixed(1)}M${p(.5)}L${(+x2).toFixed(1)} ${(+y2).toFixed(1)}L${p(-.5)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;};
+const g=(grp,part,stem)=>({grp,part,stem});
+const M=(id,s,cw,p,o,h,ex,tip,pr,e={})=>({id,s,ty:'mcq',cw,p,art:'',o,a:0,h,ex,tip,pr,...e}),X=(id,s,ty,cw,p,e)=>({id,s,ty,cw,p,art:'',...e});
+Q.push(
+M('dg1','force','State','What is the force called that slows down a ship as it moves through the water?',['Drag','Weight','Upthrust','Tension'],'Friction in a liquid.','Drag is the friction-like force on an object that moves through a liquid. In air it is called air resistance.','Drag always acts against the motion.','3D ship with an arrow'),
+X('dg2','force','self','Explain','A steel ball falls through thick oil. After a short time its speed is constant. Explain why.',{x:1,max:3,scheme:[['The drag (friction) increases as the ball gets faster',['drag','friction','resist']],['until it balances the weight of the ball',['equal','balance','weight','same size']],['The resultant force is zero, so there is no acceleration',['resultant','zero','no acceleration','constant']]],h:'It is like a parachutist, but in a liquid.',ex:'Model answer: As the ball becomes faster, the drag of the oil increases. When the upward forces balance the weight, the resultant force is zero. There is no acceleration, so the speed is constant.',tip:'Constant speed means balanced forces.',pr:'3D ball falling in oil'})
+);
+}
 const SECS=[['meas','Measurement, scalars and vectors'],['mot','Motion'],['mw','Mass and weight'],['den','Density'],['force','Forces and moments'],['press','Pressure']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'p1',code:'P1',title:'Motion',subject:'Physics',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{MOTION,MOM,SPRING},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 /* P2 Energy, work and power (textbook chapter P2) */

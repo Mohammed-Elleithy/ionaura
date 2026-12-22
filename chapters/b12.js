@@ -65,6 +65,18 @@ const Q=[
 {id:'p7',s:'ped',ty:'table',cw:'Determine',p:'Look at the family tree. Answer with numbers.',art:PED,rows:[['Number of males',4,0],['Number of people with the condition',2,0],['Number of generations',3,0]],h:'Squares are males.',ex:'Males: 1, 3, 5 and 7. With the condition: 4 and 7. There are three rows, so three generations.',tip:'Read the key first.',pr:'3D family tree with key'},
 {id:'k10',s:'crs',ty:'mcq',cw:'Suggest',p:'A farmer has a black rabbit. Black (B) is dominant to brown (b). How can he find out whether the rabbit is BB or Bb?',art:'',o:['Breed it with a brown rabbit and look at the offspring','Look at its fur colour','Breed it with a BB rabbit','Weigh the rabbit'],a:0,h:'Which partner shows hidden b alleles?',ex:'With a bb partner, a BB rabbit gives only black offspring. A Bb rabbit gives about half brown offspring.',tip:'If even one offspring is brown, the parent is Bb.',pr:'3D rabbits with question mark'}
 ];
+/* audit */
+{
+const K='#1b1f27',T=(x,y,t,s=12,a='middle',o='')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${K}" font-family="Arial,sans-serif" ${o}>${t}</text>`;
+const SV=(w,h,l,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}"><rect width="${w}" height="${h}" rx="10" fill="#fff"/>${b}</svg>`;
+const B7='font-weight="700"',L=(x1,y1,x2,y2,t,a='start')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${K}" stroke-width="1.4"/>`+T(x2+(a==='start'?6:-6),y2+5,t,15,a,B7);
+const arr=(x1,y1,x2,y2,c=K,w=2.4)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return`<path d="M${(+x1).toFixed(1)} ${(+y1).toFixed(1)}L${(+x2).toFixed(1)} ${(+y2).toFixed(1)}M${p(.5)}L${(+x2).toFixed(1)} ${(+y2).toFixed(1)}L${p(-.5)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;};
+const g=(grp,part,stem)=>({grp,part,stem});
+const M=(id,s,cw,p,o,h,ex,tip,pr,e={})=>({id,s,ty:'mcq',cw,p,art:'',o,a:0,h,ex,tip,pr,...e}),X=(id,s,ty,cw,p,e)=>({id,s,ty,cw,p,art:'',...e});
+Q.push(
+M('rp1','div','State','What happens to the chromosomes just before mitosis begins?',['Each chromosome is copied exactly','Half of the chromosomes disappear','The chromosomes join in pairs for ever','New alleles are made in every chromosome'],'Both new cells need a complete set.','The exact replication of chromosomes happens before mitosis. During mitosis the copies separate, so the chromosome number stays the same.','First copy, then separate.','3D X-shaped chromosome',{x:1})
+);
+}
 const SECS=[['chr','B12.01 Chromosomes, genes and sex'],['div','B12.02 Mitosis and meiosis'],['wrd','B12.03 Genetic words'],['crs','B12.03 Genetic crosses'],['ped','B12.03 Family trees']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'b12',code:'B12',title:'Inheritance',subject:'Biology',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{CELLD,BREED},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }

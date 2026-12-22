@@ -1,0 +1,3 @@
+// node tools/find.js "regex" ["regex"...]  -> which IGCSE questions mention it (for coverage checks)
+global.window={CHAPTERS:[]};const fs=require('fs');for(const f of fs.readdirSync('chapters'))if(f!=='zz_mix.js')eval(fs.readFileSync('chapters/'+f,'utf8'));eval(fs.readFileSync('chapters/zz_mix.js','utf8'));
+for(const r of process.argv.slice(2)){const re=new RegExp(r,'i'),o=[];for(const c of window.CHAPTERS)if(c.curriculum==='IGCSE')c.questions.forEach(q=>{if(re.test(JSON.stringify(q).replace(/<svg.*?<\/svg>/g,m=>(m.match(/aria-label=\\?"([^"]*)/)||[])[1]||'')))o.push(c.id+'/'+q.id);});console.log(r,'=>',o.length,o.slice(0,8).join(' '));}

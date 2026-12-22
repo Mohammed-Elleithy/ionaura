@@ -13,14 +13,14 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B2 Movement into and out of cells | B2.01 Diffusion · B2.02 Osmosis · B2.03 Active transport | ✅ 45 |
 | B3 Biological molecules | B3.01 Carbohydrates, fats and proteins | ✅ 40 |
 | B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | ✅ 41 |
-| B5 Plant nutrition | B5.01 Photosynthesis · B5.02 Leaves · B5.03 Factors affecting photosynthesis | ✅ 57 |
+| B5 Plant nutrition | B5.01 Photosynthesis · B5.02 Leaves · B5.03 Factors affecting photosynthesis | ✅ 62 |
 | B6 Human nutrition | B6.01 Diet · B6.02 Digestive system · B6.03 Digestion | ✅ 60 |
 | B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ✅ 60 (syllabus B8 and B9) |
 | B8 Diseases and immunity | B8.01 Pathogens and transmissible diseases · B8.02 The immune response | ✅ 40 |
 | B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ✅ 39 |
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ✅ 38 |
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
-| B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 38 |
+| B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 39 |
 | B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 38 |
 | B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ✅ 37 |
 | B15 Human influences on ecosystems | B15.01 Habitat destruction · B15.02 Conservation | ✅ 39 |
@@ -29,7 +29,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | Ch | Subtopics | Status |
 |---|---|---|
 | C1 States of matter | C1.01 Solids, liquids and gases · C1.02 Diffusion | ✅ 39 |
-| C2 Atoms, elements and compounds | C2.01 Elements, compounds and mixtures · C2.02 Atomic structure and the Periodic Table · C2.03 Isotopes · C2.04 Chemical bonding · C2.05 Ions and ionic bonds · C2.06 Simple molecules and covalent bonds · C2.07 Giant covalent structures · C2.08 Metallic bonding | ✅ 49 |
+| C2 Atoms, elements and compounds | C2.01 Elements, compounds and mixtures · C2.02 Atomic structure and the Periodic Table · C2.03 Isotopes · C2.04 Chemical bonding · C2.05 Ions and ionic bonds · C2.06 Simple molecules and covalent bonds · C2.07 Giant covalent structures · C2.08 Metallic bonding | ✅ 53 |
 | C3 Stoichiometry | C3.01 Chemical formulae and equations · C3.02 Relative masses of atoms and molecules · C3.03 The mole and the Avogadro constant | ✅ 67 |
 | C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | ✅ 40 |
 | C5 Chemical energetics | C5.01 Exothermic and endothermic reactions | ✅ 39 |
@@ -44,11 +44,11 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 ## Physics
 | Ch | Subtopics | Status |
 |---|---|---|
-| P1 Motion | P1.01 Measuring length and volume · P1.02 Density · P1.03 Measuring time · P1.04 Speed · P1.05 Acceleration · P1.06 Mass, weight and gravity · P1.07 Forces · P1.08 Force, mass and acceleration · P1.09 Stretching springs · P1.10 Turning forces · P1.11 Pressure | ✅ 64 |
-| P2 Energy, work and power | P2.01 Energy stores, transfers and conservation · P2.02 Energy calculations · P2.03 Energy resources · P2.04 Doing work · P2.05 Power | ✅ 59 (syllabus P1.6) |
+| P1 Motion | P1.01 Measuring length and volume · P1.02 Density · P1.03 Measuring time · P1.04 Speed · P1.05 Acceleration · P1.06 Mass, weight and gravity · P1.07 Forces · P1.08 Force, mass and acceleration · P1.09 Stretching springs · P1.10 Turning forces · P1.11 Pressure | ✅ 66 |
+| P2 Energy, work and power | P2.01 Energy stores, transfers and conservation · P2.02 Energy calculations · P2.03 Energy resources · P2.04 Doing work · P2.05 Power | ✅ 60 (syllabus P1.6) |
 | P3 Thermal physics | P3.01 Kinetic particle model of matter · P3.02 Pressure changes · P3.03 Matter and thermal properties · P3.04 Thermal processes | ✅ 53 |
-| P4 Properties of waves | P4.01 General wave properties · P4.02 Light · P4.03 Electromagnetic spectrum · P4.04 Sound | ✅ 50 |
-| P5 Electricity and magnetism | P5.01 Electric charge · P5.02 Current, voltage and resistance · P5.03 Electrical energy and electrical power · P5.04 Magnetism | ✅ 40 |
+| P4 Properties of waves | P4.01 General wave properties · P4.02 Light · P4.03 Electromagnetic spectrum · P4.04 Sound | ✅ 54 |
+| P5 Electricity and magnetism | P5.01 Electric charge · P5.02 Current, voltage and resistance · P5.03 Electrical energy and electrical power · P5.04 Magnetism | ✅ 44 |
 | P6 Electric circuits | P6.01 Describing circuits · P6.02 Resistors · P6.03 Circuit calculations · P6.04 Electrical safety | ✅ 39 |
 | P7 Electromagnetic effects | P7.01 Magnetic effect of current · P7.02 Force on a current-carrying conductor · P7.03 The d.c. motor · P7.04 Electromagnetic induction · P7.05 The a.c. generator · P7.06 The transformer | ✅ 38 |
 | P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ✅ 38 |
@@ -60,3 +60,6 @@ Totals on 22 Dec 2026: 16 of 36 chapters exist (784 questions). 20 chapters miss
 - Chapter ids: `b7`…`b15`, `c7`…`c12`, `p3`…`p9`. Section names use the subtopic codes above (e.g. "C7.03 Preparation of salts").
 - Practicals named in the syllabus (salt preparation, chromatography, titration, tests for ions and gases, food tests, transpiration, specific heat, refraction, resistance, etc.) need method, apparatus-diagram, data and evaluation questions.
 - Year 10 and Year 11 students: keep language clear; every calculation has a worked example; Extended students get Supplement questions with `x:1`.
+
+## Coverage audit (22 Dec 2026)
+All 36 chapters were compared with every objective of the official 0654 syllabus for 2025-2027. Gaps found and filled (21 questions, tools/gaps.py): hydrogencarbonate indicator with a water plant (B5), dot-and-cross diagrams of N₂, CO₂, C₂H₄ and CH₃OH (C2), radar, thermal imaging and speed of sound in different materials (P4), direction of electric fields and of electron flow (P5), drag in liquids (P1), electrostatic store (P2), copying of chromosomes before mitosis (B12). To check any topic again: `node tools/find.js "word|other word"`.

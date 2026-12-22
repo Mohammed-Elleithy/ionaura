@@ -157,6 +157,11 @@ const N=[
 ch.special=Object.assign({},ch.special||{},{SKATE,STAIRLAB});
 ch.sections=[['stores','P2.01 Energy stores, transfers and conservation'],['calc','P2.02 Energy calculations'],['res','P2.03 Energy resources and efficiency'],['work','P2.04 Doing work'],['power','P2.05 Power']];
 ch.questions.forEach(q=>{if(q.id==='e5')q.x=1;});
+/* audit */
+{const M=(id,s,cw,p,o,h,ex,tip,pr,e={})=>({id,s,ty:'mcq',cw,p,art:'',o,a:0,h,ex,tip,pr,...e}),X=(id,s,ty,cw,p,e)=>({id,s,ty,cw,p,art:'',...e});
+N.push(
+X('st1','stores','match','Identify','Match each example to its energy store.',{pairs:[['A charged thundercloud','Electrostatic'],['A stretched catapult','Elastic'],['Uranium fuel','Nuclear'],['A cup of hot tea','Internal (thermal)'],['A battery','Chemical'],['A book on a high shelf','Gravitational potential']],h:'Look for the property: charged, stretched, hot, high …',ex:'There are seven stores: kinetic, gravitational potential, chemical, elastic, nuclear, electrostatic and internal (thermal).',tip:'Light, sound and electricity are ways to TRANSFER energy, not stores.',pr:'3D six pictures'})
+);}
 const all=ch.questions.concat(N);
 ch.questions=ch.sections.flatMap(([k])=>all.filter(q=>q.s===k));
 }
