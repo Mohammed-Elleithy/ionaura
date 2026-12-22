@@ -148,6 +148,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
 2. ⏳ B7 Transport
+WIP: B7 Transport 2026-12-22 04:40 (scheduled run)
 3. ⏳ C7 Acids, bases and salts
 4. ⏳ P3 Thermal physics
 5. ⏳ B8 Diseases and immunity
