@@ -9,6 +9,8 @@ window.IONAURA_CALENDAR = {
     { name: "Christmas holiday", from: "2026-12-19", to: "2027-01-04" },
     { name: "Carnival holiday", from: "2027-02-08", to: "2027-02-12", midTerm: true },
     { name: "Easter holiday", from: "2027-03-20", to: "2027-04-06" },
+    { name: "School holiday", from: "2027-05-27", to: "2027-05-28", midTerm: true },
+    { name: "National holiday", from: "2027-06-10", to: "2027-06-10", midTerm: true },
     { name: "Summer holiday", from: "2027-07-03", to: "2027-08-31" }
   ]
 };

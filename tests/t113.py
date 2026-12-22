@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();cx=b.new_context(viewport={'width':390,'height':800},has_touch=True);pg=cx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     U='file:///tmp/demo/index.html';pg.goto(U);pg.wait_for_timeout(500);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(700)
     assert pg.locator('#bnav').count()==0
-    want={'dS':['Home','Learn','Homework','Messages','More'],'dT':['Classes','Questions','Calendar','Messages','More'],'dPa':['Home','Calendar','Messages','Account','More'],'dSc':['School','Library','Calendar','Account','More']}
+    want={'dS':['Home','Curriculum','Homework','Messages','More'],'dT':['Classes','Curriculum','Questions','Messages','More'],'dPa':['Home','Calendar','Messages','Account','More'],'dSc':['School','Library','Calendar','Account','More']}
     for r,w in want.items():
         pg.click('#'+r);pg.wait_for_selector('#bnav');pg.wait_for_timeout(1800)
         got=[t.strip() for t in pg.locator('#bnav .bt').all_inner_texts()];assert got==w,(r,got)

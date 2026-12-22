@@ -7,13 +7,13 @@ const ua=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=
 
 /* ---------- bottom menu (phones) ---------- */
 const MAIN={
- student:sci=>[['#home','🏠','Home'],sci?['#learn','📚','Learn']:['#materials','📁','Materials'],['#homework','📝','Homework'],['#messages','💬','Messages']],
- teacher:sci=>[['#home','📚','Classes'],sci?['#bank','🗂️','Questions']:['#library','🗂️','Library'],['#cal','📅','Calendar'],['#messages','💬','Messages']],
+ student:sci=>[['#home','🏠','Home'],sci?['#learn','📖','Curriculum']:['#materials','📁','Materials'],['#homework','📝','Homework'],['#messages','💬','Messages']],
+ teacher:sci=>[['#home','📚','Classes'],...(sci?[['#learn','📖','Curriculum'],['#bank','🔎','Questions']]:[['#library','🗂️','Library'],['#cal','📅','Calendar']]),['#messages','💬','Messages']],
  parent:()=>[['#home','🏠','Home'],['#cal','📅','Calendar'],['#messages','💬','Messages'],['#account','👤','Account']],
  school:()=>[['#home','🏫','School'],['#library','🗂️','Library'],['#cal','📅','Calendar'],['#account','👤','Account']]};
 const MORE={
  student:sci=>[...(sci?[['#lab','🧪','Practicals'],['#papers','📄','Exam papers'],['#fix','🔁','Fix my mistakes'],['#me','📈','My progress'],['#materials','📁','Materials']]:[]),['#cal','📅','Calendar'],['#play','🎮','Join a game'],['#account','👤','Account']],
- teacher:sci=>[...(sci?[['#lab','🧪','Practicals'],['#papers','📄','Exam papers'],['#live','🎮','Live game']]:[]),['#library','📚','Library'],['#dept','🏫','Department'],['#account','👤','Account']],
+ teacher:sci=>[...(sci?[['#cal','📅','Calendar'],['#lab','🧪','Practicals'],['#papers','📄','Exam papers'],['#live','🎮','Live game']]:[]),['#library','📚','Library'],['#dept','🏫','Department'],['#account','👤','Account']],
  parent:()=>[],school:()=>[]};
 const close=()=>{const s=$('bmore');if(s)s.remove();const b=$('bmoreb');if(b)b.setAttribute('aria-expanded','false');};
 const sheet=()=>{if($('bmore'))return close();
@@ -27,7 +27,7 @@ const sheet=()=>{if($('bmore'))return close();
  s.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{close();const l=$('langsel');l.value=b.dataset.l;l.dispatchEvent(new Event('change'));});
  $('bmx').focus();};
 const mark=()=>{const n=$('bnav');if(!n)return;const h=location.hash||'#home',L=[...n.querySelectorAll('a')];
- const UP=[[/^#(ch|sub|fc|we)-|^#(fix|plan|diag|papers|sit|solo)|^#p[pe]-/,'#learn'],[/^#(hw|chq|paper)-/,'#homework'],[/^#(msg-|new-msg)/,'#messages'],[/^#(hwr|st|as|child|dc)-/,'#home']];
+ const UP=[[/^#(ch|sub|fc|we|lab)-|^#(fix|plan|diag|papers|sit|solo|lab|curriculum)|^#p[pe]-/,'#learn'],[/^#bank-/,'#bank'],[/^#(hw|chq|paper)-/,'#homework'],[/^#(msg-|new-msg)/,'#messages'],[/^#(hwr|st|as|child|dc)-/,'#home']];
  const hit=(UP.find(u=>u[0].test(h))||[0,h])[1];L.forEach(a=>{const on=a.getAttribute('href')===hit;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});};
 const nav=(m,o)=>{me=m;x=o||{};let n=$('bnav');close();D.body.classList.toggle('hasnav',!!me);if(!me){if(n)n.remove();return;}
  if(!n){n=D.createElement('nav');n.id='bnav';n.className='bnav';n.setAttribute('aria-label','Menu');D.body.appendChild(n);}

@@ -459,3 +459,33 @@ do $$ declare k uuid := '11111111-0000-0000-0000-000000000005'; q record; q2 rec
  if r.created_at > now() + interval '1 second' then raise exception 'future time accepted'; end if;
  delete from public.attempts where user_id = k;
 end $$;
+
+-- house points given by a teacher: same rules as behaviour points, separate records
+-- behaviour points: teacher gives, student + parent + head read, other students cannot; removal hides it from the family but keeps the record
+set role authenticated;
+select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+select public.give_house(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Late to lesson', 1, null);
+select public.give_house(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Unsafe in the lab', 3, 'Ran with a beaker');
+do $$ declare u text; n int; begin
+ if (select count(*) from public.house_awards) <> 2 then raise exception 'teacher cannot read behaviour'; end if;
+ foreach u in array array['1','3','4'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  select count(*) into n from public.house_awards; if n <> 2 then raise exception 'behaviour: user % sees % rows', u, n; end if; end loop;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+ if exists (select 1 from public.house_awards) then raise exception 'RLS: outsider reads behaviour points'; end if;
+ foreach u in array array['3','4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  begin perform public.give_house(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Hacked', 5, null); raise exception 'BAD give by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.remove_house((select max(id) from public.house_awards)); raise exception 'BAD remove by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin insert into public.house_awards(student_id,reason,points) values ('11111111-0000-0000-0000-000000000003','x y',1); raise exception 'BAD direct insert'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.set_house_reasons('[{"r":"Late","p":1}]'); raise exception 'BAD reasons by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ begin perform public.give_house(array['11111111-0000-0000-0000-000000000003']::uuid[], 'Too many', 9, null); raise exception 'BAD points'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform public.remove_house((select min(id) from public.house_awards));
+ if (select count(*) from public.house_awards) <> 2 then raise exception 'record lost'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+ if (select count(*) from public.house_awards) <> 1 then raise exception 'removed point still shown to student'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000001',false);
+ perform public.set_house_reasons('[{"r":"Late","p":1},{"r":"Phone","p":2}]');
+ begin perform public.set_house_reasons('[{"r":"Late","p":7}]'); raise exception 'BAD list'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ if jsonb_array_length(public.house_reasons()) <> 2 then raise exception 'teacher does not get the school list'; end if;
+end $$;

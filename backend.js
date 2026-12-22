@@ -109,8 +109,11 @@ const S=()=>{
   async gameState(id,state){const r=await sb.from('games').update({state,...(state==='ended'?{ended_at:new Date().toISOString()}:{})}).eq('id',id);if(r.error)throw new Error(r.error.message);},
   async gameSave(id,rows){if(rows.length){const r=await sb.from('game_results').upsert(rows.map(x=>({...x,game_id:id})));if(r.error)throw new Error(r.error.message);}await this.gameState(id,'ended');},
   async behList(o){let q=sb.from('behaviour_points').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).limit(1000);if(o.ids){if(!o.ids.length)return[];q=q.in('student_id',o.ids);}if(o.since)q=q.gte('created_at',o.since.toISOString());const r=await q;if(r.error){if(/behaviour_points|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data;},
+  async houList(o){let q=sb.from('house_awards').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).limit(1000);if(o.ids){if(!o.ids.length)return[];q=q.in('student_id',o.ids);}if(o.since)q=q.gte('created_at',o.since.toISOString());const r=await q;if(r.error){if(/house_awards|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data;},
   async behGive(ids,reason,points,note){return rpcj('give_behaviour',{p_students:ids,p_reason:reason,p_points:points,p_note:note||null});},
+  async houGive(ids,reason,points,note){return rpcj('give_house',{p_students:ids,p_reason:reason,p_points:points,p_note:note||null});},
   async behRemove(id){return rpcj('remove_behaviour',{p_id:id});},
+  async houRemove(id){return rpcj('remove_house',{p_id:id});},
   async pollOpen(cid,kind,q,o,r,ref,prev){return rpcj('poll_open',{p_class:cid,p_kind:kind,p_question:q,p_options:o,p_right:r,p_ref:ref,p_prev:prev});},
   async pollState(i){return rpcj('poll_state',{pid:i});},
   async pollSet(i,s,sh){await rpcj('poll_set',{pid:i,p_state:s,p_shown:sh});},
@@ -131,7 +134,9 @@ const S=()=>{
   async classConfused(cid){return (await rpcj('class_confused',{cid}))||[];},
   async clearConfused(cid,ch,q){return rpcj('clear_confused',{cid,p_chapter:ch,p_qid:q});},
   async behReasons(){try{return await rpcj('behaviour_reasons',{});}catch(e){return null;}},
+  async houReasons(){try{return await rpcj('house_reasons',{});}catch(e){return null;}},
   async behSetReasons(l){return rpcj('set_behaviour_reasons',{p_list:l});},
+  async houSetReasons(l){return rpcj('set_house_reasons',{p_list:l});},
   async accGet(uid){const r=await sb.from('student_accommodations').select('extra_time_pct,note').eq('student_id',uid).maybeSingle();if(r.error){if(/student_accommodations|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data||{extra_time_pct:0,note:null};},
   async accSet(uid,pct,note){return rpcj('set_accommodation',{p_student:uid,p_pct:pct,p_note:note||null});},
   async studentLogin(u,c){const r=await rpcj('student_login',{p_username:u,p_code:c,p_ua:(navigator.userAgent||'').slice(0,200)});const s=await sb.auth.signInWithPassword({email:r.email,password:r.password});if(s.error)throw new Error(s.error.message);uid=s.data.user.id;sUser=s.data.user;return true;},
@@ -170,7 +175,7 @@ const S=()=>{
   async cbAdd(body){const r=await sb.from('comment_bank').insert({body}).select('id,body').single();if(r.error)throw new Error(r.error.message);return r.data;},
   async cbDel(i){const r=await sb.from('comment_bank').delete().eq('id',i);if(r.error)throw new Error(r.error.message);},
   async setEmailPrefs(p){const r=await sb.rpc('set_email_prefs',{digest:!!p.digest,messages:!!p.messages});if(r.error)throw new Error(r.error.message);},
-  async myExport(){const g=async q=>{try{const r=await q;return r.error?null:r.data;}catch(e){return null;}};const [p,a,su,ev,th,pl,cf,ex,pv]=await Promise.all([g(sb.from('profiles').select('*').eq('id',uid).maybeSingle()),g(sb.from('attempts').select('*').eq('user_id',uid)),g(sb.from('submissions').select('*').eq('user_id',uid)),g(sb.from('calendar_events').select('*').eq('owner_id',uid)),g(sb.rpc('my_threads')),g(sb.from('parent_links').select('*')),g(sb.from('confusions').select('chapter,question_id,times,created_at,last_at').eq('user_id',uid)),g(sb.from('paper_scripts').select('*').eq('user_id',uid)),g(sb.from('poll_votes').select('*').eq('user_id',uid))]);const msgs={};for(const t of (th||[]))msgs[t.id]=await g(sb.rpc('thread_messages',{tid:t.id}));const {data}=await sb.auth.getUser();return{exported_at:new Date().toISOString(),account:{email:data&&data.user&&data.user.email,created_at:data&&data.user&&data.user.created_at},profile:p,answers:a,homework_handed_in:su,calendar:ev,conversations:th,messages:msgs,parent_links:pl,questions_asked_help_for:cf,exam_papers:ex,poll_answers:pv};},
+  async myExport(){const g=async q=>{try{const r=await q;return r.error?null:r.data;}catch(e){return null;}};const [p,a,su,ev,th,pl,cf,ex,pv,hop,bep]=await Promise.all([g(sb.from('profiles').select('*').eq('id',uid).maybeSingle()),g(sb.from('attempts').select('*').eq('user_id',uid)),g(sb.from('submissions').select('*').eq('user_id',uid)),g(sb.from('calendar_events').select('*').eq('owner_id',uid)),g(sb.rpc('my_threads')),g(sb.from('parent_links').select('*')),g(sb.from('confusions').select('chapter,question_id,times,created_at,last_at').eq('user_id',uid)),g(sb.from('paper_scripts').select('*').eq('user_id',uid)),g(sb.from('poll_votes').select('*').eq('user_id',uid)),g(sb.from('house_awards').select('reason,points,note,given_name,created_at').eq('student_id',uid)),g(sb.from('behaviour_points').select('reason,points,note,given_name,created_at').eq('student_id',uid))]);const msgs={};for(const t of (th||[]))msgs[t.id]=await g(sb.rpc('thread_messages',{tid:t.id}));const {data}=await sb.auth.getUser();return{exported_at:new Date().toISOString(),house_points_given:hop,behaviour_points:bep,account:{email:data&&data.user&&data.user.email,created_at:data&&data.user&&data.user.created_at},profile:p,answers:a,homework_handed_in:su,calendar:ev,conversations:th,messages:msgs,parent_links:pl,questions_asked_help_for:cf,exam_papers:ex,poll_answers:pv};},
   async setLang(l){try{await sb.auth.updateUser({data:{lang:l}});}catch(e){}},
   async reset(email){ok(await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'?reset=1'}));},
   async newPassword(p){ok(await sb.auth.updateUser({password:p}));},
@@ -351,6 +356,10 @@ const D=()=>{
    const staff=['teacher','school'].includes(U().role);return delay(db.beh.filter(b=>(!o.ids||o.ids.includes(b.student_id))&&(!o.since||new Date(b.created_at)>=o.since)&&(staff||!b.removed_at)).sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(b=>({...b})));},
   async behGive(ids,reason,points,note){await this.behList({});ids.forEach(i=>db.beh.push({id:Date.now()+Math.random(),student_id:i,class_id:(db.users[i]||{}).class_id,given_by:'demo-teacher',given_name:'Demo Teacher',reason,points,note:note||null,created_at:new Date().toISOString(),removed_at:null}));save();return ids.length;},
   async behRemove(id){const b=(db.beh||[]).find(x=>String(x.id)===String(id));if(b){b.removed_at=new Date().toISOString();save();}},
+  async houList(o){if(!db.hou){const L=db.classes[0]?Object.entries(db.users).filter(([,u])=>u.role==='student'&&u.class_id===db.classes[0].id).map(([i])=>i):[];db.hou=[['Great effort',1,2],['Excellent homework',1,5],['Excellent practical work',2,9]].map(([r,p,d],k)=>({id:k+1,student_id:L[k+1]||L[0],class_id:db.classes[0]&&db.classes[0].id,given_by:'demo-teacher',given_name:'Demo Teacher',reason:r,points:p,note:null,created_at:new Date(Date.now()-d*864e5).toISOString(),removed_at:null}));if(L.includes('demo-you'))db.hou.push({id:9,student_id:'demo-you',class_id:db.classes[0].id,given_by:'demo-teacher',given_name:'Demo Teacher',reason:'Good progress',points:2,note:'Your practice is paying off.',created_at:new Date(Date.now()-3*864e5).toISOString(),removed_at:null});save();}
+   const staff=['teacher','school'].includes(U().role);return delay(db.hou.filter(b=>(!o.ids||o.ids.includes(b.student_id))&&(!o.since||new Date(b.created_at)>=o.since)&&(staff||!b.removed_at)).sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(b=>({...b})));},
+  async houGive(ids,reason,points,note){await this.houList({});ids.forEach(i=>db.hou.push({id:Date.now()+Math.random(),student_id:i,class_id:(db.users[i]||{}).class_id,given_by:'demo-teacher',given_name:'Demo Teacher',reason,points,note:note||null,created_at:new Date().toISOString(),removed_at:null}));save();return ids.length;},
+  async houRemove(id){const b=(db.hou||[]).find(x=>String(x.id)===String(id));if(b){b.removed_at=new Date().toISOString();save();}},
   pcnt(p){return p.options.map((_,i)=>Object.values(p.votes).filter(v=>v===i).length);},
   async pollOpen(cid,kind,q,o,r,ref,prev){const L=db.polls=db.polls||[];L.forEach(p=>{if(p.class_id===cid)p.state='closed';});const p={id:id(),class_id:cid,kind,question:q||null,options:o,right_opt:r,ref,prev_id:prev,state:'open',shown:false,created_at:new Date().toISOString(),votes:{}};L.unshift(p);save();return p.id;},
   async pollState(i){const L=db.polls||[],p=L.find(x=>x.id===i);if(!p)throw new Error('Poll not found');const v=L.find(x=>x.id===p.prev_id);return delay({poll:{...p},counts:this.pcnt(p),prev:v?this.pcnt(v):null,votes:{...p.votes}});},
@@ -374,7 +383,9 @@ const D=()=>{
   async classConfused(cid){if(!db.confSeed){db.confSeed=1;const c=(window.CHAPTERS||[])[0],Q=c.questions.filter(q=>q.ty==='self').slice(0,3),L=db.conf=db.conf||[];[[0,0],[0,1],[0,2],[1,1],[1,3],[2,4]].forEach(([q,s])=>L.push({student_id:'demo-s'+s,chapter:c.id,question_id:Q[q].id,times:1,last_at:new Date(Date.now()-(q+1)*7e6).toISOString()}));save();}return delay((db.conf||[]).filter(x=>!x.cl&&(db.users[x.student_id]||{}).class_id===cid).map(x=>({...x})));},
   async clearConfused(cid,ch,q){(db.conf||[]).forEach(x=>{if(x.chapter===ch&&x.question_id===q)x.cl=1;});save();},
   async behReasons(){return db.behReasons||null;},
+  async houReasons(){return db.houReasons||null;},
   async behSetReasons(l){db.behReasons=l;save();},
+  async houSetReasons(l){db.houReasons=l;save();},
   async accGet(uid){db.acc=db.acc||{};return db.acc[uid]||{extra_time_pct:0,note:null};},
   async accSet(uid,pct,note){db.acc=db.acc||{};db.acc[uid]={extra_time_pct:pct,note:note||null};save();},
   async studentLogin(u,c){const M=db.managed||{};const k=String(u||'').trim().toLowerCase();const m=M[k];if(!m||m.code!==String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''))throw new Error('Check your username and code, or ask your teacher.');db.me=m.user_id;(m.log=m.log||[]).unshift({at:new Date().toISOString(),ok:true,ua:'this browser'});save();return true;},
@@ -532,7 +543,7 @@ const D=()=>{
  };};
 /* Short in-memory cache for read calls: moving between pages does not fetch the same data again.
    Any other call (a change) clears it, and nothing is kept across a reload, so a reload always shows fresh data. */
-const READS=new Set(['behList','behReasons','classes','students','totals','classHomework','myClass','myAttempts','myHomework','mySubmissions','materials','assessments','results','studentResults','myResults',
+const READS=new Set(['behList','behReasons','houList','houReasons','classes','students','totals','classHomework','myClass','myAttempts','myHomework','mySubmissions','materials','assessments','results','studentResults','myResults',
  'peopleNames','coteachers','libList','schoolAssessments','sharedReports','gameList','qsList','cbList','myChildren','childData','mySchool','myTeacherRequest','classById','classesOf',
  'submissionsFor','hwAttempts','hwAttemptsMine','classAttempts','studentAttempts','studentSubmissions','attemptsSince','calEvents','schoolTeachers','myDepts','deptMembers','notesFor','notes',
  'templateResults','secondMarks','allowance','images','board','leaderboard','challengeBoard','myParentCode','myParentCount','integrityFlags','writtenToReview']);
@@ -550,7 +561,7 @@ const netErr=e=>navigator.onLine===false||/failed to fetch|networkerror|load fai
 const idb=(()=>{let d=null;const open=()=>d=d||new Promise((y,n)=>{const r=indexedDB.open('ion-offline',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>y(r.result);r.onerror=()=>{d=null;n(r.error);};});
  const op=(m,f)=>open().then(x=>new Promise((y,n)=>{const r=f(x.transaction('k',m).objectStore('k'));r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error);}));
  return{get:k=>op('readonly',s=>s.get(k)).catch(()=>undefined),put:(k,v)=>op('readwrite',s=>s.put(v,k)).catch(()=>{}),clear:()=>op('readwrite',s=>s.clear()).catch(()=>{})};})();
-const KEEP=new Set(['myAttempts','myHomework','mySubmissions','myClass','hwAttemptsMine','images','accGet','calEvents']);
+const KEEP=new Set(['myAttempts','myHomework','mySubmissions','myClass','hwAttemptsMine','images','accGet','calEvents','houList']);
 const withOffline=api=>{let who=null;const FREE=new Set(['session','onAuth','signOut','_signOut','setLang','clearCache','keepFor','isNetErr','signIn','signUp']);
  const orSlow=(p,ms)=>new Promise((y,n)=>{const t=setTimeout(()=>n(new Error('Slow connection')),ms);p.then(v=>{clearTimeout(t);y(v);},e=>{clearTimeout(t);n(e);});});
  Object.keys(api).forEach(k=>{const f=api[k];if(typeof f!=='function'||FREE.has(k))return;
