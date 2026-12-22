@@ -21,7 +21,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ✅ 38 |
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
 | B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 38 |
-| B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ⏳ |
+| B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 38 |
 | B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ⏳ |
 | B15 Human influences on ecosystems | B15.01 Habitat destruction · B15.02 Conservation | ⏳ |
 
@@ -51,8 +51,8 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | P5 Electricity and magnetism | P5.01 Electric charge · P5.02 Current, voltage and resistance · P5.03 Electrical energy and electrical power · P5.04 Magnetism | ✅ 40 |
 | P6 Electric circuits | P6.01 Describing circuits · P6.02 Resistors · P6.03 Circuit calculations · P6.04 Electrical safety | ✅ 39 |
 | P7 Electromagnetic effects | P7.01 Magnetic effect of current · P7.02 Force on a current-carrying conductor · P7.03 The d.c. motor · P7.04 Electromagnetic induction · P7.05 The a.c. generator · P7.06 The transformer | ✅ 38 |
-| P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ⏳ |
-| P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ⏳ |
+| P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ✅ 38 |
+| P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ✅ 38 |
 
 Totals on 22 Dec 2026: 16 of 36 chapters exist (784 questions). 20 chapters missing, 4 to top up.
 

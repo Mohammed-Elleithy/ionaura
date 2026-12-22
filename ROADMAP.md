@@ -164,10 +164,9 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 16. ✅ P7 Electromagnetic effects (38; t104)
 17. ✅ B12 Inheritance (38; t104)
 18. ✅ C12 Experimental techniques and chemical analysis (38; t104)
-WIP: P8, B13 and P9 (main session) 22 Dec
-19. ⏳ P8 Nuclear physics
-20. ⏳ B13 Variation and selection
-21. ⏳ P9 Space physics
+19. ✅ P8 Nuclear physics (38; t105)
+20. ✅ B13 Variation and selection (38; t105)
+21. ✅ P9 Space physics (38; t105)
 22. ⏳ B14 Organisms and their environment
 23. ⏳ B15 Human influences on ecosystems
 24. ⏳ Top-ups to 40+: C1 (22), C4 (27), B3 (31), B4 (37)
@@ -178,7 +177,7 @@ WIP: P8, B13 and P9 (main session) 22 Dec
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v67 were run live on 22 Dec)
+v68, v69, v70 (P8, B13, P9 answers)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
