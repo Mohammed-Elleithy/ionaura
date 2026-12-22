@@ -1,6 +1,6 @@
 # Ionaura: handoff for each working session
 
-Read this first, then `ROADMAP.md`. Owner: Mohammed Elleithy ("Mr. Mo"), IGCSE Co-ordinated Sciences 0654 teacher, Vale Verde International School (VVIS, Lagos, Portugal; email domain vvis.org). Live site: https://ionaura.app (GitHub Pages, repo Mohammed-Elleithy/ionaura). Backend: Supabase project lahcoepvizlawgoijzfn.
+Read this first, then `CURRICULUM.md` (every 0654 chapter and subtopic, with status) and `ROADMAP.md`. Owner: Mohammed Elleithy ("Mr. Mo"), IGCSE Co-ordinated Sciences 0654 teacher, Vale Verde International School (VVIS, Lagos, Portugal; email domain vvis.org). Live site: https://ionaura.app (GitHub Pages, repo Mohammed-Elleithy/ionaura). Backend: Supabase project lahcoepvizlawgoijzfn.
 
 ## Goal right now
 Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): every syllabus topic has content (40–60 original Cambridge-style questions, flashcards, worked examples), and the platform is the most impressive option for students, teachers, parents and schools. Work efficiently: one solid, tested, pushed piece of work per session.

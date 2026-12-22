@@ -145,17 +145,32 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 **Not building yet** (per plan §14): MIS replacement, attendance/behaviour, AI tutor before content, marketplace, student-to-student chat.
 
 ## Work queue for each session (top first; tick off and move on)
-Rule: one finished, tested, pushed item per session. Read HANDOFF.md first.
-1. ⏳ C7 Acids, bases and salts (0654 syllabus numbering; include salt preparation practicals and tests for ions if in C7 of 0654)
-2. ⏳ C8 The Periodic Table · ⏳ C9 Metals · ⏳ C10 Chemistry of the environment · ⏳ C11 Organic chemistry (check the 0654 list of chemistry topics first)
-3. ⏳ P2 Energy, work and power: only 12 questions, bring to 40+ · ⏳ P3 Thermal physics · ⏳ P4 Waves · ⏳ P5 Electricity and magnetism · ⏳ P6 Space physics (only if in 0654)
-4. ⏳ Biology after B6 (B7 onwards; B7 had been "on hold" by Mo, so do the later topics first and B7 last unless he says otherwise)
-5. ⏳ C1 States of matter (22 q) and C4 Electrochemistry (27 q): top up to 40+
-6. ⏳ Live polls in class (teacher asks, students answer on phones, results bar chart)
-7. ⏳ Team mode for Ionaura Challenge
-8. ⏳ Ready-made weekly homework sets per chapter (one click from the question bank)
-9. ⏳ School admin onboarding guide page (EN/PT/ES)
-10. ⏳ Staged hints (hint 1 nudge, hint 2 method, then worked answer)
+Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
+1. ⏳ P2 Energy, work and power: top up from 12 to 40+ (all five subtopics)
+2. ⏳ B7 Transport
+3. ⏳ C7 Acids, bases and salts
+4. ⏳ P3 Thermal physics
+5. ⏳ B8 Diseases and immunity
+6. ⏳ C8 The Periodic Table
+7. ⏳ P4 Properties of waves
+8. ⏳ B9 Gas exchange and respiration
+9. ⏳ C9 Metals
+10. ⏳ P5 Electricity and magnetism
+11. ⏳ B10 Coordination and response
+12. ⏳ C10 Chemistry of the environment
+13. ⏳ P6 Electric circuits
+14. ⏳ B11 Reproduction
+15. ⏳ C11 Organic chemistry
+16. ⏳ P7 Electromagnetic effects
+17. ⏳ B12 Inheritance
+18. ⏳ C12 Experimental techniques and chemical analysis
+19. ⏳ P8 Nuclear physics
+20. ⏳ B13 Variation and selection
+21. ⏳ P9 Space physics
+22. ⏳ B14 Organisms and their environment
+23. ⏳ B15 Human influences on ecosystems
+24. ⏳ Top-ups to 40+: C1 (22), C4 (27), B3 (31), B4 (37)
+25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
 (none: v42 C3, v43 C5, v44 C6 question_bank rows were run live on 22 Dec)
