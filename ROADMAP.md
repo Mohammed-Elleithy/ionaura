@@ -152,6 +152,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 4. ⏳ P3 Thermal physics
 5. ⏳ B8 Diseases and immunity
 6. ⏳ C8 The Periodic Table
+WIP: P3, B8 and C8 (main session) 22 Dec 07:00
 7. ⏳ P4 Properties of waves
 8. ⏳ B9 Gas exchange and respiration
 9. ⏳ C9 Metals
