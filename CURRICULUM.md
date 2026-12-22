@@ -15,7 +15,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | 🟡 37 |
 | B5 Plant nutrition | B5.01 Photosynthesis · B5.02 Leaves · B5.03 Factors affecting photosynthesis | ✅ 57 |
 | B6 Human nutrition | B6.01 Diet · B6.02 Digestive system · B6.03 Digestion | ✅ 60 |
-| B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ⏳ |
+| B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ✅ 60 (syllabus B8 and B9) |
 | B8 Diseases and immunity | B8.01 Pathogens and transmissible diseases · B8.02 The immune response | ⏳ |
 | B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ⏳ |
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ⏳ |
@@ -54,7 +54,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ⏳ |
 | P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ⏳ |
 
-Totals on 22 Dec 2026: 14 of 36 chapters exist (669 questions). 22 chapters missing, 4 to top up (C1, C4, B3, B4).
+Totals on 22 Dec 2026: 15 of 36 chapters exist (729 questions). 21 chapters missing, 4 to top up (C1, C4, B3, B4).
 
 ## Notes for writing content
 - Chapter ids: `b7`…`b15`, `c7`…`c12`, `p3`…`p9`. Section names use the subtopic codes above (e.g. "C7.03 Preparation of salts").

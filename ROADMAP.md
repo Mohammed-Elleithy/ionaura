@@ -147,8 +147,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 ## Work queue for each session (top first; tick off and move on)
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
-2. ⏳ B7 Transport
-WIP: B7 Transport 2026-12-22 04:40 (scheduled run)
+2. ✅ B7 Transport: 60 questions (20 MCQ; potometer, heart-rate and blood-vessel structured questions), 10 diagrams, potometer simulator and heartbeat simulator, 24 flashcards, 4 worked examples, 3 practicals (potometer, stain, exercise and heart rate) with 2 new virtual labs, Paper 6 potometer set; t98 (22 Dec)
 3. ⏳ C7 Acids, bases and salts
 4. ⏳ P3 Thermal physics
 5. ⏳ B8 Diseases and immunity
@@ -178,7 +177,7 @@ WIP: B7 Transport 2026-12-22 04:40 (scheduled run)
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-(none: v42-v45 question_bank rows and v50 behaviour points were run live on 22 Dec)
+- migration_v51.sql: question_bank rows for B7 Transport (60 rows; the site works without it, answers are just not mark-capped until it runs)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
