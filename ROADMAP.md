@@ -176,6 +176,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24d. ✅ Teacher view of "I don't understand" presses (Progress > Didn't understand; v75, t107)
 24d2. ✅ Set a full exam paper for a class (Homework > Set a full exam paper; v76, t108)
 24e. ✅ Installable app for all four roles (pwa.js, sw.js, manifest.webmanifest, t113, t114): bottom menu on phones, Get the app page, offline practice and homework, answers sent later with their own time (v79)
+26. ✅ Paper 6 sets for B3, B5, B6, C1, C3, C4, P2 (14 new, 50 in all, every chapter covered, t115); the results table now stays visible next to every part
 24f. ⏳ Store builds and notifications: see APP_STORES.md (needs Mo's developer accounts)
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
