@@ -181,11 +181,13 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 28. ✅ Four more hands-on labs (13 in all): potometer with repeats and an odd result, two cans, copper electrolysis, density. 💡 Later: salts, food tests, ion tests
 29. ✅ Faster first load: the log-in page no longer waits for lessons, labs and word lists (about 6.5 s to 2.1 s on a simulated slow phone); see the two <template> lists in index.html and tools/expand.py
 30. ✅ Demo opens as fast as the log-in page (seeded when the lessons arrive) · Two "unknown sample" labs in bench.js: food tests, identifying salts (15 hands-on labs)
+31. ✅ Three more hands-on labs (22 in all, t117): refraction in a semicircular block (read the protractor, refractive index), catalase and pH (foam height on a ruler, repeats, % of the rate at pH 7), metals with dilute acid (gas syringe, order of reactivity; a skipped sandpaper step slows the metals). Public pages say 22 (23 Dec)
+32. ⏳ Next hands-on labs (pick three): amylase and starch with iodine timing (b6-amy), heating curve of ice (p3-heat), series and parallel circuits (p6-ser), displacement of metals (c9-disp), refraction critical angle extension. Same pattern as item 31; add the ids to t117 ALL and update the count on features/students pages (EN/PT/ES)
 24f. ⏳ Store builds and notifications: see APP_STORES.md (needs Mo's developer accounts)
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: three more hands-on labs (refraction, amylase pH, metal + acid temperature) 22 Dec 23:40
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
