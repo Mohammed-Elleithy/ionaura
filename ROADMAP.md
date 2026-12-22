@@ -183,7 +183,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 WIP: none
 
 ## Waiting to run live (SQL)
-v79 (offline answer times)
+(none: v42-v45 and v50-v79 were run live on 22 Dec)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
