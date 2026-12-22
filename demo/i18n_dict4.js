@@ -245,5 +245,17 @@ I18N.add({
 "Choose the students, the reason and the points.":["Escolha os alunos, o motivo e os pontos.", "Elija los alumnos, el motivo y los puntos."],
 "Press Give points. The student and their parents see it; the class does not. You can take it back at any time.":["Carregue em Dar pontos. O aluno e os pais veem; a turma não. Pode anular a qualquer momento.", "Pulse Dar puntos. El alumno y sus padres lo ven; la clase no. Puede anularlo en cualquier momento."],
 "Run 5 minutes":["Executar 5 minutos","Ejecutar 5 minutos"],"Reset bubble":["Repor a bolha","Reiniciar la burbuja"],"Still air":["Ar parado","Aire quieto"],"Fan on (wind)":["Ventoinha ligada (vento)","Ventilador encendido (viento)"],"Very humid (plastic bag)":["Muito húmido (saco de plástico)","Muy húmedo (bolsa de plástico)"],"Very dry":["Muito seco","Muy seco"],"Bright":["Luz intensa","Luz intensa"],"1 Atria contract":["1 As aurículas contraem","1 Las aurículas se contraen"],"2 Ventricles contract":["2 Os ventrículos contraem","2 Los ventrículos se contraen"],"3 Heart relaxes":["3 O coração relaxa","3 El corazón se relaja"],"▶ Beat":["▶ Bater","▶ Latir"],"Walk":["Andar","Caminar"],"Step-ups":["Subir ao degrau","Subir al escalón"],"⏱ Count pulse for 15 s":["⏱ Contar a pulsação durante 15 s","⏱ Contar el pulso durante 15 s"],"Temperature":["Temperatura","Temperatura"],"Humidity":["Humidade","Humedad"],
-"Language":["Idioma","Idioma"],"#/# complete":["#/# concluídas","#/# completadas"],"asked today":["pediu hoje","lo pidió hoy"],"asked yesterday":["pediu ontem","lo pidió ayer"],"asked # days ago":["pediu há # dias","lo pidió hace # días"]
+"Language":["Idioma","Idioma"],"#/# complete":["#/# concluídas","#/# completadas"],"asked today":["pediu hoje","lo pidió hoy"],"asked yesterday":["pediu ontem","lo pidió ayer"],"asked # days ago":["pediu há # dias","lo pidió hace # días"],
+"Didn't understand":["Não perceberam", "No lo entendieron"],
+"Looking for difficult questions…":["A procurar perguntas difíceis…", "Buscando preguntas difíciles…"],
+"Questions where your students pressed":["Perguntas em que os seus alunos carregaram em", "Preguntas en las que sus alumnos pulsaron"],
+"“🤔 I don't understand”":["“🤔 Não percebo”", "“🤔 No lo entiendo”"],
+"in the last 60 days. Only the teachers of this class and the student can see this, and it does not change any marks.":["nos últimos 60 dias. Só os professores desta turma e o aluno podem ver isto, e não altera nenhuma nota.", "en los últimos 60 días. Solo los profesores de esta clase y el alumno pueden verlo, y no cambia ninguna nota."],
+"Hardest topics":["Temas mais difíceis", "Temas más difíciles"],
+"Set the ticked questions as homework":["Marcar as perguntas assinaladas como trabalho de casa", "Poner las preguntas marcadas como deberes"],
+"Show the answer and the explanation":["Mostrar a resposta e a explicação", "Mostrar la respuesta y la explicación"],
+"✓ I have explained this":["✓ Já expliquei isto", "✓ Ya lo he explicado"],
+"Marked as explained":["Marcada como explicada", "Marcada como explicada"],
+"Nothing here at the moment. When a student presses “I don't understand”, the question appears here.":["De momento não há nada aqui. Quando um aluno carrega em “Não percebo”, a pergunta aparece aqui.", "De momento no hay nada aquí. Cuando un alumno pulsa “No lo entiendo”, la pregunta aparece aquí."],
+"Your teacher can see which questions you asked for help with, to explain them in class. It does not change your marks.":["O seu professor pode ver em que perguntas pediu ajuda, para as explicar na aula. Não altera as suas notas.", "Tu profesor puede ver en qué preguntas pediste ayuda, para explicarlas en clase. No cambia tus notas."]
 });

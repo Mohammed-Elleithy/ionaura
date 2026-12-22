@@ -172,15 +172,16 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24. ✅ Top-ups: C1 39, C4 40, B3 40, B4 41; hints added to all older explain questions (22 Dec)
 24a. ✅ Coverage audit of all 36 chapters against the 0654 syllabus: 21 questions added (22 Dec, notes in CURRICULUM.md)
 24b. ✅ Behaviour points (v50, 22 Dec): teacher gives to one or many students, school edits the reasons, student/parent/school see them, take back keeps the record; t97 + DB tests
-24c. ⏳ More Paper 6 sets (aim for 8 per subject) and virtual labs that let students do every step by hand (pour, heat, read, record)
-24d. ⏳ Teacher view: which questions students pressed "I don't understand" on; set a full paper for a class
+24c. ✅ (sets: Biology 14, Chemistry 11, Physics 11; 67 practicals) Later: More Paper 6 sets (aim for 8 per subject) and virtual labs that let students do every step by hand (pour, heat, read, record)
+24d. ✅ Teacher view of "I don't understand" presses (Progress > Didn't understand; v75, t107)
+24d2. ⏳ Set a full paper for a class (plan: homework row with chapter '__paper'; store question ids for bank questions and full JSON only for generated ones; keep the marked paper in a new submissions.paper jsonb column so the teacher can open it)
 24e. ⏳ Mobile app (after the content is complete): installable web app first, then iOS/Android store builds for students, teachers, parents and schools
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
-WIP: more Paper 6 sets and hands-on labs (24c, main session) 22 Dec
+WIP: set a full paper for a class (24d2, main session) 22 Dec
 
 ## Waiting to run live (SQL)
-v74 (B5, C2, P4, P5, B12, P1, P2 answers)
+v75 ("I don't understand" log)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.

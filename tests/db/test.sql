@@ -330,3 +330,25 @@ do $$ declare u text; t record; n int; bad text := ''; begin
 end $$;
 reset role;
 \echo DB TESTS PASSED
+
+-- "I don't understand" log: the student and their teacher see it, nobody else; clearing hides it from the teacher's list
+set role authenticated;
+do $$ declare u text; c uuid := (select class_id from public.profiles where id = '11111111-0000-0000-0000-000000000003'); ch text; q text; begin
+ select chapter, qid into ch, q from public.question_bank limit 1;
+ if ch is null then raise exception 'question bank is empty in the test database'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+ perform public.log_confused(ch, q); perform public.log_confused(ch, q); perform public.log_confused('zz', 'not-a-question');
+ if (select count(*) from public.confusions) <> 1 or (select times from public.confusions) <> 1 then raise exception 'log wrong'; end if;
+ c := (select class_id from public.profiles where id = '11111111-0000-0000-0000-000000000003');
+ begin perform public.class_confused(c); raise exception 'BAD student reads the class list'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ begin insert into public.confusions(user_id, chapter, question_id) values ('11111111-0000-0000-0000-000000000003','b1','x'); raise exception 'BAD direct insert'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ foreach u in array array['4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  if exists (select 1 from public.confusions) then raise exception 'RLS: user % reads confusions', u; end if;
+  begin perform public.class_confused(c); raise exception 'BAD class list by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.clear_confused(c, ch, q); raise exception 'BAD clear by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ if (select count(*) from public.class_confused(c)) <> 1 then raise exception 'teacher does not see it'; end if;
+ if public.clear_confused(c, ch, q) <> 1 then raise exception 'not cleared'; end if;
+ if (select count(*) from public.class_confused(c)) <> 0 then raise exception 'still listed'; end if;
+end $$;
+reset role;

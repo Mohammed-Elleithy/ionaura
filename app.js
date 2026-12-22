@@ -371,7 +371,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
  let st,tot,wk,hws;try{st=await B.students(c.id);const ids=st.map(s=>s.id);[tot,wk,hws]=await Promise.all([B.totals(ids),B.attemptsSince(ids,termOf().start),B.classHomework(c.id)]);}catch(e){el.innerHTML=errBox(e);return;}
  const T=Object.fromEntries(tot.map(t=>[t.user_id,t]));
  const chls=hws.filter(isCh);hws=hws.filter(h=>!isCh(h));
- const GR=[['👥 Students',[['students','Students'],['behave','Behaviour']]],['📁 Materials',[['materials','Materials']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress'],['help','Who needs help'],['misc','Misconceptions'],['checks','Answer checks'],...(isSci()?[['covered','What we have covered']]:[])]]];
+ const GR=[['👥 Students',[['students','Students'],['behave','Behaviour']]],['📁 Materials',[['materials','Materials']]],['📝 Homework',[['homework','Homework'],['challenges','Challenges'],['written','Written answers']]],['📊 Assessments',[['assess','Assessments'],['pred','Predicted grades'],['reports','Reports']]],['📈 Progress',[['progress','Class progress'],['help','Who needs help'],['puz','Didn\'t understand'],['misc','Misconceptions'],['checks','Answer checks'],...(isSci()?[['covered','What we have covered']]:[])]]];
  const gi=Math.max(0,GR.findIndex(g=>g[1].some(x=>x[0]===tState.tab)));if(!GR[gi][1].some(x=>x[0]===tState.tab))tState.tab='students';
  el.innerHTML=`<div class="codebox">Students join with code <b class="code">${esc(c.join_code)}</b> <button class="btn g sm" id="cpy">Copy code</button><span class="ctools"><button class="btn g sm" id="pickb">🎲 Pick a student</button><button class="btn g sm" id="exitb">🎟️ Exit ticket</button><button class="btn g sm" id="behb">⚠️ Behaviour</button></span></div>
  <div class="tabs" role="tablist">${GR.map((g,i)=>`<button role="tab" data-t="${g[1][0][0]}" aria-selected="${i===gi}">${g[0]}</button>`).join('')}</div>${GR[gi][1].length>1?`<div class="stabs" role="tablist">${GR[gi][1].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tState.tab===k}">${n}</button>`).join('')}</div>`:''}<div id="tb"></div>`;
@@ -402,6 +402,7 @@ const classView=async c=>{const el=$('cbody');busy(el);
  if(tState.tab==='covered')return coveredTab(c,tb);
  if(tState.tab==='checks')return checksTab(c,tb);
  if(tState.tab==='misc')return misconceptionsTab(c,st,tb);
+ if(tState.tab==='puz')return puzTab(c,st,tb);
  if(tState.tab==='help')return helpTab(c,st,tb);
  if(tState.tab==='materials')return materialsTab(c,st,tb);
  if(tState.tab==='pred')return predTab(c,st,tb);
@@ -1244,6 +1245,16 @@ const checksTab=async(c,tb)=>{busy(tb);const r=await B.integrityFlags(c.id).catc
 /* ---------- academic intelligence: misconceptions and who needs help (rule-based, no AI) ---------- */
 const secTitle=(ch,s)=>{const c=CHM[ch];if(!c)return ch;const x=c.sections.find(([k])=>k===s);return c.code+' '+(x?x[1]:s);};
 const firstName=n=>(n||'').trim().split(/\s+/)[0]||'Student';
+/* questions where students pressed "I don't understand" */
+window.ionHelp=(ch,qid)=>{const on=me&&me.role==='student'&&!!me.class_id;if(ch===null||!on)return on;if(CHM[ch]&&QM[ch+'/'+qid])B.logConfused(ch,qid).catch(()=>{});return on;};
+const puzTab=async(c,st,tb)=>{busy(tb,'Looking for difficult questions…');let L;try{L=await B.classConfused(c.id);}catch(e){tb.innerHTML=errBox(e);return;}
+ const nm=Object.fromEntries(st.map(s=>[s.id,s.full_name])),by={};L.forEach(x=>{const k=x.chapter+'/'+x.question_id,q=QM[k];if(!q||!nm[x.student_id])return;const o=by[k]=by[k]||{k,q,ch:x.chapter,s:[],t:x.last_at};o.s.push(x);if(x.last_at>o.t)o.t=x.last_at;});
+ let R=Object.values(by).sort((a,b)=>b.s.length-a.s.length||b.t.localeCompare(a.t));const T={};R.forEach(o=>{const k=secTitle(o.ch,o.q.s);T[k]=(T[k]||0)+o.s.length;});const top=Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,3);const sel=new Set();
+ const draw=()=>{tb.innerHTML=`<p class="note">Questions where your students pressed <b>“🤔 I don't understand”</b> in the last 60 days. Only the teachers of this class and the student can see this, and it does not change any marks.</p>
+ ${top.length?`<div class="puzt"><b>Hardest topics</b>${top.map(([t,n])=>`<span class="tag">${esc(t)} · ${n}</span>`).join('')}</div><div class="acts"><button class="btn p" id="pzhw" disabled>Set the ticked questions as homework</button></div>`:''}
+ ${R.length?R.slice(0,60).map(o=>`<div class="misc" data-pz="${esc(o.k)}"><small>${esc(secTitle(o.ch,o.q.s))}</small><p><label class="pzl"><input type="checkbox" data-pc="${esc(o.k)}" ${sel.has(o.k)?'checked':''}> <b>${esc(plain(o.q.p))}</b></label></p><p>🤔 <b>${o.s.length}</b> ${o.s.length===1?'student':'students'}: ${o.s.map(x=>esc(firstName(nm[x.student_id]))+(x.times>2?` (×${x.times})`:'')).join(', ')}</p><details><summary>Show the answer and the explanation</summary><div class="pza">${typeof o.q.art==='string'&&/<svg/.test(o.q.art)?`<div class="pzi">${o.q.art}</div>`:''}<p>${o.q.ex||''}</p>${o.q.tip?`<p class="note">💡 ${o.q.tip}</p>`:''}</div></details><div class="acts"><button class="btn g sm" data-pd="${esc(o.k)}">✓ I have explained this</button></div></div>`).join(''):'<p class="lede">Nothing here at the moment. When a student presses “I don\'t understand”, the question appears here.</p>'}`;
+  tb.querySelectorAll('[data-pc]').forEach(x=>x.onchange=()=>{x.checked?sel.add(x.dataset.pc):sel.delete(x.dataset.pc);$('pzhw').disabled=!sel.size;});if($('pzhw')){$('pzhw').disabled=!sel.size;$('pzhw').onclick=()=>{tState.bank=[...sel];tState.tab='homework';classView(c);};}
+  tb.querySelectorAll('[data-pd]').forEach(b=>b.onclick=async()=>{b.disabled=true;const k=b.dataset.pd,i=k.indexOf('/');try{await B.clearConfused(c.id,k.slice(0,i),k.slice(i+1));R=R.filter(o=>o.k!==k);sel.delete(k);E.toast('Marked as explained');draw();}catch(e){b.disabled=false;E.toast(e.message);}});};draw();};
 const misconceptionsTab=async(c,st,tb)=>{busy(tb,'Looking for common wrong answers…');let ca;try{ca=await B.classAttempts(st.map(s=>s.id));}catch(e){tb.innerHTML=errBox(e);return;}
  const nm=Object.fromEntries(st.map(s=>[s.id,s.full_name]));const by={};
  ca.filter(a=>a.first_try&&a.kind!=='f').forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q||q.ty!=='mcq')return;const k=a.chapter+'/'+a.question_id;const o=by[k]=by[k]||{q,ch:a.chapter,n:0,wrong:{}};o.n++;const L=typeof a.answer==='string'?a.answer:null;if(L&&a.got<a.out_of){(o.wrong[L]=o.wrong[L]||new Set()).add(a.user_id);}});
