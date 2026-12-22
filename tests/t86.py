@@ -14,7 +14,7 @@ with sync_playwright() as p:
         for t in pg.evaluate(JS):
             if len(EN.findall(t))>=2: found[(h,t[:140])]+=1
     login('#dS')
-    for h in ['#home','#learn','#homework','#me','#plan','#fix','#exam','#account','#messages','#calendar','#ch-b1','#fc-b1','#we-p1','#diag','#practicals','#help','#papers','#pp-2','#pe-4','#poll']: grab(h)
+    for h in ['#home','#learn','#homework','#me','#plan','#fix','#exam','#account','#messages','#calendar','#ch-b1','#fc-b1','#we-p1','#diag','#practicals','#help','#papers','#pp-2','#pe-4','#poll','#getapp']: grab(h)
     login('#dT')
     for h in ['#home','#as-demo-as2','#hwr-demo-hw','#st-demo-s0','#library','#poll-demo-class','#account','#messages','#calendar','#owner','#dept','#help']: grab(h)
     pg.evaluate("location.hash='#home'");pg.wait_for_timeout(1500)

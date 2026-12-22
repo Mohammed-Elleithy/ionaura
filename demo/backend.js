@@ -72,7 +72,11 @@ const S=()=>{
  let uid=null,sUser=null;
  const rpcj=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);if(r.data&&r.data.error)throw new Error(r.data.error);return r.data;};
  return{live:true,
-  async session(){const to=new Promise(r=>setTimeout(()=>r('timeout'),8000));const g=await Promise.race([sb.auth.getSession(),to]);if(g==='timeout'){try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}uid=null;return null;}const {data}=g;uid=data.session?.user?.id||null;sUser=data.session?data.session.user:null;return data.session?{id:uid,email:data.session.user.email}:null;},
+  async session(){
+   const saved=()=>{try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const u=k&&(JSON.parse(localStorage.getItem(k))||{}).user;if(!u||!u.id)return null;uid=u.id;sUser=u;return{id:u.id,email:u.email,offline:true};}catch(e){return null;}};
+   if(navigator.onLine===false){const s=saved();if(s)return s;}
+   const reach=()=>Promise.race([fetch(C.supabaseUrl+'/auth/v1/health',{headers:{apikey:C.supabaseAnonKey}}).then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),4000))]);
+   const to=new Promise(r=>setTimeout(()=>r('timeout'),8000));const g=await Promise.race([sb.auth.getSession(),to]);if(g==='timeout'){if(!await reach()){const s=saved();if(s)return s;}try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}uid=null;return null;}const {data}=g;if(!data.session&&g.error){const s=saved();if(s&&!await reach())return s;}uid=data.session?.user?.id||null;sUser=data.session?data.session.user:null;return data.session?{id:uid,email:data.session.user.email}:null;},
   onAuth(cb){sb.auth.onAuthStateChange((ev,s)=>{uid=s?.user?.id||null;sUser=s?.user||null;setTimeout(()=>cb(ev,s),0);});},
   async signUp(email,password,name,extra){const r=ok(await sb.auth.signUp({email,password,options:{data:{full_name:name,lang:(window.I18N&&I18N.lang)||'en',...(extra||{})},emailRedirectTo:location.origin+location.pathname}}));return{needsConfirm:!r.session};},
   async signIn(email,password){ok(await sb.auth.signInWithPassword({email,password}));},
@@ -536,5 +540,24 @@ const withCache=api=>{const C=new Map(),TTL=20000;const clone=v=>{try{return v==
   if(READS.has(k))api[k]=async(...a)=>{const key=k+'|'+JSON.stringify(a);const h=C.get(key);if(h&&Date.now()-h.t<TTL)return clone(await h.p);const p=f.apply(api,a);C.set(key,{t:Date.now(),p});try{return clone(await p);}catch(e){C.delete(key);throw e;}};
   else if(!SAFE.has(k)&&!/^g2|^game/.test(k))api[k]=(...a)=>{C.clear();return f.apply(api,a);};});
  api.clearCache=()=>C.clear();return api;};
-return live?withCache(S()):D();
+/* ---------- without internet ----------
+   A signed-in student's own answers, homework and class settings are kept on the device (IndexedDB), so practice still opens offline.
+   Removed on log out. Nothing about other people is kept. */
+const OFFN='You are offline. This needs the internet.';
+const netErr=e=>navigator.onLine===false||/failed to fetch|networkerror|load failed|network request|slow connection|you are offline/i.test(String(e&&e.message||e));
+const idb=(()=>{let d=null;const open=()=>d=d||new Promise((y,n)=>{const r=indexedDB.open('ion-offline',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>y(r.result);r.onerror=()=>{d=null;n(r.error);};});
+ const op=(m,f)=>open().then(x=>new Promise((y,n)=>{const r=f(x.transaction('k',m).objectStore('k'));r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error);}));
+ return{get:k=>op('readonly',s=>s.get(k)).catch(()=>undefined),put:(k,v)=>op('readwrite',s=>s.put(v,k)).catch(()=>{}),clear:()=>op('readwrite',s=>s.clear()).catch(()=>{})};})();
+const KEEP=new Set(['myAttempts','myHomework','mySubmissions','myClass','hwAttemptsMine','images','accGet','calEvents']);
+const withOffline=api=>{let who=null;const FREE=new Set(['session','onAuth','signOut','_signOut','setLang','clearCache','keepFor','isNetErr','signIn','signUp']);
+ const orSlow=(p,ms)=>new Promise((y,n)=>{const t=setTimeout(()=>n(new Error('Slow connection')),ms);p.then(v=>{clearTimeout(t);y(v);},e=>{clearTimeout(t);n(e);});});
+ Object.keys(api).forEach(k=>{const f=api[k];if(typeof f!=='function'||FREE.has(k))return;
+  if(!KEEP.has(k)){api[k]=(...a)=>navigator.onLine===false?Promise.reject(new Error(OFFN)):f.apply(api,a);return;}
+  api[k]=async(...a)=>{const key=who&&who+'|'+k+'|'+JSON.stringify(a);const old=async()=>key?idb.get(key):undefined;
+   if(navigator.onLine===false){const h=await old();if(h!==undefined)return h;throw new Error(OFFN);}
+   const p=f.apply(api,a);if(key)p.then(v=>idb.put(key,k==='accGet'&&v?{extra_time_pct:v.extra_time_pct}:v)).catch(()=>{});
+   try{return key?await orSlow(p,9000):await p;}catch(e){if(netErr(e)){const h=await old();if(h!==undefined)return h;if(/slow connection/i.test(e.message))return p;}throw e;}};});
+ const so=api.signOut;api.signOut=async function(){await idb.clear();who=null;return so.apply(api,arguments);};
+ api.keepFor=id=>{who=id||null;};api.isNetErr=netErr;return api;};
+return live?withOffline(withCache(S())):D();
 })();

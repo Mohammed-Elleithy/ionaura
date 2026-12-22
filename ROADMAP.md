@@ -175,14 +175,15 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 24c. ✅ (sets: Biology 14, Chemistry 11, Physics 11; 67 practicals) Later: More Paper 6 sets (aim for 8 per subject) and virtual labs that let students do every step by hand (pour, heat, read, record)
 24d. ✅ Teacher view of "I don't understand" presses (Progress > Didn't understand; v75, t107)
 24d2. ✅ Set a full exam paper for a class (Homework > Set a full exam paper; v76, t108)
-24e. ⏳ Mobile app (after the content is complete): installable web app first, then iOS/Android store builds for students, teachers, parents and schools
+24e. ✅ Installable app for all four roles (pwa.js, sw.js, manifest.webmanifest, t113, t114): bottom menu on phones, Get the app page, offline practice and homework, answers sent later with their own time (v79)
+24f. ⏳ Store builds and notifications: see APP_STORES.md (needs Mo's developer accounts)
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: full page-test run, then the installable app (24e, main session) 22 Dec
+WIP: none
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v78 were run live on 22 Dec)
+v79 (offline answer times)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.

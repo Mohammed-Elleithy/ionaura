@@ -1,0 +1,24 @@
+{
+ "id": "/",
+ "name": "Ionaura",
+ "short_name": "Ionaura",
+ "description": "Interactive IGCSE science practice, homework, exam papers, reports and live class games for students, teachers, parents and schools.",
+ "start_url": "/?app=1",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#070a1c",
+ "theme_color": "#0b2e33",
+ "categories": ["education"],
+ "icons": [
+  {"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Messages", "url": "/?app=1#messages", "icons": [{"src": "/favicon-192.png", "sizes": "192x192"}]},
+  {"name": "Practicals", "url": "/?app=1#lab", "icons": [{"src": "/favicon-192.png", "sizes": "192x192"}]},
+  {"name": "Calendar", "url": "/?app=1#cal", "icons": [{"src": "/favicon-192.png", "sizes": "192x192"}]},
+  {"name": "Join a game", "url": "/?app=1#play", "icons": [{"src": "/favicon-192.png", "sizes": "192x192"}]}
+ ]
+}

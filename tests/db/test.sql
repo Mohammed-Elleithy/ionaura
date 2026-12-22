@@ -444,3 +444,18 @@ do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; k uuid := '11111
  gid := (public.game_create2('treasure', c, 'Solo', '{}', '[{"p":"a","o":["x","y"],"a":1},{"p":"b","o":["x","y"],"a":0},{"p":"c","o":["x","y"],"a":0}]')->>'id')::uuid;
  insert into public.game_players(game_id, user_id, name) values (gid, k, 'P'); if (select team from public.game_players where game_id = gid) is not null then raise exception 'team without teams'; end if; delete from public.games where id = gid;
 end $$;
+
+-- answers given offline keep their own time, but cannot be in the future, before the previous answer, or closer together than a person can answer
+do $$ declare k uuid := '11111111-0000-0000-0000-000000000005'; q record; q2 record; q3 record; r record; begin
+ delete from public.attempts where user_id = k;
+ select * into q from public.question_bank where kind <> 'd' order by chapter, qid limit 1; select * into q2 from public.question_bank where kind <> 'd' order by chapter, qid offset 1 limit 1; select * into q3 from public.question_bank where kind <> 'd' order by chapter, qid offset 2 limit 1;
+ insert into public.attempts(user_id, chapter, question_id, got, out_of, created_at) values (k, q.chapter, q.qid, 0, 1, now() - interval '2 hours') returning * into r;
+ if abs(extract(epoch from now() - interval '2 hours' - r.created_at)) > 1 or r.kind = 'f' then raise exception 'offline time not kept %', r; end if;
+ insert into public.attempts(user_id, chapter, question_id, got, out_of, created_at) values (k, q2.chapter, q2.qid, 0, 1, now() - interval '2 hours' + interval '100 milliseconds') returning * into r;
+ if r.kind <> 'f' then raise exception 'too fast offline answer counted'; end if;
+ insert into public.attempts(user_id, chapter, question_id, got, out_of, created_at) values (k, q3.chapter, q3.qid, 0, 1, now() - interval '3 days') returning * into r;
+ if r.created_at < now() - interval '1 minute' then raise exception 'time before the previous answer accepted'; end if;
+ insert into public.attempts(user_id, chapter, question_id, got, out_of, created_at) values (k, q3.chapter, q3.qid, 0, 1, now() + interval '3 days') returning * into r;
+ if r.created_at > now() + interval '1 second' then raise exception 'future time accepted'; end if;
+ delete from public.attempts where user_id = k;
+end $$;

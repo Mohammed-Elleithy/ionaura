@@ -54,19 +54,40 @@ const when=d=>{if(!d)return'never';const t=new Date(d),diff=(Date.now()-t)/864e5
 const dueText=d=>{if(!d)return'No due date';const t=new Date(d),h=(t-Date.now())/36e5;const s=t.toLocaleString(LOC, {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});return h<0?`Was due ${s}`:h<24?`Due today, ${t.toLocaleTimeString(LOC, {hour:'2-digit',minute:'2-digit'})}`:`Due ${s}`;};
 const plain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const busy=(el,t='Loading…')=>{el.innerHTML=`<div class="loading">${t}</div>`;};
-const errBox=e=>`<p class="err" role="alert">${esc(e.message||e)}</p>`;
+const isNet=e=>navigator.onLine===false||/failed to fetch|networkerror|load failed|slow connection/i.test(String(e&&e.message||e));
+const errBox=e=>`<p class="err" role="alert">${isNet(e)?'You are offline. This needs the internet.':esc(e.message||e)}</p>`;
 
 /* ---------- outbox: answers are never lost if the connection drops ---------- */
 const OB='triad-outbox';
-const outbox=()=>{try{return JSON.parse(localStorage.getItem(OB)||'[]')}catch(e){return[]}};
-const setOutbox=a=>{try{localStorage.setItem(OB,JSON.stringify(a))}catch(e){}};
-const flush=async()=>{const a=outbox();if(!a.length)return;const left=[];for(const r of a){try{await B.addAttempt(r)}catch(e){left.push(r)}}setOutbox(left);};
-const saveAttempt=async r=>{try{await B.addAttempt(r)}catch(e){setOutbox([...outbox(),r]);E.toast('Saved offline. It will upload when you are back online.');}};
+const outAll=()=>{try{return JSON.parse(localStorage.getItem(OB)||'[]')}catch(e){return[]}};
+const setOut=a=>{try{localStorage.setItem(OB,JSON.stringify(a))}catch(e){}};
+/* each waiting item: {k:key, u:user, t:time given, x:tries, r:answer} or {…, s:[homework,score,total]} for a homework hand-in */
+const outMine=()=>outAll().filter(o=>o.r&&me&&o.u===me.id);
+const outAdd=o=>setOut([...outAll(),{k:Date.now().toString(36)+Math.random().toString(36).slice(2,8),u:me.id,t:Date.now(),...o}]);
+const outDrop=k=>setOut(outAll().filter(o=>o.k!==k));
+{const a=outAll();if(a.some(o=>!o.k))setOut(a.map(o=>o.k?o:{k:Math.random().toString(36).slice(2),u:null,t:0,r:o}));}
+let flushing=null;
+const flush1=async()=>{if(!me||navigator.onLine===false)return;let n=0,hw1=0;const id=me.id;
+ for(const o of outAll().filter(o=>o.u===id||!o.u)){if(!me||me.id!==id)break;
+  try{if(o.s){try{await B.submit(...o.s);}catch(e){if(!/already|duplicate|unique/i.test(e.message))throw e;}hw1++;}else await B.addAttempt({...o.r,...(o.t?{created_at:new Date(o.t).toISOString()}:{})});outDrop(o.k);n++;}
+  catch(e){if(isNet(e))break;const x=(o.x||0)+1;if(x>=5)outDrop(o.k);else setOut(outAll().map(q=>q.k===o.k?{...q,x}:q));}}
+ if(hw1)E.toast('Your homework has been handed in.');else if(n>0)E.toast('Your saved answers have been sent.');};
+const flush=()=>flushing=flushing||(navigator.locks?navigator.locks.request('ion-outbox',flush1):flush1()).finally(()=>{flushing=null;});
+let offTold=0;
+const saveAttempt=async r=>{const later=()=>{outAdd({r});if(Date.now()-offTold>6e4){offTold=Date.now();E.toast('Saved on this device. It will be sent when you are back online.');}};
+ if(navigator.onLine===false)return later();if(outMine().length)await flush().catch(()=>{});try{await B.addAttempt(r)}catch(e){later();}};
+/* answers waiting on this device count as answered */
+const withOut=(list,f)=>{const w=outMine().filter(o=>!f||f(o.r));return w.length?[...(list||[]),...w.map(o=>({...o.r,created_at:new Date(o.t).toISOString()}))]:list;};
+const getAtt=async()=>withOut(await B.myAttempts());
+const outSub=hid=>me&&outAll().find(o=>o.s&&o.u===me.id&&o.s[0]===hid);
+/* hand in now, or keep it until the internet is back; returns true if it was handed in now */
+const handHw=async(hid,got,of)=>{if(navigator.onLine!==false)try{await flush();await B.submit(hid,got,of);return true;}catch(e){if(!isNet(e))throw e;}outAdd({s:[hid,got,of]});return false;};
+addEventListener('online',()=>setTimeout(()=>{flush().catch(()=>{});if(me)B.profile().then(p=>Object.assign(me,p)).catch(()=>{});},1500));
 
 const SCI=/scien|biolog|chemi|physic|stem|^$/i;const isSci=()=>!me||(me.role==='student'?(!cls||!cls.subject||SCI.test(cls.subject.trim())):SCI.test((me.subject||me.meta_subject||'').trim()));
 /* ---------- top bar ---------- */
 const bellIcon=on=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="${on?'#ffd23f':'none'}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="#fff" stroke-width="1.8"/>${on?'':'<path d="M4 4l16 16" stroke="#ff8a8a" stroke-width="2.2" stroke-linecap="round"/>'}</svg>`;
-const topbar=()=>{const n=$('nav');if(!me){n.innerHTML='';return;}
+const topbar=()=>{const n=$('nav');if(window.IonApp)IonApp.nav(me,{sci:me&&isSci(),sound:E.isSoundOn()});if(!me){n.innerHTML='';return;}
  const HB='<button class="nb hb" id="helpbtn" type="button" aria-label="Help" title="Help">?</button>';const hl=me.role==='teacher'?['📚','Classes']:me.role==='school'?['🏫','School']:['🏠','Home'];const MB=me.role==='school'?'':'<a href="#messages" class="nl" title="Messages"><span class="nic">💬</span><span class="nlb">Messages</span><i class="mb" id="mbadge" hidden></i></a>';n.innerHTML=`<a href="#home" class="nl" title="${hl[1]}"><span class="nic">${hl[0]}</span><span class="nlb">${hl[1]}</span></a>${me.owner?'<a href="#owner" class="nl" title="Approvals"><span class="nic">🛡️</span><span class="nlb">Approvals</span></a>':''}${MB}${me.role!=='parent'&&isSci()&&(me.role!=='student'||me.class_id)?'<a href="#lab" class="nl" title="Practicals"><span class="nic">🧪</span><span class="nlb">Practicals</span></a>':''}${me.role==='teacher'?'<a href="#dept" class="nl" title="Department"><span class="nic">🏫</span><span class="nlb">Department</span></a>':''}<a href="#account" class="nl" title="My account"><span class="nic">👤</span><span class="nlb">Account</span></a><select id="langsel" class="nb langsel noi18n" aria-label="Language">${Object.entries(I18N.LANGS).map(([k,v])=>`<option value="${k}" ${k===I18N.lang?'selected':''}>${k==='en'?'EN':k==='pt'?'PT':'ES'}</option>`).join('')}</select>${HB}<button id="sndb" class="nb bell" aria-pressed="${E.isSoundOn()}" aria-label="${E.isSoundOn()?'Mute sounds':'Turn sounds on'}" title="${E.isSoundOn()?'Mute sounds':'Turn sounds on'}">${bellIcon(E.isSoundOn())}</button><button id="out" class="nb">Log out</button>`;
  if(!B.live&&me&&!$('demorib')){const r=document.createElement('div');r.id='demorib';r.className='demorib';r.innerHTML='🎬 <b>Demo</b> · made-up data, saved only in this browser · <button class="lnk" id="drt">▶ Take the tour</button> · <button class="lnk" id="drs">Switch role</button> · <button class="lnk" id="drr">Restart the demo</button>';document.body.appendChild(r);$('drt').onclick=()=>{location.hash='#home';setTimeout(()=>tourRun(false),600);};$('drs').onclick=()=>{const o=$('out');if(o)o.click();};$('drr').onclick=()=>{try{const l=localStorage.getItem('ion-lang');localStorage.clear();if(l)localStorage.setItem('ion-lang',l);}catch(e){}location.href=location.pathname;};}
  $('langsel').onchange=async e=>{const v=e.target.value;await B.setLang(v);I18N.set(v);};$('sndb').onclick=()=>{E.setSound(!E.isSoundOn());topbar();E.play('tap');};unreadRefresh();
@@ -148,7 +169,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const statsStrip=()=>{const xp=xpOf(att),L=level(xp),a=LV[L][0],b=LV[L+1]?LV[L+1][0]:a+1000,w=weekly(att);
  return`<div class="strip"><div class="sx"><span class="stat"><b>${LV[L][1]}</b>rank</span><span class="stat"><b>${xp}</b>aura</span><span class="stat"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#ff8a3d"/></svg><b>${streakOf(att)}</b>streak</span></div><div class="lv"><i style="width:${Math.min(100,(xp-a)/(b-a)*100)}%"></i></div>
  <div class="wk"><b>House points: Term ${w.term.n}</b>${w.term.holiday?`<p class="hol">🏖️ ${esc(w.term.holiday.name)}: house points are paused until ${fmtD(w.term.holiday.to)}. Practice still earns aura.</p>`:''}<div class="wr"><span>Short answers</span><div class="wbar"><i style="width:${w.ps/RULE.short*100}%"></i></div><b>${w.ps}/${RULE.short}</b></div><div class="wr"><span>Long answers</span><div class="wbar"><i style="width:${w.pl/RULE.long*100}%"></i></div><b>${w.pl}/${RULE.long}</b></div>${(()=>{w.hp+=chBonus;return'';})()}<div class="hp">${w.hp?Array.from({length:Math.min(8,w.hp)},()=>`<span class="on">HP</span>`).join('')+(w.hp>8?`<b>+${w.hp-8}</b>`:''):'🏅'}<small>${w.hp?`${w.hp} house point${w.hp>1?'s':''} this term`:'No house points yet this term: fill both bars to earn your first one'}${w.week.hp?` · +${w.week.hp} this week`:''}${chBonus?` · includes +${chBonus} from a challenge`:''}</small></div></div></div>`;};
-const stuLoad=async()=>{[att,hw,subs,cls]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions(),B.myClass(me.class_id)]);await chLoad();};
+const stuLoad=async()=>{[att,hw,subs,cls]=await Promise.all([getAtt(),B.myHomework(me.class_id),B.mySubmissions(),B.myClass(me.class_id)]);{const w=outAll().filter(o=>o.s&&o.u===me.id&&!subs.some(q=>q.homework_id===o.s[0]));if(w.length)subs=[...subs,...w.map(o=>({homework_id:o.s[0],score:o.s[1],total:o.s[2],submitted_at:new Date(o.t).toISOString()}))];}await chLoad();};
 const chReward=r=>r&&r.place?(2+(r.place<=3?1:0)):0;
 const chLoad=async()=>{chBonus=0;const T=termOf();const CHL=(hw||[]).filter(isCh),CHB=await Promise.all(CHL.map(h=>B.challengeBoard(h.id).catch(()=>null)));for(const[ci,h]of CHL.entries()){const b=CHB[ci];chBoards[h.id]=b;const mine=b&&b.find(r=>r.is_me);const credit=h.due_at?new Date(new Date(h.due_at).getTime()+864e5):null;if(mine&&mine.place&&credit&&credit>=T.start&&credit<T.end)chBonus+=chReward(mine);}};
 const hwCards=(list,sub)=>list.length?list.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${h.publish_at&&new Date(h.publish_at)>new Date()?`<span class="tag late">Scheduled: shows ${new Date(h.publish_at).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span> `:''}${esc(hwLabel(h))} · ${hwCount(h)} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
@@ -199,7 +220,7 @@ const onResultFactory=(chId,mode,hid)=>({q,got,of,answer,ms,away,paste})=>{
 const best=chId=>qid=>{let b=null;att.forEach(a=>{if(a.chapter===chId&&a.question_id===qid&&(!b||a.got/a.out_of>b.got/b.of))b={got:a.got,of:a.out_of};});return b;};
 
 const practiceView=async(chId,sec)=>{const ch=CHM[chId];if(!ch){location.hash='#home';return;}
- if(!att.length){try{att=await B.myAttempts()}catch(e){}}await covLoad();const cv=chCov(ch);if(cv==='none'||(cv==='part'&&sec&&sec!=='drill'&&!isCov(chId,sec))){engineOpen=false;app.innerHTML=`<section class="band"><div class="wrap"><div class="psum"><p>Your class has not covered <b>${esc(ch.code)} ${esc(ch.title)}</b> yet. It will open here when your teacher ticks it as covered.</p></div><a class="btn g" href="#learn">Back to Learn</a></div></section>`;return;}const limit=cv==='part'&&!sec;const pool=limit?ch.questions.filter(q=>isCov(chId,q.s)):ch.questions;
+ if(!att.length){try{att=await getAtt()}catch(e){}}await covLoad();const cv=chCov(ch);if(cv==='none'||(cv==='part'&&sec&&sec!=='drill'&&!isCov(chId,sec))){engineOpen=false;app.innerHTML=`<section class="band"><div class="wrap"><div class="psum"><p>Your class has not covered <b>${esc(ch.code)} ${esc(ch.title)}</b> yet. It will open here when your teacher ticks it as covered.</p></div><a class="btn g" href="#learn">Back to Learn</a></div></section>`;return;}const limit=cv==='part'&&!sec;const pool=limit?ch.questions.filter(q=>isCov(chId,q.s)):ch.questions;
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#sub-${esc(subjOf(ch))}" class="back">← ${esc(subjOf(ch))}</a><h1>${esc(ch.code)} ${esc(ch.title)}</h1>${studyLinks(ch)}${limit?`<p class="xtnote">Showing only the topics covered in class (${pool.length} questions).</p>`:''}${ch.questions.some(q=>q.xt)?'<p class="xtnote"><span class="chip xt">Extra</span> questions go beyond your syllabus and will not be examined. Answer them for interest or skip them.</p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
  if($('covall'))$('covall').onclick=e=>{e.preventDefault();try{localStorage.setItem('ion-covonly','0');}catch(x){}practiceView(chId,sec);};
@@ -208,13 +229,13 @@ const practiceView=async(chId,sec)=>{const ch=CHM[chId];if(!ch){location.hash='#
   onUpload:T?(q,blob)=>B.uploadImage(chId,q.id,blob):null,onDeleteImage:T?(q)=>B.deleteImage(chId,q.id):null});};
 
 const homeworkView=async hid=>{busy(app);
- let h,mine,s;try{const list=me.role==='teacher'?[]:await B.myHomework(me.class_id);h=list.find(x=>x.id===hid);if(!h)throw new Error('Homework not found.');if(isCh(h)){location.replace('#homework');return;}if(isPaper(h)){location.replace('#paper-'+hid);return;}[mine,s]=await Promise.all([B.hwAttemptsMine(hid),B.mySubmissions()]);if(!att.length)att=await B.myAttempts();}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}<a class="btn g" href="#home">Back</a></div></section>`;return;}
+ let h,mine,s;try{const list=me.role==='teacher'?[]:await B.myHomework(me.class_id);h=list.find(x=>x.id===hid);if(!h)throw new Error('Homework not found.');if(isCh(h)){location.replace('#homework');return;}if(isPaper(h)){location.replace('#paper-'+hid);return;}[mine,s]=await Promise.all([B.hwAttemptsMine(hid),B.mySubmissions()]);mine=withOut(mine,r=>r.homework_id===hid);{const w=outSub(hid);if(w&&!s.some(q=>q.homework_id===hid))s=[...s,{homework_id:hid,score:w.s[1],total:w.s[2],submitted_at:new Date(w.t).toISOString(),wait:true}];}if(!att.length)att=await getAtt();}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}<a class="btn g" href="#home">Back</a></div></section>`;return;}
  const items=isPers(h)?persPick(h,me.id,att):hwItems(h),ch=virtCh(items),pool=ch.questions;
  if(!pool.length){app.innerHTML=`<section class="band"><div class="wrap"><div class="psum"><p>This homework has no questions that Ionaura can show, so there is nothing to hand in. Please tell your teacher.</p></div><a class="btn g" href="#homework">Back to homework</a></div></section>`;return;}
  const key=a=>a.chapter+'/'+a.question_id;
  const done=s.find(x=>x.homework_id===hid);
  if(done){const run=Object.fromEntries(mine.map(a=>[key(a),a]));
-  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>Handed in ${when(done.submitted_at)}</p></div><div class="bigscore">${done.score}<span>/${done.total}</span></div></div></section>
+  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>${done.wait?'Finished. It will be handed in when you are back online.':'Handed in '+when(done.submitted_at)}</p></div><div class="bigscore">${done.score}<span>/${done.total}</span></div></div></section>
   <section class="band"><div class="wrap"><table class="rt"><thead><tr><th>Question</th><th>Mark</th></tr></thead><tbody>${pool.map(q=>`<tr><td><small>${esc(CHM[q._ch].code)}</small> ${esc(plain(q.p)).slice(0,120)}</td><td>${run[q.id]?`${run[q.id].got}/${run[q.id].out_of}`:'0'}</td></tr>`).join('')}</tbody></table><p class="note">Your teacher may adjust marks for written answers.</p></div></section>`;return;}
  const run={};mine.forEach(a=>run[key(a)]={got:a.got,of:a.out_of,fb:`<div class="f-info">Already answered: ${a.got}/${a.out_of} marks.</div>`});
  if(h.kind==='game'){const GP=pool.filter(q=>gOK(q)),left=GP.filter(q=>!run[q.id]);
@@ -222,7 +243,7 @@ const homeworkView=async hid=>{busy(app);
   $('ggo').onclick=async()=>soloRun(left.map(q=>({ch:q._ch,q})),{t:Math.round(30*(await extraF())),back:'#homework',backText:'Back to homework',
    onAnswer:(x,c,ok,ms)=>onResultFactory(x.ch,'homework',hid)({q:x.q,got:ok?(x.q.m||1):0,of:x.q.m||1,answer:c>=0?qLetter(x.q,c):null,ms}),
    onEnd:async({R})=>{let got=0,of=0;GP.forEach(q=>{const n=q.m||1;of+=n;if(run[q.id])got+=run[q.id].got;else{const r=R.find(x=>x.q===q);if(r&&r.c)got+=n;}});
-    try{await flush();await B.submit(hid,got,of);return{html:`<p class="gpts">📬 Homework handed in: ${got}/${of}</p>`};}catch(e){return{html:errBox(e)};}}});
+    try{const now=await handHw(hid,got,of);return{html:now?`<p class="gpts">📬 Homework handed in: ${got}/${of}</p>`:'<p class="gpts">Finished. It will be handed in when you are back online.</p>'};}catch(e){return{html:errBox(e)};}}});
   return;}
  const XF=await extraF(),TK='ion-hwt-'+me.id+'-'+hid,TL=h.time_limit_min?Math.round(h.time_limit_min*XF)*6e4:0;let t0=null;try{t0=+localStorage.getItem(TK)||null;}catch(e){}
  if(TL&&!t0){app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>${esc(hwLabel(h))} · ${dueText(h.due_at)} · ${pool.length} questions</p></div></div></section><section class="band"><div class="wrap"><div class="psum"><p>⏱ This homework is timed: you have <b>${Math.round(h.time_limit_min*XF)} minutes</b>${XF>1?' (including your extra time)':''}. The timer starts when you press Start and keeps running if you close the page. When time is up, your answers so far are handed in automatically.</p></div><button class="btn p" id="tst">Start</button></div></section>`;
@@ -230,7 +251,7 @@ const homeworkView=async hid=>{busy(app);
  engineOpen=true;
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${esc(h.title)}</h1><p>${esc(hwLabel(h))} · ${dueText(h.due_at)} · ${pool.length} questions</p>${TL?'<p class="tlim" id="tlim" role="timer" aria-live="off"></p>':''}</div><div id="strip">${statsStrip()}</div></div></section><main class="eng" id="eng"></main>`;
  const tally={};Object.entries(run).forEach(([k,v])=>tally[k]=v.got);let handed=false;
- const handIn=async(got,of,auto)=>{if(handed)return;handed=true;clearInterval(window.__tl);try{await flush();await B.submit(hid,got,of);try{localStorage.removeItem(TK);}catch(e){}E.confetti();E.play('lvl');E.toast((auto?'Time is up. ':'')+'Homework handed in: '+got+'/'+of);location.hash='#home';}catch(e){handed=false;E.toast(e.message);}};
+ const handIn=async(got,of,auto)=>{if(handed)return;handed=true;clearInterval(window.__tl);try{const now=await handHw(hid,got,of);try{localStorage.removeItem(TK);}catch(e){}E.confetti();E.play('lvl');E.toast(now?(auto?'Time is up. ':'')+'Homework handed in: '+got+'/'+of:'Finished. It will be handed in when you are back online.');location.hash='#home';}catch(e){handed=false;E.toast(e.message);}};
  if(TL){clearInterval(window.__tl);const tick=()=>{if(!$('tlim')){clearInterval(window.__tl);return;}const left=t0+TL-Date.now();if(left<=0){const of=pool.reduce((t,q)=>t+E.N(q),0),got=Object.values(tally).reduce((t,x)=>t+(+x||0),0);handIn(Math.min(got,of),of,true);return;}const m=Math.floor(left/6e4),s=Math.floor(left%6e4/1e3);$('tlim').textContent=`⏱ ${m}:${String(s).padStart(2,'0')} left`;$('tlim').classList.toggle('low',left<12e4);};tick();window.__tl=setInterval(tick,1000);}
  const images=await imagesFor(items);
  E.mount($('eng'),{ch,pool,mode:'homework',saveKey:'ion-hw-'+me.id+'-'+hid,images,run,onResult:(r)=>{tally[r.q.id]=r.got;return onResultFactory(null,'homework',hid)(r);},
@@ -644,7 +665,7 @@ const studentReport=async uid=>{busy(app);let cs,stu,c,list,subsS,hws=[];
  if(N)bindIntv(stu,()=>studentReport(uid));
  if(N){bindNotes($('pbx'),stu,()=>studentReport(uid),{list,hws,subsS,AR:AR||[],N});let old='';try{old=localStorage.getItem('ion-note-'+uid)||'';}catch(e){}if(old&&$('nb')&&!$('nb').value){$('nb').value=old;try{localStorage.removeItem('ion-note-'+uid);}catch(e){}}}};
 const myProgress=async()=>{engineOpen=false;busy(app);let list,hws=[],subsS=[],MR=[],lb=[];
- try{[list,hws,subsS,MR]=await Promise.all([B.myAttempts(),B.myHomework(me.class_id),B.mySubmissions(),B.myResults().catch(()=>[])]);hws=hws.filter(h=>!isCh(h));att=list;if(me.class_id){const T0=termOf();lb=await B.board(null,T0.start,T0.end).catch(()=>[]);}}catch(e){app.innerHTML=errBox(e);return;}
+ try{[list,hws,subsS,MR]=await Promise.all([getAtt(),B.myHomework(me.class_id),B.mySubmissions(),B.myResults().catch(()=>[])]);hws=hws.filter(h=>!isCh(h));att=list;if(me.class_id){const T0=termOf();lb=await B.board(null,T0.start,T0.end).catch(()=>[]);}}catch(e){app.innerHTML=errBox(e);return;}
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>📈 My progress</h1><p>Your rank, your class leaderboard, your strengths and how you are improving.</p></div><div id="strip">${statsStrip()}</div></div></section>
  <section class="band"><div class="wrap prof"><div class="lb" id="pcode"></div>${ladderHtml(xpOf(list))}${me.class_id?lbHtml(lb,'Class leaderboard'):`<div class="lb"><div class="lbh"><h2>🏆 Class leaderboard</h2></div><p class="note">${me.pending_class_id?'As soon as your teacher lets you into your class':'Once you join your class'}, you will see who is 1st, 2nd and 3rd. Only your class and your teacher can see it, and names show as first name and initial.</p></div>`}<p class="note">House points: every ${RULE.short} short-answer plus ${RULE.long} long-answer questions (each with at least half marks on your first try) earns one. Homework counts. House points pause during school holidays.</p>${profileBody({name:me.full_name,list,hws,subsS,teacher:false,uid:me.id})}<div id="behx" class="behx"></div><h3>Test results</h3>${resultsHtml(MR,false)}<div id="crep"></div></div></section>`;behBox($('behx'),[me.id],{me:true});parentCodeBox();sharedReportsInto($('crep'),me.id);};
 const classHeat=(ca,st)=>{const by={};real(ca).forEach(a=>{const k=a.user_id+'|'+a.chapter;(by[k]=by[k]||[]).push(a);});const chs=CHS.filter(c=>real(ca).some(a=>a.chapter===c.id));if(!chs.length||!st.length)return'';
@@ -794,7 +815,7 @@ const fixList=list=>{const last={},hist={};list.forEach(a=>{if(a.kind==='f')retu
  const wrong=Object.entries(last).filter(([k,a])=>ok(k)&&a.got<a.out_of).map(([k,a])=>({k,a,age:now-new Date(a.created_at)}));
  const rev=[];Object.entries(hist).forEach(([k,H])=>{if(!ok(k))return;H.sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));const lw=H.map(x=>x.got<x.out_of).lastIndexOf(true);if(lw<0||lw===H.length-1)return;const st=H.length-1-lw;if(st>SRD.length)return;const l=H[H.length-1],age=now-new Date(l.created_at);if(age>=SRD[st-1]*864e5)rev.push({k,a:l,age,rv:st});});
  return{due:[...wrong.filter(x=>x.age>=20*36e5).sort((x,y)=>y.age-x.age),...rev.sort((x,y)=>y.age-x.age)],soon:wrong.filter(x=>x.age<20*36e5),reviews:rev.length};};
-const fixView=async()=>{busy(app);try{att=await B.myAttempts();}catch(e){app.innerHTML=errBox(e);return;}
+const fixView=async()=>{busy(app);try{att=await getAtt();}catch(e){app.innerHTML=errBox(e);return;}
  const F=fixList(att);const seen=new Set(),items=[];F.due.forEach(x=>{const q=QM[x.k],c=x.k.split('/')[0];if(q.grp){CHM[c].questions.filter(y=>y.grp===q.grp).forEach(y=>{const k=c+'/'+y.id;if(!seen.has(k)){seen.add(k);items.push({c,id:y.id,q:y});}});}else if(!seen.has(x.k)){seen.add(x.k);items.push({c,id:q.id,q});}});
  const pick=items.slice(0,15);
  if(!pick.length){app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>🔁 Fix my mistakes</h1><p>Questions you got wrong come back here a day later. Once right, they come back after 3, 7 and 21 days so you remember them.</p></div></div></section><section class="band"><div class="wrap"><p class="lede">${F.soon.length?`Nothing due right now. ${F.soon.length} question${F.soon.length>1?'s':''} will come back tomorrow. Leaving a gap helps you remember.`:'Nothing to fix: every question you have tried is right. 🎉'}</p><a class="btn p" href="#home">Back home</a></div></section>`;return;}
@@ -803,7 +824,7 @@ const fixView=async()=>{busy(app);try{att=await B.myAttempts();}catch(e){app.inn
  const images=await imagesFor(pick);E.mount($('eng'),{ch,pool:ch.questions,mode:'practice',images,onResult:onResultFactory(null,'practice')});};
 const planKey=()=>'ion-exam-'+(me&&me.id);
 const defExam=()=>{const y=new Date().getMonth()>=6?new Date().getFullYear()+1:new Date().getFullYear();return`${y}-04-27`;};
-const planView=async()=>{busy(app);try{if(!att.length)att=await B.myAttempts();}catch(e){}
+const planView=async()=>{busy(app);try{if(!att.length)att=await getAtt();}catch(e){}
  let ex='';try{ex=localStorage.getItem(planKey())||'';}catch(e){}if(!ex)ex=defExam();const ed=new Date(ex+'T09:00:00');const days=Math.max(0,Math.ceil((ed-new Date())/864e5));
  const m=sectionStats(real(att));const tops=[];CHS.forEach(c=>c.sections.forEach(([k,n])=>{if(!c.questions.some(q=>q.s===k&&!q.xt&&!isDrill(q)))return;const v=m[c.id+'|'+k],p=v&&v.n>=2?v.s/v.n:null;tops.push({c:c.id,code:c.code,k,n,full:secName(c.code,n),p,pr:p==null?2.5:p<0.5?4:p<0.7?3:p<0.85?1.5:0.5});}));
  await covLoad();const tops0=tops.slice();if(covOnly()){const f=tops.filter(t=>isCov(t.c,t.k));tops.length=0;tops.push(...(f.length?f:tops0));}
@@ -1355,7 +1376,7 @@ const materialsView=async()=>{engineOpen=false;busy(app);let M=[],D=[];try{M=me.
 
 /* ---------- messages (teacher ↔ student, teacher ↔ parent, class announcements) ---------- */
 let unreadN=0;
-const unreadRefresh=async()=>{if(!me||me.role==='school')return;try{unreadN=await B.msgUnread();}catch(e){unreadN=0;}const b=$('mbadge');if(b){b.textContent=unreadN>9?'9+':unreadN;b.hidden=!unreadN;}};
+const unreadRefresh=async()=>{if(!me||me.role==='school')return;try{unreadN=await B.msgUnread();}catch(e){unreadN=0;}const b=$('mbadge');if(b){b.textContent=unreadN>9?'9+':unreadN;b.hidden=!unreadN;}if(window.IonApp)IonApp.badge(unreadN);};
 setInterval(()=>{if(me&&!document.hidden)unreadRefresh();},60000);
 const ago=t=>{const d=new Date(t),s=(Date.now()-d)/1000;return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':s<86400?Math.floor(s/3600)+' h ago':d.toLocaleDateString(LOC, {day:'numeric',month:'short'});};
 const msgRules=()=>me.role==='teacher'?'You can message your students and their linked parents, and post announcements to a whole class. Your school can read messages, and anyone can report a message.':me.role==='parent'?'You can message your child\'s teachers. The school can read messages, and any message can be reported.':'You can message your teachers. There is no chat between students. Your school can read messages. If anything makes you uncomfortable, press Report on it.';
@@ -1424,6 +1445,7 @@ const accountView=()=>{engineOpen=false;
   <div class="axrow"><span>Font</span><div class="seg" data-ax="font">${[['','Standard'],['1','Easy to read']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(axGet().font||'')===v}">${t}</button>`).join('')}</div></div>
   <div class="axrow"><span>Movement</span><div class="seg" data-ax="calm">${[['','Animations on'],['1','Reduce motion']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(axGet().calm||'')===v}">${t}</button>`).join('')}</div></div></div>
  <div class="misc"><b>🎨 Design</b><p class="note">${document.documentElement.classList.contains('look-aura')?'You are using the new night design. Prefer the light classic design? Switch at any time.':'You are using the classic light design. The new night design has a starry background, colourful glass cards and smooth animations.'}</p><button class="btn g" id="lookx">${document.documentElement.classList.contains('look-aura')?'Switch to the classic look':'Switch to the new look'}</button></div>
+ <div class="misc"><b>📲 Ionaura app</b><p class="note">Put Ionaura on the home screen of your phone, tablet or computer.</p><a class="btn g" href="#getapp">Get the app</a></div>
  <div class="misc"><b>⬇ Download my data</b><p class="note">Everything Ionaura holds about you: your profile, answers, homework, calendar and messages, in one file (JSON).</p><button class="btn p" id="dlx">Download my data</button></div>
  ${me.managed?'<div class="misc"><b>🎫 Login card</b><p class="note">You log in with the card your teacher gave you. If you lose it, ask your teacher for a new code.</p></div>':`<div class="misc"><b>🔑 Change my password</b><p class="note">We email you a link to choose a new password.</p><button class="btn g" id="pwx">Send me the link</button></div>`}
  ${me.role==='teacher'?'<div class="misc" id="plnb"><b>🎟️ My plan</b><div id="plnx" class="note">Checking…</div></div>':''}
@@ -2143,6 +2165,7 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;document.body.cla
  if(h==='lab')return labHome();
  if(h==='cal')return calView();
  if(h==='account')return accountView();
+ if(h==='getapp'&&window.IonApp){engineOpen=false;IonApp.view(app);return;}
  if(h==='messages'&&me.role!=='school')return messagesView();
  if(h.startsWith('new-msg')&&me.role!=='school')return newMsgView(h.split('~')[1]);
  if(h.startsWith('msg-'))return threadView(h.slice(4));
@@ -2159,7 +2182,7 @@ const route=async()=>{if(!me)return;window.onbeforeunload=null;document.body.cla
  if(me.role==='student'&&me._req)return pendingView(me._req.kind,me._req.info);
  return me.role==='teacher'?teacherHome():studentHome();};
 addEventListener('hashchange',route);
-const stuck=e=>{const l=app.querySelector(':scope > .loading');if(l){l.innerHTML='Something went wrong opening this page. <button class="btn p sm" onclick="location.reload()">Try again</button>';}console.error(e);};addEventListener('unhandledrejection',e=>stuck(e.reason));addEventListener('error',e=>stuck(e.error||e.message));
+const stuck=e=>{const l=app.querySelector(':scope > .loading');if(l){l.innerHTML=(isNet(e)?'<span>You are offline. This needs the internet.</span>':'Something went wrong opening this page.')+' <button class="btn p sm" onclick="location.reload()">Try again</button>';}console.error(e);};addEventListener('unhandledrejection',e=>stuck(e.reason));addEventListener('error',e=>stuck(e.error||e.message));
 let booting=null;const boot=()=>{if(booting)return booting;booting=boot1().finally(()=>{booting=null;});return booting;};
 const bootWatch=()=>setTimeout(()=>{const l=app.querySelector('.loading');if(l&&!me)l.innerHTML='This is taking longer than usual. <button class="btn p sm" onclick="location.reload()">Try again</button>';},15000);
 const boot1=async()=>{bootWatch();
@@ -2168,10 +2191,10 @@ const boot1=async()=>{bootWatch();
  const s=await B.session();if(!s){me=null;return authView();}
  /* fast start: draw straight away with the profile remembered on this device, then check it quietly */
  const PK='ion-me-'+s.id,pkey=x=>[x.role,x.class_id,x.school_id,x.pending_class_id,x.owner,x.subject].join('|');let cached=null;try{cached=JSON.parse(localStorage.getItem(PK)||'null');}catch(e){}
- if(B.live&&cached&&cached.id===s.id&&!(cached.role==='student'&&!cached.class_id)&&!localStorage.getItem('triad-pending-code')){me=cached;flush();route();
+ if(B.live&&cached&&cached.id===s.id&&(s.offline||!(cached.role==='student'&&!cached.class_id)&&!localStorage.getItem('triad-pending-code'))){me=cached;if(B.keepFor)B.keepFor(me.role==='student'?me.id:null);flush();route();
   B.profile().then(p=>{try{localStorage.setItem(PK,JSON.stringify(p));}catch(e){}const ch=pkey(p)!==pkey(me);Object.assign(me,p);if(ch)route();else topbar();}).catch(()=>{});return;}
  try{me=await B.profile();}catch(e){app.innerHTML=errBox(e);return;}
- if(B.live)try{localStorage.setItem(PK,JSON.stringify(me));}catch(e){}
+ if(B.live)try{localStorage.setItem(PK,JSON.stringify(me));}catch(e){}if(B.keepFor)B.keepFor(me.role==='student'?me.id:null);
  if(!me.subject&&me.meta_subject){B.setSubject(me.meta_subject).then(()=>{me.subject=me.meta_subject;}).catch(()=>{});}
  if(me.role==='student'&&!me.class_id){const[tr,sc]=await Promise.all([B.myTeacherRequest().catch(()=>null),B.mySchool().catch(()=>null)]);me._req=sc?{kind:'school',info:sc}:tr?{kind:'teacher',info:tr}:null;}
  const pc=(()=>{try{return localStorage.getItem('triad-pending-code')}catch(e){return null}})();
