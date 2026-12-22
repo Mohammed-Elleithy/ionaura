@@ -392,3 +392,34 @@ do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; k uuid := '11111
  if exists (select 1 from public.class_papers) then raise exception 'paper left behind'; end if;
 end $$;
 reset role;
+
+-- live polls: class only, totals hidden until shown, one vote each, closed polls refuse votes
+set role authenticated;
+do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; p uuid; p2 uuid; j jsonb; u text; begin
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ p := public.poll_open(c, 'own', 'Which gas?', '["O2","CO2","N2"]', 1, null, null);
+ begin perform public.poll_open(c, 'own', 'x', '["a","b"]', 4, null, null); raise exception 'BAD right answer'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ foreach u in array array['3','4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  if exists (select 1 from public.polls) then raise exception 'user % reads polls table', u; end if;
+  begin perform public.poll_open(c, 'tf', 'x', '["a","b"]', null, null, null); raise exception 'BAD open by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.poll_state(p); raise exception 'BAD state by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+  begin perform public.poll_set(p, 'closed', true); raise exception 'BAD set by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ foreach u in array array['4','5'] loop perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-00000000000'||u,false);
+  if public.my_poll() is not null then raise exception 'outsider % sees the poll', u; end if;
+  begin perform public.poll_vote(p, 0); raise exception 'BAD vote by %', u; exception when others then if sqlerrm like 'BAD%' then raise; end if; end; end loop;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+ j := public.my_poll(); if j->>'question' <> 'Which gas?' or j->>'right' is not null or j->>'counts' is not null then raise exception 'poll leaks the answer: %', j; end if;
+ perform public.poll_vote(p, 0); perform public.poll_vote(p, 1);
+ begin perform public.poll_vote(p, 3); raise exception 'BAD choice'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ if public.poll_state(p)->'counts' <> '[0,1,0]' then raise exception 'wrong totals %', public.poll_state(p); end if;
+ perform public.poll_set(p, 'closed', true);
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+ j := public.my_poll(); if j->'counts' <> '[0,1,0]' or (j->>'right')::int <> 1 then raise exception 'results not shown %', j; end if;
+ begin perform public.poll_vote(p, 0); raise exception 'BAD vote after close'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
+ p2 := public.poll_open(c, 'own', 'Which gas?', '["O2","CO2","N2"]', 1, null, p);
+ if public.poll_state(p2)->'prev' <> '[0,1,0]' then raise exception 'first vote missing'; end if;
+ perform public.poll_delete(p); perform public.poll_delete(p2);
+end $$;
+reset role;

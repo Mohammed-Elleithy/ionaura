@@ -106,6 +106,13 @@ const S=()=>{
   async behList(o){let q=sb.from('behaviour_points').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).limit(1000);if(o.ids){if(!o.ids.length)return[];q=q.in('student_id',o.ids);}if(o.since)q=q.gte('created_at',o.since.toISOString());const r=await q;if(r.error){if(/behaviour_points|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data;},
   async behGive(ids,reason,points,note){return rpcj('give_behaviour',{p_students:ids,p_reason:reason,p_points:points,p_note:note||null});},
   async behRemove(id){return rpcj('remove_behaviour',{p_id:id});},
+  async pollOpen(cid,kind,q,o,r,ref,prev){return rpcj('poll_open',{p_class:cid,p_kind:kind,p_question:q,p_options:o,p_right:r,p_ref:ref,p_prev:prev});},
+  async pollState(i){return rpcj('poll_state',{pid:i});},
+  async pollSet(i,s,sh){await rpcj('poll_set',{pid:i,p_state:s,p_shown:sh});},
+  async pollDelete(i){await rpcj('poll_delete',{pid:i});},
+  async pollList(cid){return ok(await sb.from('polls').select('id,kind,question,ref,state,shown,created_at').eq('class_id',cid).order('created_at',{ascending:false}).limit(20))||[];},
+  async myPoll(){return rpcj('my_poll',{});},
+  async pollVote(i,v){await rpcj('poll_vote',{pid:i,p_choice:v});},
   async paperSet(cid,title,due,pub,meta,items){return rpcj('set_paper',{p_class:cid,p_title:title,p_due:due,p_publish:pub,p_meta:meta,p_items:items});},
   async paperStart(hid){return rpcj('start_paper',{p_hw:hid});},
   async paperGet(hid){return ok(await sb.from('class_papers').select('items,marks,mins').eq('homework_id',hid).single());},
@@ -157,7 +164,7 @@ const S=()=>{
   async cbAdd(body){const r=await sb.from('comment_bank').insert({body}).select('id,body').single();if(r.error)throw new Error(r.error.message);return r.data;},
   async cbDel(i){const r=await sb.from('comment_bank').delete().eq('id',i);if(r.error)throw new Error(r.error.message);},
   async setEmailPrefs(p){const r=await sb.rpc('set_email_prefs',{digest:!!p.digest,messages:!!p.messages});if(r.error)throw new Error(r.error.message);},
-  async myExport(){const g=async q=>{try{const r=await q;return r.error?null:r.data;}catch(e){return null;}};const [p,a,su,ev,th,pl,cf,ex]=await Promise.all([g(sb.from('profiles').select('*').eq('id',uid).maybeSingle()),g(sb.from('attempts').select('*').eq('user_id',uid)),g(sb.from('submissions').select('*').eq('user_id',uid)),g(sb.from('calendar_events').select('*').eq('owner_id',uid)),g(sb.rpc('my_threads')),g(sb.from('parent_links').select('*')),g(sb.from('confusions').select('chapter,question_id,times,created_at,last_at').eq('user_id',uid)),g(sb.from('paper_scripts').select('*').eq('user_id',uid))]);const msgs={};for(const t of (th||[]))msgs[t.id]=await g(sb.rpc('thread_messages',{tid:t.id}));const {data}=await sb.auth.getUser();return{exported_at:new Date().toISOString(),account:{email:data&&data.user&&data.user.email,created_at:data&&data.user&&data.user.created_at},profile:p,answers:a,homework_handed_in:su,calendar:ev,conversations:th,messages:msgs,parent_links:pl,questions_asked_help_for:cf,exam_papers:ex};},
+  async myExport(){const g=async q=>{try{const r=await q;return r.error?null:r.data;}catch(e){return null;}};const [p,a,su,ev,th,pl,cf,ex,pv]=await Promise.all([g(sb.from('profiles').select('*').eq('id',uid).maybeSingle()),g(sb.from('attempts').select('*').eq('user_id',uid)),g(sb.from('submissions').select('*').eq('user_id',uid)),g(sb.from('calendar_events').select('*').eq('owner_id',uid)),g(sb.rpc('my_threads')),g(sb.from('parent_links').select('*')),g(sb.from('confusions').select('chapter,question_id,times,created_at,last_at').eq('user_id',uid)),g(sb.from('paper_scripts').select('*').eq('user_id',uid)),g(sb.from('poll_votes').select('*').eq('user_id',uid))]);const msgs={};for(const t of (th||[]))msgs[t.id]=await g(sb.rpc('thread_messages',{tid:t.id}));const {data}=await sb.auth.getUser();return{exported_at:new Date().toISOString(),account:{email:data&&data.user&&data.user.email,created_at:data&&data.user&&data.user.created_at},profile:p,answers:a,homework_handed_in:su,calendar:ev,conversations:th,messages:msgs,parent_links:pl,questions_asked_help_for:cf,exam_papers:ex,poll_answers:pv};},
   async setLang(l){try{await sb.auth.updateUser({data:{lang:l}});}catch(e){}},
   async reset(email){ok(await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'?reset=1'}));},
   async newPassword(p){ok(await sb.auth.updateUser({password:p}));},
@@ -336,6 +343,15 @@ const D=()=>{
    const staff=['teacher','school'].includes(U().role);return delay(db.beh.filter(b=>(!o.ids||o.ids.includes(b.student_id))&&(!o.since||new Date(b.created_at)>=o.since)&&(staff||!b.removed_at)).sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(b=>({...b})));},
   async behGive(ids,reason,points,note){await this.behList({});ids.forEach(i=>db.beh.push({id:Date.now()+Math.random(),student_id:i,class_id:(db.users[i]||{}).class_id,given_by:'demo-teacher',given_name:'Demo Teacher',reason,points,note:note||null,created_at:new Date().toISOString(),removed_at:null}));save();return ids.length;},
   async behRemove(id){const b=(db.beh||[]).find(x=>String(x.id)===String(id));if(b){b.removed_at=new Date().toISOString();save();}},
+  pcnt(p){return p.options.map((_,i)=>Object.values(p.votes).filter(v=>v===i).length);},
+  async pollOpen(cid,kind,q,o,r,ref,prev){const L=db.polls=db.polls||[];L.forEach(p=>{if(p.class_id===cid)p.state='closed';});const p={id:id(),class_id:cid,kind,question:q||null,options:o,right_opt:r,ref,prev_id:prev,state:'open',shown:false,created_at:new Date().toISOString(),votes:{}};L.unshift(p);save();return p.id;},
+  async pollState(i){const L=db.polls||[],p=L.find(x=>x.id===i);if(!p)throw new Error('Poll not found');const v=L.find(x=>x.id===p.prev_id);return delay({poll:{...p},counts:this.pcnt(p),prev:v?this.pcnt(v):null,votes:{...p.votes}});},
+  async pollSet(i,s,sh){const p=(db.polls||[]).find(x=>x.id===i);p.state=s;p.shown=sh;save();},
+  async pollDelete(i){db.polls=(db.polls||[]).filter(x=>x.id!==i);save();},
+  async pollList(cid){return delay((db.polls||[]).filter(p=>p.class_id===cid).map(p=>({...p})));},
+  async pollBots(i){const p=(db.polls||[]).find(x=>x.id===i);Object.entries(db.users).filter(([u,x])=>x.role==='student'&&x.class_id===p.class_id&&u!=='demo-you').forEach(([u],k)=>{p.votes[u]=p.right_opt!=null&&Math.random()<(p.prev_id?.85:.5)?p.right_opt:Math.floor(Math.random()*p.options.length);});save();},
+  async myPoll(){const u=U();const p=(db.polls||[]).find(x=>x.class_id===u.class_id);if(!p)return delay(null);return delay({id:p.id,kind:p.kind,question:p.question,options:p.options,ref:p.ref,state:p.state,again:!!p.prev_id,mine:p.votes[me()]??null,shown:p.shown,right:p.shown?p.right_opt:null,counts:p.shown?this.pcnt(p):null});},
+  async pollVote(i,v){const p=(db.polls||[]).find(x=>x.id===i);if(!p||p.state!=='open')throw new Error('This question is closed');p.votes[me()]=v;save();},
   async paperSet(cid,title,due,pub,meta,items){const h=await this.createHomework({class_id:cid,title,chapter:'__paper',question_ids:meta,due_at:due,publish_at:pub});(db.papers=db.papers||{})[h.id]=JSON.parse(JSON.stringify({items,marks:+meta[2],mins:+meta[4]}));save();return h.id;},
   scr(hid,u){return(db.scripts||[]).find(x=>x.homework_id===hid&&x.user_id===u)||null;},
   async paperStart(hid){let s=this.scr(hid,me());if(!s){s={homework_id:hid,user_id:me(),started_at:new Date().toISOString(),handed_at:null,away:0};(db.scripts=db.scripts||[]).push(s);save();}return s.started_at;},
@@ -511,7 +527,7 @@ const READS=new Set(['behList','behReasons','classes','students','totals','class
  'peopleNames','coteachers','libList','schoolAssessments','sharedReports','gameList','qsList','cbList','myChildren','childData','mySchool','myTeacherRequest','classById','classesOf',
  'submissionsFor','hwAttempts','hwAttemptsMine','classAttempts','studentAttempts','studentSubmissions','attemptsSince','calEvents','schoolTeachers','myDepts','deptMembers','notesFor','notes',
  'templateResults','secondMarks','allowance','images','board','leaderboard','challengeBoard','myParentCode','myParentCount','integrityFlags','writtenToReview']);
-const SAFE=new Set(['session','profile','onAuth','g2Host','g2Status','g2Answers','gameInfo','msgThreads','msgMessages','msgUnread','msgContacts','materialUrl','pendingStudents','teacherRequests','ownerKpis','msgReports','auditLog','myExport']);
+const SAFE=new Set(['pollState','myPoll','pollVote','session','profile','onAuth','g2Host','g2Status','g2Answers','gameInfo','msgThreads','msgMessages','msgUnread','msgContacts','materialUrl','pendingStudents','teacherRequests','ownerKpis','msgReports','auditLog','myExport']);
 const withCache=api=>{const C=new Map(),TTL=20000;const clone=v=>{try{return v==null?v:structuredClone(v);}catch(e){return JSON.parse(JSON.stringify(v));}};
  Object.keys(api).forEach(k=>{const f=api[k];if(typeof f!=='function')return;
   if(READS.has(k))api[k]=async(...a)=>{const key=k+'|'+JSON.stringify(a);const h=C.get(key);if(h&&Date.now()-h.t<TTL)return clone(await h.p);const p=f.apply(api,a);C.set(key,{t:Date.now(),p});try{return clone(await p);}catch(e){C.delete(key);throw e;}};

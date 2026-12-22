@@ -30,6 +30,7 @@ Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): ev
 
 ## Papers, exam mode and the "I don't understand" helper (22 Dec)
 - `papers.js` (+ `papers.css`, kept separate so the dark-theme tool never recolours the white exam paper): #papers hub, #pp-2/4/6 practice with help, #pe-2/4/6 cover page, #sit real exam (45 min/40, 2 h/120, 1 h 30/60), marking and results. Papers are assembled from the chapters, so a new chapter joins them automatically.
+- `polls.js`: live polls (#poll-<class id> for the teacher, #poll for students; server functions in v77, t109). Class exam papers are at the end of `papers.js` (v76, t108).
 - `paper6.js`: instruments drawn in code (P6.I), skill generators (P6.SK), 10-mark practical sets (P6.SETS, every set must total exactly 10), generated Paper 2 questions (P6.G2), virtual labs (P6.VL), practical thumbnails (P6.TH).
 - `help.js`: simple explanations. **Every chapter section needs an entry `'<chapter>/<section key>'` in HELPME.S** (3-5 very short steps a child would understand, first step starts with an emoji and an everyday comparison), and new hard words go in HELPME.W. tests/t96.py fails if a section has none.
 - `chapters/zz_mix.js` mixes multiple-choice options at load time: write the right answer first (`a:0`), never refer to options by letter, and never write "all of the above". Saved answers keep the source letter: use `qLetter(q,i)` / `qPos(q,letter)`.
