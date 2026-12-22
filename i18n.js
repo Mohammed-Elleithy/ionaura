@@ -23,7 +23,7 @@ function tr(s){
  for(const [re,f] of P){const m=s.match(re);if(m){const r=f(m,tr);if(r!=null)return lead+r+trail;}}
  return raw;}
 // patterns: emoji/arrow prefix, "X: not tried yet", etc.
-P.push([/^([←→↺▶✓✗⚙️➕✏️✉️❓🎯🏅🏆📅📈📊📚📝📣📤📁💬👪👥👩‍🏫🎒🏫🔁🔗🗓️🙋🛡️🧪🧬⚗️⚡]+\uFE0F?\s+)(.+)$/u,(m,t)=>{const r=t(m[2]);return r!==m[2]?m[1]+r:null;}]);
+P.push([/^([←→↺▶✓✗⚙️➕✏️✉️❓🎯🏅🏆📅📈📊📚📝📣📤📁💬👪👥👩‍🏫🎒🏫🎨📄🔘🔎🔁🔗🗓️🙋🛡️🧪🧬⚗️⚡]+\uFE0F?\s+)(.+)$/u,(m,t)=>{const r=t(m[2]);return r!==m[2]?m[1]+r:null;}]);
 P.push([/^(.+?)( ›| →)$/,(m,t)=>{const r=t(m[1]);return r!==m[1]?r+m[2]:null;}]);
 P.push([/^(.+): not tried yet$/,(m,t)=>m[1]+': '+(idx?'aún sin intentar':'ainda não tentado')]);
 P.push([/^(.+): not tried$/,(m,t)=>m[1]+': '+(idx?'sin intentar':'não tentado')]);
@@ -45,6 +45,20 @@ P.push([/^Parent of (.+)$/,m=>(idx?'Familia de ':'Encarregado de ')+m[1]]);
 P.push([/^Linked to (.+)$/,m=>(idx?'Vinculado a ':'Ligado a ')+m[1]]);
 P.push([/^(.+) deleted$/,m=>m[1]+(idx?' eliminada':' eliminada')]);
 P.push([/^Joining class (\S+): create your account below\.$/,m=>idx?`Unirte a la clase ${m[1]}: crea tu cuenta abajo.`:`Entrar na turma ${m[1]}: crie a sua conta abaixo.`]);
+P.push([/^(@?.+): last (\d+) days, self-marked by students$/,m=>`${m[1]}: ${idx?`últimos ${m[2]} días, corregido por los alumnos`:`últimos ${m[2]} dias, corrigido pelos alunos`}`]);
+P.push([/^(.+): assessments$/,m=>m[1]+(idx?': evaluaciones':': avaliações')]);
+P.push([/^([BCP]\d+) whole chapter$/,m=>m[1]+(idx?' capítulo completo':' capítulo completo')]);
+P.push([/^\((\d+) marks\)( · .+)$/,m=>`(${m[1]} ${idx?'puntos':'pontos'})${m[2]}`]);
+P.push([/^(\d+): (\d+) marks( · .+)$/,m=>`${m[1]}: ${m[2]} ${idx?'puntos':'pontos'}${m[3]}`]);
+P.push([/^Comment for (.+)$/,m=>(idx?'Comentario para ':'Comentário para ')+m[1]]);
+P.push([/^(.+) absent$/,m=>m[1]+(idx?' ausente':' ausente')]);
+P.push([/^(Identify|Explain|Define|Calculate|Describe|Suggest|State|Compare|Determine|Predict|Name|Deduce|Plot|Complete|Give|Sketch) questions$/,m=>(idx?'Preguntas de ':'Perguntas de ')+m[1]]);
+P.push([/^Draft (.+) report$/,m=>(idx?'Redactar el informe de ':'Rascunhar o relatório de ')+m[1].replace(/^Term/,idx?'Trimestre':'Período')]);
+P.push([/^(.+): (\d+) of (\d+) questions tried, (\d+)%$/,m=>`${m[1]}: ${m[2]} ${idx?'de':'de'} ${m[3]} ${idx?'preguntas intentadas':'perguntas tentadas'}, ${m[4]}%`]);
+P.push([/^(.+): (\d+)% covered$/,m=>`${m[1]}: ${m[2]}% ${idx?'visto':'dado'}`]);
+P.push([/^\((student|teacher|parent)\) (.+) ago( · reported by)?$/,m=>{const w={student:['aluno','alumno'],teacher:['professor','profesor'],parent:['encarregado','familia']}[m[1]][idx];return`(${w}) ${idx?'hace ':'há '}${m[2]}${m[3]?(idx?' · denunciado por':' · denunciada por'):''}`;}]);
+P.push([/^Reason: (.+)$/,m=>(idx?'Motivo: ':'Motivo: ')+m[1]]);
+P.push([/^e\.g\. (.+), science teacher$/,m=>(idx?'p. ej. ':'p. ex. ')+m[1]+(idx?', profesor de ciencias':', professor de ciências')]);
 // any " · "-separated text: translate each part
 P.push([/ · /,(m,t)=>{const parts=m.input.split(' · ');const r=parts.map(x=>t(x));return r.some((x,i)=>x!==parts[i])?r.join(' · '):null;}]);
 // translate a DOM subtree
@@ -55,8 +69,8 @@ let run=function(root){
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];let n;
  while(n=w.nextNode())nodes.push(n);
  for(const x of nodes){const p=x.parentElement;if(!p||p.closest(SKIP))continue;const v=x.nodeValue;if(!/[A-Za-z]/.test(v))continue;const r=tr(v);if(r!==v)x.nodeValue=r;}
- const els=root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[aria-label]'):[];
- for(const e of els){if(e.closest('.stem,.prompt,.opts'))continue;for(const a of ATTR){const v=e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){const r=tr(v);if(r!==v)e.setAttribute(a,r);}}}
+ const els=root.querySelectorAll?[...root.querySelectorAll('[placeholder],[title],[aria-label]')]:[];if(root.matches&&root.matches('[placeholder],[title],[aria-label]'))els.push(root);
+ for(const e of els){if(e.closest('.stem,.prompt,.opts,.noi18n'))continue;for(const a of ATTR){const v=e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){const r=tr(v);if(r!==v)e.setAttribute(a,r);}}}
  if(root.querySelectorAll)for(const o of root.querySelectorAll('option')){if(o.closest('.noi18n'))continue;const r=tr(o.textContent);if(r!==o.textContent)o.textContent=r;}
 }
 I18N.run=run;
