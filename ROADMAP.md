@@ -158,10 +158,9 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 10. ✅ P5 Electricity and magnetism (40; t102)
 11. ✅ B10 Coordination and response (38; t102)
 12. ✅ C10 Chemistry of the environment (39; t102)
-WIP: P6, B11 and C11 (main session) 22 Dec
-13. ⏳ P6 Electric circuits
-14. ⏳ B11 Reproduction
-15. ⏳ C11 Organic chemistry
+13. ✅ P6 Electric circuits (39; t103)
+14. ✅ B11 Reproduction (38; t103)
+15. ✅ C11 Organic chemistry (39; t103)
 16. ⏳ P7 Electromagnetic effects
 17. ⏳ B12 Inheritance
 18. ⏳ C12 Experimental techniques and chemical analysis
@@ -178,7 +177,7 @@ WIP: P6, B11 and C11 (main session) 22 Dec
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v61 were run live on 22 Dec)
+migration_v62.sql (P6), migration_v63.sql (B11), migration_v64.sql (C11)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.

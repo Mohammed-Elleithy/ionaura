@@ -9,8 +9,8 @@ cp "$ROOT"/tests/t*.py /tmp/
 (cd /tmp/demo && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 1
 FAIL=0
 run(){ out=$(cd /tmp && timeout 600 python3 "$@" 2>&1); if echo "$out" | grep -qE "Traceback|PAGE |TypeError|ReferenceError|SyntaxError|Error:"; then echo "FAIL $*"; echo "$out" | grep -E "Traceback|Error|PAGE" | head -5; FAIL=1; else echo "ok   $*"; fi; }
-for ch in b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 p1 p2 p3 p4 p5; do run t8.py $ch; done
+for ch in b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 p1 p2 p3 p4 p5 p6; do run t8.py $ch; done
 for s in 1/3 2/3 3/3; do run t40.py $s; done
-for t in t14 t18 t27 t28b t29 t31 t32 t33 t35 t36 t37 t39 t41 t43 t45 t47 t48 t49 t50 t51 t52 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89 t90 t91 t92 t93 t94 t95 t96 t97 t98 t99 t100 t101 t102; do run $t.py; done
+for t in t14 t18 t27 t28b t29 t31 t32 t33 t35 t36 t37 t39 t41 t43 t45 t47 t48 t49 t50 t51 t52 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89 t90 t91 t92 t93 t94 t95 t96 t97 t98 t99 t100 t101 t102 t103; do run $t.py; done
 pkill -f "http.server 8765" || true
 exit $FAIL
