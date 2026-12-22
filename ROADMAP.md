@@ -178,7 +178,7 @@ WIP: P4, B9 and C9 (main session) 22 Dec
 25. ⏳ Live polls in class · Team mode for Ionaura Challenge · Ready-made weekly homework sets · School admin onboarding guide · Staged hints
 
 ## Waiting to run live (SQL)
-migration_v53.sql (P3), migration_v54.sql (B8), migration_v55.sql (C8)
+(none: v42-v45 and v50-v55 were run live on 22 Dec)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
