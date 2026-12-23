@@ -75,7 +75,7 @@ ${[76,162,248].map(x=>`<line x1="${x}" y1="70" x2="${x+18}" y2="70" stroke="curr
 const BOUNCE=`<svg viewBox="0 0 340 170" role="img" aria-label="A ball dropped from a height bounces several times; each bounce is lower than the one before">
 <rect x="0" y="150" width="340" height="20" fill="#c9ced6"/><path d="M40 20 Q60 150 60 150 Q105 40 150 150 Q185 75 220 150 Q245 105 270 150 Q288 125 305 150" fill="none" stroke="#3d7bff" stroke-width="2" stroke-dasharray="5 4"/>
 <circle cx="40" cy="20" r="9" fill="#e4572e"/><text x="54" y="22" font-size="11" fill="currentColor">released</text></svg>`;
-const STAIRS=`<svg viewBox="0 0 340 190" role="img" aria-label="A student runs up a flight of 20 steps; each step is 0.17 m high; a friend times her with a stopwatch">${AD}
+const STAIRS=`<svg viewBox="0 0 352 190" role="img" aria-label="A student runs up a flight of 20 steps; each step is 0.17 m high; a friend times her with a stopwatch">${AD}
 <path d="M30 180${Array.from({length:20},(_,i)=>`V${(180-(i+1)*7.5).toFixed(1)}H${30+(i+1)*12}`).join('')}V180Z" fill="#d9dde3" stroke="currentColor" stroke-width="1.2"/>
 <g transform="translate(40 170)"><circle cx="0" cy="-30" r="6" fill="#3d7bff"/><path d="M0 -24V-10M0 -10L-6 0M0 -10L7 -2M0 -20L-7 -13M0 -20L7 -26" stroke="#3d7bff" stroke-width="3" stroke-linecap="round"/></g>
 <line x1="285" y1="30" x2="285" y2="180" stroke="#e4572e" stroke-width="1.5" marker-start="url(#p2a)" marker-end="url(#p2a)"/><text x="290" y="110" font-size="11" fill="#e4572e">vertical</text><text x="290" y="123" font-size="11" fill="#e4572e">height h</text>
