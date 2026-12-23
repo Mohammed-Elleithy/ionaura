@@ -116,6 +116,112 @@ def lab2():
         bm=bmesh.new();bmesh.ops.create_cube(bm,size=1);me=bpy.data.meshes.new('q');bm.to_mesh(me);bm.free();o=link(me,'rk',wd,False);o.scale=(7.6,1.7,.42);o.location=(0,0,.21);q=o.modifiers.new('b','BEVEL');q.width=.02;q.segments=4
     for i in (-1,1): cyl((i*3.55,.4,.3),(i*3.55,.4,3.1),.13,wd)
     cyl((-3.7,.75,3.05),(3.7,.75,3.05),.12,wd)
+
+PRO=(.10,.62,.10)   # products are green, substrates orange
+V=__import__('mathutils').Vector
+def bond(a,b,r=.075,m=None,g=.3):
+    a,b=V(a),V(b);u=(b-a).normalized();cyl(a+u*g,b-u*g,r,m or mat((.85,.06,.05),.3,.1,.6))
+def pair(p,s,c1,c2,rot=0):
+    e1=sugar(p,s,double=False,col=c1);d=HX*s;a=math.radians(rot);x,y,z=p;e1.location=(x-d*math.cos(a),y,z+d*math.sin(a));e1.rotation_euler=(0,a,0)
+    e2=sugar(p,s,double=False,col=c2);e2.location=(x+d*math.cos(a),y,z-d*math.sin(a));e2.rotation_euler=(0,a,0)
+    cyl((x-.16*s*math.cos(a),y-.36*s,z+.16*s*math.sin(a)),(x+.16*s*math.cos(a),y-.36*s,z-.16*s*math.sin(a)),.085*s,mat((.85,.06,.05),.3,.1,.6))
+def steps():
+    reset(cam=(0,-17,1.6),fstop=3);S=.92
+    P=[(-2.35,1.85),(2.35,1.85),(2.35,-2.25),(-2.35,-2.25)]
+    for x,z in P: enzyme((x,0,z-.5),S)
+    y=-.55*S;sugar((P[0][0],y,P[0][1]+1.55),S,rot=-10);sugar((P[1][0],y+.2,P[1][1]-.5+.72*S+.03),S)
+    for k in(-1,1): sugar((P[2][0]+k*.70*S,y,P[2][1]+.72),S,double=False,col=PRO)
+    sugar((P[3][0]-.95,y,P[3][1]+1.45),S,double=False,rot=-15,col=PRO);sugar((P[3][0]+.95,y,P[3][1]+1.5),S,double=False,rot=20,col=PRO)
+    arrow((-.35,-.5,1.5),(.35,-.5,1.5));arrow((4.05,-.5,.25),(4.05,-.5,-.45));arrow((.35,-.5,-2.7),(-.35,-.5,-2.7));dust(40)
+def starch():
+    reset(cam=(0,-15.6,1.6),look=(0,0,.05),fstop=4);E=.98;z0=-.75
+    enzyme((0,0,z0),E,col=(.36,.09,.46));y=-.40;q=z0+.72*E+.03;S=E*.98
+    L=[(-3.75,2.05),(-3.15,2.72),(-2.35,2.95),(-1.62,2.45),(-1.12,1.68),(-.56,q)]
+    C=L+[(-x,z) for x,z in L[::-1]];m=mat(AMB,.22,.35,.8)
+    for i,(x,z) in enumerate(C): sugar((x,y,z),S if i in(5,6) else S*.72,m,double=False,rot=0 if i in(5,6) else i*21)
+    for i in range(11):
+        if i!=5: bond((C[i][0],y-.1,C[i][1]),(C[i+1][0],y-.1,C[i+1][1]),.075,None,.36)
+    # the bond in the active site is breaking
+    g=mat((1,.85,.1),.3,0,.3,emit=7)
+    r=mat((.9,.05,.04),.3,.1,.6);cyl((-.20,-.80,q),(-.07,-.80,q+.02),.085,r);cyl((.07,-.80,q-.02),(.20,-.80,q),.085,r)
+    for a in range(8):
+        t=a*math.pi/4+.2;cyl((.10*math.cos(t),-.86,q+.10*math.sin(t)),(.30*math.cos(t),-.86,q+.30*math.sin(t)),.022,g)
+    for x,rt in((-2.6,-12),(0,8),(2.6,-6)): pair((x,-.7,-3.0),.72,PRO,PRO,rt)
+    arrow((-2.35,-.6,-1.2),(-2.6,-.6,-2.05),.06);arrow((2.35,-.6,-1.2),(2.6,-.6,-2.05),.06);dust(40)
+    lab('chain',(-2.8,-.8,2.85));lab('cut',(0,-.9,q));lab('enz',(1.2,-1.1,-1.2));lab('m',(0,-.8,-3.0))
+def lact():
+    reset(cam=(0,-16,1.7),fstop=4);GAL=(.10,.35,.95);S=.95
+    for x in(-2.25,2.25): enzyme((x,0,-1.15),S,col=(.05,.40,.42))
+    pair((-2.25,-.33,-1.15+.72*S+.03),S,AMB,GAL,0)
+    sugar((1.35,-.5,1.25),S,double=False,col=AMB,rot=-15);sugar((3.1,-.5,1.35),S,double=False,col=GAL,rot=18);arrow((-.4,-.5,-1.1),(.4,-.5,-1.1));dust(45)
+    lab('lac',(-2.25,-.8,-.4));lab('g1',(1.35,-.9,1.25));lab('g2',(3.1,-.9,1.35))
+def join():
+    reset(cam=(0,-16,1.7),fstop=4);S=.95;A1=(.85,.06,.35);A2=(.95,.55,.02)
+    for x in(-2.25,2.25): enzyme((x,0,-1.15),S,col=(.07,.28,.60))
+    sugar((-3.05,-.5,1.15),S,double=False,col=A1,rot=-18);sugar((-1.45,-.5,1.3),S,double=False,col=A2,rot=14);arrow((-2.25,-.6,1.15),(-2.25,-.6,.3),.055)
+    pair((2.25,-.5,1.35),S,A1,A2,-8);arrow((3.75,-.6,.2),(3.75,-.6,1.05),.055);arrow((-.4,-.5,-1.1),(.4,-.5,-1.1));dust(45)
+def names():
+    reset(cam=(0,-17,1.3),look=(0,0,.05),fstop=5);S=.74;X=(-2.95,0,2.95)
+    for x,c in zip(X,((.36,.09,.46),(.05,.27,.62),(.03,.42,.28))): enzyme((x,0,-1.05),S,col=c)
+    m=mat(AMB,.22,.35,.8);p0=None
+    for i in range(4):
+        p=(X[0]-1.02+i*.68,-.5,1.45+(.22 if i%2 else 0));sugar(p,.52,m,double=False,rot=i*20)
+        if p0: bond(p0,p,.055,None,.22)
+        p0=p
+    p0=None
+    for i,c in enumerate(((.85,.06,.35),(.95,.55,.02),(.12,.35,.95),(.10,.62,.10),(.55,.12,.75))):
+        p=(X[1]-1.08+i*.54,-.5,1.5+.22*math.sin(i*1.7));sphere(p,.245,mat(c,.25,.3,.8))
+        if p0: bond(p0,p,.05,mat((.8,.8,.85),.4,0,.3),.2)
+        p0=p
+    gy=mat((.9,.75,.05),.25,.3,.8);fa=mat((.95,.35,.10),.3,.3,.6);prism([[(X[2]-1.0,.85),(X[2]-.62,.85),(X[2]-.62,2.25),(X[2]-1.0,2.25)]],-.7,-.35,.08,gy)
+    for z in(1.05,1.55,2.05):
+        q=None
+        for i in range(6):
+            p=(X[2]-.42+i*.25,-.5,z+(.09 if i%2 else -.05));sphere(p,.13,fa,3)
+            q=p
+    for x in X: arrow((x,-.6,.62),(x,-.6,.02),.05)
+    dust(40)
+def foam():
+    reset(cam=(0,-15,3.6),look=(0,0,2.15),lens=66,fstop=6,bg=((.012,.05,.07),(.003,.012,.02)));bench();R=random.Random(4);fo=mat((.96,.97,.98),.45,.5,.1)
+    for x,fh,lc in((-1.75,2.2,(.35,.05,.03)),(1.75,0,(.30,.20,.13))):
+        tube(x,0,.30,3.9,.72,clear(mat((.72,.90,1),.02,0,0,trans=1,ior=1.12),(.85,.95,1)),1.05)
+        if fh:
+            L=[]
+            for k in range(620):
+                a=R.uniform(0,6.283);q=.53*math.sqrt(R.random());L.append(((x+q*math.cos(a),q*math.sin(a),1.35+R.uniform(.02,fh)),R.uniform(.05,.095)))
+            link(balls(L,2),'f',fo);cyl((x,0,1.33),(x,0,1.35+fh*.96),.52,fo)
+            for k in range(20): sphere((x+R.uniform(-.45,.45),R.uniform(-.4,.1),R.uniform(.7,1.3)),R.uniform(.02,.05),mat((1,1,1),.02,0,0,trans=1,ior=.8),2)
+        lv=mat(lc,.4,.2,.3);sphere((x+.13,-.05,.66),.23,lv,3);sphere((x-.16,0,.63),.2,lv,3)
+    wd=mat((.32,.15,.05),.5,.05,.3);bm=bmesh.new();bmesh.ops.create_cube(bm,size=1);me=bpy.data.meshes.new('q');bm.to_mesh(me);bm.free();o=link(me,'rk',wd,False);o.scale=(6.0,1.9,.42);o.location=(0,0,.21);q=o.modifiers.new('b','BEVEL');q.width=.02;q.segments=4
+    for i in(-1,1): cyl((i*2.75,.45,.3),(i*2.75,.45,3.1),.13,wd)
+    cyl((-2.9,.85,3.05),(2.9,.85,3.05),.12,wd)
+    lab('f',(-1.45,-.6,2.6));lab('l',(-1.62,-.3,.66));lab('b',(1.88,-.3,.66));lab('h',(1.4,-.6,1.1))
+def beaker(X,Y,R,H,liq,lh):
+    lathe([(0,.02),(R-.1,.02),(R,.12),(R,H),(R+.08,H+.08),(R-.06,H+.06),(R-.06,.15),(R-.14,.09),(0,.09)],(X,Y,0),GL());lathe([(0,.10),(R-.15,.10),(R-.07,.17),(R-.07,lh),(0,lh)],(X,Y,0),liq)
+def lab2():
+    reset(cam=(0,-15,3.2),look=(.1,0,2.0),lens=64,fstop=6,bg=((.012,.05,.07),(.003,.012,.02)));bench()
+    gr=mat((.30,.50,.06),.15,.3,.3);beaker(-2.7,.3,1.15,2.5,gr,1.35);w=lambda:clear(mat((.60,.88,1),0,0,0,trans=1,ior=1.09),(.85,.96,1))
+    pp=mat((.95,.80,.25),.6,.2,0)
+    def paper(x,y,z,r=0):
+        o=prism([[(-.30,-.30),(.30,-.30),(.30,.30),(-.30,.30)]],-.03,.03,0,pp);o.location=(x,y,z);o.rotation_euler=(math.radians(68),0,math.radians(r));o.visible_shadow=False;return o
+    for x in(.75,3.15): beaker(x,.3,.98,2.1,w(),1.35)
+    paper(.75,.0,.42,12);paper(3.15,-.05,1.38,-8);R=random.Random(3);bb=mat((.95,1,1),.02,0,0,trans=1,ior=.75);bb=mat((1,1,1),.1,.2,.8,emit=.25)
+    for k in range(46): sphere((.75+R.uniform(-.34,.34),.0+R.uniform(-.2,.2),.46+abs(R.gauss(0,.10))),R.uniform(.022,.05),bb,2)
+    for k in range(60): sphere((3.15+R.uniform(-.36,.36),-.05+R.uniform(-.2,.2),1.34+R.uniform(-.07,.10)),R.uniform(.022,.055),bb,2)
+    arrow((.75,-.85,.75),(.75,-.85,1.22),.03)
+    st=mat((.75,.78,.82),.2,0,.4,metal=1)   # forceps holding a square
+    paper(-1.05,-.6,3.05,20)
+    for k in(-1,1): cyl((-1.05+k*.02,-.62,3.12),(-.35+k*.16,-.62,4.7),.035,st)
+    cyl((-.51,-.62,4.7),(-.19,-.62,4.7),.05,st)
+    lab('cat',(-2.7,-.8,.8));lab('for',(-.6,-.62,4.1));lab('pap',(-1.05,-.65,3.05));lab('b1',(.75,-.1,.45));lab('b2',(3.15,-.15,1.4));lab('h',(3.7,-.4,.7))
+def lab3():
+    reset(cam=(0,-15,3.6),look=(0,0,2.0),lens=62,fstop=6,bg=((.012,.05,.07),(.003,.012,.02)));bench()
+    X=(-3.3,-1.65,0,1.65,3.3);cs=((.03,.10,.62),(.22,.34,.78),(.88,.88,.84),(.30,.42,.80),(.03,.10,.62))
+    for i,(x,c) in enumerate(zip(X,cs)):
+        tube(x,0,.30,3.5,.50,mat(c,.25,.35,.3),2.0);lab(f't{i}',(x,-.6,0));lab(f'm{i}',(x,-.5,1.5))
+    wd=mat((.32,.15,.05),.5,.05,.3);bm=bmesh.new();bmesh.ops.create_cube(bm,size=1);me=bpy.data.meshes.new('q');bm.to_mesh(me);bm.free();o=link(me,'rk',wd,False);o.scale=(8.3,1.6,.42);o.location=(0,0,.21);q=o.modifiers.new('b','BEVEL');q.width=.02;q.segments=4
+    for i in(-1,1): cyl((i*3.98,.4,.3),(i*3.98,.4,2.9),.12,wd)
+    cyl((-4.1,.72,2.85),(4.1,.72,2.85),.11,wd)
 F={k:v for k,v in globals().items() if callable(v) and getattr(v,'__module__','')=='__main__'}
 if __name__=='__main__':
     n,p,s=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);F[n]();render(n,p,s)
