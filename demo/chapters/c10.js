@@ -69,3 +69,6 @@ const Q=[
 const SECS=[['air','C10.01 Composition of air'],['pol','C10.01 Air pollutants'],['ghg','C10.01 Greenhouse gases and climate'],['tst','C10.02 Testing for water'],['trt','C10.02 Water treatment']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'c10',code:'C10',title:'Chemistry of the environment',subject:'Chemistry',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{GREEN,WTR,WT},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='c10').questions.push(
+{id:'r1',xt:1,s:'pol',ty:'mcq',cw:'Identify',p:'Sunlight makes oxides of nitrogen and other gases from car engines react together. A brown haze forms over a city. What is it called?',art:'',o:['Photochemical smog','Acid rain','Global warming','A layer of water vapour'],a:0,h:'Photo means light.',ex:'Extra (not examinable): photochemical smog irritates the eyes and lungs. In the exam you must know that oxides of nitrogen come from car engines and cause respiratory problems and acid rain.',tip:'Catalytic converters remove oxides of nitrogen from exhaust gases.',pr:''});

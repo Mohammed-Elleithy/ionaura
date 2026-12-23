@@ -71,3 +71,6 @@ const Q=[
 const SECS=[['ner','B10.01 The nervous system'],['hor','B10.02 Hormones'],['hom','B10.03 Homeostasis and blood glucose'],['skn','B10.03 Control of body temperature']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'b10',code:'B10',title:'Coordination and response',subject:'Biology',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{REFLEX,REACT,GLUC,THERM},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='b10').questions.push(
+{id:'r1',xt:1,s:'skn',ty:'mcq',cw:'Identify',p:'Which part of the brain detects a change in the temperature of the blood and helps to control body temperature?',art:'',o:['Hypothalamus','Spinal cord','Pancreas','Adrenal gland'],a:0,h:'It is inside the brain.',ex:'Extra (not examinable): the hypothalamus is a small part of the brain. It works like a thermostat. In the exam you can write "the brain".',tip:'The exam asks for the role of the brain. You do not have to remember this name.',pr:''});

@@ -538,7 +538,7 @@ b14:[
 {s:'car',t:'How are fossil fuels formed?',d:'From dead organisms that did not decay completely, over millions of years.'}],
 b15:[
 {s:'bio',t:'Biodiversity',d:'The number of different species that live in an area.'},
-{s:'bio',t:'Ecosystem',d:'All the organisms and their environment, interacting in an area.'},
+{s:'bio',t:'Ecosystem',d:'A community of organisms and their environment, interacting together.'},
 {s:'bio',t:'Why are habitats destroyed?',d:'Land for food, homes and industry; taking resources; pollution.'},
 {s:'for',t:'Deforestation: five effects',d:'Less biodiversity, extinction, loss of soil, flooding, more carbon dioxide in the air.'},
 {s:'for',t:'Why is soil lost?',d:'No roots to hold it and no leaves to slow the rain.'},
@@ -739,3 +739,5 @@ p2:[{s:'calc',t:'Kinetic energy',q:'Calculate the kinetic energy of a 0.50 kg ba
 {s:'work',t:'Braking force from energy',q:'A car with 150 000 J of kinetic energy stops in 30 m. Calculate the average braking force.',steps:['The brakes do work equal to the kinetic energy removed: F × d = ΔE.','F × 30 = 150 000.','F = 150 000 ÷ 30 = 5000 N.'],a:'5000 N',tip:'W = F × d = ΔE connects forces and energy.'},
 {s:'power',t:'Stair-climb power',q:'A 60 kg student runs up stairs with a vertical height of 3.0 m in 4.0 s. Calculate her power (g = 9.8 N/kg).',steps:['Weight = mg = 60 × 9.8 = 588 N.','Work done = weight × vertical height = 588 × 3.0 = 1764 J.','P = W ÷ t = 1764 ÷ 4.0 = 441 W.'],a:'441 W',tip:'Use the vertical height, not the length of the stairs.'}]
 };
+/* cards added after the textbook check, 23 Dec 2026 */
+(()=>{const A={"b15": [{"s": "bio", "t": "Community", "d": "All the organisms of every species that live in an area."}, {"s": "con", "t": "Artificial insemination (AI)", "d": "Sperm are placed into the female. Fertilisation happens inside her body.", "xt": 1}, {"s": "con", "t": "In vitro fertilisation (IVF)", "d": "Eggs are fertilised in a dish. The embryos are then put into females.", "xt": 1}], "b10": [{"s": "skn", "t": "Hypothalamus", "d": "The part of the brain that helps to control body temperature.", "xt": 1}], "b11": [{"s": "pub", "t": "Follicle", "d": "A small structure in the ovary where an egg cell develops.", "xt": 1}, {"s": "ger", "t": "Dormant seed", "d": "Alive but not growing. It is waiting for the right conditions.", "xt": 1}], "b8": [{"s": "path", "t": "Toxin", "d": "A poisonous substance made by a pathogen.", "xt": 1}], "c8": [{"s": "arr", "t": "Metalloid", "d": "An element with some properties of metals and some of non-metals.", "xt": 1}], "c12": [{"s": "app", "t": "Repeatable results", "d": "The same person gets very similar results with the same method."}]};for(const k in A)(window.FLASH[k]=window.FLASH[k]||[]).push(...A[k]);})();

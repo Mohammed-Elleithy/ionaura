@@ -70,3 +70,6 @@ const Q=[
 const SECS=[['app','C12.01 Apparatus and terms'],['tit','C12.02 Titration'],['chr','C12.03 Chromatography'],['sep','C12.04 Separation and purity'],['gas','C12.05 Tests for gases'],['cat','C12.05 Tests for positive ions'],['ani','C12.05 Tests for negative ions']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'c12',code:'C12',title:'Experimental techniques and chemical analysis',subject:'Chemistry',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{IONS,GASES},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='c12').questions.push(
+{id:'r6',s:'app',ty:'mcq',cw:'Identify',p:'A student does the same titration four times with the same method and apparatus. The results are 22.4, 22.5, 22.4 and 22.4 cm³. Which word describes these results?',art:'',o:['Repeatable','Anomalous','Inaccurate','Independent'],a:0,h:'The same person gets nearly the same result each time.',ex:'Results are repeatable if the same person gets the same (or very similar) results with the same method and conditions. We cannot say if they are accurate, because we do not know the true value.',tip:'Repeatable means close to each other. Accurate means close to the true value.',pr:''});

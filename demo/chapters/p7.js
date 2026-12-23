@@ -77,3 +77,6 @@ const Q=[
 const SECS=[['fld','P7.01 Magnetic effect of a current'],['mot','P7.02 Force on a conductor and the d.c. motor'],['ind','P7.04 Electromagnetic induction'],['gen','P7.05 The a.c. generator'],['tra','P7.06 The transformer']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'p7',code:'P7',title:'Electromagnetic effects',subject:'Physics',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{INDUCE,MOTOR,GENR,TRANS},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='p7').questions.push(
+{id:'r1',xt:1,s:'fld',ty:'mcq',cw:'Identify',p:'You hold a straight wire in your right hand. Your thumb points in the direction of the current. What do your curled fingers show?',art:'',o:['The direction of the magnetic field','The direction of the electrons','The size of the current in the wire','The direction of the force on the wire'],a:0,h:'The field lines are circles around the wire.',ex:'Extra (not examinable): this is called the right-hand grip rule. In the exam you must know the pattern and direction of the field around a wire. This rule helps you to remember it.',tip:'If the current is reversed, the field is reversed too.',pr:''});

@@ -1,6 +1,6 @@
 # Curriculum coverage map: IGCSE Co-ordinated Sciences 0654 (Years 10 and 11)
 
-Source of structure: the chapter and subtopic headings of the 2023 Cambridge coursebook "Combined and Co-ordinated Sciences" (used by VVIS), checked against the official 0654 2025–2027 syllabus. Only headings are listed here; never copy the book's text, figures or questions. The syllabus decides Core, Supplement (`x:1`) and Extra (`xt:1`). Everything below is in 0654; Combined Science (0653) students study a subset.
+Source of structure: the chapter and subtopic headings of the 2023 Cambridge coursebook "Combined and Co-ordinated Sciences" (used by VVIS), checked against the official 0654 syllabuses for 2025–2027 and 2028–2029 (Cambridge says the 2028–2029 version has no significant changes that affect teaching). Only headings are listed here; never copy the book's text, figures or questions. The syllabus decides Core, Supplement (`x:1`) and Extra (`xt:1`). Everything below is in 0654; Combined Science (0653) students study a subset.
 
 Target per chapter: 40–60 original questions covering every subtopic, flashcards, worked examples, practical-skills questions where the syllabus has practicals, and diagrams drawn in code.
 
@@ -66,3 +66,10 @@ All 36 chapters were compared with every objective of the official 0654 syllabus
 
 ## Hands-on labs (bench.js)
 30 labs where the student plans, measures and concludes. 23 Dec: added C8 halogen displacement, B9 inspired and expired air (limewater), P7 electromagnetic induction, B15 quadrats.
+
+## Textbook check (23 December 2026)
+Done for all 36 chapters: every key word the book defines, and every line of the "I can" list at the end of each chapter (about 850 key words), was compared with the website, then the gaps were compared with the 2028–2029 syllabus. B1 and B4 were also read page by page.
+
+- Missing and in the syllabus, now added: community (B15, definition of ecosystem), repeatable results (C12), solutions with no ions (C4).
+- In the book but not in the syllabus, now added as Extra: toxin (B8), hypothalamus (B10), follicle and dormant seeds (B11), selection pressure (B13), artificial insemination and IVF (B15), metalloids (C8), photochemical smog (C10), right-hand grip rule (P7). Extra since this check: catalase, maltase, sucrase, lactase as facts to learn (B4).
+- Still to do: read the other 34 chapters page by page for experiments, tables and examples (not only key words).

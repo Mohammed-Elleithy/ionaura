@@ -81,3 +81,6 @@ const Q=[
 const SECS=[['arr','C8.01 Arrangement of elements'],['g1','C8.02 Group I properties'],['g7','C8.03 Group VII properties'],['tm','C8.04 Transition elements'],['ng','C8.05 Noble gases']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'c8',code:'C8',title:'The Periodic Table',subject:'Chemistry',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{ALK,HALO},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='c8').questions.push(
+{id:'r1',xt:1,s:'arr',ty:'mcq',cw:'Identify',p:'Silicon is shiny like a metal but brittle like a non-metal. What are elements like this called?',art:'',o:['Metalloids','Halogens','Alkali metals','Transition elements'],a:0,h:'The name is close to the word metal.',ex:'Extra (not examinable): metalloids have some properties of metals and some properties of non-metals. They are between the metals and the non-metals in the Periodic Table.',tip:'In the exam you must know that elements change from metallic to non-metallic across a period.',pr:''});

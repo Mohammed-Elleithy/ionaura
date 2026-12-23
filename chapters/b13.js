@@ -67,3 +67,6 @@ const Q=[
 const SECS=[['var','B13.01 Variation and mutation'],['nat','B13.02 Natural selection'],['sel','B13.02 Selective breeding'],['drg','B13.03 Drugs and antibiotics']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'b13',code:'B13',title:'Variation and selection',subject:'Biology',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{HUNT,COURSE,VARI},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='b13').questions.push(
+{id:'r1',xt:1,s:'nat',ty:'mcq',cw:'Suggest',p:'Most bacteria in a person are killed by an antibiotic, but a few resistant ones survive and reproduce. What is the antibiotic an example of?',art:'',o:['A selection pressure','A gene mutation','A resistant allele','A selective breeding plan'],a:0,h:'It decides which bacteria survive.',ex:'Extra (not examinable): a selection pressure is something in the environment that makes some individuals more likely to survive than others. The idea of natural selection is in the exam. This name is not.',tip:'The antibiotic does not cause the mutation. It only kills the bacteria that are not resistant.',pr:''});

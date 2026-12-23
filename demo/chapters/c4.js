@@ -144,3 +144,6 @@ X('z9','fuel','sort','Classify','Is it true for a hydrogen fuel cell, a petrol e
 const SECS=[['ely','C4.1 Electrolysis'],['fuel','C4.2 Hydrogen–oxygen fuel cells']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'c4',code:'C4',title:'Electrochemistry',subject:'Chemistry',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{ELY},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='c4').questions.push(
+{id:'r1',s:'ely',ty:'mcq',cw:'Identify',p:'A substance is dissolved in water. The solution does not conduct electricity. What does this show?',art:'',o:['The solution contains no ions that can move','The solution contains no molecules at all','The solution contains free electrons only','The solution contains too much water to react'],a:0,h:'What carries the charge in a solution?',ex:'A solution conducts only if it contains ions that are free to move. Sugar solution contains molecules and no ions, so it does not conduct. (A substance like this is called a non-electrolyte: this name is extra.)',tip:'In solutions the charge is carried by ions. In metals it is carried by electrons.',pr:''});

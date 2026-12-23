@@ -76,3 +76,6 @@ const Q=[
 const SECS=[['path','Pathogens and how they spread'],['def','Body defences'],['ctrl','Controlling the spread of disease'],['imm','Antibodies and active immunity'],['vac','Vaccination']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'b8',code:'B8',title:'Diseases and immunity',subject:'Biology',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{SPREAD,MATCH},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* added from the textbook check, 23 Dec 2026 */
+(window.CHAPTERS||[]).find(c=>c.id==='b8').questions.push(
+{id:'r1',xt:1,s:'path',ty:'mcq',cw:'Identify',p:'Some bacteria make a poisonous substance that damages body cells. What is this substance called?',art:'',o:['A toxin','An antigen','An antibody','A pathogen made by cells'],a:0,h:'It means poison.',ex:'Extra (not examinable): a toxin is a poisonous substance made by a pathogen. It causes many of the symptoms of a disease.',tip:'Antigens and antibodies are in the syllabus. Toxins are not.',pr:''});
