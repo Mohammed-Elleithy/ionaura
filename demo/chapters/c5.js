@@ -75,3 +75,6 @@ const Q=[
 const SECS=[['exo','C5.1 Exothermic and endothermic reactions'],['path','Reaction pathway diagrams'],['bond','Bond breaking and bond making']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'c5',code:'C5',title:'Chemical energetics',subject:'Chemistry',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+/* v91: added after a full read of the textbook chapter */
+(window.CHAPTERS||[]).find(c=>c.id==='c5').questions.push(
+{id:'u1',s:'exo',ty:'mcq',cw:'Explain',p:'In a refrigerator, a liquid flows through pipes near the food and evaporates. How does this cool the food?',art:'',o:['Evaporation is endothermic: it takes in thermal energy from the food','Evaporation is exothermic: it gives out thermal energy to the food','The liquid condenses near the food and gives out thermal energy','The liquid reacts with the air and forms a new cold substance'],a:0,h:'Is energy needed to change a liquid into a gas?',ex:'The particles need energy to escape from the liquid. The liquid takes this thermal energy from the inside of the refrigerator, so the food becomes colder. Outside, the gas condenses and gives the energy to the room.',tip:'This is why the back of a refrigerator is warm.',pr:''});
