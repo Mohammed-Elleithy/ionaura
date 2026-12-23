@@ -639,15 +639,16 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 @media(max-width:700px){.qcard{grid-template-columns:minmax(0,1fr)}.vis{width:100%;max-width:520px;justify-self:center}}
 @media(min-width:701px) and (max-width:980px){.qcard{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}.qcard h3{font-size:19px}}
-</style><link rel="stylesheet" href="papers.css?v=202612232234"><link rel="stylesheet" href="m3d.css?v=202612232234"><link rel="stylesheet" href="vid.css?v=202612232234">
+</style><link rel="stylesheet" href="papers.css?v=202612232239"><link rel="stylesheet" href="m3d.css?v=202612232239"><link rel="stylesheet" href="vid.css?v=202612232239"><link rel="stylesheet" href="film.css?v=202612232239">
 <style>html,body{height:100%;margin:0;background:var(--bg)}body{display:flex;flex-direction:column;overflow:hidden}#app{flex:1;min-height:0;overflow:auto;padding:0}
 #app .band,#app .wrap{padding:0;margin:0;max-width:none;height:100%}#app .vd{max-width:none;height:100%;border-radius:0;box-shadow:none}#app .vds0{flex:1;min-height:0;height:auto}
+#app .fm{max-width:none;height:100%;border-radius:0}#app .fms{flex:1;min-height:0;max-height:none;aspect-ratio:auto;height:auto}
 #app .v3{height:100%;gap:8px;padding:8px;box-sizing:border-box}#app .v3s{height:100%;min-height:0}#app .v3p{max-height:100%;overflow:auto}
 #em{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b2e33;color:#fff;padding:7px 14px;font-size:14px}#em a{color:#ffd23f;font-weight:700;text-decoration:none}#em b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#em i{color:#ffd23f;font-style:normal}
 .emx{display:grid;place-items:center;height:100%;text-align:center;padding:20px}
 @media(max-width:860px){#app .v3{height:auto}#app .v3s{height:62vh}}</style></head><body><main id="app"><p class="emx">Loading…</p></main>
 <div id="em"><b id="emt"></b><a id="ema" href="/" target="_blank" rel="noopener">Ion<i>aura</i> ↗</a></div>
-<script>(function(){var V='?v=202612232234',app=document.getElementById('app'),$=function(i){return document.getElementById(i)};
+<script>(function(){var V='?v=202612232239',app=document.getElementById('app'),$=function(i){return document.getElementById(i)};
 function js(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u+V;s.onload=ok;s.onerror=no;document.head.append(s)})}
 function all(L){return L.reduce(function(p,u){return p.then(function(){return js(u)})},Promise.resolve())}
 var h=location.hash.slice(1),m;function bad(t){app.innerHTML='<p class="emx">'+t+'</p>'}
@@ -655,6 +656,7 @@ addEventListener('hashchange',function(){location.reload()});
 /* links inside the lesson open the website in a new tab, never inside the frame */
 addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){e.preventDefault();open('/'+a.getAttribute('href'),'_blank','noopener')}});
 if(m=h.match(/^m3d-([a-z0-9-]+)$/)){js('m3d.js').then(function(){var L=Ion3D.LIST.find(function(x){return x.id===m[1]});if(!L)return bad('This 3D model does not exist.');document.title=L.t+' in 3D | Ionaura';$('emt').textContent=L.t+' in 3D';$('ema').href='/#m3d-'+L.id;return Ion3D.mount(app,L.id,{})}).catch(function(){bad('This did not load. Check the internet and try again.')})}
+else if(m=h.match(/^film-([a-z0-9-]+)$/)){all(['m3d.js','films/times.js','film.js']).then(function(){var L=IonFilm.LIST.find(function(x){return x.id===m[1]});if(!L)return bad('This film does not exist.');document.title=L.t+' | Ionaura film';$('emt').textContent=L.t;$('ema').href='/#film-'+L.id;return IonFilm.mount(app,L.id,{embed:1})}).catch(function(){bad('This did not load. Check the internet and try again.')})}
 else if(m=h.match(/^vid-([bcp]\d+)~([a-z0-9]+)$/)){all(['lessons/index.js']).then(function(){var I=window.LESSON_INDEX[m[1]+'/'+m[2]];if(!I)return bad('This lesson does not exist.');document.title=I[0]+' | Ionaura lesson';$('emt').textContent=I[0];$('ema').href='/#vid-'+m[1]+'~'+m[2];
  return js('lessons/'+m[1]+'.js').then(function(){/* pictures of other chapters are loaded only when the lesson uses them */var t=JSON.stringify(window.LESSON_DATA[m[1]][m[2]]),C={};C[m[1]]=1;(t.match(/"[qs] ([bcp]\d+)\//g)||[]).forEach(function(x){C[x.slice(3,-1)]=1});if(/"s [A-Z]/.test(t))C.b2=1;if(C.p2){C={p1:1,...C}}var F=Object.keys(C).map(function(c){return'chapters/'+c+'.js'});F.push('practicals.js');if(/"l |"s fix/.test(t))F.push('labsteps.js');if(/"s fix/.test(t))F.push('labfix.js');if(/"m /.test(t))F.push('m3d.js');F.push('simlabs.js','vid.js');return all(F)}).then(function(){return IonVid.play(app,m[1]+'~'+m[2],{embed:1,ask:1,link:'<a class="btn p" target="_blank" rel="noopener" href="/#ch-'+m[1]+'~'+m[2]+'">✏️ Practise this topic on Ionaura</a>'})})}).catch(function(e){console.error(e);bad('This did not load. Check the internet and try again.')})}
 else bad('Choose a lesson or a 3D model on <a href="/" target="_top">ionaura.app</a>.');})();</script></body></html>

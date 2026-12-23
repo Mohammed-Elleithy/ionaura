@@ -3,9 +3,9 @@
 import os,re,shutil,glob
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=os.path.join(R,'demo')
 shutil.rmtree(D,ignore_errors=True);os.makedirs(D)
-for f in ['app.js','engine.js','backend.js','practicals.js','labsteps.js','paper6.js','labfix.js','m3d.js','vid.js','ten.js','words.js','vid.css','m3d.css','m3d_b.js','m3d_c.js','m3d_p.js','help.js','papers.css','papers.js','polls.js','pwa.js','bench.js','calendar.js','study.js','simlabs.js','smart.js','mark.js','planner.js','classroom.js','lesson.js']+[os.path.basename(x) for x in glob.glob(os.path.join(R,'i18n*.js'))]:
-    shutil.copy(os.path.join(R,f),D)
-for d in ['chapters','vendor','img','lessons']:
+for f in ['app.js','engine.js','backend.js','practicals.js','labsteps.js','paper6.js','labfix.js','m3d.js','vid.js','film.js','film.css','film_b.js','film_c.js','film_p.js','ten.js','words.js','vid.css','m3d.css','m3d_b.js','m3d_c.js','m3d_p.js','help.js','papers.css','papers.js','polls.js','pwa.js','bench.js','calendar.js','study.js','simlabs.js','smart.js','mark.js','planner.js','classroom.js','lesson.js']+[os.path.basename(x) for x in glob.glob(os.path.join(R,'i18n*.js'))]:
+    if os.path.exists(os.path.join(R,f)):shutil.copy(os.path.join(R,f),D)
+for d in ['chapters','vendor','img','lessons','films']:
     if os.path.isdir(os.path.join(R,d)):shutil.copytree(os.path.join(R,d),os.path.join(D,d))
 c=open(os.path.join(R,'config.js')).read()
 c=re.sub(r'supabaseUrl: "[^"]*"','supabaseUrl: "YOUR-URL"',c);c=re.sub(r'supabaseAnonKey: "[^"]*"','supabaseAnonKey: ""',c)

@@ -82,3 +82,9 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 - Lesson scripts and subtitles are also kept in tools/lesson_scripts/.
 - Subtitles: lessons/pt/ and lessons/es/ (built by tools/lessons.py from work/vid/sub/*.txt, one line for each scene, same order as the scenes; sub/chk.py checks the counts and numbers). Written by Claude; a native teacher should read a few.
 - Public players: embed.html (built by tools/embed.py in every bump) plays `#vid-b7~heart` or `#m3d-heart` without a login; used in guides/, on the front page and by 'Copy a public link'. No accounts; only the player settings are stored, in the browser.
+
+**Films (23 Dec 2026, asked for by Mo: "like National Geographic", slow, zoom inside, few words)**
+- film.js (player, list, extra drawing tools: glow, dust, beam, atom, mol), film.css, film_b.js / film_c.js / film_p.js (places and shots), films/times.js + audio/film-<id>.mp3 made by `python3 tools/films.py [id]` (voice bf_emma, speed .84, pause .85 s after every sentence). Pages #films, #film-<id>; embed.html#film-<id>; thumbnails img/film/<id>.webp.
+- A film = worlds (3D places at different scales) + shots {w, c camera points, say 'sentence | sentence', sc width of the view, lab few labels, hold quiet seconds}. When the world changes the player crossfades and dives. Look at every shot with work/check/film.py before publishing.
+- Rules: one idea at a time, at most three labels, never a screen full of text, start with something the student knows, end by coming back out.
+- Lessons (vid.js) now start at 0.9 speed and wait 1.7 s after every scene.
