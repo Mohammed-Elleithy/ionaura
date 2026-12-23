@@ -78,9 +78,9 @@ with sync_playwright() as p:
                 T=J(f"IonBench.X['{id}'].T({v})")
                 if X['fade']:
                     if T>300: pg.wait_for_function("!document.querySelector('#brun')||document.querySelector('#brun').textContent!=='Stop the clock'",timeout=30000)
-                    else: pg.wait_for_function(f"parseInt(document.querySelector('#bsc svg text').textContent)>={T*1.03}",timeout=30000);pg.click('#brun')
+                    else: pg.wait_for_function(f"parseInt(document.querySelector('#bsc svg .bck').textContent)>={T*1.03}",timeout=30000);pg.click('#brun')
                 else:
-                    pg.wait_for_timeout(300);pg.click('#brun');pg.wait_for_function(f"parseFloat([...document.querySelectorAll('#bsc svg text')].pop().textContent)>={10*T-.05}",timeout=30000)
+                    pg.wait_for_timeout(300);pg.click('#brun');pg.wait_for_function(f"parseFloat(document.querySelector('#bsc svg .bck').textContent)>={10*T-.05}",timeout=30000)
                     pg.screenshot(path=SH+id+'_2.png') if False else None;pg.click('#brun')
                 pg.wait_for_timeout(120)
             elif X['mode']=='count':
