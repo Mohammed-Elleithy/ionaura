@@ -1004,4 +1004,9 @@ I18N.add({
 "Make a clear, simple drawing.":["Faça um desenho claro e simples.", "Haga un dibujo claro y sencillo."],
 "Choose the correct answer from the list.":["Escolha a resposta correta da lista.", "Elija la respuesta correcta de la lista."],
 "Give your answer in words or symbols.":["Dê a resposta em palavras ou símbolos.", "Dé la respuesta con palabras o símbolos."],
+"More options":["Mais opções", "Más opciones"],
+"# chosen":["# escolhidos", "# elegidos"],
+"Check the questions, then press Set homework":["Verifique as perguntas e depois prima Marcar trabalho", "Revise las preguntas y luego pulse Poner deberes"],
+"Tick at least one chapter first.":["Assinale primeiro pelo menos um capítulo.", "Marque primero al menos un capítulo."],
+"Class created. Share the code with your students.":["Turma criada. Partilhe o código com os seus alunos.", "Clase creada. Comparta el código con sus alumnos."],
 });
