@@ -56,7 +56,7 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 - Every textbook figure, table and photo goes on the next slide, with the same title.
 - Titles always fit on ONE line: 40 pt, or 36 pt and smaller if long, with a fixed size. PowerPoint does not shrink a title by itself (LibreOffice previews do), so measure it. The title must never touch or go behind the picture.
 - All textbook questions, practicals, activities, projects and practice questions, each with ✓ mark-scheme answers.
-- Interactive and never boring: animation, answers that appear on click, clickable quiz slides, a clickable menu.
+- Interactive and never boring: animation, answers that appear on click, clickable quiz slides, a clickable menu. In the slideshow, everything hidden must also appear with the arrow key (he presents with the arrow), not only with a mouse click.
 
 **Website**
 - Same coverage as the book and syllabus, but with original wording, questions and pictures only.
