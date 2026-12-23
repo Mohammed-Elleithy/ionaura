@@ -64,3 +64,5 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 **Website**
 - Same coverage as the book and syllabus, but with original wording, questions and pictures only.
 - TODO: page-by-page check of all 36 chapters against the book (only headings were checked before 23 Dec 2026). Record the result per chapter in CURRICULUM.md.
+
+- 23 Dec, confirmed by Mo in real PowerPoint: the arrow key shows the answers on slides 20 and 25 of the final Enzymes deck. Use the same animation method in every new deck.
