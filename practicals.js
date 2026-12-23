@@ -480,7 +480,7 @@ window.PRACTICALS=[
  cols:['Test','Observation','Conclusion'],rows:['Flame test','Sodium hydroxide','Ammonia','Silver nitrate','Barium nitrate'],
  expect:'One test identifies the positive ion and another identifies the negative ion. Tests with no change are evidence too.',
  errors:['Using the same sample for two tests','A dirty wire gives a yellow sodium flame','Forgetting to add excess'],
- simk:{ch:'c12',key:'IONS'},predict:{q:'Which reagent do you use to test for sulfate ions?',o:['Barium nitrate','Silver nitrate','Sodium hydroxide'],a:0,why:'Barium sulfate is insoluble, so a white precipitate forms.'}},
+ simk:{ch:'c12',key:'IONS'},predict:{q:'Which reagent do you use to test for sulfate ions?',o:['Barium nitrate','Silver nitrate','Sodium hydroxide'],a:0,why:'Barium ions join with sulfate ions to make barium sulfate. It is insoluble, so you see a white precipitate. Silver nitrate tests for chloride, bromide and iodide ions. Sodium hydroxide tests for metal ions.'}},
 {id:'c12-gas',ch:'c12',sec:'gas',subj:'Chemistry',title:'Testing for gases',mins:35,
  aim:'Carry out and learn the tests for five common gases.',
  kit:[['Test tubes with bungs',5],['Wooden splints',6],['Limewater','10 cm³'],['Red and blue litmus paper',4],['Chemicals to make small amounts of the gases (teacher)','small amounts']],

@@ -28,3 +28,12 @@ body.sitting .bnav,body.sitting #top,body.sitting>header,body.sitting>footer{dis
 .btab td,.btab th{text-align:center}.brd{border:0;background:none;font:inherit;cursor:pointer;min-height:32px;min-width:44px}.brd.out{text-decoration:line-through;opacity:.7}.bench h4{margin:6px 0 0;font-size:18px}.bench .lopt.x{opacity:.7}
 .brep{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:640px}.brep li{display:grid;grid-template-columns:9em 1fr;gap:2px 12px;align-items:center}.brep small{grid-column:1/-1;color:var(--soft)}.bbar{height:10px;border-radius:9px;background:var(--panel);overflow:hidden}.bbar i{display:block;height:100%;background:var(--bio)}.bsco{color:var(--bioT)}.lexp summary{cursor:pointer;font-weight:700;padding:8px 0}
 @media(max-width:760px){.bench .vl{grid-template-columns:minmax(0,1fr)}}
+
+/* simulator controls: the name sits above its control, with clear space between buttons */
+.simw{min-width:0;width:100%;max-width:620px}.simw svg{display:block;width:100%;height:auto}.simw .simlb{margin:8px 0 4px auto}
+.vlc{gap:14px;align-content:start}.vlc label:has(>select),.vlc label:has(>input:not([type=checkbox]):not([type=radio])),#app label:has(>input[type=range]):not(.mscrub){display:block;margin:12px 0 0;font-weight:600;line-height:1.4}
+.vlc label>select,.vlc label>input:not([type=checkbox]):not([type=radio]),#app label:not(.mscrub)>input[type=range]{display:block;width:100%;max-width:380px;margin:6px 0 0;box-sizing:border-box}
+#app label>input[type=range]{min-height:32px;accent-color:#f2b134}#app label>select{max-width:100%}
+.vlc label:has(>input[type=checkbox]){display:flex;gap:10px;align-items:center;margin:0;min-height:36px}
+.vlc .acts{margin:0;gap:12px}.vlc>.btn{justify-self:start;min-width:180px}.vlc p{margin:0}.vlc table{margin-top:4px}
+@media(max-width:560px){.vlc>.btn{width:100%}}

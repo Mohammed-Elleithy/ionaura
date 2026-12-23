@@ -66,7 +66,7 @@ const POTO={html:()=>`${POTOART(true)}
 <label>Air <select id="ptW"><option value="0">Still air</option><option value="1">Fan on (wind)</option></select></label>
 <label>Humidity <select id="ptH"><option value="1">Normal</option><option value="0.4">Very humid (plastic bag)</option><option value="1.3">Very dry</option></select></label>
 <label>Light <select id="ptL"><option value="1">Bright</option><option value="0.25">Dark</option></select></label>
-<button class="btn" id="ptgo" type="button">Run 5 minutes</button><button class="btn g" id="ptre" type="button">Reset bubble</button></div>
+<button class="btn p" id="ptgo" type="button">Run 5 minutes</button><button class="btn g" id="ptre" type="button">Reset bubble</button></div>
 <div class="tw"><table class="dt" id="ptr"><tr><th>Temperature</th><th>Air</th><th>Humidity</th><th>Light</th><th>Distance in 5 min / mm</th><th>Rate / mm per min</th></tr></table></div>`,
  setup:()=>{let pos=0,busy=false;const B=$('ptb'),X=d=>218+Math.min(d,100);
   const show=()=>{$('ptt').textContent=$('ptT').value+' °C';$('ptfan').setAttribute('opacity',$('ptW').value==='1'?1:0);$('ptsun').setAttribute('opacity',$('ptL').value==='1'?1:.15);};

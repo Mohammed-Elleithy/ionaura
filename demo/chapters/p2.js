@@ -16,7 +16,7 @@ const SKATE={html:()=>`<svg id="sk" viewBox="0 0 340 250" role="img" aria-label=
 <text id="skkv" x="30" text-anchor="middle"></text><text id="skgv" x="100" text-anchor="middle"></text><text id="skhv" x="170" text-anchor="middle"></text><text id="skTv" x="240" text-anchor="middle"></text></g></svg>
 <div class="seg" role="group" aria-label="Friction"><button type="button" data-skf="0" aria-pressed="true">No friction</button><button type="button" data-skf="0.04" aria-pressed="false">Some friction</button><button type="button" data-skf="0.12" aria-pressed="false">Lots of friction</button></div>
 <label style="display:block;margin-top:6px">Starting height: <b id="skhl">3.0 m</b> <input id="skh0" type="range" min="1" max="4" step="0.5" value="3" aria-label="Starting height in metres"></label>
-<button type="button" class="btn" id="skgo">Release the skater</button> <span class="note">Skater mass 50 kg, g = 9.8 N/kg.</span><p id="skn" class="note" style="margin:4px 0 0"></p>`,
+<button type="button" class="btn p" id="skgo">Release the skater</button> <span class="note">Skater mass 50 kg, g = 9.8 N/kg.</span><p id="skn" class="note" style="margin:4px 0 0"></p>`,
  setup:(box)=>{const $=id=>box.querySelector('#'+id);const H=4,X0=40,X1=300,YB=125,YT=15,m=50;
   const sx=x=>X0+(x+1)/2*(X1-X0),sy=y=>YB-y/H*(YB-YT),hy=x=>H*x*x;
   $('skt').setAttribute('d',Array.from({length:41},(_,k)=>{const x=-1+k/20;return(k?'L':'M')+sx(x).toFixed(1)+' '+sy(hy(x)).toFixed(1);}).join(''));
@@ -45,7 +45,7 @@ const STAIRLAB={html:()=>`<svg id="sl" viewBox="0 0 340 190" role="img" aria-lab
 <label style="display:block">Mass of student: <b id="slmv">55 kg</b> <input id="slm" type="range" min="40" max="90" step="1" value="55" aria-label="Mass of student in kilograms"></label>
 <label style="display:block">Number of steps (each 0.17 m high): <b id="slnv">20</b> <input id="sln" type="range" min="10" max="30" step="1" value="20" aria-label="Number of steps"></label>
 <label style="display:block">Time taken: <b id="sltv">4.0 s</b> <input id="sltm" type="range" min="2" max="10" step="0.1" value="4" aria-label="Time taken in seconds"></label>
-<button type="button" class="btn" id="slgo">Run up the stairs</button>
+<button type="button" class="btn p" id="slgo">Run up the stairs</button>
 <p id="slo" class="note" style="margin:6px 0 0"></p>`,
  setup:(box)=>{const $=id=>box.querySelector('#'+id);let raf=0;
   const geo=()=>{const n=+$('sln').value,w=260/n,hh=150/n;let d='M30 180';for(let i=0;i<n;i++)d+=`V${180-(i+1)*hh}H${30+(i+1)*w}`;d+='V180Z';$('slst').setAttribute('d',d);return{n,w,hh};};

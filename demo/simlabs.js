@@ -11,14 +11,14 @@ const L={
 'b11/CYCLE':'muscle wall@46,86|lining of the uterus@70,92|egg@290,98',
 'b14/LITTER':'mesh bag@95,120|dead leaves@180,120|soil@320,190',
 'b15/FOREST':'trees hold the soil@112,100|soil@150,225|river@306,214',
-'p1/MOM':'pivot@180,112',
+'p1/MOM':'^pivot@180,112',
 'p3/GASBOX':'gas particles@90,60|piston@244,95',
 'p3/HEATIT':'particles@80,110',
 'p4/RAY':'normal@180,40|glass block@110,190',
 'p4/LENSIM':'converging lens@180,70|principal focus@216,129|principal axis@330,128',
 'p5/CHARGE':'insulating thread@250,50|hanging rod@250,130',
-'p5/OHM':'power supply@134,44|ammeter@338,92|wire being tested@170,170|voltmeter@218,236',
-'p6/BUILD':'battery@180,40|ammeter@16,70|lamp@118,200',
+'p5/OHM':'power supply@134,44|ammeter@338,92|wire being tested@148,170,70|voltmeter@218,236,262',
+'p6/BUILD':'battery@180,40|ammeter@16,70|lamp@106,206,70',
 'p7/INDUCE':'coil@194,110|sensitive meter@200,205',
 'p7/MOTOR':'magnet@50,60|axle@180,109|magnet@310,150',
 'p7/GENR':'magnet@34,40|rotating coil@100,56|lamp@280,56',
@@ -61,14 +61,14 @@ let gid=0;const glass=(s,g,w,h)=>{const u='sg'+(++gid),[by,V,cl,bu]=g,first=s.qu
  const over='<g pointer-events="none">'+V.map(([x,y,ww,hh,c])=>{const d=`M${x} ${y}V${y+hh-c}q0 ${c} ${c} ${c}h${ww-2*c}q${c} 0 ${c}-${c}V${y}z`;return`<path d="${d}" fill="url(#${u}g)"/><path d="${d}" fill="url(#${u}d)"/><rect x="${x+ww*.1}" y="${y+10}" width="${Math.max(3,ww*.05)}" height="${hh-c-18}" rx="2" fill="#fff" opacity=".75"/><ellipse cx="${x+ww/2}" cy="${y}" rx="${ww/2+1}" ry="${Math.min(6,ww*.06+1)}" fill="none" stroke="#54738a" stroke-width="1.6"/>`;}).join('')+'</g>';s.insertAdjacentHTML('beforeend',over);};
 let on=true;try{on=localStorage.getItem('ion-simlab')!=='0';}catch(e){}
 const n=v=>+(+v).toFixed(1);
-const draw=(q,w,h)=>{const k=w/360,A=q.split('|').map(z=>{const m=z.match(/^(.+)@([\d.]+),([\d.]+)$/);return{s:m[1],x:+m[2],y:+m[3],w:(m[1].length*6.6+14)*k};}).sort((a,b)=>a.y-b.y);const sum=a=>a.reduce((p,z)=>p+z.w+4,0);let U=A.filter(a=>a.y<h*.45),D=A.filter(a=>a.y>=h*.45);while(sum(U)>w-4&&U.length>1)D.unshift(U.pop());while(sum(D)>w-4&&D.length>1&&sum(U)+D[0].w<w-4)U.push(D.shift());
- const lay=a=>{const f=Math.min(1,(w-4)/(sum(a)||1));a.sort((p,z)=>p.x-z.x);let e=2;a.forEach(z=>{z.f=f*k;z.w*=f;z.l=Math.max(e,z.x-z.w/2);e=z.l+z.w+4;});let r=w-2;for(let i=a.length-1;i>=0;i--){a[i].l=Math.min(a[i].l,r-a[i].w);r=a[i].l-4;}return a;};
+const draw=(q,w,h)=>{const k=w/360,A=q.split('|').map(z=>{const m=z.match(/^(\^?)(.+)@([\d.]+),([\d.]+)(?:,([\d.]+))?$/);return{u:m[1],s:m[2],x:+m[3],y:+m[4],cx:m[5]?+m[5]:+m[3],w:(m[2].length*6.6+14)*k};}).sort((a,b)=>a.y-b.y);const sum=a=>a.reduce((p,z)=>p+z.w+4,0);let U=A.filter(a=>a.u||a.y<h*.45),D=A.filter(a=>!a.u&&a.y>=h*.45);while(sum(U)>w-4&&U.length>1)D.unshift(U.pop());while(sum(D)>w-4&&D.length>1&&sum(U)+D[0].w<w-4)U.push(D.shift());
+ const lay=a=>{const f=Math.min(1,(w-4)/(sum(a)||1));a.sort((p,z)=>p.cx-z.cx);let e=2;a.forEach(z=>{z.f=f*k;z.w*=f;z.l=Math.max(e,z.cx-z.w/2);e=z.l+z.w+4;});let r=w-2;for(let i=a.length-1;i>=0;i--){a[i].l=Math.min(a[i].l,r-a[i].w);r=a[i].l-4;}return a;};
  return[[lay(U),-14*k,-4*k],[lay(D),h+15*k,h+4*k]].map(([a,y,e])=>a.map(z=>`<path d="M${n(z.l+z.w/2)} ${n(e)}L${z.x} ${z.y}" stroke="#fff" stroke-width="3.4" opacity=".8"/><path d="M${n(z.l+z.w/2)} ${n(e)}L${z.x} ${z.y}" stroke="#0f3d5e" stroke-width="1.4"/><circle cx="${z.x}" cy="${z.y}" r="2.8" fill="#0f3d5e" stroke="#fff"/><rect x="${n(z.l)}" y="${n(y-11*k)}" width="${n(z.w)}" height="${n(21*k)}" rx="6" fill="#0f3d5e"/><text x="${n(z.l+z.w/2)}" y="${n(y+4*k)}" font-size="${n(12.4*z.f)}" font-weight="700" text-anchor="middle" fill="#fff">${z.s}</text>`).join('')).join('');};
 const put=(el,q,key)=>{const s=el&&el.querySelector('svg[viewBox]');if(!s||s.dataset.lab)return;const[x,y,w,h]=s.getAttribute('viewBox').split(/[ ,]+/).map(Number),k=w/360;s.dataset.lab='1';if(GL[key])glass(s,GL[key],w,h);const G='<g class="simlab" pointer-events="none">'+draw(q,w,h)+'</g>';let busy=false;
  const box=()=>s.setAttribute('viewBox',on?`${x} ${n(y-28*k)} ${w} ${n(h+56*k)}`:`${x} ${y} ${w} ${h}`);
  const add=()=>{if(busy)return;const g=s.querySelector('.simlab');if(on&&g===s.lastElementChild&&g)return;busy=true;if(g)g.remove();s.querySelectorAll('path[fill="none"][stroke="#333"][stroke-width="3"]').forEach(p=>{p.setAttribute('stroke','#54738a');});if(on)s.insertAdjacentHTML('beforeend',G);busy=false;};
  new MutationObserver(add).observe(s,{childList:true});box();add();
- const b=document.createElement('button');b.type='button';b.className='simlb';b.textContent='🏷️ Labels';b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;try{localStorage.setItem('ion-simlab',on?'1':'0');}catch(e){}b.setAttribute('aria-pressed',on);box();const g=s.querySelector('.simlab');if(g&&!on)g.remove();add();};s.insertAdjacentElement('afterend',b);};
+ const b=document.createElement('button');b.type='button';b.className='simlb';b.textContent='🏷️ Labels';b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;try{localStorage.setItem('ion-simlab',on?'1':'0');}catch(e){}b.setAttribute('aria-pressed',on);box();const g=s.querySelector('.simlab');if(g&&!on)g.remove();add();};const w0=document.createElement('div');w0.className='simw';s.insertAdjacentElement('beforebegin',w0);w0.append(s,b);};
 const wrap=(o,k,key)=>{const q=L[key];if(!q||!o[k]||o[k]._lab)return;const f=o[k].setup;o[k]={...o[k],_lab:1,setup(el,z){const r=f&&f.call(o[k],el,z);try{put(el&&el.querySelector?el:document,q,key);}catch(e){}return r;}};};
 (window.CHAPTERS||[]).forEach(c=>Object.keys(c.special||{}).forEach(k=>wrap(c.special,k,c.id+'/'+k)));
 if(window.P6&&P6.VL)Object.keys(P6.VL).forEach(k=>wrap(P6.VL,k,'vl/'+k));

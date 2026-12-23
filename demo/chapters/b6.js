@@ -46,7 +46,7 @@ const DIG={html:()=>`<svg id="dg" viewBox="0 0 320 150" role="img" aria-label="A
 <label>Food <select id="dgf"><option value="s">Starch</option><option value="p">Protein</option><option value="f">Fat</option></select></label>
 <label>Enzyme <select id="dge"><option value="amy">Amylase</option><option value="pro">Protease</option><option value="lip">Lipase</option></select></label>
 <label>Place <select id="dgp"><option value="m">Mouth</option><option value="s">Stomach (pH about 2)</option><option value="d">Duodenum (bile and pancreatic juice)</option></select></label>
-<button class="btn" id="dgb" type="button">Digest</button></div>`,
+<button class="btn p" id="dgb" type="button">Digest</button></div>`,
  setup:()=>{const C={s:'#f0c75e',p:['#e76f51','#2a9d8f','#8ab17d','#e9c46a','#7b6cd9','#f4a261'],f:'#f6d55c'};
   const draw=(f,split)=>{const g=$('dg');let h='';const off=k=>split?(k%2?8:-8)+(k-3)*6:0;
    if(f==='s'){for(let k=0;k<8;k++){const x=30+k*34+(split?(k-3.5)*4:0),y=70+(split?(k%2?-12:12):0);h+=`<path d="M${x} ${y-12} l12 7 v14 l-12 7 l-12 -7 v-14z" fill="${C.s}" stroke="#9c7a17" stroke-width="2"/>`;if(!split&&k<7)h+=`<line x1="${x+12}" y1="${y}" x2="${x+22}" y2="${y}" stroke="#9c7a17" stroke-width="3"/>`;}h+=`<text x="160" y="128" text-anchor="middle" font-family="Inter" font-size="13" fill="currentColor">${split?'simple reducing sugars':'starch: a long chain of glucose units'}</text>`;}

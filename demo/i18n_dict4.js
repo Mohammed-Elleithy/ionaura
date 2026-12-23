@@ -762,5 +762,10 @@ I18N.add({
 "Ions and electrons":["Iões e eletrões", "Iones y electrones"],
 "Switch on":["Ligar", "Encender"],
 "Chapters with practicals":["Capítulos com práticas", "Capítulos con prácticas"],
-"💡 What is happening":["💡 O que está a acontecer", "💡 Qué está pasando"]
+"💡 What is happening":["💡 O que está a acontecer", "💡 Qué está pasando"],
+"Week from":["Semana de", "Semana del"],
+"Correct!":["Correto!", "¡Correcto!"],
+"Not this one.":["Não é esta.", "No es esta."],
+"The correct answer is":["A resposta correta é", "La respuesta correcta es"],
+"Choose one. You will see the correct answer and the reason.":["Escolha uma. Verá a resposta correta e a razão.", "Elija una. Verá la respuesta correcta y la razón."]
 });
