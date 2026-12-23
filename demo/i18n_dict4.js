@@ -1009,4 +1009,9 @@ I18N.add({
 "Check the questions, then press Set homework":["Verifique as perguntas e depois prima Marcar trabalho", "Revise las preguntas y luego pulse Poner deberes"],
 "Tick at least one chapter first.":["Assinale primeiro pelo menos um capítulo.", "Marque primero al menos un capítulo."],
 "Class created. Share the code with your students.":["Turma criada. Partilhe o código com os seus alunos.", "Clase creada. Comparta el código con sus alumnos."],
+"✉️ Invite your teachers":["✉️ Convide os seus professores", "✉️ Invite a sus profesores"],
+"Copy this message and send it to your teachers by email.":["Copie esta mensagem e envie-a aos seus professores por email.", "Copie este mensaje y envíelo a sus profesores por email."],
+"Copy the message":["Copiar a mensagem", "Copiar el mensaje"],
+"Message for your teachers":["Mensagem para os seus professores", "Mensaje para sus profesores"],
+"Settings and help":["Definições e ajuda", "Ajustes y ayuda"],
 });
