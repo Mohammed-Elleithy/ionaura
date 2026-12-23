@@ -1050,7 +1050,7 @@ I18N.add({
 "You can also download it as PowerPoint, print it, or send it to the students.":["Também pode descarregar em PowerPoint, imprimir ou enviar aos alunos.", "También puede descargarlo en PowerPoint, imprimirlo o enviarlo a los alumnos."],
 "From your last lessons in the plan":["Das suas últimas aulas no plano", "De sus últimas clases del plan"],
 "🖥️ Slides":["🖥️ Diapositivos", "🖥️ Diapositivas"],
-"Ready to show: ideas, pictures, simulators, practicals, worked examples and questions with answers.":["Prontos a mostrar: ideias, imagens, simuladores, práticas, exemplos resolvidos e perguntas com respostas.", "Listas para mostrar: ideas, imágenes, simuladores, prácticas, ejemplos resueltos y preguntas con respuestas."],
+"Ready to show: ideas, pictures, 3D models, simulators, practicals, worked examples and questions with answers.":["Prontos a mostrar: ideias, imagens, modelos 3D, simuladores, práticas, exemplos resolvidos e perguntas com respostas.", "Listas para mostrar: ideas, imágenes, modelos 3D, simuladores, prácticas, ejemplos resueltos y preguntas con respuestas."],
 "Which parts?":["Que partes?", "¿Qué partes?"],
 "▶ Show the slides":["▶ Mostrar os diapositivos", "▶ Mostrar las diapositivas"],
 "Move with the arrow keys or a clicker. You can change everything in the PowerPoint file.":["Avance com as setas do teclado ou com um comando. Pode mudar tudo no ficheiro PowerPoint.", "Avance con las flechas del teclado o con un mando. Puede cambiar todo en el archivo de PowerPoint."],
