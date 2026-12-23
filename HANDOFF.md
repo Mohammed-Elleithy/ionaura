@@ -1,23 +1,26 @@
 # Ionaura: handoff for each working session
 
-Read this first, then `CURRICULUM.md` (every 0654 chapter and subtopic, with status) and `ROADMAP.md`. Owner: Mohammed Elleithy ("Mr. Mo"), IGCSE Co-ordinated Sciences 0654 teacher, Vale Verde International School (VVIS, Lagos, Portugal; email domain vvis.org). Live site: https://ionaura.app (GitHub Pages, repo Mohammed-Elleithy/ionaura). Backend: Supabase project lahcoepvizlawgoijzfn.
+Read this first, then `CURRICULUM.md` (every 0654 chapter and subtopic, with status) and `ROADMAP.md`. Owner: Mr. Mo, a Cambridge IGCSE science teacher. Live site: https://ionaura.app (GitHub Pages, repo Mohammed-Elleithy/ionaura). Backend: Supabase project lahcoepvizlawgoijzfn.
 
 ## Goal right now
 Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): every syllabus topic has content (40–60 original Cambridge-style questions, flashcards, worked examples), and the platform is the most impressive option for students, teachers, parents and schools. Work efficiently: one solid, tested, pushed piece of work per session.
 
 ## Rules that never change
+- This repository is PUBLIC. Never write here: names of real schools or people, email addresses, prices, business plans or anything about students. Keep those in the private chat with the owner.
+- No adverts and no Google advert script anywhere on the site (removed 23 Dec 2026).
+- Database rules on storage.objects: always write `objects.name`, never just `name`, inside a sub-query (see migration_v100.sql).
 - Questions are original and Cambridge-style. Never copy past papers or textbook text. Off-syllabus content is marked `xt:1` and its text starts "Extra (not examinable)". Supplement (Extended) content is marked `x:1`.
 - Use the official 0654 2025–2027 syllabus (cambridgeinternational.org, 664572-2025-2027-syllabus.pdf) to decide Core / Supplement / Extra.
 - Portuguese is formal ("o seu"; never "tu" or "você"). Every new interface string needs pt + es entries (i18n_dict4.js, before `"Language":["Idioma","Idioma"],`; "#" stands for any number; a chapter code such as B1 must be in its own element because its digit breaks matching).
 - Never put the service_role key, passwords or API keys anywhere. Only the anon key is in config.js. Never type passwords.
-- Students never see teacher tools; leaderboards show first name + initial, class only; no student-to-student chat; parents are read-only; AI and paid features stay off; no ads in the app; the test student (moellaithy96@hotmail.com) stays hidden.
+- Students never see teacher tools; leaderboards show first name + initial, class only; no student-to-student chat; parents are read-only; AI and paid features stay off; no ads in the app; the test student stays hidden.
 - No new pricing claims on the public site without Mo's approval.
 
 ## How to work
 - Repo layout: `app.js` (single IIFE SPA), `backend.js` (Supabase + demo engine in localStorage 'triad-demo-db'), `engine.js` (question engine), `chapters/*.js` (content), `study.js` (FLASH flashcards and WORKED examples per chapter), `index.html` (all CSS), `tools/` (build scripts), `tests/` (Playwright tests t*.py, DB tests).
 - Demo copy for browser tests: `rm -rf /tmp/demo && cp -r . /tmp/demo && rm -rf /tmp/demo/.git && sed -i 's#supabaseUrl: "[^"]*"#supabaseUrl: "YOUR-URL"#' /tmp/demo/config.js && python3 tools/expand.py /tmp/demo/index.html`. Tests: `bash tests/run.sh` (slow, about 70 min; run in the background) or a single test from /tmp: `python3 /path/tests/tNN.py`. `tests/t8.py <chapter>` answers every question in a chapter and fails if none are answered.
 - Database tests: see the top of `tests/db/build.sh` (local Postgres in /tmp/pg). Run them for any SQL change.
-- Publish: `python3 tools/bump.py && git add -A && git -c user.name="Mohammed Elleithy" -c user.email="moellaithy96@gmail.com" commit -qm "..." && git -c push.negotiate=true push -q origin main`.
+- Publish: `python3 tools/bump.py && git add -A && git commit -qm "..." && git -c push.negotiate=true push -q origin main`.
 - Live SQL can only be run from Mo's Supabase dashboard (an interactive session with his built-in browser). If a scheduled session writes a migration (`migration_vNN.sql`), list it under "Waiting to run live" in ROADMAP.md; the site must keep working before it runs.
 
 ## Adding a chapter (checklist)
@@ -37,7 +40,7 @@ Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): ev
 - For each new chapter: at least 14 multiple-choice questions, stem questions with parts (grp/part/stem) for Paper 4, at least one P6.SETS practical set and, where possible, a practical in practicals.js with a virtual lab and a thumbnail; add calculation generators to P6.G2 for physics and chemistry.
 
 ## Waiting on Mo
-B7 was "on hold" (never confirmed since); topic order for Year 11; staging Supabase project; DB password as a GitHub secret (backup test); hello@ionaura.app; real-device testing; legal review of Terms; Google/Microsoft sign-in registrations; VVIS pilot. Mo offered to upload the IGCSE textbook (use only to match coverage and depth).
+B7 was "on hold" (never confirmed since); topic order for Year 11; staging Supabase project; DB password as a GitHub secret (backup test); hello@ionaura.app; real-device testing; legal review of Terms; Google/Microsoft sign-in registrations; first school pilot. Mo offered to upload the IGCSE textbook (use only to match coverage and depth).
 
 ## Registering a new chapter
 `python3 tools/register.py <id> <previous chapter id> <migration number>` adds the script tag, bank.js, run.sh, guide page and question_bank migration. Then add flashcards, worked examples, help.js, practicals.js, paper6.js entries and a test (t100 is a good model).

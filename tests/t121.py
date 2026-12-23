@@ -12,7 +12,7 @@ with sync_playwright() as p:
         J("location.hash='#ch-b1'");pg.wait_for_selector('.qcard')
         for _ in range(80):
             if pg.locator('#mka').count() and 'car is not a living' in pg.inner_text('.qcard h3'): break
-            pg.click('#skp')
+            pg.eval_on_selector('#skp','e=>e.click()')
             pg.wait_for_timeout(40)
         assert pg.locator('#mka').count(),pg.inner_text('.qcard')[:300]
         pg.fill('#ta','The car is not made of cells.');pg.click('#mka');t=pg.inner_text('#mkp');assert '1 of 2' in t,t

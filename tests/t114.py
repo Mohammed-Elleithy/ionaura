@@ -2,6 +2,7 @@
 from playwright.sync_api import sync_playwright
 import os,json,base64,time,threading,http.server,functools,re,sys
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R=os.environ.get('IONAURA_ROOT',R)  # tests/run.sh copies the tests to /tmp and says where the site is
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -56,7 +57,7 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='#ch-c1'");pg.wait_for_selector('#eng #skp')
     for _ in range(40):
         if pg.locator('[data-o]').count():break
-        pg.click('#skp');pg.wait_for_timeout(150)
+        pg.eval_on_selector('#skp','e=>e.click()');pg.wait_for_timeout(150)
     answer(pg);assert len(pg.evaluate("JSON.parse(localStorage.getItem('triad-outbox'))"))==1
     # homework: answer both questions, reload in the middle, finish
     pg.evaluate("location.hash='#hw-"+HW+"'");pg.wait_for_selector('#eng [data-o]');answer(pg);pg.reload();pg.wait_for_selector('#eng');pg.wait_for_timeout(1500)

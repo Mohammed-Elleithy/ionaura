@@ -87,9 +87,9 @@ Last reviewed: 18 December 2026. Order of work follows the document's Part 13 pr
 
 - Pilot: everything free until July 2027. Students and parents never pay.
 - Teacher (free): 1 class, up to 30 students; one free teacher per school (shared by school email domain).
-- Teacher Pro (paid by a teacher, only when their school has no plan): up to 4 classes, own classes only. Suggested €129 a year.
-- Department (school): up to 8 classes, all teachers, parents, reports, library. Suggested €390 a year.
-- Whole school: unlimited, all features. Suggested €790 a year. Founding schools −40% for 2 years.
+- Teacher Pro (paid by a teacher, only when their school has no plan): up to 4 classes, own classes only.
+- Department (school): up to 8 classes, all teachers, parents, reports, library.
+- Whole school: unlimited, all features.
 - Balance: 3 Teacher Pro ≈ 1 Department, so a school package is always better value once several teachers use it; Pro months refunded if the school joins.
 - Enforcement is built (migration v33: `my_allowance`, class trigger) but OFF until `app_settings.billing_enforced = 'true'`.
 
@@ -115,14 +115,11 @@ To switch any of these on: tell Claude which one; Claude prepares everything and
 - ✅ Teacher question sets for any subject (editor + paste import, share with school, copy a colleague's set), usable in live games. Migration v37.
 - ✅ Solo challenge for students (practice vs the clock, personal best, answers count as practice).
 - ✅ Homework played as a game (multiple-choice only, hands in automatically, carries on if interrupted).
-lassroom.js/;/classroom.js./
 - ⏳ Later: question sets inside homework and assessments.
 
 ## 20 Dec 2026
-lassroom.js/;/classroom.js./
 - ✅ Speed: profile + owner check in parallel, no network getUser, profile remembered on the device (checked quietly after drawing), 20 s in-memory read cache cleared by any change, Supabase preconnect, fonts non-blocking, service worker for versioned files. Logged-in reload: all class data in ~0.8 s.
-- ✅ VVIS school domains: vvis.org only (vvis.pt removed).
-lassroom.js/;/classroom.js./
+- ✅ School email domains checked.
 - ✅ Students without email (migration v40): teacher types names → accounts + printable login cards (username, 6-char code, QR). Code stored as bcrypt; 5 wrong tries = 15 min lock; each login sets a new random password; teacher can reset code, sign out everywhere, delete; no email ever sent to hidden addresses. Tested live end to end.
 - ✅ New look preview ("Aura", inspired by exercises.lol): Account → New look, or ?look=aura. Classic stays default until Mo approves.
 - ✅ 20 Dec: night design is the default for everyone (classic in Account → Design). tools/aura_overrides.py runs on every bump and makes dark versions of any light hard-coded box. Next: restyle the public pages (schools, about, guides) to match.
@@ -138,7 +135,6 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 - ✅ Onboarding: teacher getting-started checklist, guided tours per role, login cards + CSV import, demo for every role, help panel with FAQ/status/contact · ⏳ school admin onboarding guide
 - ✅ Accessibility settings (text size, easy-to-read font, reduce motion), extra time per student, calm game mode · 👤 manual screen-reader test
 **P1 next**
-lassroom.js/;/classroom.js./
 - 🟡 Mastery by objective, misconception engine, staged hints · 🟡 games→academic records (follow-up homework done) · ⏳ team games, image questions in games
 - ✅ Random student picker, exit tickets · ⏳ live polls · 🟡 PDF exports (print) · ⏳ Excel exports everywhere
 - 👤 Google/Microsoft sign-in (needs Google Cloud + Azure app registration by Mo) · ⏳ CSV class export
@@ -148,7 +144,6 @@ lassroom.js/;/classroom.js./
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
 2. ✅ B7 Transport: 60 questions (20 MCQ; potometer, heart-rate and blood-vessel structured questions), 10 diagrams, potometer simulator and heartbeat simulator, 24 flashcards, 4 worked examples, 3 practicals (potometer, stain, exercise and heart rate) with 2 new virtual labs, Paper 6 potometer set; t98 (22 Dec)
-lassroom.js/;/classroom.js./
 4. ✅ P3 Thermal physics (53 questions; t100)
 5. ✅ B8 Diseases and immunity (40; t100)
 6. ✅ C8 The Periodic Table (42; t100)
@@ -179,7 +174,6 @@ lassroom.js/;/classroom.js./
 26. ✅ Paper 6 sets for B3, B5, B6, C1, C3, C4, P2 (14 new, 50 in all, every chapter covered, t115); the results table now stays visible next to every part
 27. ✅ Hands-on labs (bench.js, t117): nine experiments where the student plans, measures, reads the instruments, calculates and concludes: spring, pendulum, wire resistance, osmosis, lipase, pondweed, cooling curve, lens, titration. Small PT/ES labels (t116)
 28. ✅ Four more hands-on labs (13 in all): potometer with repeats and an odd result, two cans, copper electrolysis, density. 💡 Later: salts, food tests, ion tests
-lassroom.js/;/classroom.js./
 30. ✅ Demo opens as fast as the log-in page (seeded when the lessons arrive) · Two "unknown sample" labs in bench.js: food tests, identifying salts (15 hands-on labs)
 31. ✅ Three more hands-on labs (22 in all, t117): refraction in a semicircular block (read the protractor, refractive index), catalase and pH (foam height on a ruler, repeats, % of the rate at pH 7), metals with dilute acid (gas syringe, order of reactivity; a skipped sandpaper step slows the metals). Public pages say 22 (23 Dec)
 32. ✅ Four more hands-on labs (26 in all, t117; 23 Dec): amylase and starch (iodine every 30 s, boiled control), displacement (four unknown metals), heating ice, series and parallel circuits. 💡 Next if wanted: chlorine/bromine/iodine (c8-halo), limewater breath (b9-lime), electromagnetic induction (p7-ind), quadrats (b15-quad)
@@ -213,13 +207,10 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 
 23 Dec 03:00: ✅ six practicals for B1, C3, C5, C6 (2), P2 (73 in all) and 4 more virtual labs (30). ✅ smart.js: interactive periodic table (#pt), Calculation gym (#eq, 35 calculations, endless new numbers), Balancing lab (#bal, 31 equations), search box for everything (Ctrl+K, 🔍 in the top bar); t120. New JS files go in index.html (lessons template) and tools/build_demo.py.
 
-lassroom.js/;/classroom.js./
 
-lassroom.js/;/classroom.js./
 
 23 Dec 03:50: ✅ classroom.js + migration v82 (live): 🚀 Lesson starter (5 questions on the board from the plan log, earlier topics and weak spots), 👥 groups inside Pick, 🙋 catch-up for absent students (teacher, student #cu-ID, parent), three questions for parents each week; t123 + DB test. Next ideas (focused, one problem each): marking queue that groups the same wrong written answer so the teacher answers once for many students; 'ready for the test?' check per class before an assessment; printable differentiated worksheet from weak spots.
 
-lassroom.js/;/classroom.js./
 
 23 Dec 04:35: ✅ quality round: teacher page simpler (curriculum and shortcuts in one slim strip, Today, class; getting started shows only what is left; archived/compare moved under the class; weekly house points folded), phone class tabs ~1150 px higher; full page tests pass (t117 all labs not finished in this run); login page speed unchanged (2.1 s slow phone); public pages and school guide updated in EN/PT/ES. Next: run t117 for all labs; the same simplification for the student home and parent page; first-time experience for a new student on a phone.
 
@@ -243,3 +234,5 @@ lassroom.js/;/classroom.js./
 
 23 Dec 22:10: ✅ all 441 practical step pictures looked at one by one (nine fixed: 0% line on the osmosis graph, voltmeter across the wire, plates upside down, iron column in the displacement table, cloudy limewater, labels), all worked examples and 610 flashcards read for errors (none found).
 ✅ 23 Dec 22:40: 71 practical simulators looked at before and after pressing the buttons; three that borrowed another experiment now open with their own picture; label lines no longer cross any text (check: lead.py).
+
+23 Dec 22:30: ✅ pre-launch audit: migration v100 LIVE (teachers can upload class files again; each teacher reaches only their own classes' files; only the owner changes shared question pictures; helper functions closed to visitors), adverts removed, legal pages corrected (EN/PT/ES), image prompts hidden from other teachers, demo footer links fixed, browser tests split into parts so that they finish.

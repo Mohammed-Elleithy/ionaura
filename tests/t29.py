@@ -17,7 +17,7 @@ with sync_playwright() as p:
     # paste block on a self question
     for k in range(80):
         if pg.locator('#ta').count():break
-        pg.click('#skp');pg.wait_for_timeout(80)
+        pg.eval_on_selector('#skp','e=>e.click()');pg.wait_for_timeout(80)
     blocked=pg.evaluate("""()=>{const t=document.getElementById('ta');const dt=new DataTransfer();dt.setData('text/plain','AI answer');const ev=new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:dt});t.dispatchEvent(ev);return [ev.defaultPrevented,t.value,window.ionPaste]}""")
     print('paste blocked:',blocked)
     print(errs);b.close()

@@ -132,6 +132,7 @@ select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005'
 do $$ begin if public.can_play('ABC123') or public.game_info('ABC123') is not null then raise exception 'RLS: outsider can play'; end if;
  begin insert into realtime.messages(topic,extension,payload) values ('game:ABC123','broadcast','{}'); raise exception 'RLS: outsider sent'; exception when insufficient_privilege then null; when others then if sqlerrm like 'RLS:%' then raise; end if; end; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 -- plans: off by default, then a quick check with billing switched on
 select set_config('request.jwt.claim.role','',false), set_config('request.jwt.claim.sub','',false);
 insert into auth.users(id,email) values ('11111111-0000-0000-0000-000000000006','second@school.test') on conflict do nothing;
@@ -159,6 +160,7 @@ select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003'
 do $$ begin if exists(select 1 from public.question_sets) then raise exception 'RLS: student reads qsets'; end if;
  begin insert into public.question_sets(title) values ('nope'); raise exception 'RLS: student wrote qset'; exception when insufficient_privilege then null; when others then if sqlerrm like 'RLS:%' then raise; end if; end; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 do $$ begin begin update public.homework set kind='nope'; raise exception 'homework kind unchecked'; exception when check_violation then null; end; end $$;
 -- Challenge 2: create, join, answer (checked on the server), chest, finish
 set role authenticated;
@@ -187,6 +189,7 @@ select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002'
 select public.game_finish((select (j->>'id')::uuid from tg));
 do $$ begin if not exists(select 1 from public.game_results where game_id=(select (j->>'id')::uuid from tg) and correct=1) then raise exception 'results not saved'; end if; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 -- Challenge 2: race winner, power plant, boss damage
 set role authenticated;
 do $$ declare m text; r jsonb; c text; gid uuid; begin
@@ -205,6 +208,7 @@ do $$ declare m text; r jsonb; c text; gid uuid; begin
     if (public.game_status(c)->'shared'->>'winner') is null then raise exception 'race winner not set %',r; end if; end if;
  end loop; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 -- Challenge: Code Breaker and Deep Sea Lab
 set role authenticated;
 do $$ declare r jsonb; c text; gid uuid; m text; begin
@@ -224,6 +228,7 @@ do $$ declare r jsonb; c text; gid uuid; m text; begin
     if (public.game_cast(c)->>'error') is null then raise exception 'second cast'; end if; end if;
  end loop; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 -- students without email: add, log in with the code, lockout, reset
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
@@ -237,6 +242,7 @@ do $$ declare j jsonb := (select j from tms); r jsonb; u text := j->0->>'usernam
 end $$;
 reset role;
 select set_config('request.jwt.claim.sub','',false);
+select set_config('request.jwt.claim.sub','',false);
 set role anon;
 do $$ declare j jsonb := (select j from tms); r jsonb; u text := j->0->>'username'; c text := j->0->>'code'; k int; begin
   r := public.student_login(u, lower(c), 'test'); if r ? 'error' then raise exception 'login with right code failed %', r; end if;
@@ -248,6 +254,7 @@ do $$ declare j jsonb := (select j from tms); r jsonb; u text := j->0->>'usernam
 end $$;
 do $$ begin begin perform public.add_students('33333333-0000-0000-0000-000000000001', array['X']); raise exception 'anon added'; exception when insufficient_privilege then null; end; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 do $$ begin if (select encrypted_password from auth.users where email = current_setting('test.em')) <> crypt(current_setting('test.pw'), (select encrypted_password from auth.users where email = current_setting('test.em'))) then raise exception 'password not set'; end if; end $$;
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
@@ -260,6 +267,7 @@ do $$ declare j jsonb := (select j from tms); r jsonb; begin
   perform public.delete_managed_student((j->1->>'user_id')::uuid);
   if exists (select 1 from public.profiles where id = (j->1->>'user_id')::uuid) then raise exception 'not deleted'; end if; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 -- access arrangements: teacher sets, student reads own, outsider cannot
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
@@ -270,6 +278,7 @@ do $$ begin if (select extra_time_pct from public.student_accommodations where s
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
 do $$ begin if exists (select 1 from public.student_accommodations) then raise exception 'RLS: outsider reads accommodations'; end if; end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 -- behaviour points: teacher gives, student + parent + head read, other students cannot; removal hides it from the family but keeps the record
 set role authenticated;
 select set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
@@ -299,6 +308,7 @@ do $$ declare u text; n int; begin
  if jsonb_array_length(public.behaviour_reasons()) <> 2 then raise exception 'teacher does not get the school list'; end if;
 end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 -- SCHOOL ISOLATION: a second school's head, teacher and student must see nothing of the first school
 select set_config('request.jwt.claim.sub','',false); select set_config('request.jwt.claim.role','',false);
 insert into auth.users(id,email) values ('aaaaaaaa-0000-0000-0000-000000000001','head@other.test'),('aaaaaaaa-0000-0000-0000-000000000002','teach@other.test'),('aaaaaaaa-0000-0000-0000-000000000003','kidb@gmail.test') on conflict do nothing;
@@ -329,7 +339,7 @@ do $$ declare u text; t record; n int; bad text := ''; begin
  if (public.game_join('TEST01', null, 1)->>'error') is null then raise exception 'LEAK game_join'; end if;
 end $$;
 reset role;
-\echo DB TESTS PASSED
+select set_config('request.jwt.claim.sub','',false);
 
 -- "I don't understand" log: the student and their teacher see it, nobody else; clearing hides it from the teacher's list
 set role authenticated;
@@ -352,6 +362,7 @@ do $$ declare u text; c uuid := (select class_id from public.profiles where id =
  if (select count(*) from public.class_confused(c)) <> 0 then raise exception 'still listed'; end if;
 end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 
 -- full papers for a class: hidden until Start, one hand-in, marks capped, only the teacher corrects, outsiders and parents see nothing
 set role authenticated;
@@ -392,6 +403,7 @@ do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; k uuid := '11111
  if exists (select 1 from public.class_papers) then raise exception 'paper left behind'; end if;
 end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 
 -- live polls: class only, totals hidden until shown, one vote each, closed polls refuse votes
 set role authenticated;
@@ -423,6 +435,7 @@ do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; p uuid; p2 uuid;
  perform public.poll_delete(p); perform public.poll_delete(p2);
 end $$;
 reset role;
+select set_config('request.jwt.claim.sub','',false);
 
 -- teams in Ionaura Challenge
 do $$ declare c uuid := '33333333-0000-0000-0000-000000000001'; k uuid := '11111111-0000-0000-0000-000000000003'; gid uuid; j jsonb; begin
@@ -543,3 +556,35 @@ do $$ declare t uuid:='11111111-0000-0000-0000-000000000002'; k uuid:='11111111-
  begin perform public.set_teacher_marks(array[a],3,'x'); raise exception 'BAD student marks'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
  begin insert into public.attempts(user_id,chapter,question_id,got,out_of,kind,teacher_note) values (k,'b2','q4',1,1,'l','fake'); raise exception 'BAD fake comment'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
 end $$;
+
+-- v100: class files and question pictures. Each teacher reaches only the files of their own classes, whatever the class is called.
+reset role;
+select set_config('request.jwt.claim.sub','',false);
+begin;
+insert into auth.users(id,email) values ('aaaaaaaa-1000-0000-0000-000000000001','a@v100.test'),('bbbbbbbb-1000-0000-0000-000000000001','b@v100.test'),('cccccccc-1000-0000-0000-000000000001','s@v100.test') on conflict do nothing;
+update public.profiles set role='teacher' where id in ('aaaaaaaa-1000-0000-0000-000000000001','bbbbbbbb-1000-0000-0000-000000000001');
+insert into public.classes(id,name,teacher_id,join_code) values ('aaaaaaaa-1000-0000-0000-00000000000c','A','aaaaaaaa-1000-0000-0000-000000000001','V100AA'),('bbbbbbbb-1000-0000-0000-00000000000c','B','bbbbbbbb-1000-0000-0000-000000000001','V100BB');
+update public.profiles set class_id='aaaaaaaa-1000-0000-0000-00000000000c' where id='cccccccc-1000-0000-0000-000000000001';
+insert into storage.objects(bucket_id,name) values ('materials','bbbbbbbb-1000-0000-0000-00000000000c/secret.pdf'),('question-images','b1/x.jpg');
+grant select, insert, update, delete on storage.objects to authenticated;
+select set_config('request.jwt.claim.sub','aaaaaaaa-1000-0000-0000-000000000001',true), set_config('request.jwt.claim.role','authenticated',true);
+set local role authenticated;
+do $$ declare n int; begin
+  insert into storage.objects(bucket_id,name) values ('materials','aaaaaaaa-1000-0000-0000-00000000000c/mine.pdf');
+  begin insert into storage.objects(bucket_id,name) values ('materials','bbbbbbbb-1000-0000-0000-00000000000c/x.pdf'); raise exception 'FAIL v100: upload to another class'; exception when insufficient_privilege then null; end;
+  update public.classes set name='aaaaaaaa-1000-0000-0000-00000000000c/x' where id='aaaaaaaa-1000-0000-0000-00000000000c';
+  select count(*) into n from storage.objects where bucket_id='materials'; if n <> 1 then raise exception 'FAIL v100: teacher sees % class files, expected 1', n; end if;
+  delete from storage.objects where name like 'bbbbbbbb-1000%'; get diagnostics n = row_count; if n <> 0 then raise exception 'FAIL v100: deleted another class file'; end if;
+  begin insert into storage.objects(bucket_id,name) values ('question-images','b1/y.jpg'); raise exception 'FAIL v100: teacher changed a shared picture'; exception when insufficient_privilege then null; end;
+  delete from storage.objects where bucket_id='question-images'; get diagnostics n = row_count; if n <> 0 then raise exception 'FAIL v100: teacher deleted a shared picture'; end if;
+  begin perform public.my_allowance('bbbbbbbb-1000-0000-0000-000000000001'); raise exception 'FAIL v100: read another plan'; exception when raise_exception then if sqlerrm like 'FAIL%' then raise; end if; end;
+  perform public.my_allowance();
+end $$;
+select set_config('request.jwt.claim.sub','cccccccc-1000-0000-0000-000000000001',true);
+do $$ declare n int; begin
+  select count(*) into n from storage.objects where bucket_id='materials'; if n <> 1 then raise exception 'FAIL v100: student sees % class files, expected 1', n; end if;
+  begin insert into storage.objects(bucket_id,name) values ('materials','aaaaaaaa-1000-0000-0000-00000000000c/s.pdf'); raise exception 'FAIL v100: student uploaded'; exception when insufficient_privilege then null; end;
+end $$;
+rollback;
+select 'v100 file access ok';
+\echo DB TESTS PASSED

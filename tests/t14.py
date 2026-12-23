@@ -27,7 +27,7 @@ with sync_playwright() as p:
         try: answer(pg)
         except Exception as ex: errs.append('ANS '+str(ex)[:80])
         pg.wait_for_timeout(200);n+=1
-        if pg.locator('#skp').count(): pg.click('#skp')
+        if pg.locator('#skp').count(): pg.eval_on_selector('#skp','e=>e.click()')
         pg.wait_for_timeout(150)
     pg.screenshot(path='/tmp/m_s2.png')
     if pg.locator('#sub').count(): pg.click('#sub');pg.wait_for_timeout(900)

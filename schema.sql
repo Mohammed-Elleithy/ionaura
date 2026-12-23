@@ -859,7 +859,7 @@ do $$ declare f text; begin
     execute 'grant execute on function '||f||' to authenticated';
   end loop; end $$;
 notify pgrst, 'reload schema';
--- Ionaura migration v7: "what we have covered" per class, calendars (personal, class, school), Vale Verde school calendar
+-- Ionaura migration v7: "what we have covered" per class, calendars (personal, class, school), example school calendar
 
 -- 1. topics a class has covered: 'b1' = whole chapter, 'b1|cells' = one topic
 alter table public.classes add column if not exists covered text[] not null default '{}';

@@ -22,7 +22,7 @@ with sync_playwright() as p:
                     if k in t:
                         seen.add(g);assert J("document.documentElement.scrollWidth-innerWidth")<=1 and J("[...document.querySelectorAll('.qcard .dt')].every(t=>t.scrollWidth<=t.clientWidth+1)"),(ch,g);pg.locator('.qcard').screenshot(path=f'/tmp/t126_{w}_{g}.png')
                 if len(seen)==len(gs) or not pg.locator('#skp').count(): break
-                pg.click('#skp');pg.wait_for_timeout(40)
+                pg.eval_on_selector('#skp','e=>e.click()');pg.wait_for_timeout(40)
             assert len(seen)==len(gs),(ch,seen)
         assert not errs,errs
         pg.close()

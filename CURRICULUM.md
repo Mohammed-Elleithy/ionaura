@@ -1,6 +1,6 @@
 # Curriculum coverage map: IGCSE Co-ordinated Sciences 0654 (Years 10 and 11)
 
-Source of structure: the chapter and subtopic headings of the 2023 Cambridge coursebook "Combined and Co-ordinated Sciences" (used by VVIS), checked against the official 0654 syllabuses for 2025–2027 and 2028–2029 (Cambridge says the 2028–2029 version has no significant changes that affect teaching). Only headings are listed here; never copy the book's text, figures or questions. The syllabus decides Core, Supplement (`x:1`) and Extra (`xt:1`). Everything below is in 0654; Combined Science (0653) students study a subset.
+Source of structure: the chapter and subtopic headings of the 2023 Cambridge coursebook "Combined and Co-ordinated Sciences", checked against the official 0654 syllabuses for 2025–2027 and 2028–2029 (Cambridge says the 2028–2029 version has no significant changes that affect teaching). Only headings are listed here; never copy the book's text, figures or questions. The syllabus decides Core, Supplement (`x:1`) and Extra (`xt:1`). Everything below is in 0654; Combined Science (0653) students study a subset.
 
 Target per chapter: 40–60 original questions covering every subtopic, flashcards, worked examples, practical-skills questions where the syllabus has practicals, and diagrams drawn in code.
 

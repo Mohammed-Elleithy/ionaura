@@ -23,7 +23,7 @@ with sync_playwright() as p:
             try: answer(pg)
             except Exception as ex: errs.append('ANS '+str(ex)[:60])
             pg.wait_for_timeout(150)
-            if pg.locator('#skp').count(): pg.click('#skp')
+            if pg.locator('#skp').count(): pg.eval_on_selector('#skp','e=>e.click()')
             pg.wait_for_timeout(100);n+=1
         print(' answered',n, pg.locator('#eng').inner_text()[:120].replace('\n',' '))
     print(errs[:5]);b.close()

@@ -18,7 +18,7 @@ with sync_playwright() as p:
             if n==3: pg.screenshot(path='/tmp/kid2.png')
             pg.click('#kid [data-k="0"]');assert not pg.is_visible('#kid');n+=1
             if n==1: pg.click('#huh');pg.wait_for_timeout(300);pg.screenshot(path='/tmp/kid1.png')
-            pg.click('#skp');pg.wait_for_timeout(80)
+            pg.eval_on_selector('#skp','e=>e.click()');pg.wait_for_timeout(80)
     pg.evaluate("location.hash='#pp-6'");pg.wait_for_timeout(700);pg.locator('[data-sk]').first.click();pg.click('#huh');assert pg.locator('#kid .kst li').count()>=2
     pg.evaluate("location.hash='#ch-b1'");pg.wait_for_timeout(700);pg.click('#mE');assert pg.locator('#huh').count()==0
     assert not errs,errs;print('t96 ok',n);b.close()

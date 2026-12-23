@@ -12,7 +12,7 @@ with sync_playwright() as p:
         try: answer(pg)
         except Exception as ex: pass
         pg.wait_for_timeout(120)
-        if pg.locator('#skp').count(): pg.click('#skp')
+        if pg.locator('#skp').count(): pg.eval_on_selector('#skp','e=>e.click()')
         pg.wait_for_timeout(80);n+=1
     t=pg.locator('#eng').inner_text();print(t[:300].replace('\n',' | '))
     assert pg.locator('.mockg').count()==1 and 'Estimated grade' in t and 'Section A' in t

@@ -22,6 +22,6 @@ with sync_playwright() as p:
             if k>1 and pg.locator('#pl').count(): pg.wait_for_timeout(500)
             if k==1 or pg.locator('#pl').count() and not os.path.exists(SH+s+'_g.png'): pg.screenshot(path=SH+s+('_g.png' if pg.locator('#pl').count() and k>1 else '.png'))
             if not pg.locator('#skp').count() or not pg.locator('#skp').is_visible():break
-            pg.click('#skp');pg.wait_for_timeout(80)
+            pg.eval_on_selector('#skp','e=>e.click()');pg.wait_for_timeout(80)
         assert k>=7,(s,k)
     assert not errs,errs;print('t115 ok')

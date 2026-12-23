@@ -14,5 +14,6 @@ h=open(os.path.join(R,'index.html')).read()
 h=h.replace('<head>','<head><meta name="robots" content="noindex">',1)
 h=re.sub(r'<link rel="canonical"[^>]*>','',h)
 h=h.replace('<link rel="manifest" href="/manifest.webmanifest">','')
+h=re.sub(r'href="((?:about|contact|faq|features|privacy|schools|status|terms|trust)\.html|guides/)"',r'href="/\1"',h)  # public pages live one level up
 open(os.path.join(D,'index.html'),'w').write(h)
 print('demo built')

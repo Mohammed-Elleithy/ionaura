@@ -5,7 +5,7 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/demo/index.html#ch-p1');pg.wait_for_timeout(900)
     print('start',pg.locator('#pos').inner_text())
     pg.locator('#secs button', has_text='Motion').first.click();pg.wait_for_timeout(300)
-    for k in range(4): pg.click('#skp');pg.wait_for_timeout(100)
+    for k in range(4): pg.eval_on_selector('#skp','e=>e.click()');pg.wait_for_timeout(100)
     print('before',pg.locator('#pos').inner_text())
     pg.reload();pg.wait_for_timeout(1200)
     print('after',pg.locator('#pos').inner_text(), pg.locator('.secs [aria-pressed=true]').inner_text())

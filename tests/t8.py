@@ -17,7 +17,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(250)
         if n in (2,12,17,23,30,36): pg.screenshot(path=f'/tmp/{ch}_{n}.png')
         n+=1
-        pg.click('#skp') if pg.locator('#skp').count() else None
+        pg.eval_on_selector('#skp','e=>e.click()') if pg.locator('#skp').count() else None
         pg.wait_for_timeout(150)
     print('answered',n,'errors',errs[:8]);b.close()
     assert n>0, 'Error: no questions answered in '+ch

@@ -1,0 +1,10 @@
+Copyright (c) 2026 Mohammed Elleithy (Ionaura). All rights reserved.
+
+This code and content (questions, explanations, lessons, pictures, simulators and designs) can be read here because the
+website is published from this repository. That is not a licence to use it: no part may be copied, republished, sold or used
+to run another service without written permission from the owner.
+
+Third-party parts keep their own licences:
+- three.js (vendor/three.js): MIT
+- supabase-js, PptxGenJS, qrcode (vendor/): MIT
+- Lesson voice made with the Kokoro model: Apache 2.0

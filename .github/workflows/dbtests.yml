@@ -27,4 +27,5 @@ jobs:
       - name: Build database from migrations
         run: bash tests/db/build.sh "-h localhost -U postgres" ionaura_test
       - name: Run database tests
-        run: psql -h localhost -U postgres -d ionaura_test -v ON_ERROR_STOP=1 -f tests/db/test.sql 2>&1 | tee /tmp/out.txt; grep -q "DB TESTS PASSED" /tmp/out.txt
+        shell: bash
+        run: set -o pipefail; psql -h localhost -U postgres -d ionaura_test -v ON_ERROR_STOP=1 -f tests/db/test.sql 2>&1 | tee /tmp/out.txt; grep -q "DB TESTS PASSED" /tmp/out.txt
