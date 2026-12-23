@@ -31,7 +31,7 @@ with sync_playwright() as p:
         if i=='b7-hr':
             pg.click('#lsimB [data-a="2"]');pg.wait_for_timeout(4000);pg.click('#lsimB #vhc');pg.wait_for_timeout(15800);t=pg.inner_text('#lsimB #vho');assert 'beats per minute' in t,t
         pg.screenshot(path=SH+i+'.png')
-    go('#lab');assert pg.locator('text=Rate of transpiration with a potometer').count()>=1
+    go('#lab');pg.wait_for_selector('.labch');assert pg.locator('#lc-b7 .hwc').count()>=3;assert pg.locator('text=Rate of transpiration with a potometer').count()>=1
     # Paper 6 set: exactly 10 marks, renders
     m=pg.evaluate("()=>{const S=P6.SETS.find(s=>s.id==='pot');let t=[];for(let k=0;k<20;k++){const [st,qs]=S.make();t.push(qs.reduce((a,q)=>a+(q.ty==='self'?q.max:(q.m||1)),0));}return t}")
     assert all(x==10 for x in m),m

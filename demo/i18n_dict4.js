@@ -753,5 +753,13 @@ I18N.add({
 "The picture shows the correct way.":["A imagem mostra a forma correta.", "La imagen muestra la forma correcta."],
 "Weigh the product":["Pesar o produto", "Pesar el producto"],
 "Every decision was right.":["Todas as decisões estavam certas.", "Todas las decisiones fueron correctas."],
-"Not quite.":["Quase.", "Casi."]
+"Not quite.":["Quase.", "Casi."],
+"# practical":["# prática", "# práctica"],
+"# practicals":["# práticas", "# prácticas"],
+"# of # complete":["# de # completas", "# de # completas"],
+"Open the chapter ›":["Abrir o capítulo ›", "Abrir el capítulo ›"],
+"Labels":["Legendas", "Etiquetas"],
+"Ions and electrons":["Iões e eletrões", "Iones y electrones"],
+"Switch on":["Ligar", "Encender"],
+"Chapters with practicals":["Capítulos com práticas", "Capítulos con prácticas"]
 });
