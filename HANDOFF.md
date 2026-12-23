@@ -66,3 +66,7 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 - TODO: page-by-page check of all 36 chapters against the book (only headings were checked before 23 Dec 2026). Record the result per chapter in CURRICULUM.md.
 
 - 23 Dec, confirmed by Mo in real PowerPoint: the arrow key shows the answers on slides 20 and 25 of the final Enzymes deck. Use the same animation method in every new deck.
+
+**3D lab (23 Dec 2026)**
+- Files: m3d.js (viewer, list, quizzes, pages), m3d_b.js / m3d_c.js / m3d_p.js (models), m3d.css, vendor/three.js (three 0.188, MIT, own bundle: only the exported names exist), img/3d/<id>.webp (thumbnails). Loaded only when a model opens. New files must also be listed in tools/build_demo.py.
+- Mo's rule from the osmosis practical: a picture must show the reason for the correct answer (water arrows, size at the start, mass on a balance) and must use the same substance, numbers and apparatus as the question. labfix.js holds the pictures made for that.
