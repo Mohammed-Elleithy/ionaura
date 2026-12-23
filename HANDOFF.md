@@ -42,3 +42,21 @@ B7 was "on hold" (never confirmed since); topic order for Year 11; staging Supab
 ## Registering a new chapter
 `python3 tools/register.py <id> <previous chapter id> <migration number>` adds the script tag, bank.js, run.sh, guide page and question_bank migration. Then add flashcards, worked examples, help.js, practicals.js, paper6.js entries and a test (t100 is a good model).
 Start a new chapter file with the shared drawing helpers in `tools/chapter_head.js` (paste them at the top of the block; see p6, b11, c11).
+
+## Owner's rules for content (set by Mr. Mo, 23 Dec 2026). Follow these every time
+**Sources, in this order**
+1. Read the whole chapter of the Cambridge coursebook (Combined and Co-ordinated Sciences, 2nd ed. 2023) page by page FIRST. It is the main reference. The PDF is private: never commit it, its pictures, its text or its questions to this public repo.
+2. Then map everything to the newest official 0654 syllabuses: 2025-2027 (Year 11 now) and 2028-2029 (Year 10 now, exams in 2028).
+3. Anything in the book that is not in the syllabus is kept but marked "Extra", on the website and in PowerPoints. Supplement content is never Extra.
+4. Before saying a chapter is finished, check it against the book page by page. Nothing may be missed. Say honestly what was not checked.
+
+**PowerPoints for Mr. Mo** (private files, sent to him, never in this repo)
+- His slide style: see the skill textbook-to-teaching-slides. Text on the left fills its space (largest size that fits).
+- Right side: an original 3D picture made in Blender (tools/render3d) instead of an empty "VISUAL SPACE" box. It must be scientifically exact: products look different from substrates, a polymer is a long chain.
+- Every textbook figure, table and photo goes on the next slide, with the same title.
+- All textbook questions, practicals, activities, projects and practice questions, each with ✓ mark-scheme answers.
+- Interactive and never boring: animation, answers that appear on click, clickable quiz slides, a clickable menu.
+
+**Website**
+- Same coverage as the book and syllabus, but with original wording, questions and pictures only.
+- TODO: page-by-page check of all 36 chapters against the book (only headings were checked before 23 Dec 2026). Record the result per chapter in CURRICULUM.md.
