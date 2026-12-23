@@ -1,0 +1,524 @@
+@b1
+Movement|movimento|movimiento
+Respiration|respiração celular|respiración celular
+Sensitivity|sensibilidade|sensibilidad
+Growth|crescimento|crecimiento
+Reproduction|reprodução|reproducción
+Excretion|excreção|excreción
+Nutrition|nutrição|nutrición
+Nucleus|núcleo|núcleo
+Cell membrane|membrana celular|membrana celular
+Cytoplasm|citoplasma|citoplasma
+Mitochondria|mitocôndrias|mitocondrias
+Ribosomes|ribossomas|ribosomas
+Cell wall|parede celular|pared celular
+Chloroplast|cloroplasto|cloroplasto
+Vacuole (plant cell)|vacúolo|vacuola
+Tissue|tecido|tejido
+Organ|órgão|órgano
+Organ system|sistema de órgãos|sistema de órganos
+Root hair cell|célula do pelo radicular|célula del pelo radical
+Red blood cell|glóbulo vermelho|glóbulo rojo
+Magnification|ampliação|aumento
+Microscope|microscópio|microscopio
+@b2
+Diffusion|difusão|difusión
+Concentration gradient|gradiente de concentração|gradiente de concentración
+Osmosis|osmose|ósmosis
+Water potential|potencial hídrico|potencial hídrico
+Partially permeable membrane|membrana parcialmente permeável|membrana parcialmente permeable
+Turgid|túrgido|turgente
+Flaccid|flácido|flácido
+Plasmolysis|plasmólise|plasmólisis
+Turgor pressure|pressão de turgescência|presión de turgencia
+Active transport|transporte ativo|transporte activo
+Protein carriers|proteínas transportadoras|proteínas transportadoras
+@b3
+Carbohydrates|hidratos de carbono|hidratos de carbono
+Starch|amido|almidón
+Glycogen|glicogénio|glucógeno
+Cellulose|celulose|celulosa
+Fats and oils|gorduras e óleos|grasas y aceites
+Fatty acids|ácidos gordos|ácidos grasos
+Proteins|proteínas|proteínas
+Amino acids|aminoácidos|aminoácidos
+Starch test|teste do amido|prueba del almidón
+Reducing sugar test|teste do açúcar redutor|prueba del azúcar reductor
+Protein test|teste das proteínas|prueba de las proteínas
+@b4
+Catalyst|catalisador|catalizador
+Enzyme|enzima|enzima
+Active site|centro ativo|centro activo
+Substrate|substrato|sustrato
+Enzyme–substrate complex|complexo enzima-substrato|complejo enzima-sustrato
+Specificity|especificidade|especificidad
+Optimum temperature|temperatura ótima|temperatura óptima
+Denatured|desnaturada|desnaturalizada
+Optimum pH|pH ótimo|pH óptimo
+@b5
+Photosynthesis|fotossíntese|fotosíntesis
+Chlorophyll|clorofila|clorofila
+Nitrate ions|iões nitrato|iones nitrato
+Magnesium ions|iões magnésio|iones magnesio
+Palisade mesophyll|mesófilo em paliçada|mesófilo en empalizada
+Spongy mesophyll|mesófilo esponjoso|mesófilo esponjoso
+Stomata and guard cells|estomas e células-guarda|estomas y células oclusivas
+Destarching a plant|retirar o amido de uma planta|agotar el almidón de una planta
+Limiting factor|fator limitante|factor limitante
+@b6
+Balanced diet|dieta equilibrada|dieta equilibrada
+Vitamin C|vitamina C|vitamina C
+Vitamin D|vitamina D|vitamina D
+Calcium|cálcio|calcio
+Iron|ferro|hierro
+Dietary fibre|fibra alimentar|fibra alimentaria
+Ingestion|ingestão|ingestión
+Mechanical (physical) digestion|digestão mecânica (física)|digestión mecánica (física)
+Chemical digestion|digestão química|digestión química
+Amylase|amilase|amilasa
+Protease|protease|proteasa
+Lipase|lipase|lipasa
+Bile|bílis|bilis
+Absorption|absorção|absorción
+Assimilation|assimilação|asimilación
+Egestion|egestão|egestión
+Stomach|estômago|estómago
+Liver|fígado|hígado
+Small intestine|intestino delgado|intestino delgado
+Large intestine|intestino grosso|intestino grueso
+@b7
+Xylem|xilema|xilema
+Phloem|floema|floema
+Pathway of water|percurso da água|recorrido del agua
+Transpiration|transpiração|transpiración
+Wilting|murchidão|marchitamiento
+Potometer|potómetro|potómetro
+Translocation|translocação|translocación
+Source and sink|fonte e destino|fuente y sumidero
+Circulatory system|sistema circulatório|sistema circulatorio
+Double circulation|circulação dupla|circulación doble
+Atria and ventricles|aurículas e ventrículos|aurículas y ventrículos
+Heart valves|válvulas do coração|válvulas del corazón
+Septum|septo|tabique
+Coronary heart disease|doença coronária|enfermedad coronaria
+Artery|artéria|arteria
+Vein|veia|vena
+Capillary|capilar|capilar
+Red blood cells|glóbulos vermelhos|glóbulos rojos
+White blood cells|glóbulos brancos|glóbulos blancos
+Platelets and clotting|plaquetas e coagulação|plaquetas y coagulación
+Plasma|plasma|plasma
+@b8
+Pathogen|agente patogénico|patógeno
+Transmissible disease|doença transmissível|enfermedad transmisible
+Direct contact|contacto direto|contacto directo
+Indirect transmission|transmissão indireta|transmisión indirecta
+Virus|vírus|virus
+Skin|pele|piel
+Mucus|muco|moco
+Stomach acid|ácido do estômago|ácido del estómago
+Antigen|antigénio|antígeno
+Antibody|anticorpo|anticuerpo
+Active immunity|imunidade ativa|inmunidad activa
+Vaccine|vacina|vacuna
+Toxin|toxina|toxina
+@b9
+Trachea|traqueia|tráquea
+Bronchus|brônquio|bronquio
+Diaphragm|diafragma|diafragma
+Intercostal muscles|músculos intercostais|músculos intercostales
+Alveoli|alvéolos|alvéolos
+Gas exchange|trocas gasosas|intercambio de gases
+Inspired air|ar inspirado|aire inspirado
+Expired air|ar expirado|aire espirado
+Limewater|água de cal|agua de cal
+Aerobic respiration|respiração aeróbia|respiración aerobia
+Anaerobic respiration|respiração anaeróbia|respiración anaerobia
+Lactic acid|ácido lático|ácido láctico
+Yeast|levedura|levadura
+Oxygen debt|dívida de oxigénio|deuda de oxígeno
+@b10
+CNS|sistema nervoso central|sistema nervioso central
+PNS|sistema nervoso periférico|sistema nervioso periférico
+Sensory neurone|neurónio sensorial|neurona sensitiva
+Relay neurone|neurónio de ligação|neurona de conexión
+Motor neurone|neurónio motor|neurona motora
+Synapse|sinapse|sinapsis
+Reflex arc|arco reflexo|arco reflejo
+Reflex action|ato reflexo|acto reflejo
+Effectors|efetores|efectores
+Sense organ|órgão dos sentidos|órgano de los sentidos
+Hormone|hormona|hormona
+Adrenaline|adrenalina|adrenalina
+Testosterone and oestrogen|testosterona e estrogénio|testosterona y estrógeno
+Homeostasis|homeostasia|homeostasis
+Insulin|insulina|insulina
+Glucagon|glucagom|glucagón
+Negative feedback|retroação negativa|retroalimentación negativa
+Vasodilation|vasodilatação|vasodilatación
+Vasoconstriction|vasoconstrição|vasoconstricción
+Hypothalamus|hipotálamo|hipotálamo
+Sweat|suor|sudor
+@b11
+Asexual reproduction|reprodução assexuada|reproducción asexual
+Sexual reproduction|reprodução sexuada|reproducción sexual
+Gamete|gâmeta|gameto
+Zygote|zigoto|cigoto
+Haploid and diploid|haploide e diploide|haploide y diploide
+Species|espécie|especie
+Pollination|polinização|polinización
+Fertilisation|fecundação|fecundación
+Stamen|estame|estambre
+Carpel|carpelo|carpelo
+Petal|pétala|pétalo
+Wind-pollinated flower|flor polinizada pelo vento|flor polinizada por el viento
+Insect-pollinated flower|flor polinizada por insetos|flor polinizada por insectos
+Germination|germinação|germinación
+Testes|testículos|testículos
+Ovary|ovário|ovario
+Oviduct|oviduto|oviducto
+Uterus|útero|útero
+Acrosome|acrossoma|acrosoma
+Ovulation|ovulação|ovulación
+Menstruation|menstruação|menstruación
+STI|infeção sexualmente transmissível|infección de transmisión sexual
+HIV and AIDS|VIH e SIDA|VIH y sida
+Follicle|folículo|folículo
+Dormant seed|semente dormente|semilla latente
+@b12
+Chromosome|cromossoma|cromosoma
+Gene|gene|gen
+DNA|ADN|ADN
+Allele|alelo|alelo
+Human chromosomes|cromossomas humanos|cromosomas humanos
+Sex chromosomes|cromossomas sexuais|cromosomas sexuales
+Mitosis|mitose|mitosis
+Meiosis|meiose|meiosis
+Genotype|genótipo|genotipo
+Phenotype|fenótipo|fenotipo
+Homozygous|homozigótico|homocigótico
+Heterozygous|heterozigótico|heterocigótico
+Dominant|dominante|dominante
+Recessive|recessivo|recesivo
+Offspring|descendentes|descendientes
+@b13
+Variation|variação|variación
+Continuous variation|variação contínua|variación continua
+Discontinuous variation|variação descontínua|variación discontinua
+Mutation|mutação|mutación
+Natural selection|seleção natural|selección natural
+Resistant bacteria|bactérias resistentes|bacterias resistentes
+Selective breeding|reprodução seletiva|cría selectiva
+Drug|droga|droga
+Antibiotics|antibióticos|antibióticos
+@b14
+Food chain|cadeia alimentar|cadena alimentaria
+Food web|teia alimentar|red alimentaria
+Producer|produtor|productor
+Consumer|consumidor|consumidor
+Herbivore and carnivore|herbívoro e carnívoro|herbívoro y carnívoro
+Decomposer|decompositor|descomponedor
+Trophic level|nível trófico|nivel trófico
+Carbon cycle|ciclo do carbono|ciclo del carbono
+@b15
+Biodiversity|biodiversidade|biodiversidad
+Ecosystem|ecossistema|ecosistema
+Habitat|habitat|hábitat
+Deforestation|desflorestação|deforestación
+Extinct|extinto|extinto
+Endangered|em perigo de extinção|en peligro de extinción
+Conservation|conservação|conservación
+Pollution|poluição|contaminación
+Community|comunidade|comunidad
+Artificial insemination (AI)|inseminação artificial|inseminación artificial
+In vitro fertilisation (IVF)|fecundação in vitro|fecundación in vitro
+@c1
+Solid|sólido|sólido
+Liquid|líquido|líquido
+Gas|gás|gas
+Particle|partícula|partícula
+Melting|fusão|fusión
+Melting point|ponto de fusão|punto de fusión
+Freezing|solidificação|solidificación
+Evaporation|evaporação|evaporación
+Boiling|ebulição|ebullición
+Condensation|condensação|condensación
+Volatile|volátil|volátil
+@c2
+Element|elemento|elemento
+Compound|composto|compuesto
+Mixture|mistura|mezcla
+Filtration|filtração|filtración
+Crystallisation|cristalização|cristalización
+Simple distillation|destilação simples|destilación simple
+Fractional distillation|destilação fracionada|destilación fraccionada
+Chromatography|cromatografia|cromatografía
+Proton|protão|protón
+Neutron|neutrão|neutrón
+Electron|eletrão|electrón
+Proton (atomic) number|número atómico|número atómico
+Mass (nucleon) number|número de massa|número másico
+Isotopes|isótopos|isótopos
+Ion|ião|ion
+Ionic bond|ligação iónica|enlace iónico
+Covalent bond|ligação covalente|enlace covalente
+Molecule|molécula|molécula
+Diamond|diamante|diamante
+Graphite|grafite|grafito
+Metallic bonding|ligação metálica|enlace metálico
+@c3
+Molecular formula|fórmula molecular|fórmula molecular
+State symbols|símbolos de estado|símbolos de estado
+Balancing equations|acertar equações|ajustar ecuaciones
+Diatomic elements|elementos diatómicos|elementos diatómicos
+Ionic equation|equação iónica|ecuación iónica
+Relative atomic mass, Ar|massa atómica relativa|masa atómica relativa
+Relative molecular mass, Mr|massa molecular relativa|masa molecular relativa
+Conservation of mass|conservação da massa|conservación de la masa
+Concentration|concentração|concentración
+The mole|a mole|el mol
+Molar gas volume|volume molar de um gás|volumen molar de un gas
+Limiting reactant|reagente limitante|reactivo limitante
+@c4
+Electrolysis|eletrólise|electrólisis
+Electrolyte|eletrólito|electrolito
+Electrode|elétrodo|electrodo
+Anode|ânodo|ánodo
+Cathode|cátodo|cátodo
+Electroplating|galvanoplastia|galvanoplastia
+Hydrogen–oxygen fuel cell|célula de combustível de hidrogénio e oxigénio|pila de combustible de hidrógeno y oxígeno
+@c5
+Exothermic reaction|reação exotérmica|reacción exotérmica
+Endothermic reaction|reação endotérmica|reacción endotérmica
+Reaction pathway diagram|diagrama de energia da reação|diagrama de energía de la reacción
+Enthalpy change, ΔH|variação de entalpia|variación de entalpía
+Activation energy, Ea|energia de ativação|energía de activación
+@c6
+Physical change|mudança física|cambio físico
+Chemical change|mudança química|cambio químico
+Rate of reaction|velocidade da reação|velocidad de reacción
+Collision theory|teoria das colisões|teoría de las colisiones
+Surface area|área de superfície|superficie
+Oxidation|oxidação|oxidación
+Reduction|redução|reducción
+@c7
+Acid|ácido|ácido
+Litmus|tornesol|tornasol
+Methyl orange|alaranjado de metilo|naranja de metilo
+pH scale|escala de pH|escala de pH
+Universal indicator|indicador universal|indicador universal
+Base|base|base
+Alkali|alcali|álcali
+Neutralisation|neutralização|neutralización
+Salt|sal|sal
+Acidic oxides|óxidos ácidos|óxidos ácidos
+Basic oxides|óxidos básicos|óxidos básicos
+Amphoteric oxides|óxidos anfotéricos|óxidos anfóteros
+Precipitate|precipitado|precipitado
+Hydrated and anhydrous|hidratado e anidro|hidratado y anhidro
+Titration|titulação|valoración
+@c8
+Periodic Table|Tabela Periódica|Tabla Periódica
+Group|grupo|grupo
+Period|período|periodo
+Group I metals|metais do Grupo I|metales del Grupo I
+Chlorine|cloro|cloro
+Bromine|bromo|bromo
+Iodine|iodo|yodo
+Halogens|halogéneos|halógenos
+Halogen displacement|deslocamento de halogéneos|desplazamiento de halógenos
+Transition elements|elementos de transição|elementos de transición
+Noble gases|gases nobres|gases nobles
+Metalloid|metaloide|metaloide
+@c9
+Malleable|maleável|maleable
+Ductile|dúctil|dúctil
+Alloy|liga metálica|aleación
+Brass|latão|latón
+Stainless steel|aço inoxidável|acero inoxidable
+Reactivity series|série de reatividade|serie de reactividad
+Displacement|deslocamento|desplazamiento
+Rust|ferrugem|herrumbre
+Barrier methods|métodos de barreira|métodos de barrera
+Sacrificial protection|proteção sacrificial|protección de sacrificio
+Ore|minério|mena
+Blast furnace|alto-forno|alto horno
+Hematite|hematite|hematita
+Bauxite|bauxite|bauxita
+Cryolite|criolite|criolita
+@c10
+Air|ar|aire
+Particulates|partículas em suspensão|partículas en suspensión
+Oxides of nitrogen|óxidos de azoto|óxidos de nitrógeno
+Sulfur dioxide|dióxido de enxofre|dióxido de azufre
+Carbon monoxide|monóxido de carbono|monóxido de carbono
+Acid rain|chuva ácida|lluvia ácida
+Catalytic converter|conversor catalítico|convertidor catalítico
+Greenhouse gases|gases com efeito de estufa|gases de efecto invernadero
+Climate change|alterações climáticas|cambio climático
+Fertiliser|fertilizante|fertilizante
+@c11
+Hydrocarbon|hidrocarboneto|hidrocarburo
+Saturated|saturado|saturado
+Unsaturated|insaturado|insaturado
+Homologous series|série homóloga|serie homóloga
+Fossil fuels|combustíveis fósseis|combustibles fósiles
+Natural gas|gás natural|gas natural
+Petroleum|petróleo|petróleo
+Alkanes|alcanos|alcanos
+Alkenes|alcenos|alquenos
+Cracking|cracking|craqueo
+Ethanol|etanol|etanol
+Fermentation|fermentação|fermentación
+Monomer|monómero|monómero
+Polymer|polímero|polímero
+Addition polymerisation|polimerização por adição|polimerización por adición
+Condensation polymerisation|polimerização por condensação|polimerización por condensación
+Nylon|nylon|nailon
+Ethanoic acid|ácido etanoico|ácido etanoico
+Kerosene|querosene|queroseno
+@c12
+Volumetric pipette|pipeta volumétrica|pipeta aforada
+Burette|bureta|bureta
+Measuring cylinder|proveta|probeta
+Residue and filtrate|resíduo e filtrado|residuo y filtrado
+Solvent|solvente|disolvente
+Solute|soluto|soluto
+Saturated solution|solução saturada|disolución saturada
+Rf value|valor de Rf|valor de Rf
+Purity|pureza|pureza
+Flame colours|cores da chama|colores de la llama
+Repeatable results|resultados repetíveis|resultados repetibles
+@p1
+Scalar|escalar|escalar
+Vector|vetor|vector
+Speed|rapidez|rapidez
+Velocity|velocidade|velocidad
+Acceleration|aceleração|aceleración
+Gradient|declive|pendiente
+Mass|massa|masa
+Weight|peso|peso
+Gravitational field strength|intensidade do campo gravítico|intensidad del campo gravitatorio
+Density|densidade|densidad
+Floating|flutuar|flotar
+Hooke's law|lei de Hooke|ley de Hooke
+Resultant force|força resultante|fuerza resultante
+Friction|atrito|rozamiento
+Moment of a force|momento de uma força|momento de una fuerza
+Principle of moments|princípio dos momentos|principio de los momentos
+Equilibrium|equilíbrio|equilibrio
+Centre of gravity|centro de gravidade|centro de gravedad
+Pressure|pressão|presión
+@p2
+Energy stores|armazenamentos de energia|almacenes de energía
+Energy transfers|transferências de energia|transferencias de energía
+Conservation of energy|conservação da energia|conservación de la energía
+Kinetic energy|energia cinética|energía cinética
+Gravitational potential energy|energia potencial gravítica|energía potencial gravitatoria
+Efficiency|eficiência|eficiencia
+Renewable resource|recurso renovável|recurso renovable
+Non-renewable resource|recurso não renovável|recurso no renovable
+Work done|trabalho realizado|trabajo realizado
+Power|potência|potencia
+Dissipated energy|energia dissipada|energía disipada
+Nuclear fusion|fusão nuclear|fusión nuclear
+Nuclear fission|fissão nuclear|fisión nuclear
+Thermal power station|central térmica|central térmica
+@p3
+Brownian motion|movimento browniano|movimiento browniano
+Gas pressure|pressão de um gás|presión de un gas
+Thermal expansion|dilatação térmica|dilatación térmica
+Conduction|condução|conducción
+Insulator|isolante|aislante
+Convection|convecção|convección
+Thermal radiation|radiação térmica|radiación térmica
+Vacuum flask|garrafa térmica|termo
+@p4
+Transverse wave|onda transversal|onda transversal
+Longitudinal wave|onda longitudinal|onda longitudinal
+Wavelength (λ)|comprimento de onda|longitud de onda
+Frequency (f)|frequência|frecuencia
+Amplitude|amplitude|amplitud
+Reflection|reflexão|reflexión
+Refraction|refração|refracción
+Diffraction|difração|difracción
+Refractive index|índice de refração|índice de refracción
+Critical angle|ângulo crítico|ángulo crítico
+Total internal reflection|reflexão interna total|reflexión interna total
+Principal focus (F)|foco principal|foco principal
+Real image|imagem real|imagen real
+Magnifying glass|lupa|lupa
+Electromagnetic spectrum|espetro eletromagnético|espectro electromagnético
+Loudness and pitch|intensidade e altura do som|volumen y tono
+Ultrasound|ultrassom|ultrasonido
+Echo|eco|eco
+@p5
+Electric charge|carga elétrica|carga eléctrica
+Electric field|campo elétrico|campo eléctrico
+Electric current|corrente elétrica|corriente eléctrica
+Conventional current|corrente convencional|corriente convencional
+d.c. and a.c.|corrente contínua e alternada|corriente continua y alterna
+Ammeter|amperímetro|amperímetro
+Voltmeter|voltímetro|voltímetro
+e.m.f.|força eletromotriz|fuerza electromotriz
+p.d.|diferença de potencial|diferencia de potencial
+Resistance|resistência|resistencia
+Electrical power|potência elétrica|potencia eléctrica
+Electrical energy|energia elétrica|energía eléctrica
+Kilowatt-hour|quilowatt-hora|kilovatio hora
+Magnetic materials|materiais magnéticos|materiales magnéticos
+Magnet|íman|imán
+Electromagnet|eletroíman|electroimán
+@p6
+Circuit|circuito|circuito
+Series circuit|circuito em série|circuito en serie
+Parallel circuit|circuito em paralelo|circuito en paralelo
+Resistor|resistência (componente)|resistencia (componente)
+Variable resistor|resistência variável|resistencia variable
+LED|díodo emissor de luz|diodo emisor de luz
+Fuse|fusível|fusible
+Trip switch|disjuntor|interruptor automático
+Earth wire|fio de terra|cable de tierra
+Double insulation|duplo isolamento|doble aislamiento
+@p7
+Magnetic field|campo magnético|campo magnético
+Solenoid|solenoide|solenoide
+Left-hand rule|regra da mão esquerda|regla de la mano izquierda
+Split-ring commutator|comutador de anel fendido|conmutador de anillo partido
+Electromagnetic induction|indução eletromagnética|inducción electromagnética
+a.c. generator|gerador de corrente alternada|generador de corriente alterna
+Slip rings|anéis coletores|anillos rozantes
+Motor|motor|motor
+Transformer|transformador|transformador
+Step-up and step-down|elevador e redutor|elevador y reductor
+@p8
+Proton number Z|número de protões Z|número de protones Z
+Nucleon number A|número de nucleões A|número de nucleones A
+Fission and fusion|fissão e fusão|fisión y fusión
+Background radiation|radiação de fundo|radiación de fondo
+Alpha (α)|alfa|alfa
+Beta (β⁻)|beta|beta
+Gamma (γ)|gama|gamma
+Ionising|ionizante|ionizante
+Random and spontaneous|aleatório e espontâneo|aleatorio y espontáneo
+Radioactive decay|decaimento radioativo|desintegración radiactiva
+Alpha decay|decaimento alfa|desintegración alfa
+Beta decay|decaimento beta|desintegración beta
+Half-life|meia-vida|semivida
+@p9
+Planet|planeta|planeta
+Asteroid belt|cintura de asteroides|cinturón de asteroides
+Orbit|órbita|órbita
+Orbital speed|rapidez orbital|rapidez orbital
+Gravity|gravidade|gravedad
+Light-year|ano-luz|año luz
+The Sun|o Sol|el Sol
+Star|estrela|estrella
+Red giant|gigante vermelha|gigante roja
+White dwarf|anã branca|enana blanca
+Supernova|supernova|supernova
+Milky Way|Via Láctea|Vía Láctea
+Galaxy|galáxia|galaxia
+Redshift|desvio para o vermelho|corrimiento al rojo
+Big Bang Theory|teoria do Big Bang|teoría del Big Bang
+Universe|Universo|Universo
