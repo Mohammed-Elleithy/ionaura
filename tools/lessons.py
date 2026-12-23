@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Build lessons/<chapter>.js and lessons/index.js from the lesson scripts (kept outside the repo in work/vid) and the timing files of the recorded narration."""
+import sys,os,json,re,shutil
+sys.path.insert(0,'/home/claude/work/vid');from lib import *
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A='/home/claude/work/vid/audio/';os.makedirs(R+'/lessons',exist_ok=True);os.makedirs(R+'/audio',exist_ok=True)
+D={};I={};miss=[]
+for key,title,B in load():
+    c,s=key.split('/');f=A+key.replace('/','-');T=[]
+    if os.path.exists(f+'.json'):
+        j=json.load(open(f+'.json'));t=[spoken(b[1]) for b in B];import hashlib
+        if j['h']!=hashlib.md5('|'.join(t).encode()).hexdigest()[:10]:j=None
+    else:j=None
+    if not j:
+        miss.append(key);at=[];p=.25
+        for b in B:at.append(round(p,2));p+=len(b[1])/14.2+.6
+        j={'h':'0','at':at,'d':round(p,2)}
+        if '--only' in sys.argv:continue
+    elif not os.path.exists(R+'/audio/'+key.replace('/','-')+'.mp3') or os.path.getsize(R+'/audio/'+key.replace('/','-')+'.mp3')!=os.path.getsize(f+'.mp3'):shutil.copy(f+'.mp3',R+'/audio/')
+    D.setdefault(c,{})[s]={'b':[[shown(b[0].lstrip('+')),shown(b[1]),b[2]]+([1] if b[0][0]=='+' else []) for b in B],'at':j['at'],'d':j['d'],'h':j['h']}
+    I[key]=[title,round(j['d'])]
+for c in D:open(f'{R}/lessons/{c}.js','w',encoding='utf8').write('(window.LESSON_DATA=window.LESSON_DATA||{})'+json.dumps([c])+'='+json.dumps(D[c],ensure_ascii=False,separators=(',',':'))+';\n')
+open(R+'/lessons/index.js','w',encoding='utf8').write('window.LESSON_INDEX='+json.dumps(I,ensure_ascii=False,separators=(',',':'))+';\n')
+print(len(I),'lessons,',len(miss),'without sound yet, total min',round(sum(v[1] for v in I.values())/60))
