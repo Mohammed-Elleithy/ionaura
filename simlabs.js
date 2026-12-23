@@ -7,7 +7,7 @@ const L={
 'b8/MATCH':'antigen@180,76|pathogen@180,115',
 'b9/SPIRO':'trachea@186,30|lungs@140,70',
 'b9/DIFF':'oxygen molecules@60,60|thin wall of the alveolus@120,123|blood in the capillary@230,160',
-'b10/THERM':'hair@206,80|hair muscle@232,140|blood vessel near the skin@128,108|sweat gland@313,165',
+'b10/THERM':'^hair@250,152,214|hair muscle@226,134,200|blood vessel near the skin@128,108|sweat gland@313,165',
 'b11/CYCLE':'muscle wall@46,86|lining of the uterus@70,92|egg@290,98',
 'b14/LITTER':'mesh bag@95,120|dead leaves@180,120|soil@320,190',
 'b15/FOREST':'trees hold the soil@112,100|soil@150,225|river@306,214',

@@ -41,7 +41,7 @@ const SKATE={html:()=>`<svg id="sk" viewBox="0 0 340 250" role="img" aria-label=
 /* ---------- simulator 2: stair-climb power lab ---------- */
 const STAIRLAB={html:()=>`<svg id="sl" viewBox="0 0 340 190" role="img" aria-label="A student running up a flight of stairs while a timer runs">
 <path id="slst" fill="#d9dde3" stroke="currentColor" stroke-width="1.5"/><g id="slp"><circle cx="0" cy="-30" r="6" fill="#3d7bff"/><path d="M0 -24V-10M0 -10L-6 0M0 -10L6 0M0 -20L-7 -13M0 -20L7 -14" stroke="#3d7bff" stroke-width="3" stroke-linecap="round"/></g>
-<text id="slt" x="320" y="20" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">0.0 s</text></svg>
+<text id="slt" x="30" y="34" font-size="20" font-weight="700" fill="currentColor">0.0 s</text></svg>
 <label style="display:block">Mass of student: <b id="slmv">55 kg</b> <input id="slm" type="range" min="40" max="90" step="1" value="55" aria-label="Mass of student in kilograms"></label>
 <label style="display:block">Number of steps (each 0.17 m high): <b id="slnv">20</b> <input id="sln" type="range" min="10" max="30" step="1" value="20" aria-label="Number of steps"></label>
 <label style="display:block">Time taken: <b id="sltv">4.0 s</b> <input id="sltm" type="range" min="2" max="10" step="0.1" value="4" aria-label="Time taken in seconds"></label>
@@ -52,11 +52,11 @@ const STAIRLAB={html:()=>`<svg id="sl" viewBox="0 0 340 190" role="img" aria-lab
   const out=()=>{const m=+$('slm').value,n=+$('sln').value,t=+$('sltm').value,h=n*0.17,W=m*g*h,P=W/t;
    $('slmv').textContent=m+' kg';$('slnv').textContent=n;$('sltv').textContent=t.toFixed(1)+' s';
    $('slo').innerHTML=`Height gained h = ${n} × 0.17 = <b>${h.toFixed(2)} m</b> · Weight = mg = ${m} × 9.8 = <b>${(m*g).toFixed(0)} N</b><br>Work done = weight × height = <b>${W.toFixed(0)} J</b> · Power = W ÷ t = ${W.toFixed(0)} ÷ ${t.toFixed(1)} = <b>${P.toFixed(0)} W</b>`;};
-  const place=f=>{const {n,w,hh}=geo(),k=Math.min(n,f*n);$('slp').setAttribute('transform',`translate(${30+k*w+w*0.3} ${180-Math.floor(k)*hh})`);};
+  const place=f=>{const {n,w,hh}=geo(),k=Math.min(n,f*n);$('slp').setAttribute('transform',f?`translate(${30+Math.min(k+.1,n-.45)*w} ${180-Math.min(n,Math.floor(k)+1)*hh})`:'translate(16 180)');};
   const all=()=>{cancelAnimationFrame(raf);out();place(0);$('slt').textContent='0.0 s';};
   ['slm','sln','sltm'].forEach(i=>$(i).oninput=all);
   $('slgo').onclick=()=>{cancelAnimationFrame(raf);const T=+$('sltm').value,t0=performance.now(),D=Math.min(T,3);
-   const f=now=>{if(!box.isConnected)return;const fr=Math.min(1,(now-t0)/1000/D);place(fr);$('slt').textContent=(fr*T).toFixed(1)+' s';if(fr<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);};
+   const f=now=>{if(!box.isConnected)return;const fr=Math.min(1,Math.max(.001,(now-t0)/1000/D));place(fr);$('slt').textContent=(fr*T).toFixed(1)+' s';if(fr<1)raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);};
   all();}};
 
 /* ---------- diagrams ---------- */
