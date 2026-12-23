@@ -240,3 +240,5 @@ lassroom.js/;/classroom.js./
 23 Dec 21:30: ✅ all 180 lessons live · ✅ Portuguese and Spanish subtitles for every scene (1,065 each) · ✅ embed.html: public lessons and 3D models without a login, in the 36 guides and on the front page · ✅ 286 bank pictures and 76 Paper 6 pictures looked at one by one next to their answers. Tests t139 to t141.
 
 23 Dec 21:40: ✅ Science words (#words, words.js, tools/gloss.py): 488 key words in English, Portuguese and Spanish with listen, test, print; on flashcards, in the public guides and as an optional slide. t142.
+
+23 Dec 22:10: ✅ all 441 practical step pictures looked at one by one (nine fixed: 0% line on the osmosis graph, voltmeter across the wire, plates upside down, iron column in the displacement table, cloudy limewater, labels), all worked examples and 610 flashcards read for errors (none found).

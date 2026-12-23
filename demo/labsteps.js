@@ -133,7 +133,7 @@ const A={
  t=>[0,.2,.4,.6,.8,1].map((v,i)=>tb(45+i*54,110,.6,mix('#dcebf4','#e9d9a0',v))+R(40+i*54,L(20,120,c(t*6,i,i+.8)),10,50,'#f3dfa0','stroke="#a98a3f"')+T(45+i*54,68,v.toFixed(1),12)).join('')+T(180,30,'sucrose, mol/dm³',13),
  t=>[0,.4,1].map((v,i)=>{const w=10*(1+[.3,0,-.3][i]*t);return tb(60+i*80,110,.6,mix('#dcebf4','#e9d9a0',v))+R(60+i*80-w/2,116,w,56,'#f3dfa0','stroke="#a98a3f"');}).join('')+SW(310,90,t,Math.round(30*t)+' min',30)+T(140,40,'Water moves in or out by osmosis',13),
  t=>tb(60,110,.6,W)+POT(L(40,226,c(t,.1,.7)),L(110,146,c(t,.1,.7)))+R(110,150,80,8,'#fff',SK)+BL(256,t>.75?'2.90 g':'0.00 g')+T(256,100,'final mass',13),
- t=>t<.5?calc('change ÷ starting mass × 100','(2.90 − 2.54) ÷ 2.54 × 100 = +14%')(t*2):plot('sucrose / mol/dm³','change in mass / %',v=>.95-.85*v+.1*v*v,{n:6})((t-.5)*2)],
+ t=>t<.5?calc('change ÷ starting mass × 100','(2.90 − 2.54) ÷ 2.54 × 100 = +14%')(t*2):plot('sucrose / mol/dm³','change in mass / %',v=>.95-.85*v+.1*v*v,{n:6,x:(t,X,Y)=>LN(58,Y(.6),338,Y(.6),K,2)+T(51,Y(.6)+4,'0',12,'end')+T(336,Y(.6)-6,'0%: mass does not change',11,'end','#0b7a6c')+(t>.6?C(X(.43),Y(.6),5,'none','stroke="#0b7a6c" stroke-width="2.5"'):'')})((t-.5)*2)],
 'b3-food':[
  t=>TL(110,130,[t>.55?mix(IO,BB,c(t,.55,.8)):'#e8c98f',t>.55?IO:'#eee'],70)+dp(135,L(60,96,c(t,0,.3)),IO,c(t,.35,.6))+dp(205,L(60,96,c(t,0,.3)),IO,c(t,.35,.6))+op(c(t,.8,1),T(145,172,'starch',13)+T(215,172,'no starch',13)),
  t=>bk(60,130,96,.7,'#d8eefa')+tb(100,96,.55,mix('#3b82f6',t<.7?'#e7b93a':'#b23a1e',c(t,.3,1)),'',178)+tb(150,96,.55,'#3b82f6','',178)+stm(125,88,t)+SW(290,80,t,'5 min',28)+op(c(t,.8,1),T(100,204,'sugar',12)+T(158,204,'no sugar',12))+T(125,30,"Benedict's + heat",13),
@@ -249,7 +249,7 @@ const A={
  t=>`<ellipse cx="180" cy="160" rx="80" ry="20" fill="#fbf4dc" ${SK}/>`+G(100,150,1,`<ellipse cx="80" cy="-6" rx="82" ry="18" fill="#e8f1f8" opacity=".85" ${SK}/>`,-28*c(t,.05,.3)*(1-c(t,.8,1)))+G(L(320,220,c(t,.2,.45)-c(t,.7,.85)),L(70,150,c(t,.2,.45)-c(t,.7,.85)),1,P('M0 0q-6-8 2-12L50-44l14 18L10 4q-6 2-10-4z','#f0c9a0'))+SW(60,60,c(t,.4,.75),'5 s'),
  t=>E(90,80,'🚰',44)+[0,1,2].map(i=>LN(84+i*7,90+((t*160+i*16)%44),84+i*7,102+((t*160+i*16)%44),'#5fb3ea',3)).join('')+E(90,170,'✋',44)+AR(140,130,180,130)+E(210,146,'🧻',36)+AR(236,130,262,130)+C(308,130,40,'#fbf4dc',SK)+op(c(t,.7,1),C(308,130,7,'#f0c9a0',SK)),
  t=>E(80,150,'✋',50)+E(130,130,'🧼',36)+Array.from({length:7},(_,i)=>C(60+i*12+4*Math.sin(t*20+i),110-10*Math.sin(t*9+i),5,'#fff','stroke="#7fb3d5"')).join('')+SW(200,70,t,'20 s',26)+AR(200,140,250,140)+C(304,130,40,'#fbf4dc',SK)+op(c(t,.8,1),C(304,130,7,'#f0c9a0',SK)),
- t=>G(180,L(100,130,c(t,.4,.7)),1,`<ellipse rx="70" ry="16" fill="#fbf4dc" ${SK}/><ellipse cy="12" rx="74" ry="18" fill="#e8f1f8" opacity=".6" ${SK}/>`+op(c(t,.05,.2),R(-76,-6,16,26,'#fde68a','opacity=".9"'))+op(c(t,.2,.35),R(60,-6,16,26,'#fde68a','opacity=".9"')),180*c(t,.4,.7))+R(60,40,240,146,'none','rx="10" stroke="#64748b" stroke-width="4"')+LB(110,66,'25 °C')+SW(250,76,t,'2 days'),
+ t=>G(180,L(100,130,c(t,.4,.7)),1,`<ellipse rx="70" ry="16" fill="#fbf4dc" ${SK}/><ellipse cy="-12" rx="74" ry="18" fill="#e8f1f8" opacity=".6" ${SK}/>`+op(c(t,.05,.2),R(-76,-6,16,26,'#fde68a','opacity=".9"'))+op(c(t,.2,.35),R(60,-6,16,26,'#fde68a','opacity=".9"')),180*c(t,.4,.7))+R(60,40,240,146,'none','rx="10" stroke="#64748b" stroke-width="4"')+LB(110,66,'25 °C')+SW(250,76,t,'2 days'),
  t=>[22,14,4].map((k,j)=>C(70+j*110,110,46,'#fbf4dc',SK)+Array.from({length:k},(_,i)=>C(70+j*110+34*Math.sqrt((i+.5)/k)*Math.cos(i*2.4),110+34*Math.sqrt((i+.5)/k)*Math.sin(i*2.4),3.6*c(t*1.6,0,1),'#c9a227','stroke="#8a6d1a"')).join('')+op(c(t,.6,1),T(70+j*110,176,`${k} colonies`,13))).join('')+T(180,36,'keep the lids closed',13,'middle',RD)],
 'b8-model':[
  t=>Array.from({length:60},(_,i)=>C(40+(i%12)*25,50+Math.floor(i/12)*30,8,i===27&&t>.4?RD:'#7fb3e6',SK)).join('')+op(c(t,.5,.9),LB(180,200,'1 infected, 0% vaccinated')),
@@ -331,7 +331,7 @@ const A={
  t=>TL(70,110,[0,1,2,3].map(i=>c(t*4,i,i+.7)>=1?['#e8f1f6','#e8f1f6','#cfe3c4',CU][i]:''),56)+['Mg²⁺','Zn²⁺','Fe²⁺','Cu²⁺'].map((s,i)=>T(98+i*56,150,s,13)).join('')+dp(98+56*Math.min(3,Math.floor(t*4)),76,CU,(t*4)%1),
  t=>TL(70,130,['#e8f1f6','#e8f1f6','#cfe3c4',CU],56)+[0,1,2,3].map(i=>R(93+i*56,L(20,121,c(t*4,i,i+.8)),10,18,'#9aa5b1',SK)).join('')+T(182,180,'one metal in every solution, then the next metal',11.5),
  t=>TL(70,130,['#e8f1f6','#e8f1f6','#cfe3c4',mix(CU,'#d9edf7',t)],56)+[0,1,2,3].map(i=>R(93+i*56,121,10,18,i>1?mix('#9aa5b1',i===3?'#b0562a':'#4b5563',t):'#9aa5b1',SK)).join('')+SW(320,70,t,'5 min',26)+op(c(t,.7,1),LB(160,60,'zinc strip: copper forms, blue fades')),
- rec(['metal','Mg²⁺','Zn²⁺','Cu²⁺'],[['Mg','–','✓','✓'],['Zn','✗','–','✓'],['Fe','✗','✗','✓'],['Cu','✗','✗','–']])],
+ rec(['metal','Mg²⁺','Zn²⁺','Fe²⁺','Cu²⁺'],[['Mg','–','✓','✓','✓'],['Zn','✗','–','✓','✓'],['Fe','✗','✗','–','✓'],['Cu','✗','✗','✗','–']])],
 'c9-rust':[
  t=>tb(180,130,.4*c(t,.5,.9),W,G(180,L(40,176,c(t,.1,.4)),1,R(-3,-90,6,88,GY,SK)+R(-9,-94,18,6,GY,SK)))+LB(286,60,'open: air + water'),
  t=>tb(180,130,.62*c(t,.3,.6),W,G(180,L(60,176,c(t,.05,.25)),1,R(-3,-80,6,78,GY,SK)+R(-9,-84,18,6,GY,SK))+op(c(t,.7,.9),R(168,94,24,14,OIL)))+LB(290,60,'boiled water + oil')+op(c(t,.8,1),LB(280,130,'no air')),
@@ -342,7 +342,7 @@ const A={
  t=>fk(110,.5*c(t,0,.5),'#d6e8f2')+fk(250,.5*c(t,.5,1),'#d6e8f2')+T(110,206,'R',14)+T(250,206,'S',14)+(t<1?pour(t<.5?110:250,60,'#c4dfee',(t*2)%1,1,'limewater',165):''),
  t=>fk(110,.5,'#d6e8f2')+fk(250,.5,'#d6e8f2')+op(c(t,.2,.5),P('M103 30V166M117 98V36H243V166M257 98V30','none','#7aa7c7',4))+op(c(t,.5,.8),E(180,30,'👄',26))+T(110,206,'R: air in',13)+T(250,206,'S: air out',13),
  t=>fk(110,.5,mix('#d6e8f2','#e2e8ea',t*.3),t%.5<.25?bub(103,168,140,t*2,5,3,8):'')+fk(250,.5,mix('#d6e8f2','#dfe5e6',t),t%.5>=.25?bub(243,168,140,t*2,5,3,8):'')+P('M103 30V166M117 98V36H243V166M257 98V30','none','#7aa7c7',4)+E(180,34,'👄',26)+(t%.5<.25?AR(84,24,84,70,'#2563eb'):AR(276,70,276,24,'#dc2626'))+T(180,90,t%.5<.25?'breathe in':'breathe out',14),
- t=>fk(110,.5,mix('#d6e8f2','#dfe5e6',t*.35),T(110,176,'✕',18))+fk(250,.5,mix('#d6e8f2','#cfd6d8',t),T(250,176,'✕',18,'middle',K,600))+SW(180,70,t,t<.8?'':'S first: 25 s',26)+T(110,206,'R stays clear',12)+T(250,206,'S turns cloudy',12),
+ t=>fk(110,.5,mix('#d6e8f2','#dfe5e6',t*.35),T(110,176,'✕',18))+fk(250,.5,mix('#d6e8f2','#f7f6f0',t),op(1-c(t,.2,.8),T(250,176,'✕',18,'middle',K,600)))+SW(180,70,t,t<.8?'':'S first: 25 s',26)+T(110,206,'R stays clear',12)+T(250,206,'S turns cloudy',12),
  t=>fk(250,.5,'#cfd6d8')+T(250,206,'S: cloudy',13)+E(110,136,'✋',L(40,66,c(t,.1,.5)))+LB(110,40,'stop now')+T(110,170,'more carbon dioxide',12.5)+T(110,186,'in the air you breathe out',12.5)],
 'b9-yeast':[
  t=>tri(150)+bun(150,1-c(t,.6,.7))+bk(115,70,66,.6,'#eaf4f7',bub(150,104,72,t*(t<.6?1:0),8,3,22),109)+op(c(t,.7,1),LB(280,90,'let it cool'))+E(280,60,t>.7?'❄️':'🔥',28)+T(270,140,'removes oxygen',12.5),
@@ -411,7 +411,7 @@ const A={
 'p5-ohm':[
  t=>op(c(t,0,.2),PS(70,40,'2 V'))+op(c(t,.2,.4),P('M104 40H150M176 40h20M234 40h80v120','none',K)+LN(150,40,174,28,K,3)+MT(215,40,'A'))+R(60,152,254,16,'#ffe9a8',SK)+LN(60,152,314,152,'#8b5e3c',4)+P('M36 40H20V152H60','none',K)+op(c(t,.6,.9),P('M80 152V104H166M204 104H290V152','none','#2563eb')+MT(185,104,'V')),
  t=>R(40,120,280,18,'#ffe9a8',SK)+LN(40,120,320,120,'#8b5e3c',4)+G(60,L(40,118,c(t,0,.4)),1,P('M-6-26L0 0L6-26z',RD))+G(L(300,112,c(t,.4,.8)),118,1,P('M-6-26L0 0L6-26z','#111'))+op(c(t,.8,1),AR(62,156,110,156)+AR(110,156,62,156)+LB(86,180,'20 cm')),
- t=>PS(70,60)+P(`M104 60H150M184 60H226M264 60h50v110H20V60h16`,'none',K)+LN(150,60,L(176,184,c(t,.2,.35)-c(t,.8,.95)),L(38,60,c(t,.2,.35)-c(t,.8,.95)),K,3)+MT(245,60,'A',t>.35&&t<.85?'0.94 A':'0.00 A')+MT(170,136,'V',t>.35&&t<.85?'1.1 V':'0.0 V')+LB(180,20,t<.35?'close the switch':t<.8?'read both meters':'open the switch'),
+ t=>PS(70,60)+P(`M104 60H150M184 60H226M264 60h50v110H20V60h16`,'none',K)+LN(150,60,L(176,184,c(t,.2,.35)-c(t,.8,.95)),L(38,60,c(t,.2,.35)-c(t,.8,.95)),K,3)+MT(245,60,'A',t>.35&&t<.85?'0.94 A':'0.00 A')+P('M96 170V112H150M190 112H244V170','none','#2563eb')+LN(90,170,250,170,'#8b5e3c',6)+MT(170,112,'V',t>.35&&t<.85?'1.1 V':'0.0 V')+LB(180,20,t<.35?'close the switch':t<.8?'read both meters':'open the switch'),
  vals(['20 cm','40 cm','60 cm','80 cm','100 cm'],(i,v,q)=>P(`M60 96V64H81M119 64H221M259 64H${n(60+(i+q)*48+4)}`,'none','#2563eb',2,'opacity="0"')+P(`M60 94V42H221M${n(60+(i+q)*48+4)} 94V50H259`,'none','#2563eb',2)+P(`M60 94V72H81M119 72H150M176 72H200V160H${n(60+(i+q)*48+4)}V120`,'none',K,2)+CE(163,72)+R(40,120,280,18,'#ffe9a8',SK)+LN(40,120,320,120,'#8b5e3c',4)+LN(60,120,60+(i+q)*48+4,120,RD,6)+G(60,118,1,P('M-6-26L0 0L6-26z',RD))+G(60+(i+q)*48+4,118,1,P('M-6-26L0 0L6-26z','#111'))+MT(100,64,'A',['0.94','0.70','0.54','0.44','0.38'][i])+MT(240,64,'V',['1.1','1.7','1.9','2.1','2.3'][i])),
  calc('20 cm: 1.1 V and 0.94 A','R = V ÷ I = 1.1 ÷ 0.94','R = 1.2 Ω'),
  plot('length / cm','resistance / Ω',v=>.9*v,{n:6})],
@@ -743,7 +743,7 @@ const NOTE={
 ['>stained xylem@216,110|>unstained cells@180,110|hand lens@240,120','Only the xylem is stained, because xylem carries water.'],
 ['ruler@166,120|dye level@128,72|celery@134,150','Speed = distance moved by the dye ÷ time.']],
 'b7-hr':[
-['>two fingers@66,90|>wrist: pulse@230,136|stopwatch@300,50','Each pulse is one heartbeat. Do not use your thumb, because it has its own pulse.'],
+['>two fingers@256,88|>wrist: pulse@230,136|stopwatch@300,50','Each pulse is one heartbeat. Do not use your thumb, because it has its own pulse.'],
 ['step@200,170|stopwatch@310,80','Working muscles need more oxygen and glucose, so the heart beats faster.'],
 ['pulse at the wrist@206,120|heart beats faster@60,100','Count at once, because the rate starts to fall as soon as you stop.'],
 ['','The heart rate returns to the resting rate. In fit people this takes less time.'],
@@ -965,7 +965,7 @@ const NOTE={
 'p5-ohm':[
 ['power supply@70,40|>ammeter@215,40|>voltmeter@185,104|resistance wire@120,152','The ammeter is in series. The voltmeter is across the wire.'],
 ['>crocodile clips@60,95|wire@190,120|metre rule@240,130','The clips choose the length of wire that you test.'],
-['power supply@70,60|ammeter@245,60|voltmeter@170,136','Open the switch between readings, because a hot wire has a higher resistance.'],
+['power supply@70,60|ammeter@245,60|voltmeter@170,112|resistance wire@120,170','Open the switch between readings, because a hot wire has a higher resistance.'],
 ['wire being tested@110,120|clips@60,100','In a longer wire, electrons collide with more metal ions, so the current is smaller.'],
 ['','Resistance is measured in ohms.'],
 ['','A straight line through the origin: resistance is directly proportional to length.']],
@@ -1061,7 +1061,7 @@ const NOTE={
 ['>wire support@118,110|magnet@180,125|cell@180,170','The supports carry the current to the coil.'],
 ['coil@180,50|support@110,110|magnet@180,145|cell@180,176','A wire with a current in a magnetic field has a force on it. Each side of the coil is pushed in an opposite direction.'],
 ['magnet turned over@180,142|coil@180,50','When the field is reversed, the forces are reversed too.'],
-['more turns or a stronger magnet@180,50','A larger force turns the coil faster.']],
+['coil@180,50','A larger force turns the coil faster.']],
 'b13-var':[
 ['little finger@112,90|thumb@250,110|ruler@180,165','Hand span can have any value in a range: this is continuous variation.'],
 ['','Groups of equal width make the pattern easy to see.'],
