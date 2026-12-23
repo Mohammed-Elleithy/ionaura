@@ -1,0 +1,41 @@
+/* Ionaura "My 10 minutes": one button. It chooses what helps the student most today and puts it in order:
+   old mistakes first, then the lesson of the topic to improve, then five questions that become easier or harder, then the result. */
+window.IonTen=C=>{'use strict';
+const{E,CHM,QM,esc,fixList,secList,virtCh,imagesFor,onResultFactory,covered,getAtt}=C;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ion-ten-'+k))??d;}catch(e){return d;}},put=(k,v)=>{try{localStorage.setItem('ion-ten-'+k,JSON.stringify(v));}catch(e){}};
+const usable=q=>q&&!q.xt&&!q.grp&&!q.sample&&!['drill','draw','plot'].includes(q.ty);
+/* how hard is a question? 1 = one choice, 4 = a long explanation */
+const hard=q=>({mcq:1,quick:1.1,match:1.4,sort:1.3,cloze:1.5,label:1.3,order:1.8,num:2.1,table:2.3,self:2}[q.ty]||1.5)+(q.x?.6:0)+Math.max(0,E.N(q)-1)*.35;
+const clean=n=>String(n).replace(/^[BCP]\d+\.\d+\s*/,'');
+/* which topic helps most: weak or new topics first, but not the one from the last hours */
+const rank=()=>{const att=getAtt(),S=Object.fromEntries(secList(att).map(x=>[x.ch+'|'+x.name,x])),last={},tried={};att.forEach(a=>{const q=QM[a.chapter+'/'+a.question_id];if(!q)return;const k=a.chapter+'|'+q.s;last[k]=Math.max(last[k]||0,+new Date(a.created_at));(tried[k]=tried[k]||new Set()).add(a.question_id);});
+ const L=[];for(const c of Object.values(CHM))for(const[k,n]of c.sections){if(k==='drill'||k==='prac'||!covered(c.id,k))continue;const Q=c.questions.filter(q=>q.s===k&&usable(q));if(Q.length<4)continue;const s=S[c.id+'|'+n],key=c.id+'|'+k,h=(Date.now()-(last[key]||0))/36e5,fresh=Q.filter(q=>!(tried[key]||new Set()).has(q.id)).length;
+  let v=s?1-s.p:.62;if(window.IonVid&&IonVid.has(c.id,k))v+=.06;if(h<20)v-=.5;else if(s&&s.p>=.8&&h>24*14)v+=.25;if(!fresh)v-=.15;L.push({c:c.id,s:k,n:clean(n),code:c.code,p:s?s.p:null,v:v+Math.random()*.04});}
+ return L.sort((a,b)=>b.v-a.v).slice(0,8);};
+const view=app=>{const T=rank();if(!T.length){app.innerHTML=`<section class="band"><div class="wrap"><p class="lede">Your class has not covered a topic with questions yet.</p><a class="btn p" href="#learn">Open the curriculum</a></div></section>`;return;}
+ let ti=0;const F=fixList(getAtt()),due=F.due.map(x=>x.k).filter(k=>usable(QM[k])).slice(0,3),days=get('days',[]);
+ const D0=new Date().toLocaleDateString('en-CA');let st=0;const y=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA');};let run=days.includes(D0)?1:0;for(let i=1;days.includes(y(i));i++)run++;
+ const ses={warm:[0,0],main:[0,0],hist:[]};
+ const intro=()=>{const t=T[ti],vid=window.IonVid&&IonVid.has(t.c,t.s),I=vid?IonVid.IDX[t.c+'/'+t.s]:null;
+  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>⚡ My 10 minutes</h1><p>One button. We choose what helps you most today.</p></div>${run?`<div class="tnd"><b>${run}</b><span>${run>1?'days in a row':'day in a row'}</span></div>`:''}</div></section><section class="band"><div class="wrap tn"><ol class="tnl">
+   ${due.length?`<li><i>🔁</i><div><b>Warm-up</b><span>${due.length===1?'1 old mistake to put right':due.length+' old mistakes to put right'}</span></div></li>`:''}
+   ${vid?`<li><i>🎬</i><div><b>${esc(t.code)} ${esc(I[0])}</b><span>A short lesson with voice</span></div><button type="button" class="btn g sm" id="tnx">↻ <span>Another topic</span></button></li>`:`<li><i>🎯</i><div><b>${esc(t.code)} ${esc(t.n)}</b><span>${t.p==null?'New topic':'Your score now:'} ${t.p==null?'':Math.round(t.p*100)+'%'}</span></div><button type="button" class="btn g sm" id="tnx">↻ <span>Another topic</span></button></li>`}
+   <li><i>🧠</i><div><b>5 questions</b><span>They become easier or harder to fit you</span></div></li></ol><button type="button" class="btn p" id="tng">▶ <span>Start</span></button></div></section>`;
+  document.getElementById('tnx').onclick=()=>{ti=(ti+1)%T.length;intro();};document.getElementById('tng').onclick=()=>due.length?warm():lesson();};
+ const steps=()=>[due.length?'🔁':'','🎬','🧠','🏁'].filter(Boolean);
+ const head=(k,t)=>`<section class="hero sm m3h"><div class="hw2"><div><a href="#home" class="back">← Home</a><h1>${t}</h1></div><div class="tnp" aria-hidden="true">${steps().map(x=>`<i class="${x===k?'on':steps().indexOf(x)<steps().indexOf(k)?'dn':''}">${x}</i>`).join('')}</div></div></section>`;
+ const mount=async(items,title,k,next,onR)=>{const ch=virtCh(items);app.innerHTML=head(k,title)+'<main class="eng tne" id="eng"></main>';scrollTo(0,0);const im=await imagesFor(items).catch(()=>({}));const el=document.getElementById('eng');if(!el)return;const f=onResultFactory(null,'practice');E.mount(el,{ch,pool:ch.questions,mode:'practice',images:im,flow:next,onResult:r=>{onR(r);return f(r);}});};
+ const item=k=>{const[c,id]=k.split('/');return{c,id,q:QM[k]};};
+ const warm=()=>mount(due.map(item),'🔁 Warm-up','🔁',lesson,r=>{ses.warm[0]+=r.got;ses.warm[1]+=r.of;});
+ const lesson=()=>{const t=T[ti];if(!(window.IonVid&&IonVid.has(t.c,t.s)))return main();app.innerHTML=head('🎬',esc(IonVid.IDX[t.c+'/'+t.s][0]))+'<div id="tnv"></div>';scrollTo(0,0);IonVid.play(document.getElementById('tnv'),t.c+'~'+t.s,{embed:1,done:main});};
+ /* five questions, one at a time: right → harder, wrong → easier */
+ const main=()=>{if(window.IonVid)IonVid.stop();const t=T[ti],att=getAtt(),seen=new Set(att.filter(a=>a.chapter===t.c).map(a=>a.question_id)),pool=CHM[t.c].questions.filter(q=>q.s===t.s&&usable(q));let lv=t.p==null?1.2:t.p<.4?1.1:t.p<.7?1.7:2.4,n=0;const used=new Set(),NQ=Math.min(5,pool.length);ses.p0=t.p;
+  const one=()=>{if(n>=NQ)return fin();const lastTy=ses.hist.length?ses.hist[ses.hist.length-1].ty:'';const c=pool.filter(q=>!used.has(q.id)).map(q=>[Math.abs(hard(q)-lv)+(seen.has(q.id)?.7:0)+(q.ty===lastTy?.35:0)+Math.random()*.2,q]).sort((a,b)=>a[0]-b[0])[0];if(!c)return fin();const q=c[1];used.add(q.id);n++;
+   mount([{c:t.c,id:q.id,q}],`🧠 ${n} / ${NQ} <small class="tnh">${'●'.repeat(Math.max(1,Math.min(4,Math.round(hard(q)))))}${'○'.repeat(4-Math.max(1,Math.min(4,Math.round(hard(q)))))}</small>`,'🧠',one,r=>{const ok=r.got===r.of;ses.main[0]+=r.got;ses.main[1]+=r.of;ses.hist.push({ok,ty:q.ty,h:hard(q),part:r.got/r.of});lv=Math.max(1,Math.min(3.8,lv+(ok?.6:r.got?-.1:-.6)));});};one();};
+ const fin=()=>{const t=T[ti];if(!days.includes(D0)){days.push(D0);put('days',days.slice(-60));run++;}const[a,b]=ses.main,pc=b?a/b:0,H=ses.hist,top=Math.max(...H.filter(h=>h.ok).map(h=>h.h),0);const nx=rank().find(x=>x.c+x.s!==t.c+t.s);
+  const msg=pc>=.8?'Excellent. This topic is getting strong.':pc>=.5?'Good work. One more session on this topic will make it strong.':'This topic is still hard. That is normal. Watch the lesson again tomorrow and try once more.';
+  app.innerHTML=head('🏁','🏁 Well done!')+`<section class="band"><div class="wrap tn"><div class="tnr"><div class="tng" style="--v:${Math.round(pc*100)}"><b>${Math.round(pc*100)}%</b></div><div><h2>${esc(t.code)} ${esc(t.n)}</h2><p>${msg}</p><p class="tnd2">${H.map(h=>`<i class="${h.ok?'ok':h.part?'half':'no'}" title="${h.ok?'right':h.part?'partly right':'wrong'}">${h.ok?'✓':h.part?'◐':'✗'}</i>`).join('')}</p>${ses.warm[1]?`<p><span>Warm-up:</span> <b>${ses.warm[0]} / ${ses.warm[1]}</b></p>`:''}${top>=2.4?'<p>💪 <span>You answered a difficult question correctly.</span></p>':''}<p>🔥 <b>${run}</b> <span>${run>1?'days in a row':'day in a row'}</span></p></div></div>
+  ${H.some(h=>!h.ok)?'<p class="note">The questions that you got wrong come back tomorrow.</p>':''}<div class="acts"><a class="btn p" href="#home">Finish</a><button type="button" class="btn g" id="tna">⚡ <span>Another 10 minutes</span></button>${window.IonVid&&IonVid.has(t.c,t.s)?`<a class="btn g" href="#vid-${t.c}~${t.s}">🎬 <span>Watch the lesson</span></a>`:''}</div>${nx?`<p class="note"><span>Next time:</span> <b>${esc(nx.code)} ${esc(nx.n)}</b></p>`:''}</div></section>`;scrollTo(0,0);document.getElementById('tna').onclick=()=>view(app);};
+ intro();};
+const card=()=>{const days=get('days',[]),D0=new Date().toLocaleDateString('en-CA'),dn=days.includes(D0);return`<a class="tnc ${dn?'dn':''}" href="#ten"><span>⚡</span><div><b>My 10 minutes</b><small>${dn?'Done today. You can do another one.':'We choose what helps you most today'}</small></div><em>${dn?'✓':'Start ›'}</em></a>`;};
+return{view,card,rank,hard};};

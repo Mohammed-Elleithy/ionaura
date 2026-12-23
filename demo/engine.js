@@ -113,7 +113,7 @@ const mount=(root,o)=>{
  const SK=o.saveKey||null;
  const save=()=>{if(!SK)return;try{localStorage.setItem(SK,JSON.stringify({sec,mode,qid:pool[i]?pool[i].id:null,done:i>=pool.length,run:HW?undefined:run,t:Date.now()}));}catch(e){}};
  const render=(retry)=>{prog();save();
-  if(i>=pool.length)return summary();
+  if(i>=pool.length)return o.flow?o.flow(run):summary();
   const q=pool[i];cur={tries:0,done:false,sel:-1,retry:!!retry,t0:Date.now(),a0:window.ionAway||0,p0:window.ionPaste||0};if(q.ty==='drill')cur.d=q.gen();const m=N(q);
   const sp=SP[q.art];const art=q.ty==='plot'&&q.ax?plotHtml(q):q.graph?readHtml(q):q.img?`<img src="${esc(q.img)}" alt="">`:sp?sp.html(q):(typeof q.art==='function'?q.art(q):q.art);
   const prm=teacherView&&q.pr?`<div class="prompt"><b>Image prompt:</b> ${q.pr}</div>`:'';
@@ -142,7 +142,7 @@ const mount=(root,o)=>{
   if($('bk'))$('bk').onclick=()=>{i--;render();};
   $('skp').onclick=()=>{i++;render();};
   if($('nv'))$('nv').addEventListener('keydown',e=>{if(e.key==='Enter')$('chk').click();});
-  if(run[q.id]&&!retry&&q.ty!=='drill'){cur.done=true;if($('mka')){$('mka').remove();$('chk').className='btn p';}$('fb').innerHTML=run[q.id].fb||'';$('chk').hidden=false;$('chk').textContent=i<pool.length-1?'Next question':(HW?'Finish homework':'See my results');
+  if(run[q.id]&&!retry&&q.ty!=='drill'){cur.done=true;if($('mka')){$('mka').remove();$('chk').className='btn p';}$('fb').innerHTML=run[q.id].fb||'';$('chk').hidden=false;$('chk').textContent=i<pool.length-1||o.flow?'Next question':(HW?'Finish homework':'See my results');
    if(!HW){const t=document.createElement('button');t.className='btn g';t.textContent='Try again (practice)';t.onclick=()=>render(true);$('chk').after(t);}
    box.querySelectorAll('.qcard input,.qcard select,.qcard textarea,[data-o],[data-sb],[data-qc],[data-u],[data-d],#undo,#clr').forEach(el=>el.disabled=true);}
   const top=box.getBoundingClientRect().top;if(top<0||top>innerHeight*0.6)box.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});};
@@ -249,7 +249,7 @@ const mount=(root,o)=>{
   if(q.ty==='plot'){const ax=q.ax;$('fit').innerHTML=(q.noline?'':`<polyline points="${q.data.map(([x,y])=>gx(ax,x)+','+gy(ax,y)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="2.5" opacity=".8"/>`)+q.data.map(([x,y])=>`<circle cx="${gx(ax,x)}" cy="${gy(ax,y)}" r="6" fill="none" stroke="var(--bio)" stroke-width="2"/>`).join('');}
   const b=$('chk');b.hidden=false;
   if(q.ty==='drill'&&!HW){cur.again=true;b.textContent='Another one';const nx=document.createElement('button');nx.className='btn g';nx.textContent='Move on';nx.onclick=()=>{i++;render();};b.after(nx);}
-  else b.textContent=i<pool.length-1?'Next question':(HW?'Finish homework':'See my results');
+  else b.textContent=i<pool.length-1||o.flow?'Next question':(HW?'Finish homework':'See my results');
   drawSecs();};
  const summary=()=>{const got=pool.reduce((a,q)=>a+(run[q.id]?.got||0),0),of=pool.reduce((a,q)=>a+N(q),0),pc=of?Math.round(got/of*100):0;
   const missed=pool.filter(q=>!run[q.id]);
