@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP (main session, 23 Dec 02:50): marking written answers in engine.js/papers.js (new file mark.js). Not touching bench.js
+WIP (main session, 23 Dec 03:10): Teaching planner (planner.js, migration v81): plan per teacher and class from calendar, timetable and exam date (asked by Mo 02:57)
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -212,3 +212,5 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 23 Dec 02:00: ✅ bench.js scenes realistic + labelled (kit: LABSTEPS.draw); ✅ glass/bench/stand on the plain simulators (GL table in simlabs.js); ✅ simulator controls spaced (papers.css, .simw); ✅ prediction questions show the correct answer in green and say it in words, answers in a mixed fixed order; ✅ house points table says 'Week from' and not 'w/c'. ⏳ Next: practicals for B1 (onion cells under the microscope), C5 (temperature change), C6 (marble and acid; thiosulfate), P2 (power on the stairs), C3 (moles: mass of magnesium oxide). Every new one needs labsteps scenes + NOTE labels (t119).
 
 23 Dec 03:00: ✅ six practicals for B1, C3, C5, C6 (2), P2 (73 in all) and 4 more virtual labs (30). ✅ smart.js: interactive periodic table (#pt), Calculation gym (#eq, 35 calculations, endless new numbers), Balancing lab (#bal, 31 equations), search box for everything (Ctrl+K, 🔍 in the top bar); t120. New JS files go in index.html (lessons template) and tools/build_demo.py.
+
+23 Dec 03:05: ✅ mark.js = marking assistant for written answers (practice, homework, papers, teacher view): highlights which words earned each point, clue with hidden key words, notices 'not' and wrong direction, small spelling mistakes; saves the first draft and clues used; t121.
