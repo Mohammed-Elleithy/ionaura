@@ -22,5 +22,5 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/demo/index.html#homework');pg.wait_for_timeout(1200);print('HWP:',pg.locator('#app').inner_text()[:600].replace('\n',' | '));pg.screenshot(path='/tmp/ch_s.png',full_page=True)
     pg.click('#out');pg.wait_for_timeout(500);pg.click('#dT');pg.wait_for_timeout(1000);pg.click('[data-t="homework"]');pg.wait_for_timeout(500);pg.click('[data-t="challenges"]');pg.wait_for_timeout(800)
     print('T2:',pg.locator('#tb .hwr').inner_text()[:400].replace('\n',' | '))
-    pg.click('text=Homework');pg.wait_for_timeout(600);print('HW tab has challenge?', 'Holiday challenge' in pg.locator('#tb').inner_text())
+    pg.click('[data-t="homework"]');pg.wait_for_timeout(600);print('HW tab has challenge?', 'Holiday challenge' in pg.locator('#tb').inner_text())
     print(errs);b.close()

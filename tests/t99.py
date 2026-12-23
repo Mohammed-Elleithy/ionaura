@@ -22,7 +22,7 @@ with sync_playwright() as p:
     # pH
     go('#lab-c7-ph');pg.click('[data-ls="5"]');pg.wait_for_timeout(300);pg.select_option('#phI','u');pg.select_option('#phS','1');pg.click('#phG');pg.wait_for_timeout(900);assert 'pH 2' in pg.inner_text('#phT');pg.screenshot(path=SH+'ph.png')
     # crystals: good route and bad route
-    go('#lab-c7-cuso4');pg.click('[data-ls="5"]');pg.wait_for_timeout(300);[pg.click('[data-u=ox]') for _ in range(6)];pg.screenshot(path=SH+'cu1.png');pg.click('[data-u=fil]');pg.click('[data-u=bas]');[pg.click('[data-u=heat]') for _ in range(3)];pg.screenshot(path=SH+'cu2.png');pg.click('[data-u=cool]');assert 'Good blue crystals' in pg.inner_text('#vui') and 'pure' in pg.inner_text('#vui');pg.screenshot(path=SH+'cu3.png')
+    go('#lab-c7-cuso4');pg.click('[data-ls="5"]');pg.wait_for_timeout(300);pg.locator('.lexp summary').count() and pg.click('.lexp summary');pg.wait_for_timeout(200);[pg.click('[data-u=ox]') for _ in range(6)];pg.screenshot(path=SH+'cu1.png');pg.click('[data-u=fil]');pg.click('[data-u=bas]');[pg.click('[data-u=heat]') for _ in range(3)];pg.screenshot(path=SH+'cu2.png');pg.click('[data-u=cool]');assert 'Good blue crystals' in pg.inner_text('#vui') and 'pure' in pg.inner_text('#vui');pg.screenshot(path=SH+'cu3.png')
     pg.click('[data-u=re]');[pg.click('[data-u=ox]') for _ in range(2)];pg.click('[data-u=fil]');pg.click('[data-u=bas]');pg.click('[data-u=cool]');assert 'not pure' in pg.inner_text('#vui')
     # name the salt
     pg.evaluate("()=>{const d=document.createElement('div');d.id='t99';d.style.cssText='width:640px;background:#fff;color:#111';document.body.prepend(d);const s=CHAPTERS.find(c=>c.id==='c7').special.SALTS;d.innerHTML=s.html();s.setup(d);}")
