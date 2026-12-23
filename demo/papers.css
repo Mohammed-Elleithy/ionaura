@@ -109,3 +109,9 @@ details.wk>summary{list-style:none;display:flex;align-items:center;justify-conte
  #app .goal{padding:10px 12px;gap:6px}#app .goal>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
  #app .today{gap:8px;margin-bottom:16px}#app .tdo{padding:10px 12px}#app .tdo>span{font-size:22px}
 }
+/* parent page and first visit on a phone */
+#app .behx b.pc,#app .behx .pc{color:#fff}.stats4 .bad{border-color:#c2410c}.stats4 .bad b,.plate{color:light-dark(#b42318,#ff9b8f)}.tiles:has([href^="#child-"]) .tile{min-height:92px}
+#app .band .wrap>h3{margin-top:26px}
+@media(max-width:700px){.hero.sm:has(.studyl) #strip{display:none}.hero .studyl{flex-wrap:nowrap;overflow-x:auto;display:flex;gap:8px;padding-bottom:4px;margin-bottom:6px}.hero .studyl .btn{flex:none}.hero.sm:has(.studyl){padding-top:18px;padding-bottom:14px}.hero.sm .xtnote{margin:4px 0;font-size:.86rem}}
+@media(max-width:700px){.auth .ac{display:flex;flex-direction:column;align-items:stretch}.auth .ac>.pil4{order:9;margin-top:20px}.auth .ac h1{font-size:1.75rem;margin-bottom:6px}.auth .ac>.lede{font-size:1rem;margin:0 0 14px}}
+#app .tiles .tile[href^="#child-"] small{display:block!important}

@@ -986,4 +986,8 @@ I18N.add({
 "made point #":["referiu o ponto #", "mencionó el punto #"],
 "made points #, #":["referiu os pontos #, #", "mencionó los puntos #, #"],
 "Exam":["Exame", "Examen"],
+"# late":["# em atraso", "# con retraso"],
+"➕ Link another child":["➕ Associar outro filho", "➕ Vincular otro hijo"],
+"# homework to do":["# trabalhos por fazer", "# deberes por hacer"],
+"# questions this week":["# perguntas esta semana", "# preguntas esta semana"],
 });
