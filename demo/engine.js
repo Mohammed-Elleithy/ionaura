@@ -38,6 +38,18 @@ const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Im
 /* ---------- marks per question ---------- */
 const N=q=>({mcq:q.m||1,label:q.ans?.length,sort:q.items?.length,match:q.pairs?.length,cloze:(q.text?.match(/\[\[/g)||[]).length,order:q.m||2,num:q.m||1,drill:q.m||1,quick:q.sample||q.items?.length,self:q.max,draw:q.max,table:q.rows?.length,plot:q.m||2}[q.ty]);
 
+/* ---------- the correct answer of any question, ready to show; bad = which parts the student had wrong ---------- */
+const right=(q,bad)=>{const li=L=>`<ul class="rgl">${L.map((x,k)=>`<li${bad&&bad[k]===false?' class="w"':''}>${x}</li>`).join('')}</ul>`,big=x=>Math.abs(x)>=10000?String(x).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(x).replace('-','−');
+ switch(q.ty){case'mcq':return`<b>${window.qLetter?qLetter(q,q.a):'ABCDE'[q.a]}</b> ${q.o[q.a]}`;
+  case'num':return`<b>${big(q.a)}${q.u?' '+esc(q.u):''}</b>`;
+  case'label':return li(q.ans.map((x,k)=>`${(q.keys&&q.keys[k])||k+1}: <b>${esc(x)}</b>`));
+  case'match':return li(q.pairs.map(p=>`${p[0]}: <b>${p[1]}</b>`));
+  case'sort':case'quick':return li(q.items.map(x=>`${x[0]}: <b>${esc((q.bins||q.choices)[x[1]])}</b>`));
+  case'table':return li(q.rows.map(r=>`${r[0]}: <b>${big(r[1])}</b>`));
+  case'order':return`<ol class="rgl">${q.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+  case'cloze':return`<p>${q.text.replace(/\[\[([^|\]]+)[^\]]*\]\]/g,'<b>$1</b>')}</p>`;
+  case'plot':return`<p>${q.data.map(([x,y])=>`(${x}, ${y})`).join(', ')}</p>`;}return'';};
+
 /* ---------- mount ---------- */
 const mount=(root,o)=>{
  const CH=o.ch,SEC=CH.sections,SP=CH.special||{},Q=o.pool;
@@ -202,7 +214,7 @@ const mount=(root,o)=>{
   const of=N(q);const got=g.got!==undefined?g.got:g.all?(g.items[0]?of:0):g.items.filter(Boolean).length;
   cur.tries++;if(cur.tries===1){cur.first=got;cur.ans=g.ans;}paint(q,g);
   const full=got===of;
-  if(full||mode==='e'||cur.tries>=3||q.ty==='drill'){if(q.ty==='mcq')box.querySelector(`[data-o="${q.a}"]`).classList.add('ok');finish(q,cur.first,of,full,cur.ans);}
+  if(full||mode==='e'||cur.tries>=3||q.ty==='drill'){if(q.ty==='mcq')box.querySelector(`[data-o="${q.a}"]`).classList.add('ok');cur.its=g.items;finish(q,cur.first,of,full,cur.ans);}
   else{play('bad');flash('sh');fb('bad',`<b>${got} out of ${of} so far.</b> ${g.all?'Try again.':q.ty==='plot'?'Check your crosses against the table and try again.':'Fix the parts in red and check again.'} ${cur.tries===2&&q.h?'<br>Hint: '+q.h:''}`);}};
 
  /* exam-technique coach for written answers (rule-based, instant) */
@@ -234,7 +246,7 @@ const mount=(root,o)=>{
   const ticks=q.scheme.map((_,k)=>$('x'+k).checked),n=ticks.filter(Boolean).length,got=Math.min(n,q.max);
   let ans={ticks};if(q.ty==='self'){ans.text=c.text;if(c.draft&&c.draft!==c.text)ans.draft=c.draft;if(c.clues)ans.clues=c.clues;}else{try{const s=document.createElement('canvas');s.width=320;s.height=240;s.getContext('2d').drawImage($('pad'),0,0,320,240);ans.img=s.toDataURL('image/jpeg',0.6);}catch(e){}}
   finish(q,got,q.max,got===q.max,ans);};
- const finish=(q,got,of,full,ans)=>{cur.done=true;cur.lockUntil=Date.now()+700;const rt=cur.retry;
+ const finish=(q,got,of,full,ans)=>{cur.done=true;if($('skp'))$('skp').hidden=true;cur.lockUntil=Date.now()+700;const rt=cur.retry;
   let info={gain:0};
   if(!rt){run[q.id]={got,of};info=o.onResult?o.onResult({q,got,of,answer:ans,mode:HW?'homework':mode==='e'?'exam':'practice',ms:Date.now()-cur.t0,away:(window.ionAway||0)-cur.a0,paste:(window.ionPaste||0)-cur.p0})||{gain:0}:{gain:0};}
   const firstFull=got===of;
@@ -244,7 +256,7 @@ const mount=(root,o)=>{
   if(info.housePoint)setTimeout(()=>{toast('House point earned! Show your teacher.');play('lvl');confetti();},800);
   const ex=q.ty==='drill'?cur.d.ex:q.ex;
   const head=firstFull?(cur.tries>1?'Correct now.':'Full marks!'):full?'Correct now.':got?'Part marks.':'Here is the answer.';
-  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.fast?' · answered too fast to count: take your time to read and think':info.repeat?' · answered before: only your first try earns aura and house points':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}<br>${q.ty==='self'||q.ty==='draw'?(q.ty==='self'?ex:''):ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
+  fb(firstFull||full?'ok':'bad',`<b>${head}</b> ${['self','quick','draw'].includes(q.ty)?'You scored':'First try:'} ${got}/${of} mark${of>1?'s':''}${rt?' · practice retry (no aura)':info.fast?' · answered too fast to count: take your time to read and think':info.repeat?' · answered before: only your first try earns aura and house points':info.gain?' · +'+info.gain+' aura':''}${info.counted?' · counts towards your house points':''}${!full&&!['self','draw','quick','drill'].includes(q.ty)?`<div class="rgt"><span>Correct answer</span> ${right(q,cur.its)}</div>`:'<br>'}${q.ty==='self'||q.ty==='draw'?(q.ty==='self'?ex:''):ex}${q.tip?`<div class="tip"><b>Examiner tip:</b> ${q.tip}</div>`:''}`);
   if(!rt&&q.ty!=='drill')run[q.id].fb=$('fb').innerHTML;
   if(q.ty==='plot'){const ax=q.ax;$('fit').innerHTML=(q.noline?'':`<polyline points="${q.data.map(([x,y])=>gx(ax,x)+','+gy(ax,y)).join(' ')}" fill="none" stroke="var(--bio)" stroke-width="2.5" opacity=".8"/>`)+q.data.map(([x,y])=>`<circle cx="${gx(ax,x)}" cy="${gy(ax,y)}" r="6" fill="none" stroke="var(--bio)" stroke-width="2"/>`).join('');}
   const b=$('chk');b.hidden=false;
@@ -274,7 +286,7 @@ const mount=(root,o)=>{
   if(i>0)toast(HW?'Carrying on where you left off':'Welcome back: carrying on from question '+(i+1));})();
 
 };
-return{mount,N,play,setSound,isSoundOn:()=>soundOn,toast,confetti,esc,CW};
+return{mount,N,right,play,setSound,isSoundOn:()=>soundOn,toast,confetti,esc,CW};
 })();
 
 /* speech-to-text for written answers: uses the browser's built-in speech recognition; no audio is stored, only the text typed into the box */
