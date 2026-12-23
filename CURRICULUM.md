@@ -72,4 +72,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 
 - Missing and in the syllabus, now added: community (B15, definition of ecosystem), repeatable results (C12), solutions with no ions (C4).
 - In the book but not in the syllabus, now added as Extra: toxin (B8), hypothalamus (B10), follicle and dormant seeds (B11), selection pressure (B13), artificial insemination and IVF (B15), metalloids (C8), photochemical smog (C10), right-hand grip rule (P7). Extra since this check: catalase, maltase, sucrase, lactase as facts to learn (B4).
-- Still to do: read the other 34 chapters page by page for experiments, tables and examples (not only key words).
+- Every experiment in the book (Experimental skills boxes, all 36 chapters) was compared with the practicals on the site. Six were missing and are now added, with step pictures and a virtual lab: diffusion of two salts in water (C1), comparing catalysts (C6), indigestion tablets (C7), copper from copper(II) oxide with carbon (C9), simple distillation (C12), ripple tank (P4). The methods are written for Ionaura and are not copied.
+- Still to do: compare the tables and worked examples of the other 34 chapters (B1 and B4 are done).
