@@ -3,8 +3,8 @@ from playwright.sync_api import sync_playwright
 import os,sys,time
 SH=os.environ.get('SHOT','/tmp/t117_')
 QUAL=['b3-food','c12-ions','b6-amy','c9-disp']
-PREP=['c7-cuso4','c2-salt']
-ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens','p7-emag','c2-chrom','p4-refr','b4-ph','c9-acid','p3-heat','p6-ser']
+PREP=['c7-cuso4','c2-salt','c3-mgo','b1-onion']
+ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens','p7-emag','c2-chrom','p4-refr','b4-ph','c9-acid','p3-heat','p6-ser','c6-thio','c6-marble']
 IDS=sys.argv[1:] or ALL
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))

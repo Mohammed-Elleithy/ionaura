@@ -767,5 +767,10 @@ I18N.add({
 "Correct!":["Correto!", "¡Correcto!"],
 "Not this one.":["Não é esta.", "No es esta."],
 "The correct answer is":["A resposta correta é", "La respuesta correcta es"],
-"Choose one. You will see the correct answer and the reason.":["Escolha uma. Verá a resposta correta e a razão.", "Elija una. Verá la respuesta correcta y la razón."]
+"Choose one. You will see the correct answer and the reason.":["Escolha uma. Verá a resposta correta e a razão.", "Elija una. Verá la respuesta correcta y la razón."],
+"Prepare it":["Preparar", "Preparar"],
+"Heat it":["Aquecer", "Calentar"],
+"Measure it":["Medir", "Medir"],
+"Weigh the crucible":["Pesar o cadinho", "Pesar el crisol"],
+"Measure a cell":["Medir uma célula", "Medir una célula"],
 });
