@@ -95,3 +95,17 @@ body.sitting .bnav,body.sitting #top,body.sitting>header,body.sitting>footer{dis
 #ttoday{display:flex;flex-direction:column}#ttoday>.obk{order:9;margin:14px 0 6px}#ttoday>.sh{margin-top:10px}
 @media(max-width:700px){.curhome{gap:0}.curhome>div:first-child{display:none}.curhome .cursub a span{display:none}.obk ol small{display:none}.obk .obh{flex-wrap:nowrap}.obk .obh .btn{padding:6px 10px}}
 .hpw{margin:18px 0;border-top:1px solid var(--line);padding-top:12px}.hpw summary{cursor:pointer;font-weight:700;min-height:36px}
+/* calmer student home: house points fold on phones, Today keeps the top cards, compact tiles */
+details.wk>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;min-height:28px}details.wk>summary::-webkit-details-marker{display:none}details.wk>summary::after{content:'▾';opacity:.7;transition:transform .2s}details.wk[open]>summary::after{transform:rotate(180deg)}details.wk>summary b{flex:1}.wks{display:inline-flex;align-items:center;gap:6px;font-weight:700}.wks .on{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f2b134;color:#0b2e33;font-size:10px;font-weight:800}details.wk[open] .wks{display:none}
+#app .today.cap3:not(.all)>.tdo:nth-child(n+4),#app .today.cap4:not(.all)>.tdo:nth-child(n+5){display:none}.tdm{margin:-12px 0 18px}
+@media(max-width:700px){
+ #app .hero .strip .sx{display:flex;gap:6px;flex-wrap:wrap}#app .hero .strip .stat{padding:6px 10px;font-size:14px}
+ #app .tiles{grid-template-columns:1fr 1fr;gap:10px}
+ #app .tile{grid-template-columns:auto 1fr;align-items:center;gap:0 10px;padding:12px;border-radius:16px;min-height:68px;box-sizing:border-box}
+ #app .tile .tic{font-size:26px;grid-row:span 2}
+ #app .tile b{font-size:15px;line-height:1.2}
+ #app .tile small{display:none}#app #t-hw small,#app #t-lab small,#app #t-msg:has(em) small{font-size:12px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+ #app .tile em{top:6px;right:6px;min-width:20px;height:20px;font-size:12px;padding:0 5px}
+ #app .goal{padding:10px 12px;gap:6px}#app .goal>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #app .today{gap:8px;margin-bottom:16px}#app .tdo{padding:10px 12px}#app .tdo>span{font-size:22px}
+}

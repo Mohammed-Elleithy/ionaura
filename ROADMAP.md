@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: simpler student home page (23 Dec 04:36)
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -222,3 +222,5 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 23 Dec 04:15: ✅ Mark once for many (Homework > Written answers: groups by mark-scheme points, one mark + comment; migration v83 live), student page #feedback; 🎯 Ready for the test? (Assessments tab, class calendar event of kind exam with chapter codes in the title; student page #ready-ID; own practice in one click); 🖨️ worksheets at three levels with a teacher page; t124 + DB test. Print windows now define the site colours (PCSS).
 
 23 Dec 04:35: ✅ quality round: teacher page simpler (curriculum and shortcuts in one slim strip, Today, class; getting started shows only what is left; archived/compare moved under the class; weekly house points folded), phone class tabs ~1150 px higher; full page tests pass (t117 all labs not finished in this run); login page speed unchanged (2.1 s slow phone); public pages and school guide updated in EN/PT/ES. Next: run t117 for all labs; the same simplification for the student home and parent page; first-time experience for a new student on a phone.
+
+23 Dec 05:00: ✅ calmer student home (t125): house points fold into one line on phones (count shown, tap to open), Today shows the 3 (phone) or 4 (computer) most important cards with 'Show # more' (cards added later count too; teacher comments and live polls go to the top), tiles in two compact columns on phones; phone page 2,758 px → about 1,560 px. t124 now opens 'Show more' before checking the list. Next: the same for the parent page; first-time experience for a new student on a phone; run t117 for all labs.

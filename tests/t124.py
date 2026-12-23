@@ -25,8 +25,8 @@ with sync_playwright() as p:
         ws=np.value;ws.wait_for_timeout(700);t=ws.inner_text('body');assert ws.locator('.pg').count()==7 and 'do not give to students' in t and 'undefined' not in t and t.count('1.')>=6,t[:400]
         n=[ws.locator('.pg').nth(i).locator('.q').count() for i in range(1,4)];assert min(n)>=7,n;ws.set_viewport_size({'width':800,'height':1100});ws.screenshot(path=f'/tmp/t124_{w}w.png',full_page=True);ws.close()
         r.locator('[data-hw]').click();pg.wait_for_timeout(500);assert 'Practice set' in r.inner_text()
-        role('#dS');t=pg.inner_text('#today');assert 'marked 1 of your answers' in t and 'Topic test: B1, C2' in t,t
+        role('#dS');pg.wait_for_timeout(500);pg.click('#tdm') if pg.locator('#tdm').is_visible() else 0;t=pg.inner_text('#today');assert 'marked 1 of your answers' in t and 'Topic test: B1, C2' in t,t
         pg.click('#today a[href="#feedback"]');pg.wait_for_selector('.tnote');assert 'You still need this idea' in pg.inner_text('.tnote');assert side()<=1;pg.screenshot(path=f'/tmp/t124_{w}f.png')
-        J("location.hash='#home'");pg.wait_for_timeout(1300);assert 'marked 1 of' not in pg.inner_text('#today');pg.locator('#today a[href^="#ready-"]').last.click();pg.wait_for_selector('.rdt');assert side()<=1;pg.screenshot(path=f'/tmp/t124_{w}y.png')
+        J("location.hash='#home'");pg.wait_for_timeout(1300);pg.click('#tdm') if pg.locator('#tdm').is_visible() else 0;assert 'marked 1 of' not in pg.inner_text('#today');pg.locator('#today a[href^="#ready-"]').last.click();pg.wait_for_selector('.rdt');assert side()<=1;pg.screenshot(path=f'/tmp/t124_{w}y.png')
         assert not errs,errs
     print('t124 ok')
