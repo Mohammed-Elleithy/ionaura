@@ -12,3 +12,4 @@ s=re.sub(r'(<link rel="stylesheet" href="(?!https?:)[^"?]+)(\?v=\d+)?"',lambda m
 open(p,'w').write(s);print('version',v)
 if p=='index.html':
     subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_demo.py')])
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'embed.py')])

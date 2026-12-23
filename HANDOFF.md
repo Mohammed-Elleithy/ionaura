@@ -70,3 +70,9 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 **3D lab (23 Dec 2026)**
 - Files: m3d.js (viewer, list, quizzes, pages), m3d_b.js / m3d_c.js / m3d_p.js (models), m3d.css, vendor/three.js (three 0.188, MIT, own bundle: only the exported names exist), img/3d/<id>.webp (thumbnails). Loaded only when a model opens. New files must also be listed in tools/build_demo.py.
 - Mo's rule from the osmosis practical: a picture must show the reason for the correct answer (water arrows, size at the start, mass on a balance) and must use the same substance, numbers and apparatus as the question. labfix.js holds the pictures made for that.
+
+**Narrated lessons (23 Dec 2026)**
+- Player vid.js; scripts are kept outside the repo (/home/claude/work/vid/b.txt, c.txt, p.txt); tools/lessons.py builds lessons/<ch>.js and lessons/index.js (`--only` = lessons that already have sound). Sound: audio/<ch>-<sec>.mp3, made with the Kokoro voice model (Apache 2.0, voice bf_emma, computer-made voice).
+- A lesson never asks before it teaches: the two questions are at the end. Off-syllabus scenes are marked Extra.
+- `Engine.right(q, wrongParts)` gives the correct answer of any question as HTML. Use it everywhere.
+- lesson.js M3S says which 3D model belongs to which topic.
