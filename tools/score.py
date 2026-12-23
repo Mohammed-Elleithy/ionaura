@@ -8,7 +8,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SR=44100;SF2=os.en
 P=R+'/films/times.js';T=json.loads(open(P).read().split('FILM_TIMES=',1)[1].rstrip(';\n'))
 js="const F={};global.IonFilm={add:(i,d)=>F[i]=d.shots.map(s=>s.w)};global.window=global;for(const f of require('fs').readdirSync(%s).filter(f=>/^film_.*js$/.test(f)))require(%s+'/'+f);console.log(JSON.stringify(F))"%(json.dumps(R),json.dumps(R))
 W=json.loads(subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdout)
-DUCK=.3
+MIX=2 # version of the mix
 KEY={'leaf':0,'lungs':-2,'blood':-4,'gut':1,'cell':3}
 # chords in D minor: name -> notes (bass first), scale tones for the melody
 CH={'Dm':[38,57,62,65],'Bb':[34,58,62,65],'F':[41,57,60,65],'C':[36,55,60,64],'Gm':[31,58,62,67],'A':[33,57,61,64],'D':[38,57,62,66],'Am':[33,57,60,64]}
@@ -63,17 +63,17 @@ def score(id):
                 for e,v in((0,1),(1.5,.55),(2,.8),(3,.5),(3.5,.62)):n('taiko',tm+e*beat,1.2,36 if e in(0,2) else 40,(48+66*I)*v)
             elif I>.4 and j%2==0:n('taiko',tm,1.4,36,58)
             if hit:
-                for q in(c[0],c[0]+12):n('brass',tm,bl*.9,q,112);n('timp',tm,2.2,q if q>=36 else q+12,118)
-                n('taiko',tm,2,33,127);n('taiko',tm,2,38,120);n('cym',tm,4,49,96);n('cym',tm,4,57,80)
-                for q in c[1:]:n('brass',tm,bl*.8,q-0,92)
+                for q in(c[0],c[0]+12):n('brass',tm,bl*.9,q,78);n('timp',tm,2.2,q if q>=36 else q+12,84)
+                n('taiko',tm,2,36,88);n('cym',tm,4,49,58)
+                for q in c[1:]:n('brass',tm,bl*.8,q,66)
             if si<NS-1 and left==0 and nb>2:
                 r=min(bl,2.6);m=int(r/.075)
-                for e in range(m):n('timp',b-r+e*r/m,.16,c[0]+12 if c[0]<40 else c[0],26+80*(e/m)**1.7)
+                for e in range(m):n('timp',b-r+e*r/m,.16,c[0]+12 if c[0]<40 else c[0],22+44*(e/m)**1.7)
                 n('rev',b-min(bl,2.0),2.1,60,100);n('cym',b-r*.55,3,51,44)
             if last and left==0:
                 for q in(38,50,57,62,66,69,74):n('slow',tm,bl*1.0,q,74);
                 n('timp',tm,3,38,84);n('bell',tm,4,74,58)
-    PG={'bass':(43,-6),'slow':(49,-3),'strings':(48,-5),'choir':(52,-4),'harp':(46,-5),'piano':(0,-7),'cello':(48,-7),'vln':(48,-12),'horn':(60,-3),'brass':(61,-6),'timp':(47,-4),'taiko':(116,-1),'cym':('d',-13),'rev':(119,-11),'bell':(14,-14)}
+    PG={'bass':(43,-6),'slow':(49,-3),'strings':(48,-5),'choir':(52,-4),'harp':(46,-5),'piano':(0,-7),'cello':(48,-7),'vln':(48,-12),'horn':(60,-3),'brass':(61,-6),'timp':(47,-4),'taiko':(116,-6),'cym':('d',-13),'rev':(119,-17),'bell':(14,-14)}
     PAN={'cello':78,'bass':82,'vln':42,'horn':46,'harp':38,'brass':74,'piano':58}
     N=int((end+4)*SR);dry=np.zeros((N,2),np.float32);wet=np.zeros((N,2),np.float32)
     for ins,ev in EV.items():
@@ -93,17 +93,19 @@ def score(id):
     ir=sosfilt(butter(2,5200,'low',fs=SR,output='sos'),ir,axis=0);ir=sosfilt(butter(2,140,'high',fs=SR,output='sos'),ir,axis=0);ir/=np.sqrt((ir**2).sum(0))
     rev=np.stack([fftconvolve(wet[:,c],ir[:,c])[:N] for c in(0,1)],1);x=dry+.62*rev
     x=x/np.percentile(np.abs(x),99.7)*.8;x=np.tanh(x*1.15)/np.tanh(1.15)
-    # quieter while somebody speaks
-    g=np.ones(N//441+2)
-    for S,E in zip(t['s'],t['e']):
-        if S:
-            a,b=int((S[0]-.35)*100),int((E[-1]+.25)*100);g[max(0,a):b]=0
-    kn=np.hanning(75);kn/=kn.sum();g=np.convolve(np.pad(g,37,mode='edge'),kn,'valid');q=np.interp(np.arange(N)/441,np.arange(len(g)),g)[:,None]
-    # while somebody speaks the music stays, but it makes room: lower, and softer where the voice is (about 900 to 3800 Hz)
-    band=sosfilt(butter(2,[900,3800],'band',fs=SR,output='sos'),x,axis=0);x=x*(q+(1-q)*DUCK)-band*(1-q)*DUCK*.55
+    # one steady level from the beginning to the end (Mo, 23 Dec 2026): the student sets how loud it is with the slider
+    band=sosfilt(butter(2,[900,3600],'band',fs=SR,output='sos'),x,axis=0);x=x-band*.3
+    def level(x,win,k,lim):
+        n=int(win*SR);h=441;p=np.convolve((x**2).mean(1),np.ones(h)/h,'same')[::h];w=np.hanning(max(3,int(win*100)));w/=w.sum();L=np.sqrt(np.convolve(np.pad(p,len(w)//2,mode='edge'),w,'valid')[:len(p)]+1e-9)
+        g=np.clip((np.median(L)/L)**k,1/lim,lim);return x*np.interp(np.arange(len(x)),np.arange(len(g))*h,g)[:,None]
+    x=level(x,5,1.0,6);x=level(x,1.2,.75,3);x*=10**(-18/20)/np.sqrt((x**2).mean());x=np.tanh(x*1.6)/1.6
     fo=int(3.2*SR);e=int(end*SR);x=x[:e+int(.5*SR)];x[-fo:]*=np.linspace(1,0,fo)[:,None]**1.4;x[:int(.6*SR)]*=np.linspace(0,1,int(.6*SR))[:,None]
-    sf.write('/tmp/mus/m.wav',x*.92,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/mus/m.wav','-c:a','libmp3lame','-b:a','80k','-ar','44100',R+f"/audio/film-{id}-m-{t['h']}.mp3"],check=True);print(id,round(len(x)/SR),'s music',flush=True)
+    sf.write('/tmp/mus/m.wav',x,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/mus/m.wav','-c:a','libmp3lame','-b:a','80k','-ar','44100',R+f"/audio/film-{id}-m-{t['h']}{MIX}.mp3"],check=True);
+    import glob
+    for q in glob.glob(R+f'/audio/film-{id}-m-*.mp3'):
+        if not q.endswith(f"{t['h']}{MIX}.mp3"):os.remove(q)
+    r=[20*np.log10(np.sqrt((x[i:i+SR]**2).mean())+1e-6) for i in range(SR*4,len(x)-SR*5,SR)];print(id,round(len(x)/SR),'s music; level from',round(min(r),1),'to',round(max(r),1),'dB',flush=True)
 for id in(sys.argv[1:] or W):
     if id not in T:continue
-    if not sys.argv[1:] and os.path.exists(R+f"/audio/film-{id}-m-{T[id]['h']}.mp3") and T[id].get('m')==T[id]['h']:continue
-    score(id);T[id]['m']=T[id]['h'];open(P,'w').write('/* made by tools/films.py */window.FILM_TIMES='+json.dumps(T,separators=(',',':'))+';\n')
+    if not sys.argv[1:] and os.path.exists(R+f"/audio/film-{id}-m-{T[id]['h']}{MIX}.mp3") and T[id].get('m')==T[id]['h']+str(MIX):continue
+    score(id);T[id]['m']=T[id]['h']+str(MIX);open(P,'w').write('/* made by tools/films.py */window.FILM_TIMES='+json.dumps(T,separators=(',',':'))+';\n')
