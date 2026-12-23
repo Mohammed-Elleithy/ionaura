@@ -115,14 +115,14 @@ To switch any of these on: tell Claude which one; Claude prepares everything and
 - ✅ Teacher question sets for any subject (editor + paste import, share with school, copy a colleague's set), usable in live games. Migration v37.
 - ✅ Solo challenge for students (practice vs the clock, personal best, answers count as practice).
 - ✅ Homework played as a game (multiple-choice only, hands in automatically, carries on if interrupted).
-- ⏳ Next: Learn reference/encyclopedia (curriculum map by objective, topic pages, glossary, formula sheets); staged hints + similar-question retry; objective progress states and confidence; lesson builder/worksheets; misconception tags; accessibility settings.
+lassroom.js/;/classroom.js./
 - ⏳ Later: question sets inside homework and assessments.
 
 ## 20 Dec 2026
-- ✅ Challenge: Code Breaker (hack passwords) and Deep Sea Lab (fishing + frenzy) modes; figures shown in game questions (from the player's own bank copy); simulator questions left out; Play again / New game fixed; roomier setup (migration v39).
+lassroom.js/;/classroom.js./
 - ✅ Speed: profile + owner check in parallel, no network getUser, profile remembered on the device (checked quietly after drawing), 20 s in-memory read cache cleared by any change, Supabase preconnect, fonts non-blocking, service worker for versioned files. Logged-in reload: all class data in ~0.8 s.
 - ✅ VVIS school domains: vvis.org only (vvis.pt removed).
-- ⏳ Proposed, waiting for Mo: teacher-made student accounts without email (class login cards); site-wide redesign (smooth, animated, game-like); more ideas list.
+lassroom.js/;/classroom.js./
 - ✅ Students without email (migration v40): teacher types names → accounts + printable login cards (username, 6-char code, QR). Code stored as bcrypt; 5 wrong tries = 15 min lock; each login sets a new random password; teacher can reset code, sign out everywhere, delete; no email ever sent to hidden addresses. Tested live end to end.
 - ✅ New look preview ("Aura", inspired by exercises.lol): Account → New look, or ?look=aura. Classic stays default until Mo approves.
 - ✅ 20 Dec: night design is the default for everyone (classic in Account → Design). tools/aura_overrides.py runs on every bump and makes dark versions of any light hard-coded box. Next: restyle the public pages (schools, about, guides) to match.
@@ -138,7 +138,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 - ✅ Onboarding: teacher getting-started checklist, guided tours per role, login cards + CSV import, demo for every role, help panel with FAQ/status/contact · ⏳ school admin onboarding guide
 - ✅ Accessibility settings (text size, easy-to-read font, reduce motion), extra time per student, calm game mode · 👤 manual screen-reader test
 **P1 next**
-- 🟡 Content: complete all 0654 topics (22 Dec: added C3 Stoichiometry 67 q, C5 Chemical energetics 39 q, C6 Chemical reactions 38 q; now 14 chapters / 622 questions, all live in question_bank) · ✅ searchable question bank (search every chapter; filters for subject, chapter, type, level, Core/Extended, diagrams; preview with answer and explanation; set as homework, print worksheet with or without answers; search inside hand-picked homework) · ⏳ ready-made weekly homework sets · ✅ mock paper per chapter (about 30 marks, every section, multi-part questions kept together; print or set)
+lassroom.js/;/classroom.js./
 - 🟡 Mastery by objective, misconception engine, staged hints · 🟡 games→academic records (follow-up homework done) · ⏳ team games, image questions in games
 - ✅ Random student picker, exit tickets · ⏳ live polls · 🟡 PDF exports (print) · ⏳ Excel exports everywhere
 - 👤 Google/Microsoft sign-in (needs Google Cloud + Azure app registration by Mo) · ⏳ CSV class export
@@ -148,7 +148,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
 2. ✅ B7 Transport: 60 questions (20 MCQ; potometer, heart-rate and blood-vessel structured questions), 10 diagrams, potometer simulator and heartbeat simulator, 24 flashcards, 4 worked examples, 3 practicals (potometer, stain, exercise and heart rate) with 2 new virtual labs, Paper 6 potometer set; t98 (22 Dec)
-3. ✅ C7 Acids, bases and salts: 55 questions (22 MCQ; soil, titration, copper sulfate, lead sulfate and indicator structured questions), 9 diagrams, 3 simulators (pH, titration, name the salt), 18 flashcards, 4 worked examples, 3 practicals with virtual labs, 2 Paper 6 sets (22 Dec)
+lassroom.js/;/classroom.js./
 4. ✅ P3 Thermal physics (53 questions; t100)
 5. ✅ B8 Diseases and immunity (40; t100)
 6. ✅ C8 The Periodic Table (42; t100)
@@ -179,7 +179,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 26. ✅ Paper 6 sets for B3, B5, B6, C1, C3, C4, P2 (14 new, 50 in all, every chapter covered, t115); the results table now stays visible next to every part
 27. ✅ Hands-on labs (bench.js, t117): nine experiments where the student plans, measures, reads the instruments, calculates and concludes: spring, pendulum, wire resistance, osmosis, lipase, pondweed, cooling curve, lens, titration. Small PT/ES labels (t116)
 28. ✅ Four more hands-on labs (13 in all): potometer with repeats and an odd result, two cans, copper electrolysis, density. 💡 Later: salts, food tests, ion tests
-29. ✅ Faster first load: the log-in page no longer waits for lessons, labs and word lists (about 6.5 s to 2.1 s on a simulated slow phone); see the two <template> lists in index.html and tools/expand.py
+lassroom.js/;/classroom.js./
 30. ✅ Demo opens as fast as the log-in page (seeded when the lessons arrive) · Two "unknown sample" labs in bench.js: food tests, identifying salts (15 hands-on labs)
 31. ✅ Three more hands-on labs (22 in all, t117): refraction in a semicircular block (read the protractor, refractive index), catalase and pH (foam height on a ruler, repeats, % of the rate at pH 7), metals with dilute acid (gas syringe, order of reactivity; a skipped sandpaper step slows the metals). Public pages say 22 (23 Dec)
 32. ✅ Four more hands-on labs (26 in all, t117; 23 Dec): amylase and starch (iodine every 30 s, boiled control), displacement (four unknown metals), heating ice, series and parallel circuits. 💡 Next if wanted: chlorine/bromine/iodine (c8-halo), limewater breath (b9-lime), electromagnetic induction (p7-ind), quadrats (b15-quad)
@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: none
+WIP (main session, 23 Dec 12:45): lesson starter rebuild (10 minutes, all question types, topics, answers slide), then chapter presentations and lesson plan. Do not touch classroom.js
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -213,13 +213,13 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 
 23 Dec 03:00: ✅ six practicals for B1, C3, C5, C6 (2), P2 (73 in all) and 4 more virtual labs (30). ✅ smart.js: interactive periodic table (#pt), Calculation gym (#eq, 35 calculations, endless new numbers), Balancing lab (#bal, 31 equations), search box for everything (Ctrl+K, 🔍 in the top bar); t120. New JS files go in index.html (lessons template) and tools/build_demo.py.
 
-23 Dec 03:05: ✅ mark.js = marking assistant for written answers (practice, homework, papers, teacher view): highlights which words earned each point, clue with hidden key words, notices 'not' and wrong direction, small spelling mistakes; saves the first draft and clues used; t121.
+lassroom.js/;/classroom.js./
 
-23 Dec 03:15: ✅ Teaching planner (asked by Mo): planner.js + migration v81 (live). Class > 🗓️ Plan: subjects, lessons per weekday (read from the calendar timetable when there), exam date, revision weeks, days off; dated lessons with practicals and homework links; ticking marks topics as covered and moves the dates; what-if ideas to finish earlier; squeeze; Excel, .ics, print; shown in Calendar, teacher Today, student Today (if shared) and the school page; t122 + DB test. Suggested lessons per chapter are in EST (planner.js): ask Mo to check them.
+lassroom.js/;/classroom.js./
 
 23 Dec 03:50: ✅ classroom.js + migration v82 (live): 🚀 Lesson starter (5 questions on the board from the plan log, earlier topics and weak spots), 👥 groups inside Pick, 🙋 catch-up for absent students (teacher, student #cu-ID, parent), three questions for parents each week; t123 + DB test. Next ideas (focused, one problem each): marking queue that groups the same wrong written answer so the teacher answers once for many students; 'ready for the test?' check per class before an assessment; printable differentiated worksheet from weak spots.
 
-23 Dec 04:15: ✅ Mark once for many (Homework > Written answers: groups by mark-scheme points, one mark + comment; migration v83 live), student page #feedback; 🎯 Ready for the test? (Assessments tab, class calendar event of kind exam with chapter codes in the title; student page #ready-ID; own practice in one click); 🖨️ worksheets at three levels with a teacher page; t124 + DB test. Print windows now define the site colours (PCSS).
+lassroom.js/;/classroom.js./
 
 23 Dec 04:35: ✅ quality round: teacher page simpler (curriculum and shortcuts in one slim strip, Today, class; getting started shows only what is left; archived/compare moved under the class; weekly house points folded), phone class tabs ~1150 px higher; full page tests pass (t117 all labs not finished in this run); login page speed unchanged (2.1 s slow phone); public pages and school guide updated in EN/PT/ES. Next: run t117 for all labs; the same simplification for the student home and parent page; first-time experience for a new student on a phone.
 
