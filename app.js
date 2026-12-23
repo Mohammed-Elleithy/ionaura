@@ -62,7 +62,11 @@ const dueText=d=>{if(!d)return'No due date';const t=new Date(d),h=(t-Date.now())
 const plain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const busy=(el,t='Loading…')=>{el.innerHTML=`<div class="loading">${t}</div>`;};
 const isNet=e=>navigator.onLine===false||/failed to fetch|networkerror|load failed|slow connection/i.test(String(e&&e.message||e));
-const errBox=e=>`<p class="err" role="alert">${isNet(e)?'You are offline. This needs the internet.':esc(e.message||e)}</p>`;
+const errBox=e=>isNet(e)?`<div class="offcard" role="alert"><p><b>You are offline. This needs the internet.</b></p>${me?'<div class="acts"><a class="btn p sm" href="#offline">See what works offline</a></div>':''}</div>`:`<p class="err" role="alert">${esc(e.message||e)}</p>`;
+/* the page shown when there is no internet: everything that is kept on this device */
+const offHome=()=>{engineOpen=false;scrollTo(0,0);const sci=isSci()&&(me.role==='student'||me.role==='teacher');
+ const L=sci?[['#learn','📖','Curriculum','Every chapter, with questions and answers'],['#lab','🧪','Practicals','Every step, and the virtual labs'],['#m3d','🧊','3D lab','Turn and open the models'],['#papers','📄','Exam papers','Mock papers with a timer'],['#words','🌍','Science words','In English, Portuguese and Spanish'],...(me.role==='student'?[['#homework','📝','Homework','Homework you have opened before'],['#fix','🔁','Fix my mistakes','']]:[['#bank','🔎','Questions','Search the question bank']])]:[];
+ app.innerHTML=`<section class="hero sm"><div class="hw2"><div><h1>📴 You are offline</h1><p>${sci?'You can keep working. These pages are kept on this device.':'These pages need the internet. Connect, then try again.'}</p></div></div></section><section class="band"><div class="wrap">${L.length?`<div class="offg">${L.map(l=>`<a class="offt" href="${l[0]}"><span aria-hidden="true">${l[1]}</span><b>${l[2]}</b><small>${l[3]}</small></a>`).join('')}</div>`:''}<p class="note">Messages, classes, reports, live games and the sound of the lessons need the internet.</p><div class="acts"><button class="btn p" type="button" onclick="location.hash='#home';location.reload()">Try again</button></div></div></section>`;};
 
 /* ---------- outbox: answers are never lost if the connection drops ---------- */
 const OB='triad-outbox';
@@ -187,7 +191,7 @@ const chLoad=async()=>{chBonus=0;const T=termOf();const CHL=(hw||[]).filter(isCh
 const hwCards=(list,sub)=>list.length?list.map(h=>{const s=sub[h.id],late=!s&&h.due_at&&new Date(h.due_at)<new Date();return`<a class="hwc ${s?'done':late?'late':''}" href="#hw-${esc(h.id)}"><b>${esc(h.title)}</b><span>${h.publish_at&&new Date(h.publish_at)>new Date()?`<span class="tag late">Scheduled: shows ${new Date(h.publish_at).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span> `:''}${esc(hwLabel(h))} · ${hwCount(h)} questions · ${dueText(h.due_at)}</span><em>${s?`Handed in: ${s.score}/${s.total}`:late?'Late: do it now':'To do'}</em></a>`}).join(''):`<p class="note">No homework set yet.</p>`;
 const tile=(href,ic,t,sub,badge,id)=>`<a class="tile" href="${href}"${id?` id="${id}"`:''}><span class="tic">${ic}</span><b>${t}</b><small>${sub}</small>${badge?`<em>${badge}</em>`:''}</a>`;
 const studentHome=async()=>{engineOpen=false;busy(app);let pcls=null;
- try{await stuLoad();pcls=me.pending_class_id?await B.myClass(me.pending_class_id).catch(()=>null):null;}catch(e){app.innerHTML=errBox(e);return;}
+ try{await stuLoad();pcls=me.pending_class_id?await B.myClass(me.pending_class_id).catch(()=>null):null;}catch(e){if(isNet(e))return offHome();app.innerHTML=errBox(e);return;}
  const chs=hw.filter(isCh),H=hw.filter(h=>!isCh(h));const sub=Object.fromEntries(subs.map(s=>[s.homework_id,s]));
  const todo=H.filter(h=>!sub[h.id]).sort((a,b)=>String(a.due_at||'9').localeCompare(String(b.due_at||'9')));const late=todo.filter(h=>h.due_at&&new Date(h.due_at)<new Date());const F=fixList(att);
  const weak=secList(att).filter(x=>x.p<0.6).sort((a,b)=>a.p-b.p)[0];const labs=PRA.filter(p=>Object.keys(labGet(p.id).done||{}).length===LSTEPS.length).length;
@@ -411,7 +415,7 @@ let PUI=null;const papersUI=()=>PUI=PUI||window.IonPapers({B,busy,when,dueText,c
 
 /* ---------- teacher ---------- */
 let tState={cid:null,tab:'students'};
-const teacherHome=async()=>{engineOpen=false;busy(app);let cs,arch=[];try{cs=await B.classes();}catch(e){app.innerHTML=errBox(e);return;}arch=cs.filter(c=>c.archived);cs=cs.filter(c=>!c.archived);if(tState.cid&&!cs.some(c=>c.id===tState.cid))tState.cid=null;
+const teacherHome=async()=>{engineOpen=false;busy(app);let cs,arch=[];try{cs=await B.classes();}catch(e){if(isNet(e))return offHome();app.innerHTML=errBox(e);return;}arch=cs.filter(c=>c.archived);cs=cs.filter(c=>!c.archived);if(tState.cid&&!cs.some(c=>c.id===tState.cid))tState.cid=null;
  if(!tState.cid&&cs.length)tState.cid=cs[0].id;
  app.innerHTML=`<section class="hero sm ${cs.length?'hasc':''}"><div class="hw2"><div><h1>Hello ${esc(me.full_name||'teacher')} 👋</h1><p>Your classes, all in one place.</p></div>${cs.length?'<button type="button" class="btn g sm ncb" id="ncb">➕ New class</button>':''}<form class="join" id="ncf"><label>New class name<input id="cn" maxlength="60" placeholder="${esc(isSci()?'e.g. Year 10 Science':'e.g. Year 9 '+(me.subject||me.meta_subject||'History'))}" required></label><button class="btn p">Create class</button></form></div></section>
  <section class="band"><div class="wrap">${isSci()?`<div class="curhome"><div><h2>📖 Curriculum</h2><p>Every chapter, topic, practical and exam question your students can use.</p></div><div class="cursub">${SUBJ.filter(([n])=>CHS.some(c=>subjOf(c)===n)).map(([n,k,ic])=>`<a class="${k}" href="#learn" data-curgo="${n}"><span>${ic}</span><b>${n}</b><small>${CHS.filter(c=>subjOf(c)===n).length} chapters</small></a>`).join('')}</div></div>`:''}<div class="xrow slim"><a class="xcta" href="#live"><span>🎮</span><div><b>Ionaura Challenge</b><small>Launch a live class game in one minute</small></div><em>Start ›</em></a><a class="xcta" href="#library"><span>📚</span><div><b>School library</b><small>Homework sets, links and notes shared by colleagues</small></div><em>Open ›</em></a><a class="xcta" href="#bank"><span>🔎</span><div><b>Question bank</b><small>Search every question, see answers, set or print</small></div><em>Search ›</em></a></div><div id="ttoday"></div>${cs.length?`<div class="secs" id="ctabs">${cs.map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===tState.cid}">${esc(c.name)}</button>`).join('')}</div><div id="cbody"></div>`:`<div class="steps3" id="st3"><h3>Get started in 3 steps</h3><ol><li class="now"><b>Create a class</b> <small>Type a name at the top (e.g. ${esc(isSci()?'Year 10 Science':'Year 9 '+(me.subject||me.meta_subject||'History'))}) and press Create class.</small></li><li><b>Upload your material</b> <small>Open the class, go to 📁 Materials and drop in your files.</small></li><li><b>Give students the code</b> <small>They join with it and you approve them.</small></li></ol></div>`}
@@ -1174,7 +1178,7 @@ To start (2 minutes):
 
 Thank you,
 ${S.name}`;};
-const schoolHome=async()=>{busy(app);let S,T,R;try{S=await B.mySchool();if(!S)throw new Error('School not found.');[T,R]=await Promise.all([B.schoolTeachers(S.id),B.teacherRequests()]);}catch(e){app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}</div></section>`;return;}
+const schoolHome=async()=>{busy(app);let S,T,R;try{S=await B.mySchool();if(!S)throw new Error('School not found.');[T,R]=await Promise.all([B.schoolTeachers(S.id),B.teacherRequests()]);}catch(e){if(isNet(e))return offHome();app.innerHTML=`<section class="band"><div class="wrap">${errBox(e)}</div></section>`;return;}
  const WD=innerWidth<700?'':'open';
  const pend=R.filter(r=>r.status==='pending');
  const fresh=T.length<2,GUIDE=`<a class="xcta" target="_blank" rel="noopener" href="school-guide${(l=>l==='pt'||l==='es'?'.'+l:'')(localStorage.getItem('ion-lang'))}.html"><span>📘</span><div><b>School guide</b><small>Set up your school step by step, and a plan for the first month</small></div><em>Open ›</em></a>`,INVZ=`<details class="dz" id="invz" ${fresh?'open':''}><summary>✉️ Invite your teachers</summary><p class="note">Copy this message and send it to your teachers by email.</p><textarea id="invt" class="noi18n" rows="9" readonly aria-label="Message for your teachers">${esc(schoolInvite(S))}</textarea><div class="acts"><button class="btn p sm" id="invc">Copy the message</button></div></details>`;
@@ -1548,7 +1552,7 @@ const threadView=async tid=>{engineOpen=false;clearInterval(msgPoll);busy(app);l
  msgPoll=setInterval(async()=>{if(location.hash!=='#msg-'+tid){clearInterval(msgPoll);return;}if(document.hidden)return;try{const N=await B.msgMessages(tid);if(N.length!==M.length){M=N;$('chatw').innerHTML=draw(M);bind();B.msgRead(tid);}}catch(e){}},12000);};
 
 /* ---------- parents ---------- */
-const parentHome=async()=>{engineOpen=false;busy(app);let K=[];try{K=await B.myChildren();}catch(e){app.innerHTML=errBox(e);return;}
+const parentHome=async()=>{engineOpen=false;busy(app);let K=[];try{K=await B.myChildren();}catch(e){if(isNet(e))return offHome();app.innerHTML=errBox(e);return;}
  app.innerHTML=`<section class="hero sm"><div class="hw2"><div><h1>👪 Hello ${esc((me.full_name||'').split(' ')[0])}</h1><p>See your child's homework and progress, and message their teachers.</p></div></div></section>
  <section class="band"><div class="wrap">${unreadN?`<a class="tdo" href="#messages"><span>💬</span><div><b>${unreadN} new message${unreadN>1?'s':''}</b><small>From your child's teachers</small></div></a>`:''}
  ${K.length?`<div class="tiles">${K.map(k=>`<a class="tile kid" href="#child-${esc(k.id)}"><span class="tic">🎒</span><b>${esc(k.full_name)}</b><small>${k.class_name?esc(k.class_name):'Not in a class yet'}</small></a>`).join('')}<a class="tile" href="#messages"><span class="tic">💬</span><b>Messages</b><small>Talk to the teachers</small></a></div>`:''}
@@ -2283,6 +2287,7 @@ const playView=async code=>{engineOpen=false;code=(code||'').toUpperCase().repla
 /* ---------- routing ---------- */
 const route=async()=>{if(!me)return;if(!ready){topbar();busy(app);try{await lessons;}catch(e){stuck(e);return;}if(!me)return;}window.onbeforeunload=null;document.body.classList.toggle('gaming',/^#(play|live)/.test(location.hash));document.body.classList.remove('sitting');if(window.onhashchange_game){try{window.onhashchange_game();}catch(e){}window.onhashchange_game=null;}if(window.__bots){clearInterval(window.__bots);window.__bots=null;window.__ba={};}if(typeof musicToggle==='function')musicToggle(false);const h=location.hash.slice(1);topbar();app.onchange=null;
  if(window.IonVid)IonVid.stop();if(window.Ion3D)Ion3D.stop();
+ if(h==='offline')return offHome();
  if(h==='ten'&&window.IonTen&&me.role==='student'&&isSci()){busy(app);try{await stuLoad();}catch(e){app.innerHTML=errBox(e);return;}await covLoad();engineOpen=true;return ten().view(app);}
  {const m=h.match(/^(video|vid-(.+))$/);if(m&&window.IonVid&&(me.role==='student'||me.role==='teacher')&&isSci()){engineOpen=false;scrollTo(0,0);if(!m[2])return IonVid.hub(app);const kv=m[2].replace('~','/'),r=IonVid.play(app,m[2],{fin:(c,s)=>lessonDone(c+'~'+s)});if(IonVid.IDX[kv])giveBtn('#vid-'+m[2],'🎬 '+IonVid.IDX[kv][0],m[2].split('~')[0]);return r;}}
  {const m=h.match(/^m3d(?:-(.+))?$/);if(m&&window.Ion3D&&(me.role==='student'||me.role==='teacher')&&isSci()){engineOpen=false;scrollTo(0,0);if(!m[1])return Ion3D.hub(app);const r=Ion3D.view(app,m[1]),l3=Ion3D.LIST.find(x=>x.id===m[1]);if(l3)giveBtn('#m3d-'+l3.id,'🧊 '+l3.t,l3.ch);return r;}}
@@ -2343,7 +2348,10 @@ const boot1=async()=>{bootWatch();
  const PK='ion-me-'+s.id,pkey=x=>[x.role,x.class_id,x.school_id,x.pending_class_id,x.owner,x.subject].join('|');let cached=null;try{cached=JSON.parse(localStorage.getItem(PK)||'null');}catch(e){}
  if(B.live&&cached&&cached.id===s.id&&(s.offline||!(cached.role==='student'&&!cached.class_id)&&!localStorage.getItem('triad-pending-code'))){me=cached;if(B.keepFor)B.keepFor(me.role==='student'?me.id:null);flush();route();
   B.profile().then(p=>{try{localStorage.setItem(PK,JSON.stringify(p));}catch(e){}const ch=pkey(p)!==pkey(me);Object.assign(me,p);if(ch)route();else topbar();}).catch(()=>{});return;}
- try{me=await B.profile();}catch(e){app.innerHTML=errBox(e);return;}
+ try{me=await B.profile();}catch(e){if(!isNet(e)){app.innerHTML=errBox(e);return;}
+  /* no internet and nothing remembered about this account: open what is on the device, and ask again when the internet is back */
+  const mt=s.meta||{},r=['student','teacher','parent','school'].includes(mt.role)?mt.role:'student';me=cached&&cached.id===s.id?cached:{id:s.id,email:s.email,full_name:mt.full_name||'',role:r,class_id:null,school_id:null,subject:mt.subject||null};if(B.keepFor)B.keepFor(me.role==='student'?me.id:null);
+  addEventListener('online',()=>location.reload(),{once:true});if(!location.hash||location.hash==='#home')history.replaceState(null,'','#offline');route();return;}
  if(B.live)try{localStorage.setItem(PK,JSON.stringify(me));}catch(e){}if(B.keepFor)B.keepFor(me.role==='student'?me.id:null);
  if(!me.subject&&me.meta_subject){B.setSubject(me.meta_subject).then(()=>{me.subject=me.meta_subject;}).catch(()=>{});}
  if(me.role==='student'&&!me.class_id){const[tr,sc]=await Promise.all([B.myTeacherRequest().catch(()=>null),B.mySchool().catch(()=>null)]);me._req=sc?{kind:'school',info:sc}:tr?{kind:'teacher',info:tr}:null;}

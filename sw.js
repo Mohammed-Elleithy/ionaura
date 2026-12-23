@@ -8,8 +8,9 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await 
 let busy=null;
 const keep=async()=>{const res=await fetch(PAGE,{cache:'no-cache'});if(!res.ok)return;const html=await res.clone().text();
  const want=[...html.matchAll(/(?:src|href)="(?!https?:|\/\/)([^"]+\?v=\d+)"/g)].map(m=>new URL(m[1],self.location.origin+'/').href);if(want.length<20)return;
+ const base=want.length,ver=want[0].slice(want[0].indexOf('?v=')),ex=(html.match(/name="offline-files" content="([^"]+)"/)||[])[1];if(ex)for(const f of ex.split(' '))want.push(new URL(f+ver,self.location.origin+'/').href);
  const c=await caches.open(C);
- for(const u of want){if(await c.match(u))continue;const r=await fetch(u);if(!r.ok)return;await c.put(u,r);}
+ for(const u of want){if(await c.match(u))continue;const r=await fetch(u);if(!r.ok){if(want.indexOf(u)>=base)continue;return;}await c.put(u,r);}
  await(await caches.open(P)).put(PAGE,res);
  const W=new Set(want);for(const k of await c.keys())if(!W.has(k.url))await c.delete(k);};
 self.addEventListener('message',e=>{if(e.data==='keep'){busy=busy||keep().catch(()=>{}).finally(()=>{busy=null;});e.waitUntil(busy);}});
