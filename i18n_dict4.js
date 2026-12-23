@@ -761,5 +761,6 @@ I18N.add({
 "Labels":["Legendas", "Etiquetas"],
 "Ions and electrons":["Iões e eletrões", "Iones y electrones"],
 "Switch on":["Ligar", "Encender"],
-"Chapters with practicals":["Capítulos com práticas", "Capítulos con prácticas"]
+"Chapters with practicals":["Capítulos com práticas", "Capítulos con prácticas"],
+"💡 What is happening":["💡 O que está a acontecer", "💡 Qué está pasando"]
 });
