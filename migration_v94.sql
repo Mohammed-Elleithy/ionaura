@@ -1,0 +1,26 @@
+-- v94: questions added after the textbook check of P3 to P5
+insert into public.question_bank(chapter,qid,marks,kind,min_ms) values
+('p3','y1',1,'s',2500),
+('p3','y2',1,'s',2500),
+('p3','y3',1,'s',2500),
+('p3','y4',1,'s',2500),
+('p3','y5',3,'l',15000),
+('p3','y6',3,'s',4000),
+('p3','y7',1,'s',2500),
+('p4','y1',1,'s',2500),
+('p4','y2',1,'s',2500),
+('p4','y3',3,'s',4000),
+('p4','y4',2,'s',4000),
+('p4','y5',1,'s',2500),
+('p4','y6',3,'s',4000),
+('p4','y7',2,'s',4000),
+('p4','y8',1,'s',2500),
+('p5','y1',1,'s',2500),
+('p5','y2',3,'s',4000),
+('p5','y3',1,'s',2500),
+('p5','y4',2,'s',4000),
+('p5','y5',2,'s',4000),
+('p5','y6',3,'s',4000),
+('p5','y7',1,'s',2500),
+('p5','y8',1,'s',2500)
+on conflict (chapter,qid) do update set marks=excluded.marks,kind=excluded.kind,min_ms=excluded.min_ms;
