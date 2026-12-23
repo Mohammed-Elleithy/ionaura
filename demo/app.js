@@ -1804,7 +1804,7 @@ const flashView=async cid=>{engineOpen=false;const ch=CHM[cid];if(!ch){location.
    $('fcnew').onclick=()=>{onlyNew=true;build();draw();};$('fcall').onclick=()=>{onlyNew=false;build();draw();};if($('fcrs'))$('fcrs').onclick=()=>{known.clear();save();onlyNew=true;build();draw();};return;}
   const c=deck[i];
   z.innerHTML=`<div class="fcprog"><i style="width:${Math.round(100*Math.min(n,tot)/tot)}%"></i></div><p class="note">Card ${i+1} of ${deck.length} · ${n} of ${tot} known</p>
-  <div class="fcard" id="fcc" tabindex="0" role="button" aria-label="Flip card"><div class="fcin"><div class="fcf"><small>${esc(secN[c.s]||'')}</small><b>${esc(c.t)}</b><p class="note">Tap or press Space to flip</p></div><div class="fcb"><small>${esc(c.t)}</small><div>${esc(c.d)}</div></div></div></div>
+  <div class="fcard" id="fcc" tabindex="0" role="button" aria-label="Flip card"><div class="fcin"><div class="fcf"><small>${esc(secN[c.s]||'')}</small>${c.xt?'<span class="chip xt">Extra: not examinable</span>':''}<b>${esc(c.t)}</b><p class="note">Tap or press Space to flip</p></div><div class="fcb"><small>${esc(c.t)}</small><div>${esc(c.d)}</div>${c.xt?'<span class="chip xt">Extra: not examinable</span>':''}</div></div></div>
   <div class="fcbar"><button class="btn g" id="fcno">↺ Still learning</button><button class="btn p" id="fcyes">✓ I knew it</button></div>`;
   const card=$('fcc'),flip=()=>card.classList.toggle('flip');card.onclick=flip;card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}};card.focus();
   $('fcyes').onclick=()=>{known.add(c.t);save();i++;draw();};$('fcno').onclick=()=>{known.delete(c.t);save();if(onlyNew)deck.push(c);i++;draw();};};
