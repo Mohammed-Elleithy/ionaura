@@ -236,3 +236,5 @@ lassroom.js/;/classroom.js./
 23 Dec 14:40: ✅ Slides for all 36 chapters (#slides-b5): built from the site's ideas, key words, pictures, simulators, practicals, worked examples and questions; choose parts, leave slides out, full screen, PowerPoint. t130 (all chapters with argument all).
 
 23 Dec 20:45: ✅ 180 narrated lessons (vid.js, lessons/, audio/), one for each topic · ✅ My 10 minutes (ten.js) · ✅ lessons and 3D models inside the slide show and the PowerPoint, 'Give to a class' (a material with a date, ticked by itself when the student finishes the lesson) · ✅ every question picture checked against its question · ✅ the correct answer shows after every wrong answer, all question types (Engine.right). Tests t132 to t138.
+
+23 Dec 21:30: ✅ all 180 lessons live · ✅ Portuguese and Spanish subtitles for every scene (1,065 each) · ✅ embed.html: public lessons and 3D models without a login, in the 36 guides and on the front page · ✅ 286 bank pictures and 76 Paper 6 pictures looked at one by one next to their answers. Tests t139 to t141.

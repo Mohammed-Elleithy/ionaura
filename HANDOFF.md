@@ -76,3 +76,6 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 - A lesson never asks before it teaches: the two questions are at the end. Off-syllabus scenes are marked Extra.
 - `Engine.right(q, wrongParts)` gives the correct answer of any question as HTML. Use it everywhere.
 - lesson.js M3S says which 3D model belongs to which topic.
+- Lesson scripts and subtitles are also kept in tools/lesson_scripts/.
+- Subtitles: lessons/pt/ and lessons/es/ (built by tools/lessons.py from work/vid/sub/*.txt, one line for each scene, same order as the scenes; sub/chk.py checks the counts and numbers). Written by Claude; a native teacher should read a few.
+- Public players: embed.html (built by tools/embed.py in every bump) plays `#vid-b7~heart` or `#m3d-heart` without a login; used in guides/, on the front page and by 'Copy a public link'. No accounts; only the player settings are stored, in the browser.
