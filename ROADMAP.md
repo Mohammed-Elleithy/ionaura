@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP (main session, 23 Dec 03:32): mark once for many (Written answers), ready for the test, worksheets at three levels
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -218,3 +218,5 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 23 Dec 03:15: ✅ Teaching planner (asked by Mo): planner.js + migration v81 (live). Class > 🗓️ Plan: subjects, lessons per weekday (read from the calendar timetable when there), exam date, revision weeks, days off; dated lessons with practicals and homework links; ticking marks topics as covered and moves the dates; what-if ideas to finish earlier; squeeze; Excel, .ics, print; shown in Calendar, teacher Today, student Today (if shared) and the school page; t122 + DB test. Suggested lessons per chapter are in EST (planner.js): ask Mo to check them.
 
 23 Dec 03:50: ✅ classroom.js + migration v82 (live): 🚀 Lesson starter (5 questions on the board from the plan log, earlier topics and weak spots), 👥 groups inside Pick, 🙋 catch-up for absent students (teacher, student #cu-ID, parent), three questions for parents each week; t123 + DB test. Next ideas (focused, one problem each): marking queue that groups the same wrong written answer so the teacher answers once for many students; 'ready for the test?' check per class before an assessment; printable differentiated worksheet from weak spots.
+
+23 Dec 04:15: ✅ Mark once for many (Homework > Written answers: groups by mark-scheme points, one mark + comment; migration v83 live), student page #feedback; 🎯 Ready for the test? (Assessments tab, class calendar event of kind exam with chapter codes in the title; student page #ready-ID; own practice in one click); 🖨️ worksheets at three levels with a teacher page; t124 + DB test. Print windows now define the site colours (PCSS).

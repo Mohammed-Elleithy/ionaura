@@ -528,3 +528,18 @@ do $$ declare t uuid:='11111111-0000-0000-0000-000000000002'; k uuid:='11111111-
  if not exists(select 1 from public.catchups) then raise exception 'school cannot read'; end if;
  perform set_config('request.jwt.claim.sub',t::text,false); delete from public.catchups; get diagnostics n=row_count; if n<>1 then raise exception 'teacher cannot delete'; end if;
 end $$;
+
+-- v83 one mark and comment for many answers
+do $$ declare t uuid:='11111111-0000-0000-0000-000000000002'; k uuid:='11111111-0000-0000-0000-000000000003'; o uuid:='11111111-0000-0000-0000-000000000005'; a bigint; b bigint; n int; begin
+ perform set_config('request.jwt.claim.sub',k::text,false);
+ insert into public.attempts(user_id,chapter,question_id,got,out_of,kind) values (k,'b2','zz1',1,3,'l') returning id into a;
+ perform set_config('request.jwt.claim.sub',o::text,false);
+ insert into public.attempts(user_id,chapter,question_id,got,out_of,kind) values (o,'b2','zz1',1,3,'l') returning id into b;
+ perform set_config('request.jwt.claim.sub',t::text,false);
+ select public.set_teacher_marks(array[a,b],9,'Good start. Say why.') into n; if n<>1 then raise exception 'marked % answers, one is not in the class', n; end if;
+ if (select teacher_got from public.attempts where id=a)<>3 then raise exception 'mark is not capped'; end if;
+ perform set_config('request.jwt.claim.sub',k::text,false);
+ if (select teacher_note from public.attempts where id=a)<>'Good start. Say why.' then raise exception 'student cannot read the comment'; end if;
+ begin perform public.set_teacher_marks(array[a],3,'x'); raise exception 'BAD student marks'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ begin insert into public.attempts(user_id,chapter,question_id,got,out_of,kind,teacher_note) values (k,'b2','zz2',1,3,'l','fake'); raise exception 'BAD fake comment'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+end $$;
