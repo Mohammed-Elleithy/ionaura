@@ -1,0 +1,26 @@
+-- v90: questions added after a full read of B10-B15
+insert into public.question_bank(chapter,qid,marks,kind,min_ms) values
+('b10','t1',1,'s',2500),
+('b10','t2',3,'l',15000),
+('b10','t3',1,'s',2500),
+('b10','t4',1,'s',2500),
+('b10','t5',1,'s',2500),
+('b11','s1',1,'s',2500),
+('b11','s2',1,'s',2500),
+('b11','s3',2,'l',15000),
+('b11','s4',2,'s',4000),
+('b11','s5',1,'s',2500),
+('b12','m1',2,'s',4000),
+('b12','m2',1,'s',2500),
+('b12','m3',1,'s',2500),
+('b13','u1',1,'s',2500),
+('b13','u2',1,'s',2500),
+('b13','u3',3,'l',15000),
+('b13','u4',1,'s',2500),
+('b13','u5',1,'s',2500),
+('b14','s1',1,'s',2500),
+('b14','s2',1,'s',2500),
+('b15','s1',1,'s',2500),
+('b15','s2',1,'s',2500),
+('b15','s3',1,'s',2500)
+on conflict (chapter,qid) do update set marks=excluded.marks,kind=excluded.kind,min_ms=excluded.min_ms;
