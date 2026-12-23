@@ -1,0 +1,13 @@
+L={}
+L['hero']=[('Substrate','l',430,130,[(620,230)]),('Active site','l',260,650,[(530,740)]),('Enzyme\n(a protein)','b',210,1170,[(400,1030)])]
+L['q']=[('C','l',400,130,[(620,230)]),('B','l',240,620,[(530,740)]),('A','l',250,1200,[(430,1030)])]
+L['a']=[('C: substrate','l',430,130,[(620,230)]),('B: active\nsite','l',260,640,[(530,740)]),('A: enzyme','b',250,1230,[(430,1030)])]
+L['steps']=[('1. Substrate\napproaches','b',400,505,[]),('2. Enzyme–substrate\ncomplex','b',1200,505,[]),('3. Products\nform','b',1200,1165,[]),('4. Products leave,\nenzyme unchanged','b',400,1165,[])]
+L['fit']=[('Correct\nsubstrate: fits','t',800,350,[]),('Does not fit','t',215,190,[]),('Does not fit','t',1385,165,[]),('Active site','l',270,830,[(620,850)]),('Enzyme','b',300,1230,[(480,1080)])]
+L['starch']=[('Starch: a long chain','t',390,105,[(390,185)]),('Amylase\n(enzyme)','l',340,1080,[(520,1050)]),('Small sugars','b',1330,760,[(1330,690)]),('Substrate','l',340,820,[(640,850)])]
+L['temp']=[('LOW\nslow, few collisions','b',290,1170,[]),('OPTIMUM\nfastest','b',800,1170,[]),('HIGH\ndenatured','b',1310,1170,[])]
+L['denat']=[('Normal enzyme:\nsubstrate fits','b',385,1180,[]),('Denatured enzyme:\nsubstrate cannot fit','b',1210,1180,[]),('Active site has\nchanged shape','t',1340,1130,[]) ]
+L['denat']=L['denat'][:2]+[('Substrate','t',1180,240,[(1180,320)])]
+L['ph']=[('Denatured','b',285,870,[]),('Optimum pH 7:\nsubstrate fits','b',800,870,[]),('Denatured','b',1315,870,[])]+[(str(i+1),'b',126+i*103.7,1115,[]) for i in range(14)]+[('acidic','b',230,1190,[]),('neutral','b',748,1190,[]),('alkaline','b',1370,1190,[])]
+L['lab1']=[('Water bath','b',210,1080,[(260,960)]),('Starch and\namylase','t',210,190,[(290,680)]),('Thermometer','t',520,140,[(507,300)]),('Dropping\npipette','r',990,260,[(915,330)]),('Iodine\nsolution','t',1340,380,[(1335,480)]),('Start:\nblue-black','b',560,1140,[(760,882)]),('End: orange-brown','b',1130,1200,[(1205,1055)])]
+L['lab2']=[('pH 4','b',255,1175,[]),('pH 7','b',800,1175,[]),('pH 10','b',1345,1175,[]),('Foam\n(oxygen)','t',560,330,[(730,560)]),('Hydrogen\nperoxide','t',540,790,[(330,890),(735,890)]),('Liver','t',1080,890,[(870,985),(1290,985)])]
