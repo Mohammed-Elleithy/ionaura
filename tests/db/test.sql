@@ -489,3 +489,25 @@ do $$ declare u text; n int; begin
  perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000002',false);
  if jsonb_array_length(public.house_reasons()) <> 2 then raise exception 'teacher does not get the school list'; end if;
 end $$;
+
+-- v81 teaching plans
+do $$ declare t uuid:='11111111-0000-0000-0000-000000000002'; cid uuid; n int; begin
+ perform set_config('request.jwt.claim.sub',t::text,false);
+ select id into cid from public.classes where teacher_id=t order by created_at limit 1;
+ insert into public.teaching_plans(class_id,owner_id,plan) values (cid,t,'{"v":1}');
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000001',false);
+ select count(*) into n from public.teaching_plans; if n<>1 then raise exception 'school cannot read the plan'; end if;
+ update public.teaching_plans set plan='{"v":9}'; get diagnostics n=row_count; if n<>0 then raise exception 'school changed a plan'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+ if exists(select 1 from public.teaching_plans) then raise exception 'student sees a plan that is not shared'; end if;
+ perform set_config('request.jwt.claim.sub',t::text,false); update public.teaching_plans set shared=true where class_id=cid;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000003',false);
+ if (select class_id from public.profiles where id='11111111-0000-0000-0000-000000000003')=cid and not exists(select 1 from public.teaching_plans) then raise exception 'student cannot see a shared plan'; end if;
+ begin insert into public.teaching_plans(class_id,owner_id,plan) values (cid,'11111111-0000-0000-0000-000000000003','{}'); raise exception 'BAD student writes a plan'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ delete from public.teaching_plans; get diagnostics n=row_count; if n<>0 then raise exception 'student deleted a plan'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+ if exists(select 1 from public.teaching_plans) then raise exception 'outsider reads a plan'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000004',false);
+ if exists(select 1 from public.teaching_plans) then raise exception 'parent reads a plan'; end if;
+end $$;
+

@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP (main session, 23 Dec 03:10): Teaching planner (planner.js, migration v81): plan per teacher and class from calendar, timetable and exam date (asked by Mo 02:57)
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -214,3 +214,5 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 23 Dec 03:00: ✅ six practicals for B1, C3, C5, C6 (2), P2 (73 in all) and 4 more virtual labs (30). ✅ smart.js: interactive periodic table (#pt), Calculation gym (#eq, 35 calculations, endless new numbers), Balancing lab (#bal, 31 equations), search box for everything (Ctrl+K, 🔍 in the top bar); t120. New JS files go in index.html (lessons template) and tools/build_demo.py.
 
 23 Dec 03:05: ✅ mark.js = marking assistant for written answers (practice, homework, papers, teacher view): highlights which words earned each point, clue with hidden key words, notices 'not' and wrong direction, small spelling mistakes; saves the first draft and clues used; t121.
+
+23 Dec 03:15: ✅ Teaching planner (asked by Mo): planner.js + migration v81 (live). Class > 🗓️ Plan: subjects, lessons per weekday (read from the calendar timetable when there), exam date, revision weeks, days off; dated lessons with practicals and homework links; ticking marks topics as covered and moves the dates; what-if ideas to finish earlier; squeeze; Excel, .ics, print; shown in Calendar, teacher Today, student Today (if shared) and the school page; t122 + DB test. Suggested lessons per chapter are in EST (planner.js): ask Mo to check them.

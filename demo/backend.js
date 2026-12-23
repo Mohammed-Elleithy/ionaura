@@ -244,6 +244,10 @@ const S=()=>{
   async integrityFlags(cid){const r=await sb.rpc('integrity_flags',{cid});if(r.error)return /integrity_flags|function/.test(r.error.message)?null:[];return r.data;},
   async challengeBoard(hid){const r=await sb.rpc('challenge_board',{hid});return r.error?null:r.data;},
   async setCovered(cid,arr){ok(await sb.from('classes').update({covered:arr}).eq('id',cid));},
+  async plans(cid){return ok(await sb.from('teaching_plans').select('class_id,owner_id,plan,shared,updated_at').eq('class_id',cid));},
+  async allPlans(){const r=await sb.from('teaching_plans').select('class_id,owner_id,plan,shared,updated_at');return r.error?[]:r.data;},
+  async savePlan(cid,plan,shared){return ok(await sb.from('teaching_plans').upsert({class_id:cid,owner_id:uid,plan,shared:!!shared},{onConflict:'class_id,owner_id'}).select('class_id,owner_id,plan,shared,updated_at').single());},
+  async deletePlan(cid){ok(await sb.from('teaching_plans').delete().eq('class_id',cid).eq('owner_id',uid));},
   async calEvents(){const r=await sb.from('calendar_events').select('*').order('starts_on');if(r.error)return[];return r.data;},
   async addEvent(e){return ok(await sb.from('calendar_events').insert({...e,owner_id:uid}).select().single());},
   async updateEvent(i,p){return ok(await sb.from('calendar_events').update(p).eq('id',i).select().single());},
@@ -493,6 +497,10 @@ const D=()=>{
   async integrityFlags(cid){return delay([{student:'Aisha Khan',answers:64,rushed:2,fast_full:3,last_at:new Date().toISOString()},{student:'Ben Torres',answers:120,rushed:31,fast_full:27,last_at:new Date().toISOString()}]);},
   async challengeBoard(hid){const h=db.homework.find(x=>x.id===hid);if(!h)return[];const I={target:+h.question_ids[0]||100,st:new Date(h.question_ids[1]||h.created_at),en:h.due_at?new Date(h.due_at):new Date(8.64e15)};const n=(db.attempts||[]).filter(a=>a.user_id===me()&&a.first_try&&a.kind!=='f'&&new Date(a.created_at)>=I.st&&new Date(a.created_at)<=I.en);const k=new Set(n.map(a=>a.chapter+'/'+a.question_id)).size;const others=[['Aisha K.',Math.min(I.target,Math.round(I.target*.8))],['Ben T.',Math.round(I.target*.45)],['Carla M.',Math.round(I.target*.2)]];return delay([...others.map(([d,v])=>({display_name:d,n:v,place:null,finished_at:null,is_me:false})),{display_name:'You',n:Math.min(k,I.target),place:k>=I.target?1:null,finished_at:k>=I.target?new Date().toISOString():null,is_me:true}].sort((a,b)=>b.n-a.n));},
   async setCovered(cid,arr){const c=db.classes.find(x=>x.id===cid);if(c){c.covered=arr;save();}},
+  async plans(cid){return delay(JSON.parse(JSON.stringify((db.plans||[]).filter(p=>p.class_id===cid&&(U().role!=='student'||p.shared)))));},
+  async allPlans(){return delay(JSON.parse(JSON.stringify((db.plans||[]).filter(p=>U().role!=='student'||(p.shared&&p.class_id===U().class_id)))));},
+  async savePlan(cid,plan,shared){db.plans=(db.plans||[]).filter(p=>!(p.class_id===cid&&p.owner_id===me()));const r={class_id:cid,owner_id:me(),plan,shared:!!shared,updated_at:new Date().toISOString()};db.plans.push(r);save();return JSON.parse(JSON.stringify(r));},
+  async deletePlan(cid){db.plans=(db.plans||[]).filter(p=>!(p.class_id===cid&&p.owner_id===me()));save();},
   async calEvents(){const u=U();return delay((db.cal||[]).filter(e=>e.scope==='personal'?e.owner_id===me():e.scope==='class'?(db.classes.some(c=>c.id===e.class_id&&c.teacher_id===me())||u.class_id===e.class_id):(u.role!=='student'&&u.school_id===e.school_id)));},
   async addEvent(e){const r={...e,id:id(),owner_id:me(),done:false,created_at:new Date().toISOString()};(db.cal=db.cal||[]).push(r);save();return r;},
   async updateEvent(i,p){const e=(db.cal||[]).find(x=>x.id===i);Object.assign(e,p);save();return e;},
@@ -545,7 +553,7 @@ const D=()=>{
    Any other call (a change) clears it, and nothing is kept across a reload, so a reload always shows fresh data. */
 const READS=new Set(['behList','behReasons','houList','houReasons','classes','students','totals','classHomework','myClass','myAttempts','myHomework','mySubmissions','materials','assessments','results','studentResults','myResults',
  'peopleNames','coteachers','libList','schoolAssessments','sharedReports','gameList','qsList','cbList','myChildren','childData','mySchool','myTeacherRequest','classById','classesOf',
- 'submissionsFor','hwAttempts','hwAttemptsMine','classAttempts','studentAttempts','studentSubmissions','attemptsSince','calEvents','schoolTeachers','myDepts','deptMembers','notesFor','notes',
+ 'submissionsFor','hwAttempts','hwAttemptsMine','classAttempts','studentAttempts','studentSubmissions','attemptsSince','calEvents','plans','allPlans','schoolTeachers','myDepts','deptMembers','notesFor','notes',
  'templateResults','secondMarks','allowance','images','board','leaderboard','challengeBoard','myParentCode','myParentCount','integrityFlags','writtenToReview']);
 const SAFE=new Set(['pollState','myPoll','pollVote','session','profile','onAuth','g2Host','g2Status','g2Answers','gameInfo','msgThreads','msgMessages','msgUnread','msgContacts','materialUrl','pendingStudents','teacherRequests','ownerKpis','msgReports','auditLog','myExport']);
 const withCache=api=>{const C=new Map(),TTL=20000;const clone=v=>{try{return v==null?v:structuredClone(v);}catch(e){return JSON.parse(JSON.stringify(v));}};
