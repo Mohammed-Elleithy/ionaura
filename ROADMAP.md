@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP (main session, 23 Dec 12:20): parent first visit and school first week on phones
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -231,4 +231,4 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 23 Dec 09:30: ✅ 9 structured sets with data for B6, B7, B15 (44 parts), question_bank v86; 228 example answers in tests/marks.js. Phone: student and class lists half as long, number tiles two in a row on the school and owner pages, space above headings. Full page tests t14-t125 passed. Every chapter now has at least 4 structured sets.
 23 Dec 11:00: ✅ New teacher on a phone: one getting-started list (was two), no dead Go buttons before the first class, class code in view after creating a class; homework form opens in view, subjects and extra options folded on phones, title from the chosen chapter, Set homework builds the questions itself. t127 added.
 23 Dec 12:45: ✅ School page order: requests, reports, overview, plans, teachers, points (folded on phones), settings. New schools get an invitation message for teachers to copy (EN/PT/ES) and the school guide first. Parent: link button on the empty message page, only teacher already chosen. t128 added.
-23 Dec 13:20: ✅ Question audit (tests/options.js): every number answer agrees with its worked explanation; 151 multiple-choice questions rewritten so the right answer no longer stands out by its length (longest in 31%, was clearly too high).
+23 Dec 13:20: ✅ Question audit (tests/options.js): every number answer agrees with its worked explanation; 154 multiple-choice questions rewritten so the right answer no longer stands out by its length (longest in 31%, was clearly too high).
