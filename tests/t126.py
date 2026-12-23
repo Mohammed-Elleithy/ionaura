@@ -4,6 +4,8 @@ import sys,subprocess,os
 G={'c5':['cold','warm'],'c6':['cat','loss','cuo'],'p2':['mot','wind','ball']}
 mk=os.path.join(os.path.dirname(os.path.abspath(__file__)),'marks.js')
 if os.path.exists(mk): r=subprocess.run(['node',mk],capture_output=True,text=True);assert r.returncode==0,r.stdout
+op=os.path.join(os.path.dirname(os.path.abspath(__file__)),'options.js')
+if os.path.exists(op): r=subprocess.run(['node',op],capture_output=True,text=True);assert r.returncode==0,r.stdout
 with sync_playwright() as p:
     b=p.chromium.launch()
     for w in (1100,390):

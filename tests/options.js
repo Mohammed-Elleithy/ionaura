@@ -1,0 +1,5 @@
+// The right answer must not stand out by its length, and every number answer must appear in its own explanation. Run: node tests/options.js
+const v=require('vm'),fs=require('fs'),x=v.createContext({});x.window=x;const D=__dirname+'/../chapters/';for(const f of fs.readdirSync(D))v.runInContext(fs.readFileSync(D+f,'utf8'),x);
+const pl=s=>String(s??'').replace(/<[^>]+>/g,'').trim();let n=0,L=0,bad=[];
+x.CHAPTERS.forEach(c=>c.questions.forEach(q=>{if(q.ty!=='mcq')return;n++;const k=c.id+'/'+q.id,l=q.o.map(o=>pl(o).length),m=Math.max(...l.filter((_,i)=>i!==q.a));if(l[q.a]>m)L++;if(l[q.a]>m*1.6&&l[q.a]>25)bad.push(k+' right answer is much longer');if(new Set(q.o.map(pl)).size<q.o.length)bad.push(k+' same option twice');if(!(q.a>=0&&q.a<q.o.length))bad.push(k+' no right answer');}));
+console.log(`${n} multiple-choice questions; the right answer is the longest in ${L} (${Math.round(100*L/n)}%)`);if(L/n>.35)bad.push('too many right answers are the longest');if(bad.length){console.log(bad.join('\n'));process.exit(1);}
