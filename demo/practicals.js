@@ -650,7 +650,7 @@ window.PRACTICALS=[
  cols:['Load / N','Length / cm','Extension / cm'],rows:['0','1','2','3','4','5','6','7','8'],
  expect:'At first the graph is a straight line through the origin: extension is proportional to load. Past the limit of proportionality the line curves, and the spring may not return to its original length.',
  errors:['Parallax reading the ruler','The spring still moving when read'],
- simk:{ch:'p1',key:'SPRING'},predict:{q:'A 1 N load stretches a spring by 2 cm. What extension do you expect for 3 N (below the limit of proportionality)?',o:['6 cm', '3 cm', '2 cm'],a:0,why:'Extension is proportional to load, so three times the load gives three times the extension.'}},
+ simk:{ch:'p1',key:'SPRING'},predict:{q:'A 1 N load stretches a spring by 1.5 cm. What extension do you expect for 3 N (below the limit of proportionality)?',o:['4.5 cm', '3 cm', '1.5 cm'],a:0,why:'Extension is proportional to load, so three times the load gives three times the extension.'}},
 {id:'p1-cog',ch:'p1',sec:'force',subj:'Physics',title:'Centre of gravity of a flat shape',mins:30,
  aim:'Find the centre of gravity of an irregular piece of card (a plane lamina) using a plumb line.',
  kit:[['Irregular piece of stiff card with 3 small holes near the edge',1],['Clamp stand with a cork and pin (or a nail)',1],['Plumb line (thread with a small mass)',1],['Pencil and ruler',1]],
