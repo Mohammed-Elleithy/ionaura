@@ -6,7 +6,7 @@ with sync_playwright() as p:
     def go(h): pg.evaluate(f"location.hash='{h}'");pg.wait_for_timeout(900)
     pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(400);pg.evaluate("localStorage.clear();localStorage.setItem('ion-tour-done','1')");pg.reload();pg.wait_for_timeout(700);pg.click('#dS');pg.wait_for_timeout(1500)
     c=pg.evaluate("()=>{const c=CHAPTERS.find(c=>c.id==='b7');return {n:c.questions.length,mcq:c.questions.filter(q=>q.ty==='mcq').length,grp:[...new Set(c.questions.filter(q=>q.grp).map(q=>q.grp))],secs:c.sections.map(s=>s[0]),help:c.sections.every(s=>HELPME.S['b7/'+s[0]]),fl:(FLASH.b7||[]).length,wk:(WORKED.b7||[]).length}}")
-    print(c);assert 40<=c['n']<=60 and c['mcq']>=14 and len(c['grp'])>=3 and c['help'] and c['fl']>=15 and c['wk']>=3,c
+    print(c);assert 40<=c['n']<=90 and c['mcq']>=14 and len(c['grp'])>=3 and c['help'] and c['fl']>=15 and c['wk']>=3,c
     # potometer simulator
     go('#ch-b7')
     def mount(k): pg.evaluate("k=>{let d=document.getElementById('t98');if(!d){d=document.createElement('div');d.id='t98';d.style.cssText='width:560px;background:#fff;padding:8px';document.querySelector('main,#app,body').prepend(d);}const s=CHAPTERS.find(c=>c.id==='b7').special[k];d.innerHTML=s.html({});s.setup({});d.scrollIntoView()}",k);pg.wait_for_timeout(200)

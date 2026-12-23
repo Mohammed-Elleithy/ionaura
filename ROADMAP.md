@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP (main session, 23 Dec 08:50): phone walk teacher and parent; structured questions b6, b7, b15 (v86)
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -228,3 +228,4 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 23 Dec 05:50: ✅ parent page: homework handed in / late first (game rank removed), homework table under the summary, points number readable; parent home shows homework to do/late and questions this week per child, link form folded; phone: chapter page reaches the question ~200 px sooner, log-in form before the four tiles; t117 passes for all 34 labs. Checked the first visit of a new student (sign-up, join, practise).
 23 Dec 06:45: ✅ Marking assistant tested with 165 realistic answers (node tests/marks.js): simple-word synonyms, opposites (high/low, series/parallel, reversed comparisons), no marks for repeating the question. 41 new structured questions with data (C5 cold, warm; C6 cat, loss, cuo; P2 mot, wind, ball), question_bank v84. Phone: 17 data tables no longer cut off, decorative card hidden, all command words now have a meaning. t126 added.
 23 Dec 08:20: ✅ 9 more structured questions with data (43 parts: c3 zn, fert; b2 rais; b3 barl; b4 juice; b8 meas; c2 abcd; c8 nob; p9 red), question_bank v85. Exams on a phone: clock, Periodic Table, calculator and Finish stay at the top while scrolling. Big Bang questions tagged Extended.
+23 Dec 09:30: ✅ 9 structured sets with data for B6, B7, B15 (44 parts), question_bank v86; 228 example answers in tests/marks.js. Phone: student and class lists half as long, number tiles two in a row on the school and owner pages, space above headings. Full page tests t14-t125 passed. Every chapter now has at least 4 structured sets.
