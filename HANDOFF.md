@@ -54,6 +54,7 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 - His slide style: see the skill textbook-to-teaching-slides. Text on the left fills its space (largest size that fits).
 - Right side: an original 3D picture made in Blender (tools/render3d) instead of an empty "VISUAL SPACE" box. It must be scientifically exact: products look different from substrates, a polymer is a long chain.
 - Every textbook figure, table and photo goes on the next slide, with the same title.
+- Titles always fit on ONE line: 40 pt, or 36 pt and smaller if long, with a fixed size. PowerPoint does not shrink a title by itself (LibreOffice previews do), so measure it. The title must never touch or go behind the picture.
 - All textbook questions, practicals, activities, projects and practice questions, each with ✓ mark-scheme answers.
 - Interactive and never boring: animation, answers that appear on click, clickable quiz slides, a clickable menu.
 
