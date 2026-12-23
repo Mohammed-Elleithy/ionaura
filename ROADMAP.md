@@ -242,3 +242,4 @@ lassroom.js/;/classroom.js./
 23 Dec 21:40: ✅ Science words (#words, words.js, tools/gloss.py): 488 key words in English, Portuguese and Spanish with listen, test, print; on flashcards, in the public guides and as an optional slide. t142.
 
 23 Dec 22:10: ✅ all 441 practical step pictures looked at one by one (nine fixed: 0% line on the osmosis graph, voltmeter across the wire, plates upside down, iron column in the displacement table, cloudy limewater, labels), all worked examples and 610 flashcards read for errors (none found).
+✅ 23 Dec 22:40: 71 practical simulators looked at before and after pressing the buttons; three that borrowed another experiment now open with their own picture; label lines no longer cross any text (check: lead.py).

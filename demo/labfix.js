@@ -75,6 +75,8 @@ V['p4-rip']={html:()=>wrap(`<canvas width="360" height="220" class="vls" style="
 const byText=(el,t)=>[...el.querySelectorAll('button')].find(b=>b.textContent.trim().endsWith(t));const setV=(el,sel,v)=>{const i=el.querySelector(sel);if(!i)return;if(i.tagName==='SELECT'){const o=[...i.options].find(o=>o.textContent.trim().startsWith(v));if(!o)return;i.value=o.value;}else i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));};
 const START={'c4-cu':el=>{const b=byText(el,'copper electrodes');b&&b.click();},'c11-brom':el=>setV(el,'select','hexane'),'p4-echo':el=>{const r=el.querySelector('input[type=range]');if(r)r.step=1;setV(el,'input[type=range]',100);}};
 /* practicals with no simulator: the most useful picture of the method (step number from 0) */
-const STEP={'b1-onion':3,'c3-mgo':3,'c5-temp':2,'c6-marble':1,'c6-thio':2,'p2-stairs':2,'c6-cat':2,'c12-dist':2};
-window.LABFIX={V,START,STEP};
+const STEP={'b1-onion':3,'c3-mgo':3,'c5-temp':2,'c6-marble':1,'c6-thio':2,'p2-stairs':2,'c6-cat':2,'c12-dist':2,'c7-tabs':3,'c1-ions':3,'c9-carb':3};
+/* these three practicals borrow a simulator of a related experiment: the first picture is their own, and the simulator says what it shows */
+const REL={'c7-tabs':'a titration of an alkali with acid','c1-ions':'two gases that diffuse in a tube','c9-carb':'carbon removes oxygen from iron ore in the blast furnace'};
+window.LABFIX={V,START,STEP,REL};
 })();
