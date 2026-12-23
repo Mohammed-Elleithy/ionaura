@@ -8,6 +8,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SR=44100;SF2=os.en
 P=R+'/films/times.js';T=json.loads(open(P).read().split('FILM_TIMES=',1)[1].rstrip(';\n'))
 js="const F={};global.IonFilm={add:(i,d)=>F[i]=d.shots.map(s=>s.w)};global.window=global;for(const f of require('fs').readdirSync(%s).filter(f=>/^film_.*js$/.test(f)))require(%s+'/'+f);console.log(JSON.stringify(F))"%(json.dumps(R),json.dumps(R))
 W=json.loads(subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdout)
+DUCK=.3
 KEY={'leaf':0,'lungs':-2,'blood':-4,'gut':1,'cell':3}
 # chords in D minor: name -> notes (bass first), scale tones for the melody
 CH={'Dm':[38,57,62,65],'Bb':[34,58,62,65],'F':[41,57,60,65],'C':[36,55,60,64],'Gm':[31,58,62,67],'A':[33,57,61,64],'D':[38,57,62,66],'Am':[33,57,60,64]}
@@ -96,11 +97,13 @@ def score(id):
     g=np.ones(N//441+2)
     for S,E in zip(t['s'],t['e']):
         if S:
-            a,b=int((S[0]-.35)*100),int((E[-1]+.25)*100);g[max(0,a):b]=.27
-    kn=np.hanning(75);kn/=kn.sum();g=np.convolve(np.pad(g,37,mode='edge'),kn,'valid');x*=np.interp(np.arange(N)/441,np.arange(len(g)),g)[:,None]
+            a,b=int((S[0]-.35)*100),int((E[-1]+.25)*100);g[max(0,a):b]=0
+    kn=np.hanning(75);kn/=kn.sum();g=np.convolve(np.pad(g,37,mode='edge'),kn,'valid');q=np.interp(np.arange(N)/441,np.arange(len(g)),g)[:,None]
+    # while somebody speaks the music stays, but it makes room: lower, and softer where the voice is (about 900 to 3800 Hz)
+    band=sosfilt(butter(2,[900,3800],'band',fs=SR,output='sos'),x,axis=0);x=x*(q+(1-q)*DUCK)-band*(1-q)*DUCK*.55
     fo=int(3.2*SR);e=int(end*SR);x=x[:e+int(.5*SR)];x[-fo:]*=np.linspace(1,0,fo)[:,None]**1.4;x[:int(.6*SR)]*=np.linspace(0,1,int(.6*SR))[:,None]
-    sf.write('/tmp/mus/m.wav',x*.8,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/mus/m.wav','-c:a','libmp3lame','-b:a','80k','-ar','44100',R+f'/audio/film-{id}-m.mp3'],check=True);print(id,round(len(x)/SR),'s music',flush=True)
+    sf.write('/tmp/mus/m.wav',x*.92,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/mus/m.wav','-c:a','libmp3lame','-b:a','80k','-ar','44100',R+f"/audio/film-{id}-m-{t['h']}.mp3"],check=True);print(id,round(len(x)/SR),'s music',flush=True)
 for id in(sys.argv[1:] or W):
     if id not in T:continue
-    if not sys.argv[1:] and os.path.exists(R+f'/audio/film-{id}-m.mp3') and T[id].get('m')==T[id]['h']:continue
+    if not sys.argv[1:] and os.path.exists(R+f"/audio/film-{id}-m-{T[id]['h']}.mp3") and T[id].get('m')==T[id]['h']:continue
     score(id);T[id]['m']=T[id]['h'];open(P,'w').write('/* made by tools/films.py */window.FILM_TIMES='+json.dumps(T,separators=(',',':'))+';\n')
