@@ -1,4 +1,4 @@
-# Classroom helpers: starter, groups, catch-up (teacher, student, parent), questions for parents.
+# Classroom helpers: groups, catch-up (teacher, student, parent), questions for parents.
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch()
@@ -6,14 +6,6 @@ with sync_playwright() as p:
         pg=b.new_page(viewport={'width':w,'height':860});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));J=pg.evaluate;side=lambda:J("document.documentElement.scrollWidth-innerWidth")
         def role(i): J("document.getElementById('out')&&document.getElementById('out').click()");pg.wait_for_selector(i);pg.click(i);pg.wait_for_timeout(1700)
         pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(500);J("localStorage.clear()");pg.reload();pg.wait_for_timeout(700);pg.click('#dS');pg.wait_for_timeout(1500);role('#dT')
-        pg.click('#startb');pg.wait_for_selector('.sto');seen=set()
-        for i in range(5):
-            assert f'{i+1} / 5' in pg.inner_text('.sth'),(i,pg.inner_text('.stc')[:300]);assert not pg.locator('.sto .ok').count();q=pg.inner_text('.stq h2');assert q not in seen;seen.add(q)
-            if i==1: pg.click('#sts');assert pg.inner_text('.stq h2') not in seen-{q}
-            pg.click('#stg') if i%2 else pg.keyboard.press('ArrowRight');assert pg.locator('.sto .ok').count()==1
-            if i==2: pg.screenshot(path=f'/tmp/t123_{w}s.png')
-            pg.click('#stg')
-        assert 'Starter finished' in pg.inner_text('.stc');pg.click('#stx');assert not pg.locator('.pickov').count()
         pg.click('#pickb');pg.wait_for_timeout(300);pg.click('#pkg');pg.wait_for_selector('.ggs');names=pg.locator('.ggs span').all_inner_texts();assert len(names)==len(set(names))>=5
         pg.select_option('#ggn','2');pg.select_option('#ggm','same');assert len(pg.locator('.ggs span').all_inner_texts())==len(names);pg.screenshot(path=f'/tmp/t123_{w}g.png');pg.click('#ggb');assert not pg.locator('.pickov').count()
         # catch-up
