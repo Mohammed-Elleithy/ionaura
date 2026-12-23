@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 import os,sys,time,json
 SH=os.environ.get('SHOT','/tmp/t117_')
-QUAL=['b3-food','c12-ions','b6-amy','c9-disp','c8-halo']
+QUAL=['b3-food','c12-ions','b6-amy','c9-disp','c8-halo','c12-gas']
 PREP=['c7-cuso4','c2-salt','c3-mgo','b1-onion','c12-dist','c9-carb']
 ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens','p7-emag','c2-chrom','p4-refr','b4-ph','c9-acid','p3-heat','p6-ser','c6-thio','c6-marble','b9-lime','p7-ind','b15-quad','c1-ions','c6-cat','c7-tabs','p4-rip']
 IDS=sys.argv[1:] or ALL
@@ -28,7 +28,7 @@ with sync_playwright() as p:
             if n==0: pg.locator(f'[data-o]:not([data-o="{v}"])').first.click();assert 'again' in pg.inner_text('#bmsg')
             pg.click(f'[data-o="{v}"]');n+=1;pg.wait_for_timeout(50)
             if n==3: pg.screenshot(path=SH+id+'_3.png')
-        assert n=={'b3-food':12,'c12-ions':10,'b6-amy':14,'c9-disp':16,'c8-halo':9}[id],n;pg.click('#bnx');assert pg.locator('#bnx').is_disabled()
+        assert n=={'b3-food':12,'c12-ions':10,'b6-amy':14,'c9-disp':16,'c8-halo':9,'c12-gas':16}[id],n;pg.click('#bnx');assert pg.locator('#bnx').is_disabled()
         for s in pg.locator('[data-q]').all(): s.select_option(index=1)
         pg.click('#bnx');t=pg.inner_text('.brep');print(id,good,pg.inner_text('.bsco'));assert ('Both decisions were right' in t)==bool(good) and 'undefined' not in t,t
         if good: pg.screenshot(path=SH+id+'_4.png');pg.click('#bsv');pg.wait_for_selector('.rin');assert sum(1 for r in pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)') if r)>=4

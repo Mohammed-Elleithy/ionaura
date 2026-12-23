@@ -178,11 +178,12 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 31. ✅ Three more hands-on labs (22 in all, t117): refraction in a semicircular block (read the protractor, refractive index), catalase and pH (foam height on a ruler, repeats, % of the rate at pH 7), metals with dilute acid (gas syringe, order of reactivity; a skipped sandpaper step slows the metals). Public pages say 22 (23 Dec)
 32. ✅ Four more hands-on labs (26 in all, t117; 23 Dec): amylase and starch (iodine every 30 s, boiled control), displacement (four unknown metals), heating ice, series and parallel circuits. 💡 Next if wanted: chlorine/bromine/iodine (c8-halo), limewater breath (b9-lime), electromagnetic induction (p7-ind), quadrats (b15-quad)
 33. ✅ Four more hands-on labs (30 in all, t117; 23 Dec): halogen displacement (three unknown halogen bottles, nine tubes, too much halogen hides the result), limewater and breath (stop the clock when it turns cloudy; inspired air stays clear), making electricity with a magnet (read a centre-zero meter, sign shows direction), quadrats (random coordinates on two tapes, count daisies with the two-sides rule; biased placing or counting every edge plant raises the estimate). bench.js: tt.btn/tt.cap for timed labs, gl (short bar labels) and gz (show 'no change' as 0) for bar charts
+34. ✅ Hands-on lab for testing gases (41 labs in all, t117; 23 Dec): four unknown gases (from hydrogen, oxygen, carbon dioxide, ammonia, chlorine), lighted splint, glowing splint, limewater and damp red litmus on each; dry litmus paper, or taking the bungs out too early (hydrogen and ammonia escape), makes tests fail. Public pages say 41
 24f. ⏳ Store builds and notifications: see APP_STORES.md (needs Mo's developer accounts)
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: Hands-on lab for testing gases (c12-gas) 2026-12-23 23:40
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)

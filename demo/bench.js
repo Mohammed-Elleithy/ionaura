@@ -509,6 +509,31 @@ Object.assign(X,{
  out:D=>D.map(d=>[d.v,d.y])}
 });
 
+/* ---------- unknown gases (unknown-sample type): lighted splint, glowing splint, limewater, damp red litmus ---------- */
+const GAS=['Hydrogen','Oxygen','Carbon dioxide','Ammonia','Chlorine'],GOBS=[['squeaky pop','no pop'],['relights','does not relight'],['turns milky','stays clear'],['turns blue','turns white (bleached)','no change']];
+const GART=(v,p,cur)=>{const d=Q(),t=cur[1],k=v.m,gc=k===4?'#eaf3c6':'#f6fafc',b=v.b,w=d.c(p,.08,.35),gas=`gas ${'ABCD'[cur[0]]}`;
+ const tube=(x,h)=>d.tb(x,h,1,gc,'',186)+(p<.12?d.bung(x,186-h):d.bung(300,184));
+ if(t===2){const m=b==='milky'?d.c(p,.35,1):0,lw=d.mix('#f3f9fc','#c3cad1',m);return fr('Gas from the tube is bubbled through limewater',d.tb(90,150,1,gc,'',186)+d.bung(90,36)+d.P('M90 32V14H240V160','none','#7aa7c7',5)+d.tb(240,120,.55,lw,(p>.1?d.bub(240,174,132,p*2,5,3.2,6):'')+(m>.3?Array.from({length:22},(_,i)=>d.C(231+(i*7)%19,178-(i*11)%46,1.5,'#fff',`opacity="${(m*.9).toFixed(2)}"`)).join(''):'')),`delivery tube@165,14|limewater@240,150|${gas}@90,120`);}
+ if(t===3){const col=b==='blue'?d.mix('#e5484d','#3b82f6',d.c(p,.45,.85)):b==='white'?d.mix('#e5484d','#fbfbf8',d.c(p,.45,.85)):'#e5484d',x=d.L(250,124,w);return fr('Red litmus paper held at the mouth of the open tube',tube(140,150)+d.G(x,22,1,d.R(0,-6,96,14,v.dry?d.mix(col,'#ffffff',.25):col,d.SK)),`${v.dry?'dry':'damp'} red litmus paper@${(x+60).toFixed(0)},22|${gas}@140,150`);}
+ if(t===1){const relit=b==='relight',x=d.L(300,138,w),y=d.L(10,d.L(30,70,d.c(p,.3,.6)),w),em=relit?'#ef4444':d.mix('#ef4444','#6b7280',d.c(p,.55,.9));return fr('A glowing splint is pushed into the tube',tube(140,150)+d.G(x,y,1,d.LN(0,0,34,-80,'#b98b4e',5)+d.C(0,0,5,em)+(relit&&p>.6?d.flame(0,6,.75,d.c(p,.6,.75)):'')),`glowing splint@${(x+22).toFixed(0)},${(y-52).toFixed(0)}|${gas}@140,150`);}
+ const x=d.L(262,150,w),fl=b==='pop'?(p<.55?.6:0):b==='bright'?(p<.5?.6:.95):b==='out'?.6*(1-d.c(p,.45,.75)):.6;
+ return fr('A lighted splint is held at the mouth of the tube',tube(140,150)+d.G(x,24,1,d.LN(0,0,80,-16,'#b98b4e',5)+d.flame(-2,6,fl)+(b==='out'&&p>.6?d.P('M-2-6q-8-14 2-24q8-10 0-22','none','#9ca3af',2,`opacity="${(1-d.c(p,.8,1)*.6).toFixed(2)}"`):''))+(b==='pop'?d.op(d.c(p,.5,.6)-d.c(p,.85,1)*.5,d.C(144,26,30,'#fde047','opacity=".7"')+d.T(144,14,'POP!',18,'middle','#c81e1e')):''),`lighted splint@${(x+50).toFixed(0)},14|${gas}@140,150`);};
+Object.assign(X,{
+'c12-gas':{qual:1,sn:'Gas',
+ plan:[{q:'How do you use the litmus paper?',o:['Dampen it with distilled water first','Use it dry, straight from the pack'],a:0,why:'Gases must dissolve in water before they can change the colour of litmus. Dry litmus paper does not change with ammonia or chlorine.',bad:'dry'},{q:'When do you take the bung out of a tube?',o:['Just before each test','At the start, so all the tubes are ready'],a:0,why:'Hydrogen and ammonia are less dense than air. They escape from an open tube in a few seconds, so their tests do not work.',bad:'open'}],
+ tests:[['Lighted splint',GOBS[0]],['Glowing splint',GOBS[1]],['Limewater',GOBS[2]],['Damp red litmus',GOBS[3]]],
+ make:()=>sh([0,1,2,3,4]).slice(0,4).map(k=>({k})),
+ see:(m,t,F)=>{const k=m.k,gone=F.open&&(k===0||k===3);let o,b;
+  if(t===0){o=k===0&&!gone?0:1;b=o===0?'pop':k===1?'bright':k===2||k===3?'out':'same';}
+  else if(t===1){o=k===1?0:1;b=o?'out':'relight';}
+  else if(t===2){o=k===2?0:1;b=o?'clear':'milky';}
+  else{o=F.dry||gone?2:k===3?0:k===4?1:2;b=['blue','white','red'][o];}
+  return{o:GOBS[t][o],a:'#f6fafc',m:k,b,dry:!!F.dry};},
+ art:GART,
+ q:[{n:'Which gas is it?',o:GAS,v:m=>GAS[m.k]}],why:m=>`${GAS[m.k].toLowerCase()} (${['a lighted splint gives a squeaky pop','it relights a glowing splint','it turns limewater milky','it turns damp red litmus paper blue','it bleaches damp litmus paper'][m.k]})`,
+ out:(S,G)=>GAS.map((n,k)=>{const i=S.findIndex(m=>m.k===k);return i<0?null:[n,['lighted splint','glowing splint','bubbled through limewater','damp red litmus paper','damp red litmus paper'][k],G[i+'~'+[0,1,2,3,3][k]]||''];}).filter(Boolean)}
+});
+
 /* ---------- the bench ---------- */
 const mount=(el,id,o={})=>{const c=X[id];if(!c)return;if(c.qual)return mountQ(el,id,o);if(c.prep)return mountP(el,id,o);const M={},F={},st={plan:[],read1:0,readN:0,an:null,ax:new Set(),calc:null,con:null};let ph=0,cur=null,run=0,anim=0,odd=null;
  const $=s=>el.querySelector(s),stop=()=>{run++;cancelAnimationFrame(anim);};

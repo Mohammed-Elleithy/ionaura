@@ -65,7 +65,7 @@ Totals on 22 Dec 2026: 16 of 36 chapters exist (784 questions). 20 chapters miss
 All 36 chapters were compared with every objective of the official 0654 syllabus for 2025-2027. Gaps found and filled (21 questions, tools/gaps.py): hydrogencarbonate indicator with a water plant (B5), dot-and-cross diagrams of N₂, CO₂, C₂H₄ and CH₃OH (C2), radar, thermal imaging and speed of sound in different materials (P4), direction of electric fields and of electron flow (P5), drag in liquids (P1), electrostatic store (P2), copying of chromosomes before mitosis (B12). To check any topic again: `node tools/find.js "word|other word"`.
 
 ## Hands-on labs (bench.js)
-30 labs where the student plans, measures and concludes. 23 Dec: added C8 halogen displacement, B9 inspired and expired air (limewater), P7 electromagnetic induction, B15 quadrats.
+41 labs where the student plans, measures and concludes. 23 Dec: added C8 halogen displacement, B9 inspired and expired air (limewater), P7 electromagnetic induction, B15 quadrats; later C12 testing for gases (unknown gases, four tests each).
 
 ## Textbook check (23 December 2026)
 Done for all 36 chapters: every key word the book defines, and every line of the "I can" list at the end of each chapter (about 850 key words), was compared with the website, then the gaps were compared with the 2028–2029 syllabus. B1 and B4 were also read page by page.
