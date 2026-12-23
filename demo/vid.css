@@ -48,3 +48,6 @@ body:has(.vd) .demorib{display:none}
 @media(max-width:600px){.tnr{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px 14px}.tnd2{justify-content:center}.tnp{display:none}.tnl li{padding:11px 12px;gap:9px}.tnl li .btn{padding-inline:10px}}
 .tn .btn,.vfb .btn,.studyl .btn{display:inline-flex;gap:7px;align-items:center}
 .tnd2 i.ok{background:#16a34a!important;color:#fff!important;border:0!important}
+.gvc{background:var(--bg);color:var(--ink);border-radius:20px;padding:22px;width:min(440px,100%);display:grid;gap:10px}.gvc h3{margin:0}.gvl{display:grid;gap:6px;max-height:40vh;overflow:auto}.gvl label{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:11px 14px;font-weight:600}
+.gvb{width:auto;justify-self:end;align-self:center}.gvc>label:not(.gvl label){display:flex;gap:12px;align-items:center;font-weight:600}
+@media(max-width:760px){.gvb{justify-self:start}}
