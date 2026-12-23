@@ -511,3 +511,20 @@ do $$ declare t uuid:='11111111-0000-0000-0000-000000000002'; cid uuid; n int; b
  if exists(select 1 from public.teaching_plans) then raise exception 'parent reads a plan'; end if;
 end $$;
 
+-- v82 catch-up
+do $$ declare t uuid:='11111111-0000-0000-0000-000000000002'; k uuid:='11111111-0000-0000-0000-000000000003'; cid uuid; n int; begin
+ select class_id into cid from public.profiles where id=k;
+ perform set_config('request.jwt.claim.sub',t::text,false);
+ if cid is null or not public.teaches(cid) then raise notice 'catch-up: student is in another class, insert part skipped'; return; end if;
+ insert into public.catchups(class_id,student_id,chapter,secs) values (cid,k,'b2','{osm}');
+ begin insert into public.catchups(class_id,student_id,chapter,secs) values (cid,'11111111-0000-0000-0000-000000000005','b2','{osm}'); raise exception 'BAD stranger'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ perform set_config('request.jwt.claim.sub',k::text,false);
+ if (select count(*) from public.catchups)<>1 then raise exception 'student cannot see the catch-up'; end if;
+ begin insert into public.catchups(class_id,student_id,chapter,secs,created_by) values (cid,k,'b3','{}',k); raise exception 'BAD student insert'; exception when others then if sqlerrm like 'BAD%' then raise; end if; end;
+ delete from public.catchups; get diagnostics n=row_count; if n<>0 then raise exception 'student deleted it'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000005',false);
+ if exists(select 1 from public.catchups) then raise exception 'outsider reads a catch-up'; end if;
+ perform set_config('request.jwt.claim.sub','11111111-0000-0000-0000-000000000001',false);
+ if not exists(select 1 from public.catchups) then raise exception 'school cannot read'; end if;
+ perform set_config('request.jwt.claim.sub',t::text,false); delete from public.catchups; get diagnostics n=row_count; if n<>1 then raise exception 'teacher cannot delete'; end if;
+end $$;

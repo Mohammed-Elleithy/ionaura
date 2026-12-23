@@ -4,7 +4,7 @@ import re,sys,collections
 LANG=sys.argv[1] if len(sys.argv)>1 else 'pt'
 EN=re.compile(r"\b(the|and|your|you|with|this|that|for|are|have|from|will|when|what|each|every|here|their|they|which|not|only)\b",re.I)
 found=collections.Counter()
-JS="""()=>{const out=[];const w=document.createTreeWalker(document.getElementById('app'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t.length<12)continue;const p=n.parentElement;if(!p||p.closest('script,style,.eng .qtext,.fcf,.fcb,.wex,#qbox,.misc p b,.nbody,.libc h3,textarea'))continue;out.push(t)}document.querySelectorAll('#app [placeholder]').forEach(e=>out.push(e.placeholder));return out}"""
+JS="""()=>{const out=[];const w=document.createTreeWalker(document.getElementById('app'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t.length<12)continue;const p=n.parentElement;if(!p||p.closest('script,style,.eng .qtext,.fcf,.fcb,.wex,#qbox,.asks .noi18n,.misc p b,.nbody,.libc h3,textarea'))continue;out.push(t)}document.querySelectorAll('#app [placeholder]').forEach(e=>out.push(e.placeholder));return out}"""
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1200,'height':900})
     def login(btn):
