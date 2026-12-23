@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP (main session, 23 Dec 06:22): checking mark-scheme word lists (chapters/*.js, mark.js), Paper 4 groups for c5, c6, p2
+WIP (main session, 23 Dec 06: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -226,3 +226,4 @@ Note: tools/pages.py is behind the live public pages (school guide links, privac
 23 Dec 05:00: ✅ calmer student home (t125): house points fold into one line on phones (count shown, tap to open), Today shows the 3 (phone) or 4 (computer) most important cards with 'Show # more' (cards added later count too; teacher comments and live polls go to the top), tiles in two compact columns on phones; phone page 2,758 px → about 1,560 px. t124 now opens 'Show more' before checking the list. Next: the same for the parent page; first-time experience for a new student on a phone; run t117 for all labs.
 
 23 Dec 05:50: ✅ parent page: homework handed in / late first (game rank removed), homework table under the summary, points number readable; parent home shows homework to do/late and questions this week per child, link form folded; phone: chapter page reaches the question ~200 px sooner, log-in form before the four tiles; t117 passes for all 34 labs. Checked the first visit of a new student (sign-up, join, practise).
+23 Dec 06:45: ✅ Marking assistant tested with 165 realistic answers (node tests/marks.js): simple-word synonyms, opposites (high/low, series/parallel, reversed comparisons), no marks for repeating the question. 41 new structured questions with data (C5 cold, warm; C6 cat, loss, cuo; P2 mot, wind, ball), question_bank v84. Phone: 17 data tables no longer cut off, decorative card hidden, all command words now have a meaning. t126 added.
