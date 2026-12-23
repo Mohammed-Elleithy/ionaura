@@ -183,11 +183,11 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 30. ✅ Demo opens as fast as the log-in page (seeded when the lessons arrive) · Two "unknown sample" labs in bench.js: food tests, identifying salts (15 hands-on labs)
 31. ✅ Three more hands-on labs (22 in all, t117): refraction in a semicircular block (read the protractor, refractive index), catalase and pH (foam height on a ruler, repeats, % of the rate at pH 7), metals with dilute acid (gas syringe, order of reactivity; a skipped sandpaper step slows the metals). Public pages say 22 (23 Dec)
 32. ✅ Four more hands-on labs (26 in all, t117; 23 Dec): amylase and starch (iodine every 30 s, boiled control), displacement (four unknown metals), heating ice, series and parallel circuits. 💡 Next if wanted: chlorine/bromine/iodine (c8-halo), limewater breath (b9-lime), electromagnetic induction (p7-ind), quadrats (b15-quad)
+33. ✅ Four more hands-on labs (30 in all, t117; 23 Dec): halogen displacement (three unknown halogen bottles, nine tubes, too much halogen hides the result), limewater and breath (stop the clock when it turns cloudy; inspired air stays clear), making electricity with a magnet (read a centre-zero meter, sign shows direction), quadrats (random coordinates on two tapes, count daisies with the two-sides rule; biased placing or counting every edge plant raises the estimate). bench.js: tt.btn/tt.cap for timed labs, gl (short bar labels) and gz (show 'no change' as 0) for bar charts
 24f. ⏳ Store builds and notifications: see APP_STORES.md (needs Mo's developer accounts)
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: hands-on labs 27-30 (c8-halo, b9-lime, p7-ind, b15-quad) in bench.js, scheduled session 23 Dec 02:40
 WIP (main session, 23 Dec 02:50): marking written answers in engine.js/papers.js (new file mark.js). Not touching bench.js
 
 ## Waiting to run live (SQL)
