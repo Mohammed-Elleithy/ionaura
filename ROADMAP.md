@@ -188,7 +188,7 @@ lassroom.js/;/classroom.js./
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP (main session, 23 Dec 12:45): lesson starter rebuild (10 minutes, all question types, topics, answers slide), then chapter presentations and lesson plan. Do not touch classroom.js
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
