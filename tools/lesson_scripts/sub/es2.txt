@@ -1,0 +1,533 @@
+@b11/asx
+La reproducción asexual produce descendientes genéticamente idénticos a partir de un solo progenitor.
+Una planta de fresa echa estolones por el suelo. De ellos crecen plantas nuevas, idénticas a la planta madre.
+Una bacteria copia su ADN y se divide en dos. En buenas condiciones puede hacerlo cada veinte minutos.
+Es rápida y solo necesita un progenitor. Pero no hay variación, así que una enfermedad puede matarlos a todos.
+@b11/sex
+En la reproducción sexual se unen los núcleos de dos gametos. Se forma un cigoto, y los descendientes son genéticamente distintos entre sí.
+Fecundación es la fusión de los núcleos de los gametos.
+Un gameto es haploide: tiene un juego de cromosomas. Un cigoto es diploide: tiene dos. En los humanos, 23 más 23 son 46.
+Hay variación, así que algunos descendientes pueden sobrevivir a un cambio del medio. Pero es más lenta y suele necesitar dos progenitores.
+@b11/flo
+La flor es el órgano de la reproducción sexual de la planta. Vamos a separar sus partes.
+Los pétalos grandes y vistosos atraen insectos. Los sépalos verdes protegieron la flor cuando era un capullo.
+El estambre es la parte masculina. La antera produce granos de polen y el filamento la sostiene.
+El carpelo es la parte femenina. Tiene estigma, estilo y un ovario con óvulos dentro.
+Polinización es el paso de granos de polen de una antera a un estigma.
+Luego un tubo polínico crece por el estilo hasta un óvulo. El núcleo del polen se une al núcleo del óvulo. Es la fecundación.
+La polinización va primero y es solo un paso de polen. La fecundación viene después, cuando se unen los dos núcleos.
+@b11/win
+El polen puede viajar en un insecto o en el viento. Los dos tipos de flor son muy distintos.
+Estas flores tienen pétalos grandes y vistosos, olor y néctar. Su polen es pegajoso o con púas, y las anteras están dentro de la flor.
+Estas flores tienen pétalos pequeños y verdes, sin olor. Las anteras cuelgan fuera y producen mucho polen ligero y liso. Los estigmas son plumosos, para atraparlo.
+En el examen, compare la misma parte en las dos: pétalos con pétalos, polen con polen y estigma con estigma.
+@b11/ger
+Una semilla seca puede esperar años. Luego, en las condiciones adecuadas, germina.
+Una semilla necesita agua, oxígeno y una temperatura adecuada.
+El agua activa enzimas y hace que la semilla se hinche. El oxígeno es necesario para la respiración aerobia. Una temperatura templada deja trabajar bien a las enzimas.
+La mayoría de las semillas no necesita luz para germinar. Están bajo tierra, a oscuras.
+Quite una condición cada vez y mantenga iguales todas las demás. Solo germinan las semillas con las tres condiciones.
+@b11/hum
+Los testículos producen espermatozoides y la hormona testosterona. El escroto los mantiene fuera del cuerpo, donde hace más fresco.
+Los ovarios liberan óvulos. El óvulo recorre el oviducto, y allí ocurre la fecundación. El embrión crece en el útero.
+Un espermatozoide es pequeño y puede nadar. Tiene una cola, muchas mitocondrias para la energía y enzimas en la cabeza para entrar en el óvulo.
+Un óvulo es mucho mayor y no se mueve solo. Tiene una reserva de energía y una capa gelatinosa que cambia tras la fecundación, para que no entre ningún otro espermatozoide.
+El núcleo de un espermatozoide se une al del óvulo en el oviducto. El cigoto se divide y pasa a ser un embrión, que se implanta en la pared del útero.
+@b11/pub
+En la pubertad, las hormonas cambian el cuerpo. En los chicos es la testosterona; en las chicas, el estrógeno.
+El ciclo menstrual dura unos 28 días.
+En los primeros días, el revestimiento del útero se deshace y sale del cuerpo por la vagina.
+Luego el revestimiento vuelve a ser grueso, con muchos vasos sanguíneos. Está listo para un embrión.
+Hacia el día 14, un ovario libera un óvulo. Es la ovulación. Si el óvulo no se fecunda, el revestimiento se deshace otra vez.
+@b11/sti
+Una infección de transmisión sexual pasa de una persona a otra por contacto sexual.
+El VIH es un virus que causa una infección de este tipo. La infección puede llevar al sida.
+Pasa en los fluidos del cuerpo: por sexo sin preservativo, compartir agujas, sangre infectada y de una madre a su bebé.
+No se contagia con un abrazo, un vaso compartido o un inodoro.
+Usar preservativo, hacerse pruebas, tratarse y no compartir nunca agujas reducen la transmisión.
+@b12/chr
+Un cromosoma es un filamento de ADN que lleva información genética en forma de genes.
+Un gen es un tramo de ADN que codifica una proteína.
+Un alelo es una forma distinta del mismo gen. Por ejemplo, un gen del color de la flor puede tener un alelo morado y uno blanco.
+Una célula del cuerpo humano tiene 46 cromosomas, en 23 pares. Un gameto tiene solo 23.
+Un par decide el sexo. Las mujeres tienen dos cromosomas X. Los hombres tienen un X y un Y.
+Todo óvulo tiene un X. La mitad de los espermatozoides tiene X y la otra mitad Y. Así que la probabilidad de niño o niña es de un medio.
+@b12/div
+Las células se dividen de dos maneras: mitosis para crecer y meiosis para los gametos.
+Antes de que la célula se divida, cada cromosoma hace una copia exacta de sí mismo.
+La mitosis da células genéticamente idénticas. El número de cromosomas se mantiene.
+La mitosis sirve para crecer, reparar un corte y sustituir células viejas.
+La meiosis es una división de reducción. El número de cromosomas pasa a la mitad y las células nuevas son todas genéticamente distintas.
+En la fecundación se unen dos gametos. Mitad más mitad da otra vez el número completo.
+@b12/wrd
+La genética es fácil si conoce las palabras.
+El genotipo es la composición genética, por ejemplo B mayúscula b minúscula. El fenotipo es lo que se ve o se mide, por ejemplo ojos marrones.
+Homocigótico significa tener dos alelos idénticos.
+Heterocigótico significa tener dos alelos distintos.
+Un alelo dominante se expresa si está presente. Basta una copia. Se escribe con mayúscula.
+Un alelo recesivo solo se expresa cuando no hay alelo dominante. Hacen falta dos copias.
+@b12/crs
+Un cuadro de Punnett muestra todos los descendientes posibles de dos progenitores.
+Cada progenitor produce dos tipos de gameto. Escríbalos arriba y al lado, y rellene las casillas.
+Tres casillas tienen un alelo dominante: tres son moradas y una blanca. La proporción es de tres a uno.
+Cruce una planta heterocigótica con una blanca. Ahora la mitad son moradas y la mitad blancas: uno a uno.
+La proporción es lo que se espera. En una familia pequeña los números reales pueden variar. En una muestra grande se acercan más.
+Muestre siempre los genotipos de los padres, los gametos, los genotipos de los descendientes y los fenotipos.
+@b12/ped
+En un árbol genealógico, un cuadrado es un hombre y un círculo, una mujer. Una figura sombreada tiene la enfermedad.
+Una línea entre dos personas indica los padres. Las líneas hacia abajo indican sus hijos.
+Busque dos padres sin la enfermedad que tengan un hijo con ella.
+El alelo de la enfermedad debe ser recesivo y los dos padres deben ser heterocigóticos. Llevan el alelo, pero no lo muestran.
+Para cada hijo de estos padres, la probabilidad de tener la enfermedad es de una entre cuatro, o el 25 por ciento. Es igual para todos los hijos.
+@b13/var
+Variación es la diferencia entre individuos de la misma especie.
+La altura puede tener cualquier valor entre dos extremos. Es la variación continua. Influyen los genes y el medio.
+El grupo sanguíneo es A, B, AB u O, sin nada intermedio. Es la variación discontinua. Suele deberse solo a los genes.
+Un histograma con barras que se tocan muestra variación continua. Las barras separadas muestran variación discontinua.
+Una mutación es un cambio genético. Así surgen alelos nuevos. La radiación ionizante y algunas sustancias químicas aumentan la tasa de mutación.
+@b13/nat
+Los organismos tienen muchos descendientes, pero la mayoría muere. ¿Cuáles sobreviven?
+Hay variación en una población. Hay competencia por el alimento y otros recursos. Los individuos mejor adaptados sobreviven, se reproducen y transmiten sus alelos.
+En los árboles oscuros, las aves ven las polillas claras y se las comen. Las oscuras sobreviven y tienen crías. Tras varias generaciones, la mayoría son oscuras.
+Un antibiótico mata a la mayoría de las bacterias. Unas pocas tienen una mutación que las hace resistentes. Sobreviven y se reproducen, y pronto todas son resistentes.
+Las bacterias no deciden hacerse resistentes. La mutación es aleatoria y ya existía antes del antibiótico.
+@b13/sel
+En la cría selectiva, los humanos eligen qué plantas o animales se reproducen.
+Elija progenitores con la característica que quiere. Crúcelos. Elija los mejores descendientes y crúcelos. Repítalo muchas generaciones.
+Un ganadero elige las vacas que dan más leche. Tras muchas generaciones, la media es mucho mayor.
+Trigo con más grano, ovejas con mejor lana y cultivos que no enferman.
+En la selección natural elige el medio. En la cría selectiva eligen las personas, y es más rápida.
+@b13/drg
+Una droga es cualquier sustancia que entra en el cuerpo y cambia sus reacciones químicas.
+Los antibióticos tratan infecciones de bacterias. Matan bacterias, pero no dañan sus células.
+Los antibióticos no funcionan contra los virus. Por eso no curan un resfriado ni la gripe.
+Algunas bacterias son resistentes, por ejemplo la MRSA. Cuantos más antibióticos usamos, más bacterias resistentes sobreviven.
+Use antibióticos solo cuando sean imprescindibles y termine todo el tratamiento.
+@b14/eng
+El Sol es la principal fuente de energía de los sistemas biológicos.
+Las plantas convierten la energía de la luz en energía en sustancias químicas. Los animales la obtienen al comer.
+En cada paso solo se transmite un diez por ciento. El resto se usa en la respiración, el movimiento y para mantener el calor, o se pierde en los desechos.
+La energía va en un solo sentido y al final se transfiere al medio. No se recicla.
+Es más eficiente que las personas coman los cultivos que dárselos a los animales y comerse los animales.
+@b14/web
+Una cadena alimentaria muestra el paso de energía de un organismo al siguiente. Empieza con un productor.
+La flecha significa: da energía a. Por eso apunta del alimento al animal que se lo come.
+Un productor fabrica su alimento. Un consumidor obtiene energía comiendo otros organismos. Un herbívoro come plantas. Un carnívoro come animales. Un descomponedor se alimenta de materia muerta.
+Una red alimentaria es un conjunto de cadenas alimentarias conectadas.
+Quite los conejos. Los zorros tienen menos comida y su número baja. La hierba aumenta, porque la comen menos animales.
+Se pierde tanta energía en cada paso que no alcanza para más de unos cinco niveles tróficos.
+@b14/car
+Los átomos de carbono se usan una y otra vez. Es el ciclo del carbono.
+Solo un proceso saca dióxido de carbono del aire: la fotosíntesis.
+Los animales obtienen carbono cuando comen plantas u otros animales.
+La respiración, la descomposición y la combustión devuelven dióxido de carbono al aire.
+Las bacterias y los hongos descomponen plantas y animales muertos. Respiran y liberan dióxido de carbono.
+Algunos organismos muertos no se descompusieron. En millones de años se convirtieron en carbón, petróleo y gas. Al quemarlos, ese carbono antiguo vuelve al aire.
+@b15/bio
+Biodiversidad es el número de especies distintas que viven en una zona.
+Un ecosistema es una unidad con todos los organismos y su medio, en una zona. Un lago y un bosque son ejemplos.
+Las personas necesitan más tierra para cultivos, animales y casas. Toman recursos naturales. Y contaminan el agua dulce y el mar.
+No se pueden contar todas las plantas de un campo. Use un cuadrante: un marco cuadrado. Póngalo en lugares al azar y cuente dentro.
+Calcule la media de un cuadrante. Luego multiplique por el número de cuadrantes que caben en todo el campo.
+@b15/for
+Deforestación es la tala de grandes zonas de árboles.
+Muchas especies pierden su hogar. Algunas se extinguen, así que baja la biodiversidad.
+Las raíces de los árboles sujetan el suelo. Sin árboles, la lluvia se lleva el suelo.
+El suelo llega a los ríos y los bloquea. No hay árboles que absorban agua, así que hay más inundaciones.
+Los árboles toman dióxido de carbono para la fotosíntesis. Menos árboles, y quemar la madera, significan más dióxido de carbono en el aire.
+@b15/end
+Extinto significa que no queda ninguno. En peligro significa que quedan muy pocos y podrían extinguirse.
+Cambio climático, destrucción de hábitats, caza, sobreexplotación, contaminación y especies introducidas.
+El número de animales bajó durante veinte años. Luego se prohibió la caza y el número volvió a subir.
+Las personas llevan un animal nuevo, como una rata, a una isla. Se come los huevos de aves que nunca tuvieron que protegerlos.
+@b15/con
+Conservación significa proteger las especies y sus hábitats.
+Los parques nacionales protegen hábitats. Las leyes frenan la caza y limitan la pesca.
+Los zoos crían animales en peligro y luego los liberan en la naturaleza.
+Un banco de semillas guarda semillas de muchas plantas, frías y secas, para el futuro.
+La conservación mantiene la biodiversidad, protege los ecosistemas y ahorra recursos como alimentos, medicinas y madera.
+Si quedan pocos animales, hay poca variación. Así, una enfermedad podría matarlos a todos.
+@c1/states
+El hielo, el agua y el vapor son la misma sustancia. ¿Qué cambia? Solo la disposición y el movimiento de las partículas.
+En un sólido, las partículas están juntas en un patrón regular. Vibran en posiciones fijas. Por eso un sólido mantiene su forma.
+En un líquido, las partículas siguen juntas, pero sin patrón. Se deslizan unas sobre otras. Por eso un líquido fluye.
+En un gas, las partículas están muy separadas. Se mueven rápido en todas direcciones. Por eso un gas llena su recipiente y se puede comprimir.
+La fusión, la ebullición y la evaporación necesitan energía. La condensación y la solidificación liberan energía.
+Caliente hielo y la temperatura sube. En el punto de fusión se queda igual. La energía sirve para vencer las fuerzas entre las partículas, no para hacerlas más rápidas.
+Las partículas del gas chocan con las paredes. Eso produce presión. Si calienta un gas en un recipiente cerrado, chocan con más fuerza y más veces, y la presión aumenta.
+@c1/diff
+Ponga un cristal morado en agua y espere. El color se extiende solo.
+Las partículas van de una región de mayor concentración a otra de menor concentración, por su movimiento aleatorio. Esto es la difusión.
+La difusión es rápida en los gases, porque las partículas están separadas y se mueven rápido. Es lenta en los líquidos y casi no ocurre en los sólidos.
+El amoníaco y el cloruro de hidrógeno parten de los dos extremos de un tubo. Donde se encuentran se forma un anillo blanco.
+El anillo queda más cerca del extremo del cloruro de hidrógeno. El amoníaco tiene menor masa molecular relativa, así que sus moléculas van más rápido.
+A más temperatura, las partículas tienen más energía cinética. Por eso la difusión es más rápida.
+@c2/emc
+Todo lo que le rodea está hecho de elementos, compuestos y mezclas.
+Un elemento contiene un solo tipo de átomo.
+En un compuesto, dos o más elementos están unidos químicamente. Un compuesto tiene sus propias propiedades. El agua no es como el hidrógeno ni el oxígeno.
+En una mezcla, las sustancias están juntas pero no unidas químicamente. Por eso se pueden separar.
+Para separar arena de agua salada, use la filtración. La arena queda en el papel: es el residuo. El agua salada pasa: es el filtrado.
+Para obtener la sal del agua, caliente la disolución y déjela enfriar. Se forman cristales.
+La destilación simple separa un líquido de una disolución. La destilación fraccionada separa líquidos con distinto punto de ebullición.
+La cromatografía separa sustancias con color. Un colorante puro da una sola mancha.
+@c2/atom
+Un átomo tiene un núcleo diminuto en el centro. Los electrones se mueven alrededor en capas.
+El núcleo contiene protones y neutrones. Un protón tiene carga más uno. Un neutrón no tiene carga.
+Un electrón tiene carga menos uno y casi nada de masa. Un átomo tiene el mismo número de electrones que de protones, así que es neutro.
+El número atómico es el número de protones. El número másico es el número de protones más neutrones.
+La primera capa admite dos electrones. La segunda, ocho. El sodio tiene once electrones: dos, ocho, uno.
+El sodio tiene un electrón exterior, así que está en el Grupo I. Tiene tres capas, así que está en el periodo 3.
+El argón tiene la capa exterior completa: dos, ocho, ocho. Por eso es poco reactivo.
+@c2/iso
+El carbono siempre tiene seis protones. Pero no todos los átomos de carbono tienen la misma masa.
+Los isótopos son átomos del mismo elemento con el mismo número de protones pero distinto número de neutrones.
+El carbono 12 tiene seis neutrones. El carbono 14 tiene ocho.
+Los isótopos reaccionan igual, porque tienen el mismo número de electrones y la misma configuración electrónica.
+La masa atómica relativa es una media de todos los isótopos. Para el cloro es 35.5, porque hay más cloro 35 que cloro 37.
+@c2/ion
+Los átomos son más estables con la capa exterior completa. Los metales pierden electrones para lograrla. Los no metales los ganan.
+El sodio pierde un electrón. Queda con once protones y diez electrones, así que su carga es más uno.
+El cloro gana un electrón. Queda con diecisiete protones y dieciocho electrones, así que su carga es menos uno.
+Un enlace iónico es una fuerte atracción electrostática entre iones de carga opuesta.
+En la sal, millones de iones se alternan en un patrón regular. Es una red iónica gigante.
+Las fuerzas son fuertes, así que el punto de fusión es alto. El sólido no conduce la electricidad, porque sus iones no se mueven. Conduce fundido o disuelto, porque los iones quedan libres.
+@c2/cov
+Dos átomos no metálicos no ceden electrones. Los comparten.
+Un enlace covalente se forma cuando dos átomos comparten un par de electrones. Cada átomo consigue la capa exterior completa.
+En el agua, el oxígeno comparte un par con cada átomo de hidrógeno.
+El carbono forma cuatro enlaces, así que el metano tiene cuatro átomos de hidrógeno.
+Los átomos de oxígeno comparten dos pares: enlace doble. Los de nitrógeno comparten tres pares: enlace triple.
+Las moléculas simples tienen puntos de fusión y ebullición bajos. Las fuerzas entre las moléculas son débiles. Los enlaces covalentes de dentro son fuertes y no se rompen al hervir.
+No conducen la electricidad, porque no tienen iones ni electrones libres.
+@c2/giant
+Un diamante y un lápiz tienen algo en común. Los dos contienen solo átomos de carbono.
+En el diamante, cada átomo de carbono tiene cuatro enlaces covalentes fuertes. Es muy duro y su punto de fusión es muy alto. Se usa en herramientas de corte.
+En el grafito, cada átomo de carbono tiene tres enlaces covalentes. Los átomos están en capas.
+Las fuerzas entre las capas son débiles, así que se deslizan. El grafito se usa como lubricante.
+Cada átomo tiene un electrón libre. Estos electrones se mueven, así que el grafito conduce la electricidad. Se usa en electrodos.
+El óxido de silicio(IV) tiene una estructura como la del diamante. Cada silicio tiene cuatro enlaces y cada oxígeno dos. También es duro y con punto de fusión alto.
+@c2/met
+Un metal es una red gigante de iones positivos, con electrones que se mueven libremente.
+El enlace metálico es la atracción electrostática entre los iones positivos y el mar de electrones deslocalizados.
+Los electrones libres se mueven por el metal. Por eso conduce la electricidad.
+Empuje el metal y las capas se deslizan unas sobre otras. Los electrones siguen sujetando los iones. Por eso los metales son maleables y dúctiles.
+Ya los conoce todos: iónico, molecular simple, covalente gigante y metálico.
+@c3/form
+Una fórmula molecular muestra el número y el tipo de átomos de una molécula.
+El dióxido de carbono tiene un átomo de carbono y dos de oxígeno. El número pequeño pertenece al átomo que va antes.
+Las cargas deben sumar cero. El magnesio es dos más y el cloruro uno menos, así que hacen falta dos iones cloruro.
+Los átomos no desaparecen. Por eso los dos lados deben tener el mismo número de cada átomo.
+Cambie solo los números grandes de delante. Nunca cambie los números pequeños de una fórmula.
+Escriba el estado: s para sólido, l para líquido, g para gas y aq para disuelto en agua.
+El hidrógeno, el nitrógeno, el oxígeno y los halógenos van en parejas. Escriba H₂, N₂, O₂ y Cl₂.
+@c3/rel
+Un átomo tiene una masa diminuta. Por eso comparamos los átomos con el carbono 12.
+La masa atómica relativa es la masa media de los isótopos de un elemento, comparada con un doceavo de la masa de un átomo de carbono 12.
+Para una molécula, sume las masas atómicas relativas. Para el agua: uno más uno más dieciséis son dieciocho.
+Para el carbonato de calcio, sume cuarenta, doce y tres veces dieciséis. La respuesta es cien.
+En una reacción, la masa total de los productos es igual a la masa total de los reactivos.
+Caliente magnesio al aire y su masa aumenta. Se le unen átomos de oxígeno del aire.
+@c3/mole
+Una docena son doce. Un mol son 6.02 × 10²³ partículas. Es la constante de Avogadro.
+Divida la masa en gramos entre la masa molar.
+¿Cuántos moles hay en 36 gramos de agua? Un mol son 18 gramos. Así que 36 entre 18 son dos moles.
+Un mol de cualquier gas ocupa 24 decímetros cúbicos a temperatura y presión ambiente.
+La concentración dice cuánto hay disuelto en un decímetro cúbico. Divida la masa o los moles entre el volumen. Pase primero los centímetros cúbicos a decímetros cúbicos: divida entre 1000.
+Los números grandes de una ecuación dan la proporción de moles. Un mol de metano necesita dos moles de oxígeno.
+En cualquier cálculo: pase la masa a moles, use la proporción y vuelva a pasar a masa o volumen.
+@c4/ely
+Electrólisis es la descomposición de un compuesto iónico, fundido o en disolución acuosa, al pasar electricidad.
+El cátodo es el electrodo negativo. El ánodo es el electrodo positivo.
+El electrolito contiene iones que pueden moverse. Los iones positivos van al cátodo. Los negativos van al ánodo.
+El bromuro de plomo(II) fundido da plomo en el cátodo y bromo marrón en el ánodo.
+La disolución acuosa concentrada de cloruro de sodio da hidrógeno en el cátodo y cloro en el ánodo. No se forma sodio, porque es más reactivo que el hidrógeno.
+El ácido sulfúrico diluido da hidrógeno en el cátodo y oxígeno en el ánodo.
+Con electrodos de carbono, se forma cobre en el cátodo y oxígeno en el ánodo, y el color azul se va perdiendo.
+Con electrodos de cobre, el ánodo se disuelve y pierde masa, y el cátodo gana la misma masa. Así se refina el cobre.
+En el cátodo, los iones positivos ganan electrones: reducción. En el ánodo, los negativos pierden electrones: oxidación.
+Para cubrir una cuchara de plata, haga de la cuchara el cátodo y use un ánodo de plata.
+@c4/fuel
+Una pila de combustible de hidrógeno y oxígeno usa hidrógeno y oxígeno para producir electricidad. El único producto químico es agua.
+Hidrógeno más oxígeno produce agua.
+Un coche con pila de combustible no emite dióxido de carbono mientras circula. Es silencioso y se llena rápido.
+El hidrógeno es difícil de almacenar, hay pocas estaciones y la mayoría se fabrica con combustibles fósiles.
+Un motor de gasolina produce dióxido de carbono y contaminantes. Una pila de combustible no.
+@c5/exo
+Algunas reacciones calientan el entorno. Otras lo enfrían.
+Una reacción exotérmica transfiere energía térmica al entorno. Por eso la temperatura del entorno aumenta.
+Una reacción endotérmica toma energía térmica del entorno. Por eso la temperatura del entorno disminuye.
+Quemar combustibles y la neutralización son exotérmicas. La descomposición térmica de la caliza es endotérmica.
+Mezcle las disoluciones en un vaso de poliestireno con tapa, porque es buen aislante. Anote la temperatura antes y después.
+«Exo» suena a «exit» (salida): la energía sale. «En» suena a «in» (dentro): la energía entra.
+@c5/path
+Un diagrama de energía de la reacción muestra la energía de los reactivos y de los productos.
+En una reacción exotérmica, los productos tienen menos energía que los reactivos. La línea acaba más baja de lo que empieza.
+En una reacción endotérmica, los productos tienen más energía. La línea acaba más alta.
+La diferencia entre los dos niveles es la variación de entalpía, delta H. Es negativa en las exotérmicas y positiva en las endotérmicas.
+La energía de activación es la energía mínima que deben tener las partículas que chocan para reaccionar. Es la altura de la colina, desde los reactivos hasta la cima.
+Un catalizador da un camino con menor energía de activación. La colina es más baja, pero el inicio y el final son iguales.
+@c5/bond
+En una reacción se rompen enlaces viejos y se forman nuevos.
+Romper enlaces absorbe energía. Es endotérmico.
+Formar enlaces libera energía. Es exotérmico.
+Si formar enlaces libera más energía de la que absorbe romperlos, la reacción es exotérmica.
+La variación de entalpía es la energía para romper enlaces menos la energía de formarlos.
+Hidrógeno y cloro: 436 más 242 son 678 que entran. Dos por 431 son 862 que salen. La diferencia es menos 184, así que es exotérmica.
+@c6/chg
+Derrita hielo y sigue teniendo agua. Queme madera y la madera desaparece.
+En un cambio físico no se forma ninguna sustancia nueva. Suele ser fácil de revertir.
+En un cambio químico se forman una o más sustancias nuevas. Suele ser difícil de revertir.
+Un color nuevo, burbujas de gas, un sólido que aparece o un cambio de temperatura pueden indicar un cambio químico.
+Disolver azúcar y hervir agua son cambios físicos. Oxidarse el hierro y cocinar un huevo son cambios químicos.
+@c6/rate
+Una explosión dura menos de un segundo. La oxidación del hierro tarda años. ¿Cómo cambiar la velocidad de una reacción?
+Las partículas deben chocar para reaccionar. Y deben chocar con energía suficiente: al menos la energía de activación.
+Una concentración mayor significa más partículas en el mismo volumen. Hay más colisiones por segundo.
+Los trozos pequeños tienen más superficie que uno grande. Pueden chocar más partículas por segundo.
+A más temperatura, las partículas se mueven más rápido. Chocan más veces y más colisiones tienen energía suficiente.
+Un catalizador aumenta la velocidad y no cambia al final. Baja la energía de activación.
+Recoja el gas en una jeringa y lea el volumen cada diez segundos.
+La parte más inclinada es la más rápida. Cuando la línea es plana, la reacción ha terminado, porque se ha agotado un reactivo.
+@c6/redox
+La reducción y la oxidación siempre ocurren juntas. Por eso lo llamamos redox.
+Oxidación es ganar oxígeno. Reducción es perder oxígeno.
+El óxido de cobre(II) pierde oxígeno, así que se reduce. El carbono gana oxígeno, así que se oxida.
+Caliente óxido de cobre(II) negro con carbono. Obtiene cobre de color marrón rosado.
+También podemos usar los electrones. Oxidación es perder electrones. Reducción es ganar electrones. En inglés, recuerde «OIL RIG».
+@c7/ind
+El zumo de limón es un ácido. El jabón es alcalino. Un indicador muestra cuál es por su color.
+El tornasol es rojo en ácido y azul en álcali.
+El naranja de metilo es rojo en ácido y amarillo en álcali.
+La escala de pH va de 0 a 14. Por debajo de 7 es ácido, 7 es neutro y por encima de 7 es alcalino.
+El indicador universal tiene muchos colores. Compare el color con la tabla para hallar el pH.
+Los ácidos dan iones hidrógeno en agua. Los álcalis dan iones hidróxido. Cuantos más iones hidrógeno, menor pH.
+Los iones hidrógeno y los iones hidróxido forman agua. Es la neutralización.
+@c7/acid
+Los ácidos reaccionan con metales, con bases y con carbonatos. Cada reacción forma una sal.
+Un ácido y un metal forman una sal e hidrógeno.
+Un ácido y una base forman una sal y agua. Una base es un óxido o hidróxido metálico.
+Un ácido y un carbonato forman una sal, agua y dióxido de carbono. Se ven burbujas, y el gas enturbia el agua de cal.
+El ácido clorhídrico forma cloruros. El ácido sulfúrico forma sulfatos. El ácido nítrico forma nitratos.
+Un álcali es una base que se disuelve en agua. Caliéntelo con una sal de amonio y obtiene amoníaco.
+Un ácido es un dador de protones. Una base es un aceptor de protones.
+@c7/ox
+Queme un elemento en oxígeno y obtiene un óxido. ¿Es ácido o básico?
+Los óxidos de los metales son básicos. El óxido de cobre y el óxido de calcio neutralizan ácidos.
+Los óxidos de los no metales son ácidos. El dióxido de azufre y el dióxido de carbono neutralizan álcalis.
+Unos pocos óxidos reaccionan con ácidos y con bases. Son anfóteros. El óxido de aluminio y el de zinc son ejemplos.
+Mire el elemento. Metal: básico. No metal: ácido.
+@c7/salt
+¿Cómo se hacen cristales puros y secos de sulfato de cobre(II)?
+Caliente el ácido y añada óxido de cobre negro hasta que sobre algo. Este exceso asegura que se gasta todo el ácido.
+Filtre para quitar el óxido de cobre que sobra. La disolución azul pasa.
+Caliente la disolución hasta que esté saturada. Luego déjela enfriar. Los cristales se forman despacio.
+Filtre los cristales y séquelos entre papeles de filtro.
+Si la base se disuelve, no se ve el exceso. Use entonces una valoración para hallar los volúmenes exactos.
+Luego mezcle los mismos volúmenes sin indicador y haga cristales igual.
+@c7/ins
+Mezcle dos disoluciones transparentes y aparece un sólido. Es un precipitado.
+Para hacer una sal insoluble, mezcle dos sales solubles. Luego filtre, lave y seque el sólido.
+El nitrato de plomo y el sulfato de sodio forman sulfato de plomo sólido.
+Todas las sales de sodio, potasio y amonio y todos los nitratos son solubles. La mayoría de los cloruros se disuelve, pero no los de plata o plomo. La mayoría de los carbonatos no se disuelve.
+El sulfato de cobre(II) azul contiene agua. Está hidratado. Caliéntelo y queda blanco y anhidro.
+Hidratado significa combinado químicamente con agua. Anhidro significa sin agua.
+@c8/arr
+La Tabla Periódica pone todos los elementos por orden de número de protones.
+Una columna es un grupo. Una fila es un periodo.
+Los elementos de un grupo tienen el mismo número de electrones exteriores. Por eso reaccionan de forma parecida.
+Los metales están a la izquierda y los no metales a la derecha. A lo largo de un periodo, los elementos pasan de metal a no metal.
+Si conoce el grupo, puede predecir la carga del ion. El Grupo I forma más uno. El Grupo II, más dos. El Grupo VII, menos uno.
+@c8/g1
+El litio, el sodio y el potasio son metales, pero se cortan con un cuchillo.
+Ponga sodio en agua. Flota, se funde en una bola, se mueve y burbujea.
+Forma hidróxido de sodio, que es un álcali, y gas hidrógeno.
+Al bajar en el grupo, el punto de fusión disminuye, la densidad aumenta y la reactividad aumenta.
+El electrón exterior está más lejos del núcleo, así que es más fácil perderlo. El potasio reacciona tan rápido que arde con llama lila.
+Guardamos estos metales en aceite, para que no reaccionen con el aire y el agua.
+@c8/g7
+El cloro es un gas amarillo verdoso pálido. El bromo es un líquido marrón rojizo. El yodo es un sólido gris oscuro.
+Sus moléculas tienen dos átomos.
+Al bajar, la densidad aumenta, pero la reactividad disminuye. Es lo contrario del Grupo I.
+Un halógeno más reactivo ocupa el lugar de uno menos reactivo. Añada cloro a yoduro de potasio: aparece yodo marrón.
+El cloro desplaza al yodo.
+Pero el yodo no desplaza al cloro, porque es menos reactivo.
+@c8/tm
+El hierro, el cobre y el níquel son elementos de transición. Están en el centro de la Tabla Periódica.
+Tienen densidades altas, puntos de fusión altos y son fuertes.
+Sus compuestos tienen color. El sulfato de cobre es azul. Los compuestos de hierro(II) son verdes y los de hierro(III), marrones.
+Muchos son catalizadores. El hierro se usa para fabricar amoníaco.
+Pueden formar iones con cargas distintas, como Fe²⁺ y Fe³⁺.
+Los metales del Grupo I son blandos, ligeros y muy reactivos. Los elementos de transición son duros, densos y menos reactivos.
+@c8/ng
+El helio, el neón y el argón son gases nobles. Son muy poco reactivos.
+Son monoatómicos: existen como átomos sueltos.
+Su capa exterior está completa. No necesitan perder, ganar ni compartir electrones.
+El helio tiene una densidad muy baja, así que llena globos. El argón llena bombillas, porque el filamento caliente no reacciona con él.
+@c9/prop
+Los metales son brillantes y conducen bien el calor y la electricidad.
+Maleable significa que se puede martillear para darle otra forma. Dúctil significa que se puede estirar en un hilo.
+Los no metales suelen ser mates y frágiles, con puntos de fusión bajos, y no conducen.
+Muchos metales reaccionan con ácidos diluidos y forman una sal e hidrógeno.
+El calcio reacciona con agua fría. El magnesio reacciona muy despacio con agua fría, pero rápido con vapor.
+La mayoría de los metales reacciona con oxígeno y forma un óxido. El oro no, así que sigue brillante.
+@c9/use
+Elegimos un metal por sus propiedades.
+El aluminio tiene baja densidad, así que los aviones son ligeros.
+El papel de aluminio no se corroe, así que protege los alimentos.
+Los cables eléctricos usan aluminio, porque tiene baja densidad y conduce bien.
+El cobre conduce muy bien la electricidad y es dúctil. Por eso se usa en los cables eléctricos.
+Diga siempre el uso y la propiedad que lo explica.
+@c9/all
+Un metal puro suele ser demasiado blando. Por eso lo mezclamos con otro elemento. Esta mezcla es una aleación.
+El latón es cobre y zinc. El acero inoxidable es hierro con cromo, níquel y carbono.
+En un metal puro, todos los átomos tienen el mismo tamaño. Las capas se deslizan fácilmente.
+En una aleación, átomos de distinto tamaño rompen el patrón. Las capas no se deslizan fácilmente. Por eso es más dura y más fuerte.
+El acero inoxidable es duro y no se oxida. Se usa en cuchillos, tenedores y cucharas.
+@c9/rs
+Unos metales reaccionan con violencia, otros nada. La serie de reactividad los pone en orden.
+Eche metales en ácido. El magnesio hace burbujas muy rápido, el zinc más despacio y el hierro despacio. El cobre no hace nada: está por debajo del hidrógeno.
+Un metal más reactivo ocupa el lugar de uno menos reactivo en una disolución.
+Ponga zinc en sulfato de cobre azul. Se forma cobre marrón rosado sobre el zinc y el color azul se pierde.
+Un metal más reactivo pierde electrones más fácilmente y pasa a ion positivo.
+El aluminio está alto en la serie, pero parece poco reactivo. Una capa fina de óxido de aluminio lo cubre y lo protege.
+@c9/cor
+El hierro y el acero se oxidan. Cada año esto destruye muchas toneladas de metal.
+La oxidación necesita oxígeno y agua. Quite uno y no hay óxido.
+La herrumbre es óxido de hierro(III) hidratado.
+La pintura, la grasa y el plástico no dejan entrar oxígeno ni agua. Son métodos de barrera.
+El acero galvanizado tiene una capa de zinc. Es una barrera. Y aunque se raye, el zinc sigue protegiendo el hierro.
+El zinc es más reactivo que el hierro. Por eso pierde electrones y se corroe primero, y el hierro queda a salvo.
+@c9/ext
+Una mena es una roca que contiene un compuesto de un metal. ¿Cómo sacamos el metal?
+La mena principal del hierro es la hematita. Entra en el alto horno con coque y caliza.
+El aire caliente hace arder el coque. Esto da calor y dióxido de carbono. El dióxido de carbono reacciona con más coque y forma monóxido de carbono.
+El monóxido de carbono quita el oxígeno al óxido de hierro. El hierro se funde y baja al fondo.
+La caliza quita la arena. Forma escoria, que flota sobre el hierro.
+La mena principal del aluminio es la bauxita. El aluminio está por encima del carbono, así que usamos electrólisis.
+El óxido de aluminio se disuelve en criolita fundida. Esto baja la temperatura de trabajo y ahorra energía. Los ánodos de carbono se queman y hay que cambiarlos.
+@c10/air
+El aire es una mezcla de gases.
+El aire limpio y seco tiene un 78 por ciento de nitrógeno y un 21 por ciento de oxígeno. El resto es argón, dióxido de carbono y otros gases.
+Haga pasar aire sobre cobre caliente. El oxígeno reacciona con el cobre y el volumen disminuye.
+De 100 centímetros cúbicos de aire quedan unos 79. Así que un 21 por ciento era oxígeno.
+El gas más común del aire es el nitrógeno, no el oxígeno. Y el dióxido de carbono es solo un 0.04 por ciento.
+@c10/pol
+Quemar combustibles y otras actividades contaminan el aire.
+Queme un combustible con poco oxígeno y obtiene monóxido de carbono y partículas. El monóxido de carbono es un gas tóxico sin olor.
+El dióxido de azufre viene de combustibles fósiles con azufre. Los óxidos de nitrógeno vienen de los motores calientes de los coches. Los dos causan lluvia ácida.
+El dióxido de carbono viene de la combustión completa. El metano viene de plantas en descomposición y del estómago del ganado. Los dos causan calentamiento global.
+Use combustibles bajos en azufre y quite el dióxido de azufre de los gases de las fábricas con óxido de calcio.
+Un convertidor catalítico transforma monóxido de carbono y monóxido de nitrógeno en dióxido de carbono y nitrógeno.
+@c10/ghg
+Algunos gases del aire mantienen caliente la Tierra. Los principales son el dióxido de carbono y el metano.
+La energía del Sol calienta la Tierra. La Tierra emite energía térmica. Los gases de efecto invernadero absorben una parte y se pierde menos al espacio.
+Quemamos cada vez más combustibles fósiles. Hay más dióxido de carbono y la Tierra se calienta.
+El hielo se derrite, el nivel del mar sube y hay más tormentas, inundaciones y sequías.
+Plantar árboles, usar energía eólica y solar, usar hidrógeno como combustible y criar menos ganado.
+@c10/tst
+Muchos líquidos parecen agua. Dos pruebas químicas muestran si hay agua.
+El sulfato de cobre(II) anhidro es blanco. El agua lo vuelve azul.
+El papel de cloruro de cobalto(II) anhidro es azul. El agua lo vuelve rosa.
+Estas pruebas muestran que hay agua. No muestran que sea pura. Para eso, mida el punto de ebullición. El agua pura hierve a 100 grados Celsius.
+Sulfato de cobre: de blanco a azul. Cloruro de cobalto: de azul a rosa.
+@c10/trt
+El agua de río tiene barro, malos olores y microbios. Cuatro pasos la hacen segura.
+Primero, el agua reposa en un tanque. Los sólidos grandes se hunden.
+Luego pasa por arena y grava. Esto quita los sólidos insolubles pequeños.
+El carbón quita malos sabores y olores.
+Por último, el cloro mata los microbios. El agua transparente no siempre es segura: solo este paso los mata.
+Sedimentación, filtración, carbón, cloro.
+En los experimentos de química usamos agua destilada, porque tiene menos impurezas.
+@c11/trm
+La química orgánica es la química del carbono. El carbono forma cuatro enlaces, así que puede hacer cadenas largas.
+Un hidrocarburo es un compuesto que contiene solo hidrógeno y carbono.
+El principio del nombre cuenta los átomos de carbono. Met es uno, et es dos, prop es tres y but es cuatro.
+El final del nombre dice la familia. En inglés: A N E es un alcano, E N E es un alqueno y O L es un alcohol.
+Una serie homóloga es una familia de compuestos con propiedades químicas parecidas y la misma fórmula general.
+Un compuesto saturado solo tiene enlaces simples entre sus átomos de carbono. Uno insaturado tiene un enlace doble.
+@c11/fue
+El carbón, el gas natural y el petróleo son combustibles fósiles.
+El gas natural es sobre todo metano.
+El petróleo es una mezcla de muchos hidrocarburos. Lo separamos por destilación fraccionada.
+El vapor caliente sube. La columna está caliente abajo y más fría arriba. Cada fracción se condensa a su altura.
+Arriba hay moléculas pequeñas: tienen puntos de ebullición bajos y fluyen fácilmente. Abajo hay moléculas grandes, con puntos de ebullición altos.
+Gas de refinería para cocinar, gasolina para coches, nafta para productos químicos, gasóleo para motores y betún para carreteras.
+@c11/alk
+Los alcanos solo tienen enlaces simples. Por eso son saturados.
+Metano, etano, propano y butano.
+Si hay n átomos de carbono, hay dos n más dos átomos de hidrógeno.
+Los alcanos no reaccionan con la mayoría de las sustancias. Pero arden muy bien.
+Con oxígeno suficiente, el metano arde y forma dióxido de carbono y agua.
+Cuanto más grandes son las moléculas, mayor es el punto de ebullición.
+@c11/ene
+Los alquenos tienen un enlace doble entre dos átomos de carbono. Por eso son insaturados.
+Si hay n átomos de carbono, hay dos n átomos de hidrógeno.
+El agua de bromo es naranja. Un alqueno la vuelve incolora. Un alcano no: sigue naranja.
+El enlace doble se abre y se unen los átomos de bromo. Es una reacción de adición: se forma un solo producto.
+Necesitamos más moléculas pequeñas de las que da el petróleo. Por eso rompemos alcanos grandes con calor y un catalizador (craqueo). Se forman alcanos más pequeños y alquenos y, a veces, hidrógeno.
+El decano puede dar octano y eteno.
+@c11/eth
+El etanol es un alcohol. El grupo O H lo convierte en alcohol.
+El etanol arde con llama limpia. También se usa como disolvente.
+Con oxígeno suficiente, el etanol forma dióxido de carbono y agua.
+La levadura fabrica etanol a partir de glucosa. Necesita unos 30 grados Celsius y que no haya oxígeno.
+También se puede hacer con eteno y vapor de agua, a 300 grados Celsius, con un catalizador ácido.
+La fermentación usa plantas renovables, pero es lenta y no da un producto puro. El método del eteno es rápido y puro, pero usa petróleo.
+Puede comparar combustibles calentando la misma masa de agua con cada uno.
+@c11/pol
+Las bolsas de plástico, la ropa y las botellas están hechas de polímeros.
+Un polímero es una molécula grande hecha de muchas moléculas pequeñas llamadas monómeros.
+Los enlaces dobles del eteno se abren y las moléculas se unen en una cadena larga: poli(eteno). No se forma nada más.
+En la polimerización por condensación se forma una molécula pequeña, como agua, cada vez que se unen dos monómeros. Así se fabrica el nailon.
+La adición da solo el polímero. La condensación da el polímero y una molécula pequeña.
+La mayoría de los plásticos no se descompone. Llenan vertederos, se acumulan en el mar y sueltan gases tóxicos al arder.
+@c12/app
+Un buen experimento empieza con el material adecuado.
+Una probeta es rápida. Una bureta y una pipeta aforada son mucho más exactas.
+Un soluto se disuelve en un disolvente y forma una disolución. Una disolución saturada no disuelve más a esa temperatura.
+Tras la filtración, el residuo queda en el papel y el filtrado pasa.
+Repita las medidas y calcule la media. Deje fuera los resultados muy distintos.
+@c12/tit
+Una valoración halla el volumen exacto de ácido que neutraliza un álcali.
+Enjuague la bureta con el ácido y luego llénela. Lea la escala en el fondo de la curva, a la altura de los ojos.
+Use una pipeta para poner exactamente 25 centímetros cúbicos de álcali en el matraz.
+Añada unas gotas de naranja de metilo. La disolución es amarilla. Ponga un azulejo blanco debajo para ver mejor el color.
+Cerca del final, añada el ácido gota a gota. Pare cuando el color acaba de pasar a naranja. Es el punto final.
+Repita hasta que dos resultados estén muy cerca, a menos de 0.1 centímetros cúbicos. Use solo esos para la media.
+@c12/chr
+La tinta negra suele ser una mezcla de colores. La cromatografía los separa.
+Dibuje la línea de salida a lápiz, porque la tinta se disolvería. Ponga manchas pequeñas en ella.
+El disolvente debe quedar por debajo de la línea. Si no, las manchas se disuelven en el vaso.
+Una mancha significa una sustancia pura. Varias manchas, una mezcla. Manchas a la misma altura pueden ser la misma sustancia.
+Divida la distancia que recorre la sustancia entre la que recorre el disolvente. La respuesta siempre es menor que uno.
+La mancha avanzó 4 centímetros y el disolvente 8. El valor de Rf es 0.5.
+@c12/sep
+Cómo se separa una mezcla depende de lo que contiene.
+El papel de filtro deja pasar el líquido, pero retiene el sólido insoluble.
+Caliente la disolución para quitar parte del agua. Luego déjela enfriar y se forman cristales.
+El líquido hierve, el vapor va al condensador y vuelve a ser líquido. El sólido disuelto queda en el matraz.
+El etanol hierve a 78 grados Celsius y el agua a 100. En una columna de fraccionamiento, el etanol sale primero.
+Una sustancia pura tiene puntos de fusión y ebullición exactos. Una impureza baja el punto de fusión y sube el de ebullición.
+@c12/gas
+La mayoría de los gases no tiene color. Una prueba sencilla dice cuál es.
+Acerque una astilla encendida a la boca del tubo. El hidrógeno hace un pequeño estallido.
+Meta una astilla con brasa. El oxígeno la vuelve a encender.
+Hágalo burbujear en agua de cal. El dióxido de carbono la vuelve lechosa.
+El papel de tornasol rojo húmedo se vuelve azul. El amoníaco es el único gas alcalino común.
+El cloro decolora el papel de tornasol húmedo: se vuelve blanco. El cloro es tóxico, así que esta prueba la hace el profesor.
+Estallido, se enciende, lechosa, azul y decolorado.
+@c12/cat
+Algunos iones metálicos dan color a una llama.
+El litio es rojo, el sodio amarillo, el potasio lila, el calcio rojo anaranjado, el bario verde claro y el cobre azul verdoso.
+Añada unas gotas de hidróxido de sodio acuoso. Muchos iones metálicos forman un precipitado de color.
+El cobre(II) es azul claro. El hierro(II) es verde. El hierro(III) es marrón rojizo.
+El zinc y el calcio dan un precipitado blanco. Añada más hidróxido de sodio: el del zinc se disuelve, el del calcio se queda.
+Una sal de amonio no da sólido. Caliéntela con hidróxido de sodio, y el amoníaco vuelve azul el tornasol rojo húmedo.
+@c12/ani
+Ahora halle el ion negativo.
+Añada ácido diluido. Las burbujas de dióxido de carbono vuelven lechosa el agua de cal.
+Añada ácido nítrico diluido y luego nitrato de plata acuoso. El cloruro da un precipitado blanco, el bromuro uno crema y el yoduro uno amarillo.
+Añada ácido nítrico diluido y luego nitrato de bario acuoso. El sulfato da un precipitado blanco.
+Añada hidróxido de sodio acuoso y papel de aluminio, y caliente un poco. El amoníaco indica nitrato.
+El ácido nítrico quita primero los iones carbonato, porque también darían un precipitado blanco.

@@ -1,0 +1,14 @@
+@p9/cyc
+Uma estrela começa como uma nuvem de gás e poeira. A gravidade junta-a e ela aquece: é uma protoestrela.
+Quando está quente o suficiente, começa a fusão do hidrogénio. Torna-se uma estrela estável.
+Após milhares de milhões de anos, a maior parte do hidrogénio do centro esgota-se. A estrela expande-se e torna-se uma gigante vermelha.
+Uma estrela como o Sol perde então as camadas exteriores como nebulosa planetária. Fica uma anã branca pequena e quente.
+Uma estrela muito maior torna-se uma supergigante vermelha e depois explode como supernova.
+Fica uma estrela de neutrões ou um buraco negro. O gás da explosão pode formar novas estrelas com planetas.
+Aprenda os dois caminhos.
+@p9/gal
+Uma galáxia é um grupo muito grande de milhares de milhões de estrelas. A nossa é a Via Láctea.
+A Via Láctea tem cerca de 100 000 anos-luz de largura. É só uma entre muitos milhares de milhões de galáxias.
+A luz de galáxias distantes tem um comprimento de onda maior quando a recebemos. Está desviada para o vermelho. É o «redshift».
+As galáxias estão a afastar-se de nós. O Universo está em expansão.
+Por isso, há muito tempo, tudo estava junto num ponto. É uma prova da teoria do Big Bang.

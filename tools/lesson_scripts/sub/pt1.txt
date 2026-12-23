@@ -1,0 +1,302 @@
+@b1/chars
+Como sabemos que uma árvore está viva, mas um carro não? Todos os seres vivos fazem sete coisas.
+As primeiras letras em inglês formam um nome: Mrs Gren. Movimento, respiração, sensibilidade, crescimento, reprodução, excreção e nutrição.
+Movimento significa que um organismo, ou parte dele, muda de posição. Até as plantas se movem: viram-se devagar para a luz. Sensibilidade é a capacidade de detetar mudanças e responder a elas.
+A respiração celular é um conjunto de reações químicas nas células. Decompõem moléculas de nutrientes e libertam energia. Atenção: não é o mesmo que respirar ar.
+Crescimento é um aumento permanente do tamanho e da massa seca. Reprodução significa produzir mais organismos do mesmo tipo.
+Excreção é a eliminação dos resíduos do metabolismo e das substâncias em excesso no corpo. Nutrição é a entrada de materiais para energia, crescimento e desenvolvimento.
+Um carro move-se, usa combustível e liberta gases. Mas não cresce e não se reproduz. Um ser vivo tem de fazer as sete coisas.
+@b1/cells
+Todos os seres vivos são feitos de células. Vamos abrir uma célula animal e ver cada parte.
+A membrana celular é uma camada fina à volta da célula. Controla o que entra e o que sai. O citoplasma é uma gelatina onde ocorrem muitas reações químicas.
+O núcleo contém o material genético, o ADN. Controla as atividades da célula.
+A respiração aeróbia ocorre nas mitocôndrias. Liberta energia para a célula. Os pequenos ribossomas produzem proteínas.
+Uma célula vegetal tem todas estas partes e mais três.
+A parede celular é feita de celulose. Fica por fora da membrana. Sustenta a célula e dá-lhe uma forma fixa.
+Os cloroplastos contêm clorofila. Absorvem luz para a fotossíntese. O grande vacúolo permanente contém seiva celular e ajuda a manter a célula firme.
+As duas células têm membrana, citoplasma, núcleo, mitocôndrias e ribossomas. Só a célula vegetal tem parede celular, cloroplastos e um grande vacúolo.
+@b1/micro
+A maioria das células é pequena demais para se ver a olho nu. Um microscópio ótico produz uma imagem maior.
+Primeiro, retire uma camada muito fina de células, para a luz passar. Coloque-a esticada numa lâmina de vidro.
+As células são quase transparentes. Por isso junta-se um corante, como a solução de iodo. Dá cor a partes como o núcleo e o amido.
+Baixe a lamela devagar, a partir de um lado. Assim não ficam bolhas de ar presas.
+Comece com a objetiva de menor ampliação, porque vê uma área maior. Foque até a imagem ficar nítida. Depois mude para uma ampliação maior e veja mais pormenores.
+Use um lápis afiado. Desenhe linhas simples e nítidas, faça o desenho grande e não sombreie. Legende as partes e escreva a ampliação.
+@b1/bact
+Uma bactéria é uma única célula. É muito mais pequena do que uma célula animal ou vegetal.
+Tal como uma célula vegetal, tem parede celular, membrana celular e citoplasma. Mas a parede não é feita de celulose.
+Esta é a grande diferença. Uma bactéria não tem núcleo. O ADN está livre no citoplasma, num cromossoma circular.
+Também pode ter plasmídeos. São pequenos anéis extra de ADN.
+Tem ribossomas para produzir proteínas. Não tem mitocôndrias nem cloroplastos.
+No exame, a melhor diferença a escrever é esta: uma célula bacteriana não tem núcleo.
+@b1/spec
+Uma célula com uma função especial chama-se célula especializada. A sua estrutura ajuda-a a fazer o seu trabalho.
+Os glóbulos vermelhos transportam oxigénio. Contêm hemoglobina e não têm núcleo, por isso há mais espaço para ela.
+Os neurónios são longos e finos. Levam impulsos elétricos rapidamente de uma parte do corpo para outra.
+As células em paliçada da folha têm muitos cloroplastos, por isso produzem muito alimento por fotossíntese.
+Uma célula do pelo radicular tem uma extensão longa e fina. Dá-lhe uma grande área de superfície para absorver água e iões minerais.
+Células com estruturas semelhantes que trabalham juntas formam um tecido. Tecidos diferentes formam um órgão. Órgãos que trabalham juntos formam um sistema.
+As células musculares formam o tecido muscular. Este faz parte do estômago, que é um órgão. O estômago faz parte do sistema digestivo.
+@b1/mag
+A ampliação diz quantas vezes a imagem é maior do que o objeto real.
+Ponha o tamanho da imagem em cima, e o tamanho real e a ampliação em baixo. Tape o que quer calcular.
+Antes de dividir, os dois tamanhos têm de estar na mesma unidade. Um milímetro são mil micrómetros.
+O desenho de uma célula tem 36 milímetros. A ampliação é de 1200 vezes. Qual é o comprimento real?
+Trinta e seis a dividir por 1200 são 0,03 milímetros. Multiplique por 1000 para passar a micrómetros: 30 micrómetros.
+Meça em milímetros, não em centímetros. Converta primeiro as unidades. A ampliação não tem unidade: escreva só o sinal de vezes.
+@b2/diff
+Abra um frasco de perfume e, em pouco tempo, todos na sala o cheiram. As partículas espalham-se. Isto é difusão.
+Difusão é o movimento global de partículas de uma região de maior concentração para uma de menor concentração, devido ao seu movimento aleatório.
+As partículas movem-se em todas as direções. Mas são mais as que saem do lado cheio do que as que voltam. Dizemos: a favor do gradiente de concentração. Não precisa de energia da célula.
+Nos pulmões, o oxigénio difunde-se do ar para o sangue, e o dióxido de carbono no sentido contrário.
+A difusão é mais rápida com temperatura mais alta, maior gradiente de concentração, maior área de superfície e menor distância.
+Ponha cubos de ágar cor-de-rosa em ácido. O cubo mais pequeno perde a cor primeiro. Tem a maior área para o seu volume, e o ácido tem a menor distância a percorrer.
+@b2/osm
+A osmose é um tipo especial de difusão. É a difusão de água através de uma membrana parcialmente permeável.
+As moléculas de água são pequenas e passam pelos poros. As de açúcar são grandes demais.
+A água pura tem o potencial hídrico mais alto. O açúcar dissolvido baixa-o. A água vai do potencial hídrico mais alto para o mais baixo.
+A água entra, e o vacúolo incha e empurra a parede celular. A célula fica firme: está túrgida. Esta pressão de turgescência mantém de pé caules jovens e folhas.
+A água sai da célula. A célula fica mole, ou flácida. Depois a membrana afasta-se da parede: é a plasmólise.
+Uma tira de batata numa solução concentrada de açúcar perde água, por isso perde massa. Em água pura, ganha massa.
+Onde o gráfico cruza o zero, a massa não muda. Aí, a solução tem o mesmo potencial hídrico que as células da batata.
+@b2/act
+Às vezes, uma célula precisa de partículas que já estão mais concentradas dentro dela. A difusão não ajuda.
+Transporte ativo é o movimento de partículas através da membrana, de uma região de menor concentração para uma de maior concentração, usando energia da respiração.
+As proteínas da membrana fazem este trabalho. A partícula liga-se à proteína. A proteína muda de forma e leva-a para o outro lado. Isto precisa de energia.
+As células dos pelos radiculares absorvem iões nitrato do solo por transporte ativo. O solo tem poucos destes iões.
+Sem oxigénio há menos respiração e menos energia, e o transporte ativo abranda. Por isso as raízes em solo encharcado e sem ar absorvem mal os iões.
+@b2/cmp
+Difusão, osmose e transporte ativo movem partículas para dentro e para fora das células. Veja como os distinguir.
+A difusão e a osmose vão a favor do gradiente, do alto para o baixo. O transporte ativo vai contra, do baixo para o alto.
+Só o transporte ativo precisa de energia da respiração. A difusão e a osmose acontecem porque as partículas se movem ao acaso.
+A osmose é só para a água. Os outros dois podem mover muitas partículas, como gases, açúcares e iões.
+O oxigénio entra no sangue por difusão. A água entra nos pelos radiculares por osmose. Os iões nitrato entram por transporte ativo.
+@b3/carb
+Muitas moléculas do seu corpo são muito grandes. São longas cadeias de moléculas pequenas. Os hidratos de carbono são um bom exemplo.
+Os hidratos de carbono contêm três elementos: carbono, hidrogénio e oxigénio.
+A unidade pequena é a glicose, um açúcar simples.
+Junte muitas moléculas de glicose e obtém amido, glicogénio ou celulose. As plantas armazenam amido. Os animais armazenam glicogénio. A celulose forma as paredes das células vegetais.
+Pão, arroz, massa e batatas têm muito amido. Na digestão, volta a ser transformado em glicose.
+@b3/lip
+As gorduras são sólidas à temperatura ambiente e os óleos são líquidos. Têm os mesmos três elementos dos hidratos de carbono: carbono, hidrogénio e oxigénio.
+Uma molécula de gordura é feita de um glicerol e três ácidos gordos.
+As três cadeias longas são os ácidos gordos. Na digestão, a lipase separa-os do glicerol.
+A gordura armazena muita energia. Uma camada de gordura sob a pele isola o corpo, e a gordura também protege os órgãos.
+@b3/pro
+Os seus músculos, enzimas e anticorpos são todos proteínas.
+As proteínas contêm carbono, hidrogénio, oxigénio e azoto. Algumas também têm enxofre. Lembre-se do azoto: os hidratos de carbono e as gorduras não o têm.
+Uma proteína é uma longa cadeia de aminoácidos. Há cerca de vinte tipos diferentes.
+A ordem dos aminoácidos decide como a cadeia se dobra, e assim decide a forma da proteína. A forma decide o que a proteína pode fazer.
+@b3/test
+Pode descobri-lo com quatro testes químicos. Em cada um, procure uma mudança de cor.
+Junte solução de iodo. Passa de castanho-alaranjado a azul-escuro quase preto se houver amido.
+Junte solução de Benedict e aqueça em banho-maria. Passa de azul a verde, amarelo, laranja ou vermelho-tijolo. Mais açúcar dá uma cor mais vermelha.
+Junte solução de biureto. Passa de azul a roxo se houver proteína. Não aqueça.
+Agite o alimento com etanol e deite em água. Uma emulsão branca e turva mostra gordura.
+Iodo para o amido: azul-escuro. Benedict para o açúcar redutor: laranja ou vermelho. Biureto para a proteína: roxo. Etanol para a gordura: branco turvo.
+@b4/cat
+Milhares de reações químicas acontecem nas suas células a cada segundo. Sem ajuda, a maioria seria demasiado lenta.
+Um catalisador aumenta a velocidade de uma reação química. Não é alterado pela reação, por isso pode ser usado muitas vezes.
+As enzimas são proteínas que funcionam como catalisadores biológicos. São produzidas pelas células vivas.
+Sem enzimas, as reações seriam lentas demais para manter um organismo vivo.
+A amilase decompõe o amido. A protease decompõe as proteínas. A lipase decompõe gorduras e óleos. Os nomes em inglês terminam muitas vezes em A S E.
+@b4/how
+A molécula sobre a qual a enzima atua é o seu substrato. A enzima tem um lugar especial para ele: o centro ativo.
+A forma do centro ativo é complementar à forma do substrato. Encaixam como uma chave numa fechadura.
+O substrato e a enzima juntam-se e formam um complexo enzima-substrato. A reação acontece. Os produtos saem e a enzima fica livre para trabalhar outra vez.
+Por causa da sua forma, cada enzima só funciona com um tipo de substrato. Dizemos que as enzimas são específicas. A amilase atua no amido, mas não nas proteínas.
+Escreva «forma complementar», não «a mesma forma». O centro ativo e o substrato encaixam, mas não são iguais.
+@b4/fac
+A baixa temperatura, as moléculas têm pouca energia cinética. Há poucas colisões entre a enzima e o substrato, por isso a reação é lenta.
+Aqueça. As moléculas movem-se mais depressa, há mais colisões eficazes e a velocidade aumenta.
+A temperatura com a maior velocidade é a temperatura ótima. Nas enzimas humanas é cerca de 37 graus Celsius.
+Acima da ótima, o centro ativo muda de forma. O substrato já não encaixa. A enzima fica desnaturada. Arrefecer não a repara.
+Uma enzima é uma proteína, não um ser vivo. Escreva que fica desnaturada, nunca que morre.
+Cada enzima também tem um pH ótimo. A maioria funciona melhor perto de pH 7. A protease do estômago funciona melhor a cerca de pH 2. O pH errado também muda a forma do centro ativo.
+Misture a enzima e o substrato a várias temperaturas e meça o tempo da reação. Mantenha iguais os volumes, as concentrações e o pH.
+@b5/eq
+As plantas não comem. Produzem o seu próprio alimento nas folhas.
+A fotossíntese é o processo pelo qual as plantas produzem hidratos de carbono a partir de matérias-primas, usando energia da luz.
+Dióxido de carbono mais água produz glicose mais oxigénio. É preciso luz e clorofila.
+Seis moléculas de dióxido de carbono e seis de água formam uma de glicose e seis de oxigénio.
+A substância verde dos cloroplastos é a clorofila. Transfere energia da luz para energia em substâncias químicas.
+O dióxido de carbono entra na folha por difusão, pelos estomas. A água vem das raízes pelo xilema.
+@b5/use
+Uma planta usa a glicose de várias formas.
+Parte é usada na respiração para libertar energia. Parte transforma-se em amido e é armazenada. Parte forma celulose para as paredes. Parte passa a sacarose para o transporte no floema.
+A glicose não tem azoto. Por isso a planta precisa de iões nitrato do solo para fazer aminoácidos e depois proteínas para crescer. Sem nitrato, cresce mal.
+Os iões magnésio são necessários para fazer clorofila. Sem magnésio, as folhas ficam amarelas entre as nervuras.
+As células dos pelos radiculares absorvem estes iões do solo por transporte ativo. Os agricultores juntam fertilizantes para dar mais iões às culturas.
+@b5/leaf
+Uma folha é fina e plana, com uma grande área de superfície. A luz e o dióxido de carbono chegam depressa às células.
+Em cima há uma cutícula cerosa. Reduz a perda de água. Por baixo, a epiderme superior é transparente e deixa passar a luz.
+A seguir estão as células altas em paliçada. Estão juntas e cheias de cloroplastos. A maior parte da fotossíntese acontece aqui, perto da luz.
+Em baixo há células esponjosas redondas com espaços de ar entre elas. Os gases difundem-se facilmente até todas as células.
+A nervura contém o xilema, que traz água e iões minerais, e o floema, que leva sacarose e aminoácidos.
+Na epiderme inferior há pequenos orifícios, os estomas. As células-guarda abrem-nos e fecham-nos. Entra dióxido de carbono; saem oxigénio e vapor de água.
+@b5/test
+Uma planta produz glicose e depois amido. Se encontrarmos amido numa folha, houve fotossíntese.
+Ponha a planta às escuras durante dois dias. Ela gasta o seu amido. Assim, qualquer amido novo tem de vir da experiência.
+Tape parte de uma folha com papel preto e deixe a planta à luz.
+Use uma folha variegada. É verde em algumas partes e branca noutras.
+Feche uma folha num balão com hidróxido de sódio, que absorve o dióxido de carbono.
+Ponha a folha em água a ferver para a matar. Apague a chama. Depois aqueça-a em etanol para retirar a cor verde. Lave-a e junte solução de iodo.
+Azul-escuro mostra amido. A parte tapada, as partes brancas e a folha sem dióxido de carbono ficam castanho-alaranjadas. Por isso a luz, a clorofila e o dióxido de carbono são todos necessários.
+@b5/rate
+A planta aquática liberta bolhas de oxigénio à luz. Mais bolhas num minuto significa uma velocidade maior.
+Afaste a lâmpada. Chega menos luz à planta e o número de bolhas diminui.
+Um fator limitante é algo que existe em pouca quantidade e por isso limita a velocidade.
+No início, mais luz dá uma velocidade maior: a luz é o fator limitante. Depois a linha fica plana. Agora é outra coisa que limita: o dióxido de carbono ou a temperatura.
+Uma temperatura mais alta faz as enzimas trabalhar mais depressa. Mas acima de cerca de 40 graus Celsius desnaturam-se e a velocidade diminui.
+Os agricultores aproveitam isto. Juntam luz, calor e mais dióxido de carbono para as culturas crescerem mais depressa.
+@b6/diet
+Uma dieta equilibrada contém todos os nutrientes de que precisa, nas quantidades certas.
+Os hidratos de carbono e as gorduras dão energia. Os hidratos de carbono são usados primeiro; as gorduras são uma reserva.
+As proteínas são necessárias para o crescimento e a reparação das células.
+A vitamina C mantém a pele e as gengivas saudáveis. Sem ela surge o escorbuto. A vitamina D ajuda a absorver o cálcio. Sem ela, as crianças têm raquitismo.
+O cálcio é necessário para ossos e dentes fortes. O ferro é necessário para fazer hemoglobina. Sem ferro surge a anemia.
+A fibra alimentar mantém os alimentos em movimento no intestino e evita a prisão de ventre. A água é necessária para todas as reações nas células.
+Um adolescente em crescimento, uma grávida e um trabalhador da construção precisam de mais do que um idoso sentado todo o dia. A idade, a atividade e a gravidez mudam o que é preciso.
+@b6/sys
+Os alimentos passam por um longo tubo, o canal alimentar. Siga os alimentos.
+Os alimentos entram pela boca. Isto é a ingestão. Os dentes partem-nos em pedaços e a saliva começa a digerir o amido.
+Descem pelo esófago até ao estômago. O estômago mistura-os com protease e ácido. O ácido também mata bactérias.
+Os alimentos não passam por estes três. O fígado produz bílis, a vesícula biliar armazena-a e o pâncreas produz enzimas.
+A primeira parte do intestino delgado é o duodeno, onde se juntam a bílis e as enzimas. A segunda é o íleo, onde os alimentos digeridos são absorvidos.
+O cólon absorve mais água. O reto armazena as fezes, que saem pelo ânus. Isto é a egestão.
+Ingestão, digestão, absorção, assimilação e egestão. Memorize-as por esta ordem.
+@b6/dig
+Moléculas como o amido são grandes demais para entrar no sangue. A digestão decompõe-nas em moléculas pequenas e solúveis.
+A digestão física faz pedaços menores, mas não muda as moléculas. É o que fazem os dentes. Dá às enzimas uma área de superfície maior.
+Na digestão química, as enzimas decompõem moléculas grandes e insolúveis em moléculas pequenas e solúveis.
+A amilase transforma o amido em açúcares simples. A protease transforma as proteínas em aminoácidos. A lipase transforma gorduras e óleos em ácidos gordos e glicerol.
+O ácido clorídrico do estômago mata microrganismos nocivos. Também dá um pH baixo, que é o ótimo para a protease que lá está.
+A bílis não é uma enzima. Divide grandes gotas de gordura em muitas gotinhas: é a emulsificação. Também neutraliza o ácido do estômago.
+Misture amido e amilase e teste uma gota com iodo a cada trinta segundos. Quando a cor fica castanho-alaranjada, já não há amido.
+@b6/abs
+Absorção é o movimento de pequenas moléculas de alimentos e de iões através da parede do intestino para o sangue.
+A maior parte dos alimentos e da água é absorvida no intestino delgado.
+O interior está coberto por milhões de vilosidades, como dedinhos. Dão-lhe uma área de superfície muito grande.
+Uma vilosidade tem uma parede com só uma célula de espessura e muitos capilares sanguíneos. A distância é curta e o sangue leva os nutrientes depressa.
+Depois as células usam as moléculas dos alimentos, que passam a fazer parte das células. Isto é a assimilação.
+O que não consegue digerir sai como fezes. Isto é egestão. Não é excreção, porque nunca fez parte das suas células.
+@b7/xp
+Uma planta não tem coração, mas tem um sistema de transporte. Tem dois tipos de tubos: xilema e floema.
+O xilema leva água e iões minerais das raízes às folhas. Também sustenta a planta.
+O floema leva sacarose e aminoácidos das folhas para todas as outras partes.
+Um vaso do xilema é um longo tubo vazio. As células estão mortas, não têm citoplasma nem paredes nas pontas, e as paredes são grossas, com lenhina. A água passa facilmente e o tubo é forte.
+Na raiz, estão no centro. No caule, estão em grupos junto à margem. Na folha, estão nas nervuras, com o xilema em cima.
+Ponha aipo em água corada. Umas horas depois, corte-o. Só o xilema tem cor.
+@b7/wat
+Uma árvore alta eleva a água muitos metros, sem bomba. Tudo começa nos pelos radiculares.
+Milhares de pelos radiculares dão à raiz uma área de superfície muito grande. A água entra por osmose e os iões minerais por transporte ativo.
+A água vai do pelo radicular para as células do córtex da raiz, depois para o xilema, sobe o caule e chega às células do mesófilo da folha.
+Pode ver o caminho se juntar corante à água. A cor sobe pelo caule, no xilema.
+@b7/tr
+Transpiração é a perda de vapor de água pelas folhas.
+A água evapora da superfície das células do mesófilo para os espaços de ar. Depois o vapor sai por difusão pelos estomas.
+Quando a água sai da folha, mais água é puxada pelo xilema acima, numa longa coluna.
+Um potómetro mede a rapidez com que um ramo absorve água. Veja quanto a bolha de ar se move em cinco minutos.
+A transpiração é mais rápida com calor, ar seco, vento ou muita luz. É mais lenta quando o ar está húmido.
+O vento afasta o vapor de água de fora da folha. Isto mantém um gradiente de concentração elevado, e sai mais vapor.
+Se uma planta perde água mais depressa do que as raízes a absorvem, as células perdem a turgescência. As folhas e o caule amolecem. A planta murcha.
+@b7/trl
+Translocação é o movimento de sacarose e aminoácidos no floema.
+Uma fonte é uma parte da planta que liberta sacarose ou aminoácidos. No verão, as folhas são a fonte.
+Um destino é uma parte que os usa ou armazena. Raízes, frutos e pontas em crescimento são destinos.
+Na primavera, uma batata armazenada não tem folhas. Por isso a batata é a fonte e o novo rebento é o destino.
+O xilema leva água num só sentido: para cima. O floema leva sacarose para cima e para baixo.
+@b7/circ
+Um sistema circulatório é um sistema de vasos sanguíneos com uma bomba e válvulas, para o sangue correr num só sentido.
+Num peixe, o sangue passa pelo coração uma vez em cada volta. Vai do coração às guelras, ao corpo e volta.
+Num mamífero, o sangue passa pelo coração duas vezes. Primeiro vai aos pulmões e volta; depois vai ao corpo e volta.
+O sangue perde pressão nos pulmões. Num mamífero, o coração bombeia-o uma segunda vez. Chega ao corpo com alta pressão e as células recebem oxigénio depressa.
+O lado direito do coração bombeia sangue para os pulmões. O lado esquerdo bombeia para o corpo. Os dois lados estão separados.
+@b7/heart
+Este é o seu coração. Bate cerca de setenta vezes por minuto. Vamos abri-lo.
+As duas câmaras de cima são as aurículas. As duas de baixo são os ventrículos. Vê uma pessoa de frente, por isso o lado direito está à sua esquerda.
+O sangue com pouco oxigénio vem do corpo pela veia cava. Entra na aurícula direita, depois no ventrículo direito, e vai para os pulmões pela artéria pulmonar.
+O sangue com muito oxigénio volta pela veia pulmonar. Entra na aurícula esquerda, depois no ventrículo esquerdo, e vai para o corpo pela aorta.
+O ventrículo esquerdo tem a parede mais grossa, porque bombeia sangue para todo o corpo, a alta pressão. O septo separa os dois lados.
+Válvulas de sentido único impedem o sangue de voltar para trás. Quando um ventrículo se contrai, as válvulas para a aurícula fecham.
+O músculo do coração precisa do seu próprio sangue. As artérias coronárias trazem-no. Se a gordura tapa uma delas, o músculo fica sem oxigénio: é um ataque cardíaco.
+Tabaco, stress, demasiada gordura saturada, falta de exercício, idade, sexo e genes aumentam o risco. Uma boa dieta e exercício reduzem-no.
+@b7/ves
+O sangue viaja em artérias, veias e capilares. Cada um está feito para a sua função.
+As artérias levam sangue do coração para fora, a alta pressão. Têm uma parede grossa e elástica, com músculo, e um espaço estreito para o sangue.
+As veias trazem sangue de volta ao coração, a baixa pressão. Têm uma parede fina, um espaço largo e válvulas.
+Quando o sangue vai para o coração, a válvula abre. Se começa a voltar para trás, a válvula fecha.
+Os capilares são minúsculos. A parede tem só uma célula de espessura, por isso as substâncias difundem-se depressa entre o sangue e as células.
+Em inglês, A de «artery» e A de «away» (para longe). A artéria pulmonar vai para os pulmões. Os vasos hepáticos são do fígado e os renais são dos rins.
+@b7/blood
+O sangue parece um líquido vermelho. Mas é uma mistura de células num líquido amarelo.
+Os glóbulos vermelhos transportam oxigénio. Contêm hemoglobina. Não têm núcleo, e a sua forma dá uma grande área de superfície.
+Os fagócitos são glóbulos brancos. Rodeiam os agentes patogénicos e digerem-nos. É a fagocitose.
+Os linfócitos também são glóbulos brancos. Produzem anticorpos. Têm um núcleo grande e redondo.
+As plaquetas são pequenos fragmentos de células. Ajudam o sangue a coagular. Isto evita a perda de sangue e a entrada de agentes patogénicos.
+O plasma é a parte líquida. Transporta células do sangue, iões, glicose, aminoácidos, hormonas, ureia e dióxido de carbono.
+@b8/path
+Um agente patogénico é um organismo que causa doença. Os vírus e algumas bactérias são agentes patogénicos.
+Uma doença é transmissível se o agente patogénico pode passar de um hospedeiro para outro.
+Um agente patogénico pode passar diretamente, pelo sangue ou por outros fluidos do corpo.
+Também pode passar indiretamente: por superfícies sujas, alimentos ou água, animais ou gotículas no ar.
+Um vírus não é uma célula. Tem uma cápsula de proteína e material genético no interior. Só se pode copiar dentro de uma célula viva.
+@b8/def
+O seu corpo tem barreiras que travam os agentes patogénicos antes de entrarem.
+A pele cobre o corpo. Os pelos do nariz retêm partículas. O muco das vias respiratórias prende agentes patogénicos. O ácido do estômago mata bactérias dos alimentos.
+Se um agente patogénico entra no sangue, os glóbulos brancos atacam-no de duas formas.
+Um fagócito rodeia a bactéria, engloba-a e digere-a com enzimas.
+Um linfócito produz anticorpos que se ligam ao agente patogénico.
+Numa ferida, as plaquetas ajudam a formar um coágulo. O coágulo passa a crosta e impede a entrada de agentes patogénicos enquanto cresce pele nova.
+@b8/ctrl
+Coisas simples salvam milhões de vidas.
+A água suja pode levar agentes patogénicos como o da cólera. A água limpa tem de estar livre de esgotos e ser tratada para matar micróbios.
+O sabão retira bactérias da pele. Veja estas placas: a mão lavada com sabão tem menos colónias.
+Mantenha a carne crua longe dos alimentos cozinhados. Cozinhe bem para matar bactérias e guarde no frio para abrandar o seu crescimento.
+Tape o lixo e leve-o para longe, para as moscas e os ratos não se alimentarem dele. Trate os esgotos antes de chegarem ao rio.
+Se a maioria das pessoas estiver vacinada, o agente patogénico encontra poucos hospedeiros novos. Assim não se espalha facilmente.
+@b8/imm
+Cada agente patogénico tem antigénios. São moléculas na sua superfície, e cada tipo tem a sua própria forma.
+Os linfócitos produzem anticorpos. São proteínas com pontas complementares a um antigénio.
+Os anticorpos ligam-se aos antigénios. Isto destrói diretamente o agente patogénico ou marca-o para os fagócitos o destruírem.
+Um anticorpo para uma doença não serve para outra. Por isso pode ser imune ao sarampo e ainda assim constipar-se.
+Depois da infeção, ficam no corpo células de memória. Se o mesmo agente voltar, produzem muitos anticorpos muito depressa. Nem se sente doente.
+Isto é a imunidade ativa: é o seu corpo que produz os anticorpos. Obtém-se após uma infeção ou vacinação e dura muito tempo.
+@b8/vac
+Uma vacina treina o sistema imunitário sem causar a doença.
+Contém agentes patogénicos enfraquecidos, ou os seus antigénios.
+Os antigénios iniciam uma resposta imunitária. Os linfócitos produzem anticorpos e formam-se também células de memória.
+Se o agente verdadeiro aparecer, as células de memória respondem logo. É destruído antes de a pessoa adoecer.
+Se a maioria estiver vacinada, a doença não se espalha facilmente. Assim, até quem não está vacinado fica mais seguro.
+@b9/sys
+O ar entra nos pulmões cerca de doze vezes por minuto. Vamos segui-lo.
+O ar passa pela laringe, onde está a voz, e desce pela traqueia. Anéis de cartilagem mantêm a traqueia aberta.
+A traqueia divide-se em dois brônquios, um para cada pulmão. Dividem-se muitas vezes em bronquíolos finos.
+Nas pontas há milhões de pequenos sacos de ar, os alvéolos. As trocas gasosas acontecem aqui.
+O diafragma contrai-se e desce. Os músculos intercostais externos puxam as costelas para cima e para fora. O volume do peito aumenta, a pressão baixa e o ar entra.
+O diafragma relaxa e sobe, e as costelas descem. O volume diminui, a pressão sobe e o ar sai.
+@b9/exch
+Aproxime-se de um alvéolo. É um saco de ar com um capilar à volta.
+Há mais oxigénio no ar do que no sangue. Por isso o oxigénio difunde-se para o sangue, e os glóbulos vermelhos levam-no.
+Há mais dióxido de carbono no sangue. Por isso difunde-se no sentido contrário, para o ar.
+Uma boa superfície de trocas gasosas tem grande área, é fina, tem bom fornecimento de sangue e boa ventilação.
+Uma parede fina dá uma distância curta. O sangue em movimento e o ar fresco mantêm o gradiente elevado. Por isso a difusão é rápida.
+@b9/air
+O ar que expira não é igual ao ar que inspira.
+O ar inspirado tem cerca de 21 por cento de oxigénio. O expirado tem cerca de 16 por cento. O dióxido de carbono passa de 0,04 para cerca de 4 por cento.
+As células usam oxigénio na respiração e produzem dióxido de carbono. A água evapora do revestimento húmido dos alvéolos.
+O dióxido de carbono turva a água de cal. Respire por este aparelho: o balão com o ar expirado fica turvo primeiro.
+Não expiramos só dióxido de carbono. A maior parte do ar expirado é azoto, e ainda tem muito oxigénio.
+@b9/exe
+Quando faz exercício, respira mais depressa e mais fundo.
+Em repouso, uma pessoa respira cerca de doze vezes por minuto. Durante o exercício há mais inspirações, e cada uma é maior.
+Os músculos contraem-se mais, por isso precisam de mais energia da respiração. Precisam de mais oxigénio e produzem mais dióxido de carbono.
+O cérebro deteta o aumento de dióxido de carbono no sangue. Faz com que respire mais depressa e mais fundo.
+A respiração continua rápida durante alguns minutos. Depois volta devagar ao normal.
+@b9/aer
+Todas as células vivas precisam de energia, sempre. Obtêm-na da respiração.
+A respiração aeróbia são as reações químicas nas células que usam oxigénio para decompor moléculas de nutrientes e libertar energia.
+Glicose mais oxigénio produz dióxido de carbono mais água. Liberta-se energia.
+Uma molécula de glicose e seis de oxigénio formam seis de dióxido de carbono e seis de água.
+Contração muscular, produção de proteínas, divisão celular, transporte ativo, crescimento, impulsos nervosos e manter o corpo quente.
+Respirar move o ar para dentro e para fora dos pulmões. A respiração celular é uma reação química em todas as células.

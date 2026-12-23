@@ -1,0 +1,370 @@
+@c1/states
+Gelo, água e vapor são a mesma substância. O que muda? Só a disposição e o movimento das partículas.
+Num sólido, as partículas estão juntas num padrão regular. Vibram em posições fixas. Por isso um sólido mantém a forma.
+Num líquido, as partículas ainda estão juntas, mas sem padrão. Deslizam umas pelas outras. Por isso um líquido corre.
+Num gás, as partículas estão muito afastadas. Movem-se depressa em todas as direções. Por isso um gás enche o recipiente e pode ser comprimido.
+A fusão, a ebulição e a evaporação precisam de energia. A condensação e a solidificação libertam energia.
+Aqueça gelo e a temperatura sobe. No ponto de fusão fica igual. A energia serve para vencer as forças entre as partículas, não para as tornar mais rápidas.
+As partículas do gás batem nas paredes. Isso cria pressão. Se aquecer um gás num recipiente fechado, batem com mais força e mais vezes, e a pressão aumenta.
+@c1/diff
+Ponha um cristal roxo em água e espere. A cor espalha-se sozinha.
+As partículas vão de uma região de maior concentração para uma de menor concentração, devido ao seu movimento aleatório. Isto é difusão.
+A difusão é rápida nos gases, porque as partículas estão afastadas e movem-se depressa. É lenta nos líquidos e quase não acontece nos sólidos.
+O amoníaco e o cloreto de hidrogénio partem das duas pontas de um tubo. Onde se encontram, forma-se um anel branco.
+O anel fica mais perto da ponta do cloreto de hidrogénio. O amoníaco tem menor massa molecular relativa, por isso as suas moléculas são mais rápidas.
+A uma temperatura mais alta, as partículas têm mais energia cinética. Por isso a difusão é mais rápida.
+@c2/emc
+Tudo à sua volta é feito de elementos, compostos e misturas.
+Um elemento contém só um tipo de átomo.
+Num composto, dois ou mais elementos estão unidos quimicamente. Um composto tem propriedades próprias. A água não é como o hidrogénio nem o oxigénio.
+Numa mistura, as substâncias estão juntas mas não unidas quimicamente. Por isso podem ser separadas.
+Para separar areia de água salgada, use a filtração. A areia fica no papel: é o resíduo. A água salgada passa: é o filtrado.
+Para obter o sal da água, aqueça a solução e deixe arrefecer. Formam-se cristais.
+A destilação simples separa um líquido de uma solução. A destilação fracionada separa líquidos com pontos de ebulição diferentes.
+A cromatografia separa substâncias coradas. Um corante puro dá só uma mancha.
+@c2/atom
+Um átomo tem um núcleo minúsculo no centro. Os eletrões movem-se à volta dele em camadas.
+O núcleo contém protões e neutrões. Um protão tem carga mais um. Um neutrão não tem carga.
+Um eletrão tem carga menos um e quase nenhuma massa. Um átomo tem o mesmo número de eletrões e protões, por isso é neutro.
+O número atómico é o número de protões. O número de massa é o número de protões mais neutrões.
+A primeira camada leva dois eletrões. A segunda leva oito. O sódio tem onze eletrões: dois, oito, um.
+O sódio tem um eletrão exterior, por isso está no Grupo I. Tem três camadas, por isso está no período 3.
+O árgon tem a camada exterior completa: dois, oito, oito. Por isso é pouco reativo.
+@c2/iso
+O carbono tem sempre seis protões. Mas nem todos os átomos de carbono têm a mesma massa.
+Isótopos são átomos do mesmo elemento com o mesmo número de protões mas números diferentes de neutrões.
+O carbono 12 tem seis neutrões. O carbono 14 tem oito.
+Os isótopos reagem da mesma forma, porque têm o mesmo número de eletrões e a mesma distribuição eletrónica.
+A massa atómica relativa é uma média de todos os isótopos. Para o cloro é 35.5, porque há mais cloro 35 do que cloro 37.
+@c2/ion
+Os átomos são mais estáveis com a camada exterior completa. Os metais perdem eletrões para a obter. Os não metais ganham eletrões.
+O sódio perde um eletrão. Fica com onze protões e dez eletrões, por isso a carga é mais um.
+O cloro ganha um eletrão. Fica com dezassete protões e dezoito eletrões, por isso a carga é menos um.
+Uma ligação iónica é uma forte atração eletrostática entre iões de cargas opostas.
+No sal, milhões de iões alternam num padrão regular. É uma rede iónica gigante.
+As forças são fortes, por isso o ponto de fusão é alto. O sólido não conduz eletricidade, porque os iões não se movem. Conduz quando está fundido ou dissolvido, porque os iões ficam livres.
+@c2/cov
+Dois átomos não metálicos não cedem eletrões. Partilham-nos.
+Uma ligação covalente forma-se quando dois átomos partilham um par de eletrões. Cada átomo fica com a camada exterior completa.
+Na água, o oxigénio partilha um par com cada átomo de hidrogénio.
+O carbono faz quatro ligações, por isso o metano tem quatro átomos de hidrogénio.
+Os átomos de oxigénio partilham dois pares: ligação dupla. Os de azoto partilham três pares: ligação tripla.
+As moléculas simples têm pontos de fusão e ebulição baixos. As forças entre moléculas são fracas. As ligações covalentes dentro delas são fortes e não se quebram na ebulição.
+Não conduzem eletricidade, porque não têm iões nem eletrões livres.
+@c2/giant
+Um diamante e um lápis têm algo em comum. Ambos contêm só átomos de carbono.
+No diamante, cada átomo de carbono tem quatro ligações covalentes fortes. Fica muito duro, com um ponto de fusão muito alto. Usa-se em ferramentas de corte.
+Na grafite, cada átomo de carbono tem três ligações covalentes. Os átomos estão em camadas.
+As forças entre as camadas são fracas, por isso as camadas deslizam. Usa-se a grafite como lubrificante.
+Cada átomo tem um eletrão livre. Estes eletrões movem-se, por isso a grafite conduz eletricidade. Usa-se em elétrodos.
+O óxido de silício(IV) tem uma estrutura como a do diamante. Cada átomo de silício tem quatro ligações e cada oxigénio tem duas. Também é duro e tem ponto de fusão alto.
+@c2/met
+Um metal é uma rede gigante de iões positivos, com eletrões que se movem livremente.
+A ligação metálica é a atração eletrostática entre os iões positivos e o mar de eletrões deslocalizados.
+Os eletrões livres podem mover-se pelo metal. Por isso conduz eletricidade.
+Empurre o metal e as camadas deslizam umas sobre as outras. Os eletrões continuam a segurar os iões. Por isso os metais são maleáveis e dúcteis.
+Agora conhece todas: iónica, molecular simples, covalente gigante e metálica.
+@c3/form
+Uma fórmula molecular mostra o número e o tipo de átomos numa molécula.
+O dióxido de carbono tem um átomo de carbono e dois de oxigénio. O número pequeno pertence ao átomo que está antes.
+As cargas têm de somar zero. O magnésio é dois mais e o cloreto é um menos, por isso são precisos dois iões cloreto.
+Os átomos não desaparecem. Por isso os dois lados têm de ter o mesmo número de cada átomo.
+Mude só os números grandes à frente. Nunca mude os números pequenos de uma fórmula.
+Escreva o estado: s para sólido, l para líquido, g para gás e aq para dissolvido em água.
+O hidrogénio, o azoto, o oxigénio e os halogéneos andam aos pares. Escreva H₂, N₂, O₂ e Cl₂.
+@c3/rel
+Um átomo tem uma massa minúscula. Por isso comparamos os átomos com o carbono 12.
+A massa atómica relativa é a massa média dos isótopos de um elemento, comparada com um doze avos da massa de um átomo de carbono 12.
+Para uma molécula, some as massas atómicas relativas. Para a água: um mais um mais dezasseis são dezoito.
+Para o carbonato de cálcio, some quarenta, doze e três vezes dezasseis. A resposta é cem.
+Numa reação, a massa total dos produtos é igual à massa total dos reagentes.
+Aqueça magnésio ao ar e a massa aumenta. Átomos de oxigénio do ar juntam-se a ele.
+@c3/mole
+Uma dúzia são doze. Uma mole são 6.02 × 10²³ partículas. É a constante de Avogadro.
+Divida a massa em gramas pela massa molar.
+Quantas moles há em 36 gramas de água? Uma mole são 18 gramas. Por isso 36 a dividir por 18 são duas moles.
+Uma mole de qualquer gás ocupa 24 decímetros cúbicos à temperatura e pressão ambiente.
+A concentração diz quanto está dissolvido num decímetro cúbico. Divida a massa ou as moles pelo volume. Converta primeiro centímetros cúbicos em decímetros cúbicos: divida por 1000.
+Os números grandes de uma equação dão a proporção das moles. Uma mole de metano precisa de duas moles de oxigénio.
+Em qualquer cálculo: passe a massa a moles, use a proporção e volte a passar a massa ou volume.
+@c4/ely
+Eletrólise é a decomposição de um composto iónico, fundido ou em solução aquosa, pela passagem de eletricidade.
+O cátodo é o elétrodo negativo. O ânodo é o elétrodo positivo.
+O eletrólito contém iões que se podem mover. Os iões positivos vão para o cátodo. Os negativos vão para o ânodo.
+O brometo de chumbo(II) fundido dá chumbo no cátodo e bromo castanho no ânodo.
+A solução aquosa concentrada de cloreto de sódio dá hidrogénio no cátodo e cloro no ânodo. Não se forma sódio, porque é mais reativo do que o hidrogénio.
+O ácido sulfúrico diluído dá hidrogénio no cátodo e oxigénio no ânodo.
+Com elétrodos de carbono, forma-se cobre no cátodo e oxigénio no ânodo, e a cor azul desvanece.
+Com elétrodos de cobre, o ânodo dissolve-se e perde massa, e o cátodo ganha a mesma massa. É assim que se refina o cobre.
+No cátodo, os iões positivos ganham eletrões: redução. No ânodo, os iões negativos perdem eletrões: oxidação.
+Para cobrir uma colher com prata, faça da colher o cátodo e use um ânodo de prata.
+@c4/fuel
+Uma célula de combustível de hidrogénio e oxigénio usa hidrogénio e oxigénio para produzir eletricidade. O único produto químico é água.
+Hidrogénio mais oxigénio produz água.
+Um carro com célula de combustível não liberta dióxido de carbono enquanto anda. É silencioso e enche-se depressa.
+O hidrogénio é difícil de armazenar, há poucos postos e a maior parte é feita a partir de combustíveis fósseis.
+Um motor a gasolina produz dióxido de carbono e poluentes do ar. Uma célula de combustível não.
+@c5/exo
+Algumas reações aquecem o que está à volta. Outras arrefecem.
+Uma reação exotérmica transfere energia térmica para o exterior. Por isso a temperatura à volta aumenta.
+Uma reação endotérmica retira energia térmica do exterior. Por isso a temperatura à volta diminui.
+Queimar combustíveis e a neutralização são exotérmicas. A decomposição térmica do calcário é endotérmica.
+Misture as soluções num copo de poliestireno com tampa, porque é um bom isolante. Registe a temperatura antes e depois.
+«Exo» soa a «exit» (saída): a energia sai. «En» soa a «in» (dentro): a energia entra.
+@c5/path
+Um diagrama de energia da reação mostra a energia dos reagentes e dos produtos.
+Numa reação exotérmica, os produtos têm menos energia do que os reagentes. A linha acaba mais baixa do que começa.
+Numa reação endotérmica, os produtos têm mais energia. A linha acaba mais alta.
+A diferença entre os dois níveis é a variação de entalpia, delta H. É negativa nas exotérmicas e positiva nas endotérmicas.
+Energia de ativação é a energia mínima que as partículas que colidem precisam de ter para reagir. É a altura do monte, dos reagentes ao topo.
+Um catalisador dá um caminho com menor energia de ativação. O monte é mais baixo, mas o início e o fim são iguais.
+@c5/bond
+Numa reação, quebram-se ligações antigas e formam-se novas.
+Quebrar ligações absorve energia. É endotérmico.
+Formar ligações liberta energia. É exotérmico.
+Se formar ligações liberta mais energia do que quebrar absorve, a reação é exotérmica.
+A variação de entalpia é a energia para quebrar ligações menos a energia de formar ligações.
+Hidrogénio e cloro: 436 mais 242 são 678 a entrar. Duas vezes 431 são 862 a sair. A diferença é menos 184, por isso é exotérmica.
+@c6/chg
+Derreta gelo e continua a ter água. Queime madeira e a madeira desaparece.
+Numa mudança física não se forma nenhuma substância nova. Em geral é fácil de reverter.
+Numa mudança química formam-se uma ou mais substâncias novas. Em geral é difícil de reverter.
+Uma cor nova, bolhas de gás, um sólido que aparece ou uma mudança de temperatura podem indicar uma mudança química.
+Dissolver açúcar e ferver água são mudanças físicas. Enferrujar e cozer um ovo são mudanças químicas.
+@c6/rate
+Uma explosão demora menos de um segundo. Enferrujar demora anos. Como podemos mudar a velocidade de uma reação?
+As partículas têm de colidir para reagir. E têm de colidir com energia suficiente: pelo menos a energia de ativação.
+Uma concentração maior significa mais partículas no mesmo volume. Há mais colisões por segundo.
+Pedaços pequenos têm maior área de superfície do que um pedaço grande. Podem colidir mais partículas por segundo.
+A uma temperatura mais alta, as partículas movem-se mais depressa. Colidem mais vezes e mais colisões têm energia suficiente.
+Um catalisador aumenta a velocidade e fica inalterado no fim. Baixa a energia de ativação.
+Recolha o gás numa seringa e leia o volume de dez em dez segundos.
+A parte mais inclinada é a mais rápida. Quando a linha fica plana, a reação acabou, porque um reagente se esgotou.
+@c6/redox
+A redução e a oxidação acontecem sempre juntas. Por isso chamamos-lhe redox.
+Oxidação é ganhar oxigénio. Redução é perder oxigénio.
+O óxido de cobre(II) perde oxigénio, por isso é reduzido. O carbono ganha oxigénio, por isso é oxidado.
+Aqueça óxido de cobre(II) preto com carbono. Obtém cobre castanho-rosado.
+Também podemos usar eletrões. Oxidação é perder eletrões. Redução é ganhar eletrões. Em inglês, lembre-se de «OIL RIG».
+@c7/ind
+O sumo de limão é um ácido. O sabão é alcalino. Um indicador mostra qual é pela cor.
+O tornesol é vermelho em ácido e azul em alcali.
+O alaranjado de metilo é vermelho em ácido e amarelo em alcali.
+A escala de pH vai de 0 a 14. Abaixo de 7 é ácido, 7 é neutro e acima de 7 é alcalino.
+O indicador universal tem muitas cores. Compare a cor com a tabela para saber o pH.
+Os ácidos dão iões hidrogénio em água. Os alcalis dão iões hidróxido. Quanto mais iões hidrogénio, mais baixo o pH.
+Os iões hidrogénio e os iões hidróxido formam água. É a neutralização.
+@c7/acid
+Os ácidos reagem com metais, com bases e com carbonatos. Cada reação forma um sal.
+Um ácido e um metal formam um sal e hidrogénio.
+Um ácido e uma base formam um sal e água. Uma base é um óxido ou hidróxido de um metal.
+Um ácido e um carbonato formam um sal, água e dióxido de carbono. Vê bolhas, e o gás turva a água de cal.
+O ácido clorídrico forma cloretos. O ácido sulfúrico forma sulfatos. O ácido nítrico forma nitratos.
+Um alcali é uma base que se dissolve em água. Aqueça-o com um sal de amónio e obtém amoníaco.
+Um ácido é um dador de protões. Uma base é um aceitador de protões.
+@c7/ox
+Queime um elemento em oxigénio e obtém um óxido. É ácido ou básico?
+Os óxidos dos metais são básicos. O óxido de cobre e o óxido de cálcio neutralizam ácidos.
+Os óxidos dos não metais são ácidos. O dióxido de enxofre e o dióxido de carbono neutralizam alcalis.
+Alguns óxidos reagem com ácidos e com bases. São anfotéricos. O óxido de alumínio e o óxido de zinco são exemplos.
+Olhe para o elemento. Metal: básico. Não metal: ácido.
+@c7/salt
+Como se fazem cristais puros e secos de sulfato de cobre(II)?
+Aqueça o ácido e junte óxido de cobre preto até sobrar algum. Este excesso garante que todo o ácido foi gasto.
+Filtre para retirar o óxido de cobre a mais. A solução azul passa.
+Aqueça a solução até ficar saturada. Depois deixe arrefecer. Os cristais formam-se devagar.
+Filtre os cristais e seque-os entre papéis de filtro.
+Se a base se dissolve, não consegue ver o excesso. Use então a titulação para encontrar os volumes exatos.
+Depois misture os mesmos volumes sem indicador e faça cristais da mesma forma.
+@c7/ins
+Misture duas soluções transparentes e aparece um sólido. É um precipitado.
+Para fazer um sal insolúvel, misture dois sais solúveis. Depois filtre, lave e seque o sólido.
+Nitrato de chumbo e sulfato de sódio formam sulfato de chumbo sólido.
+Todos os sais de sódio, potássio e amónio e todos os nitratos são solúveis. A maioria dos cloretos dissolve-se, mas não os de prata ou chumbo. A maioria dos carbonatos não se dissolve.
+O sulfato de cobre(II) azul contém água. Está hidratado. Aqueça-o e fica branco e anidro.
+Hidratado significa combinado quimicamente com água. Anidro significa sem água.
+@c8/arr
+A Tabela Periódica põe todos os elementos por ordem do número de protões.
+Uma coluna é um grupo. Uma linha é um período.
+Os elementos de um grupo têm o mesmo número de eletrões exteriores. Por isso reagem de forma semelhante.
+Os metais estão à esquerda e os não metais à direita. Ao longo de um período, os elementos passam de metais a não metais.
+Se souber o grupo, pode prever a carga do ião. O Grupo I forma mais um. O Grupo II forma mais dois. O Grupo VII forma menos um.
+@c8/g1
+O lítio, o sódio e o potássio são metais, mas cortam-se com uma faca.
+Ponha sódio em água. Flutua, derrete numa bola, move-se e efervesce.
+Forma hidróxido de sódio, que é um alcali, e hidrogénio gasoso.
+Ao descer no grupo, o ponto de fusão diminui, a densidade aumenta e a reatividade aumenta.
+O eletrão exterior está mais longe do núcleo, por isso é mais fácil de perder. O potássio reage tão depressa que arde com chama lilás.
+Guardamos estes metais em óleo, para não reagirem com o ar e a água.
+@c8/g7
+O cloro é um gás amarelo-esverdeado claro. O bromo é um líquido castanho-avermelhado. O iodo é um sólido cinzento-escuro.
+As suas moléculas têm dois átomos.
+Ao descer, a densidade aumenta, mas a reatividade diminui. É o contrário do Grupo I.
+Um halogéneo mais reativo toma o lugar de um menos reativo. Junte cloro a iodeto de potássio: aparece iodo castanho.
+O cloro desloca o iodo.
+Mas o iodo não desloca o cloro, porque é menos reativo.
+@c8/tm
+O ferro, o cobre e o níquel são elementos de transição. Estão no meio da Tabela Periódica.
+Têm densidades altas, pontos de fusão altos e são fortes.
+Os seus compostos têm cor. O sulfato de cobre é azul. Os compostos de ferro(II) são verdes e os de ferro(III) são castanhos.
+Muitos são catalisadores. O ferro é usado para produzir amoníaco.
+Podem formar iões com cargas diferentes, como Fe²⁺ e Fe³⁺.
+Os metais do Grupo I são moles, leves e muito reativos. Os elementos de transição são duros, densos e menos reativos.
+@c8/ng
+O hélio, o néon e o árgon são gases nobres. São muito pouco reativos.
+São monoatómicos: existem como átomos isolados.
+A camada exterior está completa. Não precisam de perder, ganhar ou partilhar eletrões.
+O hélio tem densidade muito baixa, por isso enche balões. O árgon enche lâmpadas, porque o filamento quente não reage com ele.
+@c9/prop
+Os metais são brilhantes e conduzem bem o calor e a eletricidade.
+Maleável significa que se pode martelar para outra forma. Dúctil significa que se pode esticar em fio.
+Os não metais são em geral baços e quebradiços, com pontos de fusão baixos, e não conduzem.
+Muitos metais reagem com ácidos diluídos e formam um sal e hidrogénio.
+O cálcio reage com água fria. O magnésio reage muito devagar com água fria, mas depressa com vapor.
+A maioria dos metais reage com o oxigénio e forma um óxido. O ouro não, por isso continua brilhante.
+@c9/use
+Escolhemos um metal pelas suas propriedades.
+O alumínio tem baixa densidade, por isso os aviões são leves.
+A folha de alumínio não se corrói, por isso protege os alimentos.
+Os cabos elétricos usam alumínio, porque tem baixa densidade e conduz bem.
+O cobre conduz muito bem a eletricidade e é dúctil. Por isso é usado em fios elétricos.
+Indique sempre o uso e a propriedade que o explica.
+@c9/all
+Um metal puro é muitas vezes mole demais. Por isso misturamo-lo com outro elemento. Esta mistura é uma liga.
+O latão é cobre e zinco. O aço inoxidável é ferro com crómio, níquel e carbono.
+Num metal puro, todos os átomos têm o mesmo tamanho. As camadas deslizam facilmente.
+Numa liga, átomos de tamanhos diferentes estragam o padrão. As camadas não deslizam facilmente. Por isso a liga é mais dura e mais forte.
+O aço inoxidável é duro e não enferruja. Usa-se em facas, garfos e colheres.
+@c9/rs
+Alguns metais reagem com violência, outros não reagem. A série de reatividade põe-nos por ordem.
+Ponha metais em ácido. O magnésio faz bolhas muito depressa, o zinco mais devagar e o ferro devagar. O cobre não faz nada: está abaixo do hidrogénio.
+Um metal mais reativo toma o lugar de um menos reativo numa solução.
+Ponha zinco em sulfato de cobre azul. Forma-se cobre castanho-rosado no zinco e a cor azul desvanece.
+Um metal mais reativo perde eletrões mais facilmente e torna-se um ião positivo.
+O alumínio está alto na série, mas parece pouco reativo. Uma camada fina de óxido de alumínio cobre-o e protege-o.
+@c9/cor
+O ferro e o aço enferrujam. Todos os anos isto destrói muitas toneladas de metal.
+Enferrujar precisa de oxigénio e água. Retire um deles e não há ferrugem.
+A ferrugem é óxido de ferro(III) hidratado.
+Tinta, massa lubrificante e plástico impedem a entrada de oxigénio e água. São métodos de barreira.
+O aço galvanizado tem uma camada de zinco. É uma barreira. E mesmo riscado, o zinco continua a proteger o ferro.
+O zinco é mais reativo do que o ferro. Por isso perde eletrões e corrói-se primeiro, e o ferro fica protegido.
+@c9/ext
+Um minério é uma rocha que contém um composto de um metal. Como retiramos o metal?
+O principal minério de ferro é a hematite. Vai para o alto-forno com coque e calcário.
+O ar quente faz arder o coque. Isto dá calor e dióxido de carbono. O dióxido de carbono reage com mais coque e forma monóxido de carbono.
+O monóxido de carbono retira o oxigénio ao óxido de ferro. O ferro derrete e corre para o fundo.
+O calcário retira a areia. Forma escória, que flutua sobre o ferro.
+O principal minério de alumínio é a bauxite. O alumínio está acima do carbono, por isso usamos eletrólise.
+O óxido de alumínio é dissolvido em criolite fundida. Isto baixa a temperatura de trabalho e poupa energia. Os ânodos de carbono ardem e têm de ser substituídos.
+@c10/air
+O ar é uma mistura de gases.
+O ar limpo e seco tem cerca de 78 por cento de azoto e 21 por cento de oxigénio. O resto é árgon, dióxido de carbono e outros gases.
+Faça passar ar sobre cobre quente. O oxigénio reage com o cobre e o volume diminui.
+De 100 centímetros cúbicos de ar, restam cerca de 79. Logo, cerca de 21 por cento era oxigénio.
+O gás mais comum no ar é o azoto, não o oxigénio. E o dióxido de carbono é só cerca de 0.04 por cento.
+@c10/pol
+Queimar combustíveis e outras atividades poluem o ar.
+Queime um combustível com pouco oxigénio e obtém monóxido de carbono e partículas. O monóxido de carbono é um gás tóxico sem cheiro.
+O dióxido de enxofre vem de combustíveis fósseis com enxofre. Os óxidos de azoto vêm dos motores quentes dos carros. Ambos causam chuva ácida.
+O dióxido de carbono vem da combustão completa. O metano vem de plantas em decomposição e do estômago do gado. Ambos causam aquecimento global.
+Use combustíveis com pouco enxofre e retire o dióxido de enxofre dos gases das fábricas com óxido de cálcio.
+Um conversor catalítico transforma monóxido de carbono e monóxido de azoto em dióxido de carbono e azoto.
+@c10/ghg
+Alguns gases do ar mantêm a Terra quente. Os principais são o dióxido de carbono e o metano.
+A energia do Sol aquece a Terra. A Terra emite energia térmica. Os gases com efeito de estufa absorvem parte dela e perde-se menos para o espaço.
+Queimamos cada vez mais combustíveis fósseis. Há mais dióxido de carbono e a Terra aquece.
+O gelo derrete, o nível do mar sobe e há mais tempestades, cheias e secas.
+Plantar árvores, usar energia do vento e do sol, usar hidrogénio como combustível e criar menos gado.
+@c10/tst
+Muitos líquidos parecem água. Dois testes químicos mostram se há água.
+O sulfato de cobre(II) anidro é branco. A água torna-o azul.
+O papel de cloreto de cobalto(II) anidro é azul. A água torna-o cor-de-rosa.
+Estes testes mostram que há água. Não mostram que é pura. Para isso, meça o ponto de ebulição. A água pura ferve a 100 graus Celsius.
+Sulfato de cobre: de branco a azul. Cloreto de cobalto: de azul a cor-de-rosa.
+@c10/trt
+A água do rio tem lama, maus cheiros e micróbios. Quatro etapas tornam-na segura.
+Primeiro, a água fica parada num tanque. Os sólidos grandes vão para o fundo.
+Depois passa por areia e gravilha. Isto retira pequenos sólidos insolúveis.
+O carbono retira maus sabores e cheiros.
+Por fim, o cloro mata os micróbios. Água transparente nem sempre é água segura: só esta etapa os mata.
+Sedimentação, filtração, carbono, cloro.
+Nas experiências de química usamos água destilada, porque tem menos impurezas.
+@c11/trm
+A química orgânica é a química do carbono. O carbono faz quatro ligações, por isso pode formar cadeias longas.
+Um hidrocarboneto é um composto que contém só hidrogénio e carbono.
+O início do nome conta os átomos de carbono. Met é um, et é dois, prop é três e but é quatro.
+O fim do nome diz a família. Em inglês: A N E é um alcano, E N E é um alceno e O L é um álcool.
+Uma série homóloga é uma família de compostos com propriedades químicas semelhantes e a mesma fórmula geral.
+Um composto saturado só tem ligações simples entre os átomos de carbono. Um insaturado tem uma ligação dupla.
+@c11/fue
+O carvão, o gás natural e o petróleo são combustíveis fósseis.
+O gás natural é principalmente metano.
+O petróleo é uma mistura de muitos hidrocarbonetos. Separamo-lo por destilação fracionada.
+O vapor quente sobe. A coluna é quente em baixo e mais fria em cima. Cada fração condensa à sua altura.
+Em cima há moléculas pequenas: têm pontos de ebulição baixos e correm facilmente. Em baixo há moléculas grandes, com pontos de ebulição altos.
+Gás de refinaria para cozinhar, gasolina para carros, nafta para químicos, gasóleo para motores e betume para estradas.
+@c11/alk
+Os alcanos só têm ligações simples. Por isso são saturados.
+Metano, etano, propano e butano.
+Se há n átomos de carbono, há dois n mais dois átomos de hidrogénio.
+Os alcanos não reagem com a maioria dos químicos. Mas ardem muito bem.
+Com oxigénio suficiente, o metano arde e forma dióxido de carbono e água.
+Quanto maiores as moléculas, mais alto o ponto de ebulição.
+@c11/ene
+Os alcenos têm uma ligação dupla entre dois átomos de carbono. Por isso são insaturados.
+Se há n átomos de carbono, há dois n átomos de hidrogénio.
+A água de bromo é laranja. Um alceno torna-a incolor. Um alcano não: continua laranja.
+A ligação dupla abre e os átomos de bromo juntam-se. É uma reação de adição: forma-se só um produto.
+Precisamos de mais moléculas pequenas do que o petróleo dá. Por isso partimos alcanos grandes com calor e um catalisador (cracking). Formam-se alcanos menores e alcenos e, às vezes, hidrogénio.
+O decano pode dar octano e eteno.
+@c11/eth
+O etanol é um álcool. O grupo O H faz dele um álcool.
+O etanol arde com uma chama limpa. Também é usado como solvente.
+Com oxigénio suficiente, o etanol forma dióxido de carbono e água.
+A levedura produz etanol a partir da glicose. Precisa de cerca de 30 graus Celsius e de estar sem oxigénio.
+Também se pode fazer a partir de eteno e vapor de água, a 300 graus Celsius, com um catalisador ácido.
+A fermentação usa plantas renováveis, mas é lenta e o produto não é puro. O método do eteno é rápido e puro, mas usa petróleo.
+Pode comparar combustíveis aquecendo a mesma massa de água com cada um.
+@c11/pol
+Sacos de plástico, roupa e garrafas são feitos de polímeros.
+Um polímero é uma molécula grande feita de muitas moléculas pequenas chamadas monómeros.
+As ligações duplas do eteno abrem e as moléculas juntam-se numa cadeia longa: poli(eteno). Não se forma mais nada.
+Na polimerização por condensação, forma-se uma molécula pequena, como a água, cada vez que dois monómeros se juntam. O nylon é feito assim.
+A adição dá só o polímero. A condensação dá o polímero e uma molécula pequena.
+A maioria dos plásticos não se decompõe. Enchem aterros, acumulam-se no mar e libertam gases tóxicos quando ardem.
+@c12/app
+Uma boa experiência começa com o material certo.
+Uma proveta é rápida. Uma bureta e uma pipeta volumétrica são muito mais exatas.
+Um soluto dissolve-se num solvente e forma uma solução. Uma solução saturada não dissolve mais a essa temperatura.
+Depois da filtração, o resíduo fica no papel e o filtrado passa.
+Repita as medições e calcule a média. Deixe de fora resultados muito diferentes.
+@c12/tit
+Uma titulação encontra o volume exato de ácido que neutraliza um alcali.
+Lave a bureta com o ácido e depois encha-a. Leia a escala no fundo da curva, ao nível dos olhos.
+Use uma pipeta para pôr exatamente 25 centímetros cúbicos de alcali no balão.
+Junte umas gotas de alaranjado de metilo. A solução fica amarela. Ponha um azulejo branco por baixo para ver melhor a cor.
+Perto do fim, junte o ácido gota a gota. Pare quando a cor acaba de passar a laranja. É o ponto final.
+Repita até dois resultados estarem muito próximos, a menos de 0.1 centímetros cúbicos. Use só esses para a média.
+@c12/chr
+A tinta preta é muitas vezes uma mistura de cores. A cromatografia separa-as.
+Desenhe a linha de partida a lápis, porque a tinta dissolvia-se. Ponha nela pequenas manchas.
+O solvente tem de estar abaixo da linha. Se não, as manchas dissolvem-se no copo.
+Uma mancha significa uma substância pura. Várias manchas significam uma mistura. Manchas à mesma altura podem ser a mesma substância.
+Divida a distância percorrida pela substância pela distância percorrida pelo solvente. A resposta é sempre menor do que um.
+A mancha andou 4 centímetros e o solvente andou 8. O valor de Rf é 0.5.
+@c12/sep
+A forma de separar uma mistura depende do que ela contém.
+O papel de filtro deixa passar o líquido, mas retém o sólido insolúvel.
+Aqueça a solução para retirar parte da água. Depois deixe arrefecer e formam-se cristais.
+O líquido ferve, o vapor vai para o condensador e volta a ser líquido. O sólido dissolvido fica no balão.
+O etanol ferve a 78 graus Celsius e a água a 100. Numa coluna de fracionamento, o etanol sai primeiro.
+Uma substância pura tem pontos de fusão e ebulição exatos. Uma impureza baixa o ponto de fusão e sobe o de ebulição.
+@c12/gas
+A maioria dos gases não tem cor. Um teste simples diz o que são.
+Ponha uma tira de madeira acesa à boca do tubo. O hidrogénio faz um estalido.
+Introduza uma tira em brasa. O oxigénio volta a acendê-la.
+Faça-o borbulhar em água de cal. O dióxido de carbono torna-a leitosa.
+O papel de tornesol vermelho húmido fica azul. O amoníaco é o único gás alcalino comum.
+O cloro descora o papel de tornesol húmido: fica branco. O cloro é tóxico, por isso é o professor que faz este teste.
+Estalido, volta a acender, leitosa, azul e descorado.

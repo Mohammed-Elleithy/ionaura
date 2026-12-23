@@ -1,0 +1,486 @@
+@b1/chars Characteristics of living things
+What makes something alive? | How do you know that a tree is alive, but a car is not? All living things do seven things. | i 🌳 A tree; 🐕 A dog; 🍄 A fungus; 🦠 A bacterium
+Seven characteristics | The first letters make a name: Mrs Gren. Movement, respiration, sensitivity, growth, reproduction, excretion and nutrition. | b Movement; Respiration; Sensitivity; Growth; Reproduction; Excretion; Nutrition
+Movement and sensitivity | Movement means that an organism, or a part of it, changes position. Even plants move: they turn slowly towards the light. Sensitivity is the ability to detect changes and respond to them. | k Movement = an action that changes position or place; Sensitivity = detecting changes in the environment and responding
+Respiration | Respiration is a set of chemical reactions in cells. They break down nutrient molecules and release energy. Be careful: respiration is not breathing. | k Respiration = chemical reactions in cells that break down nutrient molecules and release energy
+Growth and reproduction | Growth is a permanent increase in size and dry mass. Reproduction means making more of the same kind of organism. | k Growth = a permanent increase in size and dry mass; Reproduction = making more of the same kind of organism
+Excretion and nutrition | Excretion is the removal of waste products of metabolism, and of substances that the body has too much of. Nutrition is taking in materials for energy, growth and development. | k Excretion = removing waste products of metabolism and substances in excess; Nutrition = taking in materials for energy, growth and development
+So is a car alive? | A car moves, uses fuel and gives out waste gases. But it does not grow, and it cannot reproduce. A living thing must do all seven. | v A dog: moves; grows; reproduces; respires in cells // A car: moves; does not grow; cannot reproduce; has no cells
+@b1/cells Animal and plant cells
+The unit of life | Every living thing is made of cells. Let us open an animal cell and look at each part. | m cell-animal -
+Cell membrane and cytoplasm | The cell membrane is a thin layer around the cell. It controls which substances go in and out. The cytoplasm is a jelly where many chemical reactions happen. | m cell-animal mem
+Nucleus | The nucleus contains the genetic material, DNA. It controls the activities of the cell. | m cell-animal nuc
+Mitochondria and ribosomes | Aerobic respiration happens in the mitochondria. It releases energy for the cell. The tiny ribosomes make proteins. | m cell-animal mito
+A plant cell | A plant cell has all of these parts, and three more. | m cell-plant -
+Cell wall | The cell wall is made of cellulose. It is outside the membrane. It supports the cell and gives it a fixed shape. | m cell-plant wall
+Chloroplasts and vacuole | Chloroplasts contain chlorophyll. They absorb light for photosynthesis. The large permanent vacuole contains cell sap and helps to keep the cell firm. | m cell-plant chl
+Remember | Both cells have a membrane, cytoplasm, a nucleus, mitochondria and ribosomes. Only the plant cell has a cell wall, chloroplasts and a large vacuole. | v Both cells: cell membrane; cytoplasm; nucleus; mitochondria; ribosomes // Only plant cells: cellulose cell wall; chloroplasts; large permanent vacuole
+@b1/micro Microscopes
+Seeing the invisible | Most cells are too small to see with your eyes. A light microscope makes a larger image of them. | l b1-onion 3
+Prepare a slide | First, peel a very thin layer of cells, so that light can go through it. Put it flat on a glass slide. | l b1-onion 0
+Add a stain | Cells are almost transparent. So we add a stain, such as iodine solution. It gives colour to parts like the nucleus and the starch. | l b1-onion 1
+Cover slip | Lower the cover slip slowly from one side. This stops air bubbles from getting trapped. | l b1-onion 2
+Focus | Start with the lowest power lens, because you see a larger area. Focus until the image is clear. Then change to a higher power lens to see more detail. | l b1-onion 4
+Draw what you see | Use a sharp pencil. Draw clear, single lines, make the drawing large, and do not shade. Label the parts and write the magnification. | l b1-onion 5
+@b1/bact Bacterial cells
+A much smaller cell | A bacterium is a single cell. It is much smaller than an animal cell or a plant cell. | m bacterium -
+Parts that you know | Like a plant cell, it has a cell wall, a cell membrane and cytoplasm. But its cell wall is not made of cellulose. | m bacterium wall
+No nucleus | Here is the big difference. A bacterium has no nucleus. Its DNA is free in the cytoplasm, as one circular chromosome. | m bacterium dna
+Plasmids | It can also have plasmids. These are small extra circles of DNA. | m bacterium pla
+Ribosomes, but no mitochondria | It has ribosomes to make proteins. It has no mitochondria and no chloroplasts. | m bacterium ribo
+Compare | In the exam, the best difference to write is this: a bacterial cell has no nucleus. | v Bacterial cell: no nucleus; circular DNA; plasmids; no mitochondria // Animal and plant cells: nucleus; mitochondria; much larger
+@b1/spec Specialised cells, tissues and organs
+Different jobs, different shapes | A cell with one special job is called a specialised cell. Its structure helps it to do its job. | q s1
+Red blood cells | Red blood cells carry oxygen. They contain haemoglobin and they have no nucleus, so there is more space for it. | m vessel rbc
+Neurones | Neurones are long and thin. They carry electrical impulses quickly from one part of the body to another. | m neurone mot
+Palisade cells | Palisade cells in a leaf have many chloroplasts, so they can make a lot of food by photosynthesis. | m leaf pal
+Root hair cells | A root hair cell has a long thin extension. This gives it a large surface area to absorb water and mineral ions. | q b2/a3
+From cell to organism | Cells with similar structures that work together make a tissue. Different tissues together make an organ. Organs that work together make an organ system. | f Cell > Tissue > Organ > Organ system > Organism
+An example | Muscle cells make muscle tissue. Muscle tissue is part of the stomach, which is an organ. The stomach is part of the digestive system. | m gut sto
+@b1/mag Magnification
+How many times larger? | Magnification tells you how many times larger the image is than the real object. | e magnification = image size ÷ actual size
+Use a triangle | Put image size at the top, and actual size and magnification at the bottom. Cover the one that you want to find. | e actual size = image size ÷ magnification
+Use the same units | Before you divide, both sizes must have the same unit. One millimetre is one thousand micrometres. | e 1 mm = 1000 µm
+Example | A drawing of a cell is 36 millimetres long. The magnification is times 1200. What is the actual length? | b image size = 36 mm; magnification = ×1200; actual size = 36 ÷ 1200
+Answer | Thirty-six divided by 1200 is 0.03 millimetres. Multiply by 1000 to change it into micrometres: 30 micrometres. | e 36 mm ÷ 1200 = 0.03 mm = 30 µm
+Avoid the common mistakes | Measure in millimetres, not centimetres. Convert the units first. And magnification has no unit: just write the times sign. | b Measure in mm; Make the units the same; Magnification has no unit
+@b2/diff Diffusion
+A smell across the room | Open a bottle of perfume, and soon everyone in the room can smell it. The particles spread out. This is diffusion. | p 🧴 1 0
+The definition | Diffusion is the net movement of particles from a region of higher concentration to a region of lower concentration, as a result of their random movement. | k Diffusion = the net movement of particles from a region of their higher concentration to a region of their lower concentration, as a result of their random movement
+Why net? | Particles move in all directions. But more of them move away from the crowded side than move back. We call this down the concentration gradient. It needs no energy from the cell. | p 🟣 1 1
+Diffusion in the body | In the lungs, oxygen diffuses from the air into the blood, and carbon dioxide diffuses the other way. | m lungs oxy w=a
+What makes it faster? | Diffusion is faster with a higher temperature, a steeper concentration gradient, a larger surface area and a shorter distance. | i 🌡️ Higher temperature; 📈 Steeper gradient; 📐 Larger surface area; 📏 Shorter distance
+Agar cubes | Put pink agar cubes in acid. The smallest cube loses its colour first. It has the largest surface area for its volume, and the acid has the shortest distance to go. | l b2-sa 3
+@b2/osm Osmosis and water potential
+Water moves too | Osmosis is a special kind of diffusion. It is the diffusion of water through a partially permeable membrane. | m membrane mem s=r
+A membrane with tiny holes | Water molecules are small, so they fit through the holes. Sugar molecules are too large. | m membrane hole s=r
+Water potential | Pure water has the highest water potential. Dissolved sugar makes it lower. Water moves from a higher water potential to a lower water potential. | k Osmosis = the net movement of water molecules from a region of higher water potential (dilute solution) to a region of lower water potential (concentrated solution), through a partially permeable membrane
+A plant cell in pure water | Water goes in, and the vacuole swells and pushes on the cell wall. The cell is firm: it is turgid. This turgor pressure holds up young stems and leaves. | s OSMO w
+In a concentrated solution | Water leaves the cell. The cell becomes soft, or flaccid. Then the membrane pulls away from the wall: this is plasmolysis. | s OSMO c
+Potato strips | A potato strip in a concentrated sugar solution loses water, so it loses mass. In pure water it gains mass. | l b2-osm 4
+Find the concentration | Where the graph crosses zero, there is no change in mass. There, the solution has the same water potential as the potato cells. | g sucrose concentration; change in mass / %; 0,8 0.2,3 0.33,0 0.6,-6 1,-11; no change here@0.33,0
+@b2/act Active transport
+Against the gradient | Sometimes a cell needs particles that are already more concentrated inside it. Diffusion cannot help. | q a7
+The definition | Active transport is the movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration, using energy from respiration. | k Active transport = the movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration, using energy from respiration
+Protein carriers | Proteins in the membrane do this job. A particle joins to the protein. The protein changes shape and moves it to the other side. This needs energy. | q a1
+Root hairs | Root hair cells take in nitrate ions from the soil by active transport. The soil has only a few of these ions. | q a3
+Why it stops | No oxygen means less respiration, so there is less energy, and active transport slows down. This is why roots in wet, airless soil do not absorb ions well. | f No oxygen > Less respiration > Less energy > Less active transport
+@b2/cmp Comparing the three processes
+Three ways to move | Diffusion, osmosis and active transport all move particles in and out of cells. Here is how to tell them apart. | b Diffusion; Osmosis; Active transport
+Which direction? | Diffusion and osmosis go down the gradient, from high to low. Active transport goes up, from low to high. | v Down the gradient: diffusion; osmosis // Against the gradient: active transport
+Energy or not? | Only active transport needs energy from respiration. Diffusion and osmosis happen because particles move randomly. | v No energy from the cell: diffusion; osmosis // Energy from respiration: active transport
+Which particles? | Osmosis is only about water. The other two can move many kinds of particles, such as gases, sugars and ions. | m membrane wat s=r
+Examples | Oxygen goes into the blood by diffusion. Water enters root hair cells by osmosis. Nitrate ions enter root hair cells by active transport. | k Diffusion = oxygen from the alveoli into the blood; Osmosis = water from the soil into root hair cells; Active transport = nitrate ions from the soil into root hair cells
+@b3/carb Carbohydrates
+Big molecules from small ones | Many molecules in your body are very large. They are long chains made of small molecules. Carbohydrates are a good example. | m starch - w=st
+Elements | Carbohydrates contain three elements: carbon, hydrogen and oxygen. | i ⚫ Carbon; ⚪ Hydrogen; 🔴 Oxygen
+Glucose | The small unit is glucose, a simple sugar. | m starch glu w=st
+Starch, glycogen and cellulose | Join many glucose molecules, and you get starch, glycogen or cellulose. Plants store starch. Animals store glycogen. Cellulose makes plant cell walls. | k Starch = energy store in plants; Glycogen = energy store in animals; Cellulose = makes plant cell walls
+In your food | Bread, rice, pasta and potatoes contain a lot of starch. In digestion, it is broken down into glucose again. | i 🍞 Bread; 🍚 Rice; 🍝 Pasta; 🥔 Potatoes
+@b3/lip Fats and oils
+Fats and oils | Fats are solid at room temperature, and oils are liquid. They contain the same three elements as carbohydrates: carbon, hydrogen and oxygen. | i 🧈 Butter; 🫒 Olive oil; 🥜 Nuts
+Building blocks | One molecule of fat is made from one glycerol and three fatty acids. | m starch gly w=fa
+Fatty acids | The three long chains are the fatty acids. In digestion, lipase separates them from the glycerol. | m starch fat w=fa
+What are they for? | Fat stores a lot of energy. A layer of fat under the skin insulates the body, and fat also protects organs. | q l2
+@b3/pro Proteins
+Proteins build you | Your muscles, your enzymes and your antibodies are all proteins. | i 💪 Muscle; ⚙️ Enzymes; 🛡️ Antibodies
+Elements | Proteins contain carbon, hydrogen, oxygen and nitrogen. Some contain sulfur too. Remember nitrogen: carbohydrates and fats do not have it. | i ⚫ Carbon; ⚪ Hydrogen; 🔴 Oxygen; 🔵 Nitrogen
+Amino acids | A protein is a long chain of amino acids. There are about twenty different kinds. | m starch aa w=pr
+Shape matters | The order of the amino acids decides how the chain folds, and so it decides the shape of the protein. The shape decides what the protein can do. | f Order of amino acids > Shape of the protein > Job of the protein
+@b3/test Food tests
+What is in this food? | You can find out with four chemical tests. In each one, look for a change of colour. | l b3-food 4
+Starch | Add iodine solution. It changes from orange-brown to blue-black if starch is present. | l b3-food 0
+Reducing sugar | Add Benedict's solution and heat it in a water bath. It changes from blue to green, yellow, orange or brick red. More sugar gives a redder colour. | l b3-food 1
+Protein | Add biuret solution. It changes from blue to purple if protein is present. Do not heat it. | l b3-food 2
+Fats and oils | Shake the food with ethanol, then pour it into water. A cloudy white emulsion shows fat. | l b3-food 3
+Remember | Iodine for starch: blue-black. Benedict's for reducing sugar: orange or red. Biuret for protein: purple. Ethanol for fat: cloudy white. | k Starch = iodine solution: orange-brown → blue-black; Reducing sugar = Benedict's + heat: blue → orange or brick red; Protein = biuret: blue → purple; Fat = ethanol, then water: cloudy white
+@b4/cat Biological catalysts
+Reactions that keep you alive | Thousands of chemical reactions happen in your cells every second. Without help, most of them would be far too slow. | m enzyme - T=37
+Catalysts | A catalyst increases the rate of a chemical reaction. It is not changed by the reaction, so it can be used again and again. | k Catalyst = a substance that increases the rate of a chemical reaction and is not changed by the reaction
+Enzymes | Enzymes are proteins that work as biological catalysts. Living cells make them. | m enzyme enz T=37
+Why they matter | Without enzymes, reactions would be too slow to keep an organism alive. | f Enzymes > Fast reactions > Life is possible
+Some enzymes to know | Amylase breaks down starch. Protease breaks down protein. Lipase breaks down fats and oils. The names often end in A S E. | k Amylase = starch → simple reducing sugars; Protease = protein → amino acids; Lipase = fats and oils → fatty acids and glycerol
+@b4/how How enzymes work
+Lock and key | The molecule that an enzyme works on is its substrate. The enzyme has a special place for it: the active site. | m enzyme site T=37
+Complementary shapes | The shape of the active site is complementary to the shape of the substrate. They fit together, like a key in a lock. | m enzyme sub T=37
+What happens | Substrate and enzyme join and make an enzyme–substrate complex. The reaction happens. The products leave, and the enzyme is free to work again. | f Enzyme + substrate > Enzyme–substrate complex > Enzyme + products
+Specific | Because of its shape, each enzyme works with one kind of substrate only. We say that enzymes are specific. Amylase works on starch, but not on protein. | v Amylase + starch: fits; reaction happens // Amylase + protein: does not fit; no reaction
+In the exam | Write complementary shape, not the same shape. The active site and the substrate fit together, but they are not the same. | v Write: complementary shape // Do not write: same shape
+@b4/fac Temperature and pH
+Cold | At a low temperature, molecules have little kinetic energy. There are few collisions between enzyme and substrate, so the reaction is slow. | m enzyme - T=8
+Warm | Make it warmer. The molecules move faster, so there are more effective collisions, and the rate increases. | m enzyme - T=30
+Optimum | The temperature with the highest rate is the optimum. For human enzymes it is about 37 degrees Celsius. | g temperature / °C; rate of reaction; 5,8 20,30 30,62 37,95 42,86 48,45 54,14 60,1; optimum@37,95
+Too hot | Above the optimum, the active site changes its shape. The substrate does not fit any more. The enzyme is denatured. Cooling does not repair it. | m enzyme - T=70
+Never say killed | An enzyme is a protein, not a living thing. So write that it is denatured, never that it is killed. | v Write: denatured; the active site changes shape // Do not write: killed; dead
+pH | Each enzyme has an optimum pH too. Most enzymes work best near pH 7. Protease in the stomach works best at about pH 2. The wrong pH also changes the shape of the active site. | q f5
+The practical | Mix the enzyme and its substrate at different temperatures and time the reaction. Keep the volumes, the concentrations and the pH the same. | l b4-temp 2
+@b5/eq Photosynthesis and its equation
+Making food from light | Plants do not eat. They make their own food in their leaves. | i ☀️ Light; 💧 Water; 🌬️ Carbon dioxide; 🍃 Leaf
+The definition | Photosynthesis is the process by which plants make carbohydrates from raw materials, using energy from light. | k Photosynthesis = the process by which plants synthesise carbohydrates from raw materials using energy from light
+The word equation | Carbon dioxide plus water makes glucose plus oxygen. You need light and chlorophyll. | e carbon dioxide + water → glucose + oxygen
+The balanced equation | Six carbon dioxide and six water molecules make one glucose molecule and six oxygen molecules. | e 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂
+Chlorophyll | The green substance in chloroplasts is chlorophyll. It transfers energy from light into energy in chemicals. | m cell-plant chl
+Where from? | Carbon dioxide diffuses into the leaf through the stomata. Water comes from the roots in the xylem. | m leaf co2
+@b5/use Uses of glucose and mineral ions
+What happens to the glucose? | A plant uses glucose in several ways. | f Photosynthesis > Glucose > Many uses
+Uses | Some is used in respiration to release energy. Some is changed into starch and stored. Some makes cellulose for cell walls. Some becomes sucrose for transport in the phloem. | k Respiration = releases energy; Starch = an energy store; Cellulose = builds cell walls; Sucrose = transport in the phloem; Nectar = attracts insects for pollination
+Nitrate ions | Glucose has no nitrogen. So the plant needs nitrate ions from the soil to make amino acids, and then proteins for growth. Without nitrate, the plant grows badly. | k Nitrate ions = needed to make amino acids and proteins; Without them = poor growth, yellow older leaves
+Magnesium ions | Magnesium ions are needed to make chlorophyll. Without magnesium, leaves turn yellow between the veins. | q u4 A=healthy; B=no magnesium; C=no nitrate
+How do they get in? | Root hair cells absorb these ions from the soil by active transport. Farmers add fertilisers to give crops more of them. | q b2/a3
+@b5/leaf Leaf structure
+A food factory | A leaf is thin and flat, with a large surface area. So light and carbon dioxide reach the cells quickly. | m leaf -
+Cuticle and upper epidermis | On top is a waxy cuticle. It reduces water loss. Under it, the upper epidermis is transparent, so light passes through. | m leaf cut
+Palisade mesophyll | Next are the tall palisade cells. They are close together and full of chloroplasts. Most photosynthesis happens here, near the light. | m leaf pal
+Spongy mesophyll | Below are round spongy cells with air spaces between them. Gases can diffuse easily to all the cells. | m leaf spo
+Vascular bundle | The vein contains xylem, which brings water and mineral ions, and phloem, which takes sucrose and amino acids away. | m leaf xyl
+Stomata and guard cells | In the lower epidermis there are small holes, the stomata. Guard cells open and close them. Carbon dioxide goes in, and oxygen and water vapour go out. | m leaf gua
+@b5/test Starch tests: light, chlorophyll and carbon dioxide
+What does a plant need? | A plant makes glucose, and then starch. So if we find starch in a leaf, photosynthesis has happened. | l b5-starch 5
+Remove the starch first | Put the plant in the dark for two days. It uses up its starch. This is called destarching. Now any new starch must come from the experiment. | b Dark for 48 hours; Starch is used up; Now start the experiment
+Is light needed? | Cover part of a leaf with black paper and leave the plant in light. | l b5-starch 0
+Is chlorophyll needed? | Use a variegated leaf. It is green in some parts and white in others. | l b5-starch 1
+Is carbon dioxide needed? | Close one leaf in a flask with sodium hydroxide, which absorbs carbon dioxide. | l b5-starch 2
+Test the leaf | Put the leaf in boiling water to kill it. Turn off the flame. Then warm it in ethanol to remove the green colour. Wash it, and add iodine solution. | l b5-starch 4
+Results | Blue-black shows starch. The covered part, the white parts, and the leaf without carbon dioxide stay orange-brown. So light, chlorophyll and carbon dioxide are all needed. | v Blue-black (starch): leaf in light; green parts; leaf with carbon dioxide // Orange-brown (no starch): covered part; white parts; leaf without carbon dioxide
+@b5/rate Rate of photosynthesis
+Counting bubbles | Pondweed gives out bubbles of oxygen in the light. More bubbles in one minute means a faster rate. | l b5-light 2
+Move the lamp | Move the lamp further away. Less light reaches the plant, and the number of bubbles falls. | l b5-light 3
++Limiting factor | A limiting factor is something that is in short supply, so it limits the rate. | k Limiting factor = something present in the environment in such short supply that it restricts life processes
++Read the graph | At first, more light gives a faster rate, so light is the limiting factor. Then the line becomes flat. Now something else is limiting: carbon dioxide or temperature. | g light intensity; rate of photosynthesis; 0,0 10,24 20,47 30,66 40,79 50,85 60,87 80,88 100,88; light is limiting@15,36; light is not limiting@75,88
+Temperature | A higher temperature makes the enzymes work faster. But above about 40 degrees Celsius they are denatured, and the rate falls. | g temperature / °C; rate of photosynthesis; 5,12 15,34 25,66 32,88 37,92 42,70 48,25 52,4; enzymes are denatured@48,25
++In a glasshouse | Farmers use this. They add light, heat and extra carbon dioxide, so that their crops grow faster. | i 💡 Light; 🌡️ Heat; 🌬️ Extra carbon dioxide; 🍅 More crops
+@b6/diet Diet and nutrients
+You are what you eat | A balanced diet contains all the nutrients that you need, in the correct amounts. | q n1
+Energy | Carbohydrates and fats give you energy. Carbohydrates are used first, and fats are a store. | i 🍞 Carbohydrates; 🧀 Fats
+Growth and repair | Proteins are needed for growth and for the repair of cells. | i 🐟 Fish; 🥚 Eggs; 🫘 Beans; 🍗 Meat
+Vitamins | Vitamin C keeps your skin and gums healthy. Without it you get scurvy. Vitamin D helps your body to absorb calcium. Without it, children get rickets. | k Vitamin C = citrus fruits; lack of it causes scurvy; Vitamin D = oily fish, eggs and sunlight; lack of it causes rickets
+Mineral ions | Calcium is needed for strong bones and teeth. Iron is needed to make haemoglobin. Without iron you get anaemia. | k Calcium = milk and cheese; bones and teeth; Iron = red meat and spinach; makes haemoglobin
+Fibre and water | Dietary fibre keeps food moving through the gut, and it prevents constipation. Water is needed for all the reactions in your cells. | i 🥦 Fibre; 💧 Water
+Different people | A growing teenager, a pregnant woman and a builder need more than an old person who sits all day. Age, activity and pregnancy change what you need. | q n13
+@b6/sys The digestive system
+A tube nine metres long | Your food goes through one long tube, the alimentary canal. Follow the food. | m gut -
+Mouth | Food goes in at the mouth. Taking in food is ingestion. Teeth break it into small pieces, and saliva starts to digest starch. | m gut mou
+Oesophagus and stomach | It goes down the oesophagus to the stomach. The stomach mixes it with protease and acid. The acid also kills bacteria. | m gut sto
+Liver, gall bladder and pancreas | Food does not go through these three. The liver makes bile, the gall bladder stores it, and the pancreas makes enzymes. | m gut liv
+Small intestine | The first part of the small intestine is the duodenum, where bile and enzymes are added. The second part is the ileum, where digested food is absorbed. | m gut ile
+Large intestine | The colon absorbs more water. The rectum stores faeces, and they leave through the anus. This is egestion. | m gut col
+Five steps | Ingestion, digestion, absorption, assimilation and egestion. Remember them in this order. | f Ingestion > Digestion > Absorption > Assimilation > Egestion
+@b6/dig Physical and chemical digestion
+Why digest? | Food molecules like starch are too large to go into the blood. Digestion breaks them down into small, soluble molecules. | k Digestion = the breakdown of food
+Physical digestion | Physical digestion makes smaller pieces, but it does not change the molecules. Your teeth do this. It gives enzymes a larger surface area. | v Physical digestion: smaller pieces; same molecules; teeth and stomach // Chemical digestion: smaller molecules; new molecules; enzymes
+Chemical digestion | In chemical digestion, enzymes break large insoluble molecules into small soluble molecules. | m starch bo w=st
+The three enzymes | Amylase breaks starch into simple sugars. Protease breaks protein into amino acids. Lipase breaks fats and oils into fatty acids and glycerol. | k Amylase = starch → simple reducing sugars; Protease = protein → amino acids; Lipase = fats and oils → fatty acids and glycerol
+Stomach acid | Hydrochloric acid in the stomach kills harmful microorganisms. It also gives a low pH, which is the optimum for the protease there. | m gut sto
+Bile | Bile is not an enzyme. It breaks large drops of fat into many tiny drops: this is emulsification. It also neutralises the acid from the stomach. | q d2
+Amylase in the lab | Mix starch and amylase, and test a drop with iodine every thirty seconds. When it stays orange-brown, all the starch is gone. | l b6-amy 3
+@b6/abs Absorption and assimilation
+Into the blood | Absorption is the movement of small food molecules and ions through the wall of the intestine into the blood. | k Absorption = the movement of small food molecules and ions through the wall of the intestine into the blood
+Small intestine | Most food and water is absorbed in the small intestine. | m gut ile
++Villi | The inside is covered with millions of villi, like tiny fingers. They give it a very large surface area. | q a5
++Made for the job | A villus has a wall that is only one cell thick, and a lot of blood capillaries inside. So the distance is short, and the blood takes the food away quickly. | b Large surface area; Wall one cell thick; Many capillaries keep a steep gradient
+Assimilation | Then the cells use the food molecules, and the molecules become part of the cells. This is assimilation. | k Assimilation = the movement of digested food molecules into the cells of the body where they are used, becoming part of the cells
+Egestion is not excretion | Food that you cannot digest leaves as faeces. This is egestion. It is not excretion, because it was never part of your cells. | v Egestion: undigested food; faeces // Excretion: waste made by cells; carbon dioxide, urea
+@b7/xp Xylem and phloem
+Two sets of pipes | A plant has no heart, but it does have a transport system. It has two kinds of tubes: xylem and phloem. | m leaf vei
+Xylem | Xylem carries water and mineral ions from the roots to the leaves. It also supports the plant. | m leaf xyl
+Phloem | Phloem carries sucrose and amino acids from the leaves to all the other parts. | m leaf phl
+A xylem vessel | A xylem vessel is a long empty tube. The cells are dead, they have no cytoplasm and no end walls, and their walls are thick with lignin. Water flows easily and the tube is strong. | q x1
+Where are they? | In a root, they are in the centre. In a stem, they are in groups around the edge. In a leaf, they are in the veins, with the xylem on top. | q x4
+Celery and dye | Put celery in coloured water. A few hours later, cut it. Only the xylem has colour. | l b7-stain 3
+@b7/wat Water uptake
+From the soil to the leaf | A tall tree lifts water up many metres, with no pump. It starts at the root hairs. | q b2/a3
+Root hair cells | Thousands of root hairs give the root a very large surface area. Water goes in by osmosis, and mineral ions go in by active transport. | v Water: enters by osmosis; no energy needed // Mineral ions: enter by active transport; energy needed
+The pathway | Water goes from the root hair cell to the root cortex cells, then into the xylem, up the stem, and into the mesophyll cells of the leaf. | f Root hair cell > Root cortex > Xylem > Mesophyll cells
+Follow the colour | You can see the pathway if you add dye to the water. The colour rises up the stem in the xylem. | l b7-stain 4
+@b7/tr Transpiration
+Leaves lose water | Transpiration is the loss of water vapour from the leaves. | k Transpiration = loss of water vapour from leaves
+Two steps | Water evaporates from the surfaces of the mesophyll cells into the air spaces. Then water vapour diffuses out through the stomata. | m leaf sto
+Pulling water up | When water leaves the leaf, more water is pulled up the xylem behind it, in one long column. | f Water leaves the leaf > More is pulled out of the xylem > Water moves up from the roots
+Measure it | A potometer measures how fast a shoot takes up water. Watch how far the air bubble moves in five minutes. | l b7-pot 3
+Faster and slower | Transpiration is faster when it is hot, dry, windy or bright. It is slower when the air is humid. | i 🌡️ Hot: faster; 💨 Windy: faster; ☀️ Bright: faster; 💧 Humid: slower
+Why wind? | Wind blows away the water vapour outside the leaf. This keeps a steep concentration gradient, so more vapour diffuses out. | l b7-pot 5
+Wilting | If a plant loses water faster than its roots take it up, its cells lose turgor pressure. The leaves and the stem go soft. The plant wilts. | s OSMO c
+@b7/trl Translocation
+Moving the food | Translocation is the movement of sucrose and amino acids in the phloem. | k Translocation = the movement of sucrose and amino acids in phloem, from sources to sinks
+Source | A source is a part of the plant that releases sucrose or amino acids. In summer, the leaves are the source. | q l1
+Sink | A sink is a part that uses or stores them. Roots, fruits and growing tips are sinks. | k Source = releases sucrose and amino acids; Sink = uses or stores them
+It can change | In spring, a stored potato has no leaves. So the potato is the source, and the new shoot is the sink. | v Summer: leaves = source; roots and tubers = sink // Spring: tuber = source; new shoots = sink
+Compare the two tubes | Xylem carries water in one direction only: up. Phloem carries sucrose up and down. | v Xylem: water and mineral ions; up only; dead cells // Phloem: sucrose and amino acids; up and down; living cells
+@b7/circ Circulatory systems
+A pump, pipes and valves | A circulatory system is a system of blood vessels with a pump and valves, so that blood flows in one direction only. | k Circulatory system = a system of blood vessels with a pump and valves to ensure one-way flow of blood
+Fish: single circulation | In a fish, blood goes through the heart once on each trip. It goes from the heart to the gills, to the body, and back. | o Heart > Gills > Body
+Mammals: double circulation | In a mammal, blood goes through the heart twice. First to the lungs and back, then to the body and back. | o Heart > Lungs > Heart > Body
+Why is double better? | Blood loses pressure in the lungs. In a mammal, the heart pumps it a second time. So it reaches the body at high pressure, and cells get oxygen quickly. | b Low pressure to the lungs; High pressure to the body; Faster delivery of oxygen
+Two sides | The right side of the heart pumps blood to the lungs. The left side pumps it to the body. The two sides are separate. | m heart sep open=in bpm=45
+@b7/heart The heart
+A beating pump | This is your heart. It beats about seventy times every minute. Let us open it. | m heart - open=out bpm=70
+Four chambers | The two at the top are the atria. The two at the bottom are the ventricles. You see a person who faces you, so the right side is on your left. | m heart ra open=in bpm=45
+The right side | Blood with little oxygen comes from the body in the vena cava. It enters the right atrium, then the right ventricle, and goes to the lungs in the pulmonary artery. | m heart rv open=in bpm=45
+The left side | Blood with a lot of oxygen comes back in the pulmonary vein. It enters the left atrium, then the left ventricle, and goes to the body in the aorta. | m heart lv open=in bpm=45
+Thick and thin walls | The left ventricle has the thickest wall, because it pumps blood to the whole body, at high pressure. The septum keeps the two sides apart. | m heart mus open=in bpm=45
+Valves | One-way valves stop the blood from flowing backwards. When a ventricle contracts, the valves to the atrium close. | m heart val open=in bpm=45
+Coronary arteries | The heart muscle needs its own blood. The coronary arteries bring it. If fat blocks one of them, the muscle gets no oxygen: this is a heart attack. | m heart cor open=out bpm=45
+Lower the risk | Smoking, stress, too much saturated fat, no exercise, age, sex and genes increase the risk. A good diet and exercise reduce it. | v Higher risk: smoking; saturated fat; stress; no exercise; genes // Lower risk: a balanced diet; regular exercise; no smoking
+@b7/ves Blood vessels
+Three kinds | Blood travels in arteries, veins and capillaries. Each one is made for its job. | q v1 A=artery; B=vein; C=capillary
+Arteries | Arteries carry blood away from the heart, at high pressure. They have a thick, elastic wall with muscle, and a narrow space for the blood. | b Away from the heart; High pressure; Thick, muscular, elastic wall; Narrow lumen
+Veins | Veins carry blood back to the heart, at low pressure. They have a thin wall, a wide space, and valves. | b Towards the heart; Low pressure; Thin wall, wide lumen; Valves stop backflow
+Valves in a vein | When blood flows towards the heart, the valve opens. If it starts to flow back, the valve closes. | q v3
+Capillaries | Capillaries are tiny. Their wall is only one cell thick, so substances diffuse quickly between the blood and the cells. | m lungs cap w=a
+The names | A for artery, A for away. The pulmonary artery goes to the lungs. The hepatic vessels belong to the liver, and the renal vessels belong to the kidneys. | k Pulmonary = lungs; Hepatic = liver; Renal = kidneys; Coronary = heart muscle
+@b7/blood Blood
+What is in blood? | Blood looks like a red liquid. But it is a mixture of cells in a yellow liquid. | m vessel - v=0.6
+Red blood cells | Red blood cells transport oxygen. They contain haemoglobin. They have no nucleus, and their shape gives a large surface area. | m vessel rbc v=0.5
+Phagocytes | Phagocytes are white blood cells. They surround pathogens and digest them. This is phagocytosis. | m vessel pha v=0.4
+Lymphocytes | Lymphocytes are white blood cells too. They make antibodies. They have a large, round nucleus. | m vessel lym v=0.4
+Platelets | Platelets are small pieces of cells. They help the blood to clot. This stops you from losing blood, and it keeps pathogens out. | m vessel pla v=0.4
+Plasma | Plasma is the liquid part. It carries blood cells, ions, glucose, amino acids, hormones, urea and carbon dioxide. | m vessel pls v=0.6
+@b8/path Pathogens and how they spread
+Tiny enemies | A pathogen is an organism that causes disease. Viruses and some bacteria are pathogens. | m virus - ab=off
+Transmissible disease | A disease is transmissible if the pathogen can pass from one host to another. | k Pathogen = a disease-causing organism; Transmissible disease = a disease in which the pathogen can be passed from one host to another
+Direct contact | A pathogen can pass directly, through blood or other body fluids. | i 🩸 Blood; 💉 Shared needles; 🤝 Body fluids
+Indirect | It can also pass indirectly: from dirty surfaces, in food or water, from animals, or in droplets in the air. | i 🚪 Surfaces; 🍗 Food; 💧 Water; 🦟 Animals; 🤧 Air
+A virus | A virus is not a cell. It has a protein coat and genetic material inside. It can only make copies of itself inside a living cell. | m virus gen cut=1 ab=off
+@b8/def Body defences
+Keep them out | Your body has barriers that stop pathogens before they get in. | q d1
+Barriers | Skin covers the body. Hairs in the nose trap particles. Mucus in the airways traps pathogens. Acid in the stomach kills bacteria in your food. | i 🖐️ Skin; 👃 Hairs in the nose; 💧 Mucus; 🧪 Stomach acid
+If they get in | If a pathogen gets into the blood, white blood cells attack it in two ways. | m vessel pha v=0.4
+Phagocytosis | A phagocyte surrounds the bacterium, takes it in and digests it with enzymes. | q d4 P=1. It touches; Q=2. It surrounds; R=3. It digests
+Antibodies | A lymphocyte makes antibodies that attach to the pathogen. | m virus abd ab=ok
+A cut heals | At a wound, platelets help to form a clot. The clot becomes a scab, and it keeps pathogens out while new skin grows. | m vessel pla v=0.4
+@b8/ctrl Controlling the spread of disease
+Stop the spread | Simple things save millions of lives. | i 🚰 Clean water; 🧼 Hygiene; 🗑️ Waste disposal; 🚽 Sewage treatment
+Clean water | Dirty water can carry pathogens such as cholera. Clean water must be free from sewage and treated to kill microbes. | l c10-clean 3
+Wash your hands | Soap lifts bacteria from the skin. Look at these plates: the hand washed with soap has the fewest colonies. | l b8-hand 5
+Safe food | Keep raw meat away from cooked food. Cook food well to kill bacteria, and keep it cold to slow their growth. | q s1
+Waste and sewage | Cover rubbish and take it away, so that flies and rats do not feed on it. Treat sewage before it goes into a river. | b Cover food and rubbish; Collect waste; Treat sewage
+Vaccinate | If most people are vaccinated, the pathogen finds few new hosts. So it cannot spread easily. | l b8-model 3
+@b8/imm Antibodies and active immunity
+Antigens | Every pathogen has antigens. They are molecules on its surface, and each kind has its own shape. | m virus ant ab=off
+Antibodies | Lymphocytes make antibodies. These are proteins with ends that are complementary to one antigen. | m virus abd ab=ok
+What do they do? | Antibodies attach to the antigens. This destroys the pathogen directly, or marks it for phagocytes to destroy. | m virus - ab=ok
+Only one kind | An antibody for one disease does not fit another. That is why you can be immune to measles but still catch a cold. | m virus - ab=no
+Memory cells | After the infection, memory cells stay in the body. If the same pathogen comes back, they make a lot of antibodies very quickly. You do not even feel ill. | g time; antibodies in the blood; 0,0 6,2 12,18 18,24 26,14 36,8 44,7 47,40 51,86 58,92 70,74 90,58; first infection@18,24; second infection@55,92
+Active immunity | This is active immunity: your own body makes the antibodies. You get it after an infection or a vaccination, and it lasts a long time. | k Active immunity = defence against a pathogen by antibody production in the body
+@b8/vac Vaccination
+Training the body | A vaccine trains your immune system without making you ill. | i 💉 Vaccine; 🛡️ Protection
+What is in it? | It contains weakened pathogens, or their antigens. | k Vaccine = contains weakened pathogens or their antigens
+What happens | The antigens start an immune response. Lymphocytes make antibodies, and memory cells are made too. | f Weakened pathogens or antigens > Lymphocytes make antibodies > Memory cells are made > Long-term immunity
+Later | If the real pathogen comes, memory cells respond at once. The pathogen is destroyed before you become ill. | m virus - ab=ok
+Protecting everyone | If most people are vaccinated, the disease cannot spread easily. So even people who are not vaccinated are safer. | l b8-model 3
+@b9/sys The breathing system
+Breathe in | Air goes into your lungs about twelve times a minute. Let us follow it. | m lungs - w=l r=12
+Larynx and trachea | Air goes past the larynx, your voice box, and down the trachea. Rings of cartilage keep the trachea open. | m lungs tra w=l r=12
+Bronchi and bronchioles | The trachea divides into two bronchi, one for each lung. They divide again and again into thin bronchioles. | m lungs bro w=l r=12
+Alveoli | At the ends are millions of tiny air sacs, the alveoli. Gas exchange happens here. | m lungs alv w=l r=12
+Breathing in | The diaphragm contracts and moves down. The external intercostal muscles lift the ribs up and out. The volume of the chest increases, the pressure falls, and air goes in. | m lungs dia w=l r=12
+Breathing out | The diaphragm relaxes and moves up, and the ribs move down. The volume decreases, the pressure rises, and air goes out. | m lungs rib w=l r=12
+@b9/exch Gas exchange surfaces
+One alveolus | Zoom in to one alveolus. It is an air sac with a capillary around it. | m lungs - w=a
+Oxygen in | There is more oxygen in the air than in the blood. So oxygen diffuses into the blood, and red blood cells carry it away. | m lungs oxy w=a
+Carbon dioxide out | There is more carbon dioxide in the blood. So it diffuses the other way, into the air. | m lungs co2 w=a
+A good surface | A good gas exchange surface has a large surface area, a thin surface, a good blood supply and good ventilation. | b Large surface area; Thin surface; Good blood supply; Good ventilation with air
+Why does it matter? | A thin wall gives a short distance. Moving blood and fresh air keep the concentration gradient steep. So diffusion is fast. | m lungs wal w=a
+@b9/air Inspired and expired air
+In and out | The air that you breathe out is not the same as the air that you breathe in. | l b9-lime 2
+The numbers | Inspired air has about 21 percent oxygen. Expired air has about 16 percent. Carbon dioxide goes from 0.04 percent to about 4 percent. | v Inspired air: 21% oxygen; 0.04% carbon dioxide; less water vapour // Expired air: 16% oxygen; 4% carbon dioxide; more water vapour
+Why? | Your cells use oxygen in respiration, and they make carbon dioxide. Water evaporates from the moist lining of the alveoli. | e glucose + oxygen → carbon dioxide + water
+Test it | Carbon dioxide turns limewater cloudy. Breathe through this apparatus: the flask with the air that you breathe out turns cloudy first. | l b9-lime 3
+A common mistake | We do not breathe out only carbon dioxide. Most of the air that you breathe out is still nitrogen, and it still has a lot of oxygen. | b 78% nitrogen; 16% oxygen; 4% carbon dioxide
+@b9/exe Exercise and breathing
+Run! | When you exercise, you breathe faster and deeper. | l b9-exer 3
+What we measure | At rest, a person takes about twelve breaths each minute. During exercise, there are more breaths, and each one is larger. | q s2
+Why? | Muscles contract more, so they need more energy from respiration. They need more oxygen, and they make more carbon dioxide. | f Muscles work harder > Faster respiration > More carbon dioxide in the blood
+The brain | The brain detects the increase in carbon dioxide in the blood. It makes you breathe faster and deeper. | f More carbon dioxide > Brain detects it > Faster and deeper breathing
+After exercise | Your breathing stays fast for a few minutes. Then it slowly goes back to normal. | l b9-exer 4
+@b9/aer Aerobic respiration
+Energy for life | Every living cell needs energy, all the time. It gets this energy from respiration. | m cell-animal mito
+The definition | Aerobic respiration is the chemical reactions in cells that use oxygen to break down nutrient molecules and release energy. | k Aerobic respiration = the chemical reactions in cells that use oxygen to break down nutrient molecules to release energy
+The word equation | Glucose plus oxygen makes carbon dioxide plus water. Energy is released. | e glucose + oxygen → carbon dioxide + water
+The balanced equation | One glucose and six oxygen molecules make six carbon dioxide and six water molecules. | e C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O
+What is the energy for? | Muscle contraction, making proteins, cell division, active transport, growth, nerve impulses, and keeping your body warm. | i 💪 Muscle contraction; 🧬 Making proteins; ➗ Cell division; 🚚 Active transport; 🌱 Growth; ⚡ Nerve impulses; 🌡️ Body temperature
+Not the same as breathing | Breathing moves air in and out of the lungs. Respiration is a chemical reaction in every cell. | v Breathing: moves air; in the lungs // Respiration: chemical reactions; in every cell
+@b9/ana Anaerobic respiration
+Without oxygen | In a sprint, your muscles need energy faster than the blood can bring oxygen. So they also respire without oxygen. | k Anaerobic respiration = the chemical reactions in cells that break down nutrient molecules to release energy without using oxygen
+In muscles | In muscles, glucose becomes lactic acid. | e glucose → lactic acid
++In yeast | In yeast, glucose becomes alcohol and carbon dioxide. We use this to make bread and beer. | e glucose → alcohol + carbon dioxide
+Less energy | Anaerobic respiration releases much less energy for each glucose molecule than aerobic respiration. | v Aerobic: uses oxygen; much more energy; carbon dioxide and water // Anaerobic: no oxygen; much less energy; lactic acid in muscles
+Oxygen debt | Lactic acid builds up in the muscles and in the blood. After the race you still breathe fast and deep, to bring the oxygen that breaks it down. This is the oxygen debt. | f Lactic acid builds up > Blood takes it to the liver > Oxygen is used to break it down
++Yeast in the lab | Count the bubbles that yeast makes at different temperatures. At 60 degrees Celsius there are almost none: the enzymes are denatured. | l b9-yeast 4
+@b10/ner The nervous system
+Faster than thinking | Touch something sharp, and your hand moves before you feel the pain. | m neurone - w=arc
+Two parts | The central nervous system is the brain and the spinal cord. The peripheral nervous system is all the nerves outside them. | v Central nervous system: brain; spinal cord // Peripheral nervous system: nerves outside the brain and spinal cord
+Sensory neurone | A receptor detects the stimulus. The sensory neurone carries an electrical impulse to the spinal cord. | m neurone sen w=arc
+Relay neurone | In the spinal cord, a short relay neurone passes the impulse on. | m neurone rel w=arc
+Motor neurone | The motor neurone carries the impulse to an effector: a muscle or a gland. | m neurone mot w=arc
+The reflex arc | A reflex action is automatic and very fast. It protects you from harm. | f Stimulus > Receptor > Sensory neurone > Relay neurone > Motor neurone > Effector > Response
++Synapse | Two neurones do not touch. The gap is a synapse. Neurotransmitter molecules diffuse across it and start a new impulse. | m neurone nt w=syn
++One way only | Impulses go one way across a synapse, because only one side has vesicles and only the other side has receptor proteins. | m neurone rcp w=syn
+@b10/hor Hormones
+Chemical messages | A hormone is a chemical substance. A gland makes it, the blood carries it, and it changes the activity of one or more target organs. | k Hormone = a chemical substance, produced by a gland and carried by the blood, which alters the activity of one or more specific target organs
+The glands | The adrenal glands make adrenaline. The pancreas makes insulin. The testes make testosterone, and the ovaries make oestrogen. | k Adrenal glands = adrenaline; Pancreas = insulin and glucagon; Testes = testosterone; Ovaries = oestrogen
+Adrenaline | Adrenaline is the fight or flight hormone. It is released when you are frightened or excited. | i 😱 Fear; 🏃 Escape
+What it does | Your breathing rate and pulse rate increase, and your pupils become wider. More glucose goes into the blood. Your muscles get more oxygen and glucose, so you can run or fight. | b Faster breathing; Faster pulse; Wider pupils; More glucose in the blood
+Nerves or hormones? | Nerve impulses are fast, but the effect is short. Hormones are slower, but the effect lasts longer. | v Nerves: electrical impulses; very fast; short effect // Hormones: chemicals in the blood; slower; longer effect
+@b10/hom Homeostasis and blood glucose
+Keep it constant | Homeostasis means keeping a constant internal environment. | k Homeostasis = the maintenance of a constant internal environment
+Too much glucose | After a meal, the blood has too much glucose. The pancreas releases insulin. The liver changes glucose into glycogen and stores it. | f Blood glucose rises > Pancreas releases insulin > Liver stores glucose as glycogen > Blood glucose falls
+Too little glucose | If you have not eaten for hours, blood glucose falls. The pancreas releases glucagon. The liver changes glycogen back into glucose. | f Blood glucose falls > Pancreas releases glucagon > Liver changes glycogen into glucose > Blood glucose rises
+Negative feedback | A change starts a response that cancels the change. This is negative feedback. It works like a heater with a thermostat. | o Glucose rises > Insulin > Glucose falls > Glucagon
+Watch the spelling | Glycogen is the store in the liver. Glucagon is the hormone. Spell them carefully, because a mixed word gets no mark. | k Glucose = the sugar in the blood; Glycogen = the store in the liver; Glucagon = the hormone that raises blood glucose
+@b10/skn Control of body temperature
+37 degrees | Your body stays at about 37 degrees Celsius, the best temperature for your enzymes. | q t1
+Skin | The brain detects the temperature of the blood. Then the skin, the muscles and the blood vessels respond. | q s1
+Too hot: sweat | Sweat glands make more sweat. When sweat evaporates, it takes thermal energy away from the skin. | l b10-sweat 3
+Too hot: vasodilation | Arterioles near the skin become wider. More blood flows near the surface, so more thermal energy is lost. | q s4 X=too hot: wide; Y=too cold: narrow
+Too cold | The arterioles become narrower, so less blood flows near the surface. You shiver: muscles contract and release thermal energy. Hairs stand up and trap a layer of air. | b Vasoconstriction; Shivering; Hairs stand up; Less sweat
+A common mistake | Blood vessels do not move up or down in the skin. They only become wider or narrower. | v Write: arterioles become wider or narrower // Do not write: blood vessels move
+@b11/asx Asexual reproduction
+One parent | Asexual reproduction makes genetically identical offspring from one parent. | k Asexual reproduction = the production of genetically identical offspring from one parent
+Strawberry runners | A strawberry plant sends out runners along the ground. New plants grow from them, and they are identical to the parent. | q a2
+Bacteria too | A bacterium copies its DNA and divides into two. In good conditions it can do this every twenty minutes. | m bacterium dna
+Good and bad | It is fast, and only one parent is needed. But there is no variation, so one disease can kill all of them. | v Advantages: fast; one parent is enough; good in a stable environment // Disadvantages: no variation; a disease can kill all; hard to adapt
+@b11/sex Sexual reproduction
+Two gametes | In sexual reproduction, the nuclei of two gametes join. This makes a zygote, and the offspring are genetically different from each other. | k Sexual reproduction = the fusion of the nuclei of two gametes to form a zygote, and the production of genetically different offspring
+Fertilisation | Fertilisation is the fusion of the nuclei of the gametes. | f Male gamete + female gamete > Fertilisation > Zygote > Embryo
+Half, half, whole | A gamete is haploid: it has one set of chromosomes. A zygote is diploid: it has two sets. In humans, 23 plus 23 makes 46. | e 23 + 23 = 46
+Good and bad | There is variation, so some offspring may survive a change in the environment. But it is slower, and two parents are usually needed. | v Advantages: variation; can adapt to a new environment // Disadvantages: slower; needs two parents; needs more energy
+@b11/flo Flowers and fertilisation
+What is a flower for? | A flower is the organ of sexual reproduction in a plant. Let us take it apart. | m flower - x=0
+Petals and sepals | Large, bright petals attract insects. The green sepals protected the flower when it was a bud. | m flower pet x=0.4
+Stamens | The stamen is the male part. The anther makes pollen grains, and the filament holds it up. | m flower ant x=0.4
+Carpel | The carpel is the female part. It has a stigma, a style and an ovary with ovules inside. | m flower ova x=0.4
+Pollination | Pollination is the transfer of pollen grains from an anther to a stigma. | k Pollination = the transfer of pollen grains from an anther to a stigma
+Fertilisation | Then a pollen tube grows down the style to an ovule. The pollen nucleus joins with the nucleus in the ovule. This is fertilisation. | m flower ovl x=0
+Not the same! | Pollination comes first, and it is only a transfer of pollen. Fertilisation comes later, when the two nuclei join. | f Pollination > Pollen tube grows > Fertilisation > Seed and fruit
+@b11/win Wind and insect pollination
+Two ways to travel | Pollen can travel on an insect, or in the wind. The two kinds of flower look very different. | q w1 X=wind-pollinated; Y=insect-pollinated
+Insect-pollinated | These flowers have large, bright petals, a scent and nectar. Their pollen is sticky or spiky, and the anthers are inside the flower. | m flower pol x=0
+Wind-pollinated | These flowers have small green petals and no scent. The anthers hang outside, and they make a lot of light, smooth pollen. The stigmas are feathery, to catch it. | b Small, dull petals; No scent, no nectar; Anthers hang outside; Light, smooth pollen; Large, feathery stigmas
+Compare | In the exam, compare the same part in both: petals with petals, pollen with pollen, and stigma with stigma. | v Insect: bright petals; sticky pollen; stigma inside // Wind: dull petals; light pollen; feathery stigma outside
+@b11/ger Germination
+A sleeping seed | A dry seed can wait for years. Then, in the right conditions, it germinates. | l b11-germ 5
+Three conditions | A seed needs water, oxygen and a suitable temperature. | i 💧 Water; 🌬️ Oxygen; 🌡️ Suitable temperature
+Why? | Water activates enzymes and lets the seed swell. Oxygen is needed for aerobic respiration. A warm temperature lets the enzymes work well. | k Water = activates enzymes; Oxygen = for aerobic respiration; Suitable temperature = for the enzymes
+What about light? | Most seeds do not need light to germinate. They are under the soil, in the dark. | l b11-germ 2
+The experiment | Take away one condition at a time, and keep all the others the same. Only the seeds with all three conditions germinate. | l b11-germ 4
+@b11/hum Human reproductive systems
+The male system | The testes make sperm and the hormone testosterone. The scrotum holds them outside the body, where it is cooler. | k Testes = make sperm and testosterone; Scrotum = holds the testes outside the body; Sperm duct = carries sperm; Prostate gland = makes the fluid for sperm to swim in; Urethra = carries urine and semen
+The female system | The ovaries release eggs. An egg travels along the oviduct, and fertilisation happens there. The embryo grows in the uterus. | k Ovary = releases eggs and makes hormones; Oviduct = where fertilisation happens; Uterus = where the fetus grows; Cervix = the narrow entrance to the uterus; Vagina = receives the penis; the baby passes through it
+Sperm | A sperm is small and can swim. It has a tail, many mitochondria for energy, and enzymes in its head to get into the egg. | b A tail to swim; Mitochondria for energy; Enzymes in the acrosome
+Egg | An egg is much larger and cannot move by itself. It has a store of energy, and a jelly coat that changes after fertilisation, so that no other sperm can enter. | b Large, with an energy store; Does not swim; Jelly coat changes at fertilisation
+From egg to baby | A sperm nucleus joins with the egg nucleus in the oviduct. The zygote divides, and becomes an embryo that implants in the lining of the uterus. | f Fertilisation in the oviduct > Zygote > Embryo > Implantation in the uterus
+@b11/pub Puberty and the menstrual cycle
+Growing up | At puberty, hormones change the body. Testosterone does this in boys, and oestrogen does it in girls. | v Testosterone: deeper voice; facial hair; muscles grow // Oestrogen: breasts grow; hips become wider; periods start
+About 28 days | The menstrual cycle takes about 28 days. | o Menstruation > Lining becomes thicker > Ovulation > Lining stays thick
+Menstruation | In the first days, the lining of the uterus breaks down and leaves the body through the vagina. | b Days 1 to 5; The lining breaks down
+The lining grows again | Then the lining becomes thick again, with many blood vessels. It is ready for an embryo. | b Days 5 to 14; The lining becomes thicker
+Ovulation | At about day 14, an ovary releases an egg. This is ovulation. If the egg is not fertilised, the lining breaks down again. | b About day 14; An egg is released
+@b11/sti Sexually transmitted infections
+What is it? | A sexually transmitted infection passes from one person to another through sexual contact. | k STI = an infection that is transmitted through sexual contact
+HIV | {HIV|H I V} is a virus that causes an infection of this kind. The infection can lead to AIDS. | k HIV = a pathogen that causes an STI; AIDS = HIV infection may lead to AIDS
+How it is transmitted | It passes in body fluids: through sex without a condom, by sharing needles, in infected blood, and from a mother to her baby. | b Sexual contact; Shared needles; Infected blood; Mother to baby
+What it is not | You cannot catch it from a hug, a shared cup or a toilet seat. | i 🤗 A hug: safe; 🥤 A shared cup: safe
+Control | Using condoms, testing, treatment, and never sharing needles all reduce the spread. | b Use condoms; Get tested; Do not share needles; Screen blood
+@b12/chr Chromosomes, genes and sex
+Inside the nucleus | A chromosome is a thread of DNA that carries genetic information in the form of genes. | m dna chr x=0.3
+Genes | A gene is a length of DNA that codes for a protein. | m dna gen x=0.8
+Alleles | An allele is a different form of the same gene. For example, a gene for flower colour can have a purple allele and a white allele. | k Chromosome = made of DNA, contains genetic information in the form of genes; Gene = a length of DNA that codes for a protein; Allele = an alternative form of a gene
+How many? | A human body cell has 46 chromosomes, in 23 pairs. A gamete has only 23. | v Body cell: 46 chromosomes; diploid // Gamete: 23 chromosomes; haploid
+Boy or girl? | One pair decides the sex. Females have two X chromosomes. Males have one X and one Y. | v Female: XX // Male: XY
+Fifty–fifty | Every egg has an X. Half of the sperm have an X and half have a Y. So the chance of a boy or a girl is one half. | t X,X;X,Y;XX,XX,XY,XY
+@b12/div Mitosis and meiosis
+Two kinds of division | Cells divide in two different ways: mitosis for growth, and meiosis for gametes. | v Mitosis: growth; repair; asexual reproduction // Meiosis: makes gametes
+Copy first | Before the cell divides, each chromosome makes an exact copy of itself. | m dna chr x=0.1
+Mitosis | Mitosis gives genetically identical cells. The number of chromosomes stays the same. | f 1 cell with 46 > Chromosomes are copied > 2 identical cells with 46
+Where? | You use mitosis to grow, to repair a cut, and to replace old cells. | i 🌱 Growth; 🩹 Repair; 🔁 Replacement
+Meiosis | Meiosis is a reduction division. The number of chromosomes becomes half, and the new cells are all genetically different. | f 1 cell with 46 > Chromosomes are copied > 4 different cells with 23
+Why half? | At fertilisation, two gametes join. Half plus half gives the full number again. | e 23 + 23 = 46
+@b12/wrd Genetic words
+Six words to know | Genetics is easy if you know the words. | b Genotype; Phenotype; Homozygous; Heterozygous; Dominant; Recessive
+Genotype and phenotype | The genotype is the genetic make-up, for example, big B little b. The phenotype is what you can see or measure, for example, brown eyes. | k Genotype = the genetic make-up of an organism (alleles present); Phenotype = the observable features of an organism
+Homozygous | Homozygous means having two identical alleles. | e BB or bb
+Heterozygous | Heterozygous means having two different alleles. | e Bb
+Dominant | A dominant allele is expressed if it is present. One copy is enough. We write it with a capital letter. | k Dominant = an allele that is expressed if it is present
+Recessive | A recessive allele is expressed only when there is no dominant allele. So you need two copies. | k Recessive = an allele that is only expressed when there is no dominant allele of the gene present
+@b12/crs Genetic crosses
+Predict the offspring | A Punnett square shows all the possible offspring of two parents. | b F = purple flowers (dominant); f = white flowers (recessive)
+Two heterozygous parents | Each parent makes two kinds of gamete. Write them along the top and down the side, then fill in the boxes. | t F,f;F,f;FF,Ff,Ff,ff
+Read the result | Three boxes have a dominant allele, so three are purple and one is white. The ratio is three to one. | e 3 purple : 1 white
+Another cross | Cross a heterozygous plant with a white one. Now half are purple and half are white: one to one. | t F,f;f,f;Ff,ff,Ff,ff
+It is only a chance | The ratio is what you expect. In a small family the real numbers can be different. In a large sample they are closer. | l b12-model 4
+In the exam | Always show the genotypes of the parents, the gametes, the genotypes of the offspring, and the phenotypes. | b 1. Parents' genotypes; 2. Gametes; 3. Offspring genotypes; 4. Offspring phenotypes and ratio
+@b12/ped Family trees
+Read the symbols | In a family tree, a square is a male and a circle is a female. A shaded shape has the condition. | q p1
+Across and down | A line between two people shows parents. Lines that go down show their children. | q p1
+The key idea | Look for two parents without the condition who have a child with it. | f Parent without it + parent without it > Child with it
+What does it tell you? | The allele for the condition must be recessive, and both parents must be heterozygous. They carry the allele but do not show it. | t A,a;A,a;AA,Aa,Aa,aa
+The chance | For each child of these parents, the chance of having the condition is one in four, or 25 percent. It is the same for every child. | e chance = ¼ = 25%
+@b13/var Variation and mutation
+We are all different | Variation is the difference between individuals of the same species. | k Variation = differences between individuals of the same species
+Continuous variation | Height can have any value between two extremes. This is continuous variation. Genes and the environment both affect it. | l b13-var 3
+Discontinuous variation | Blood group is A, B, {AB|A B} or O, with nothing in between. This is discontinuous variation. It is usually caused by genes only. | l b13-var 4
+Compare | A histogram with bars that touch shows continuous variation. Separate bars show discontinuous variation. | v Continuous: height, body mass; a range of values; genes and environment // Discontinuous: blood group; a few categories; genes only
+Mutation | A mutation is a genetic change. It is how new alleles are made. Ionising radiation and some chemicals increase the rate of mutation. | k Mutation = genetic change; It is faster with = ionising radiation and some chemicals
+@b13/nat Natural selection
+The struggle to survive | Organisms have many offspring, but most of them die. Which ones survive? | l b13-hunt 1
+The steps | There is variation in a population. There is competition for food and other resources. The best adapted individuals survive, reproduce, and pass on their alleles. | f Variation > Many offspring > Competition > The best adapted survive > They reproduce > Their alleles pass on
+Moths | On dark trees, birds see the pale moths and eat them. Dark moths survive and have young. After some generations, most of the moths are dark. | l b13-hunt 4
+Resistant bacteria | An antibiotic kills most bacteria. A few have a mutation that makes them resistant. They survive and reproduce, and soon all of them are resistant. | q n6
+A common mistake | The bacteria do not decide to become resistant. The mutation is random, and it was there before the antibiotic. | v Write: some were already resistant; they survived and reproduced // Do not write: they became used to it; they wanted to adapt
+@b13/sel Selective breeding
+People choose | In selective breeding, humans choose which plants or animals reproduce. | k Selective breeding = humans select individuals with desirable features and breed them together
+The steps | Choose parents with the feature that you want. Breed them. Choose the best offspring, and breed them. Repeat this for many generations. | o Choose the best parents > Breed them > Choose the best offspring
+More milk | A farmer chooses the cows that give the most milk. After many generations, the average is much higher. | q s1
+Examples | Wheat with more grain, sheep with better wool, and crops that do not get diseases. | i 🌾 More grain; 🐑 Better wool; 🐄 More milk; 🛡️ No disease
+Natural or artificial? | In natural selection, the environment chooses. In selective breeding, people choose, and it is faster. | v Natural selection: the environment selects; slow; better adapted // Selective breeding: humans select; faster; useful to humans
+@b13/drg Drugs and antibiotics
+What is a drug? | A drug is any substance taken into the body that changes chemical reactions in the body. | k Drug = any substance taken into the body that modifies or affects chemical reactions in the body
+Antibiotics | Antibiotics treat infections by bacteria. They kill bacteria, but they do not harm your cells. | q u1 P=; Q=; R=; S=; T=
+Not for viruses | Antibiotics do not work on viruses. So they do not cure a cold or the flu. | v Antibiotics kill: bacteria // Antibiotics do not kill: viruses
+Resistance | Some bacteria are resistant, for example {MRSA|M R S A}. The more we use antibiotics, the more resistant bacteria survive. | q d9
+What can we do? | Use antibiotics only when they are essential, and finish the full course. | b Use them only when essential; Take the full course; Never for a virus
+@b14/eng Energy flow
+It starts with the Sun | The Sun is the main source of energy for biological systems. | i ☀️ Sun; 🌿 Producers; 🐇 Consumers
+Into the food chain | Plants change light energy into energy in chemicals. Animals get it when they eat. | f Sun > Producer > Primary consumer > Secondary consumer
+Most of it is lost | At each step, only about ten percent is passed on. The rest is used in respiration, movement and keeping warm, or it is lost in waste. | q e5 P=; Q=
+The energy does not go round | Energy flows in one direction, and in the end it is transferred to the environment. It is not recycled. | f Light > Chemical energy > Thermal energy to the environment
+Eat the plants | It is more efficient for people to eat crops than to feed the crops to animals and eat the animals. | v Eat the crop: one step; less energy lost // Eat the animal: two steps; much more energy lost
+@b14/web Food chains and food webs
+Who eats whom? | A food chain shows the transfer of energy from one organism to the next. It starts with a producer. | l b14-web 2
+The arrows | The arrow means: gives energy to. So it points from the food to the animal that eats it. | f Grass > Rabbit > Fox
+The words | A producer makes its own food. A consumer gets energy by feeding on other organisms. A herbivore eats plants. A carnivore eats animals. A decomposer feeds on dead material. | k Producer = makes its own organic nutrients, usually by photosynthesis; Consumer = gets its energy by feeding on other organisms; Herbivore = gets its energy by eating plants; Carnivore = gets its energy by eating other animals; Decomposer = gets its energy from dead or waste organic material
+Food webs | A food web is a network of connected food chains. | l b14-web 3
+Take one away | Remove the rabbits. The foxes have less food, so their number falls. The grass increases, because fewer animals eat it. | l b14-web 4
+Why are chains short? | So much energy is lost at each step that there is not enough for more than about five trophic levels. | b Trophic level = the position in a food chain; About 90% is lost at each step; So usually fewer than five levels
+@b14/car The carbon cycle
+Carbon goes round | Carbon atoms are used again and again. This is the carbon cycle. | q c1 P=photosynthesis; Q=feeding; R=respiration; S=respiration; T=combustion
+Out of the air | Only one process takes carbon dioxide out of the air: photosynthesis. | f Carbon dioxide in the air > Photosynthesis > Carbon in plants
+Through feeding | Animals get carbon when they eat plants or other animals. | f Carbon in plants > Feeding > Carbon in animals
+Back to the air | Respiration, decomposition and combustion put carbon dioxide back into the air. | i 🐄 Respiration; 🍂 Decomposition; 🔥 Combustion
+Decomposers | Bacteria and fungi break down dead plants and animals. They respire, and they release carbon dioxide. | l b14-litter 2
+Fossil fuels | Some dead organisms did not decay. Over millions of years they became coal, oil and gas. When we burn them, that old carbon goes back into the air. | f Dead organisms > Millions of years > Fossil fuels > Combustion > Carbon dioxide
+@b15/bio Biodiversity and habitats
+Life everywhere | Biodiversity is the number of different species that live in an area. | k Biodiversity = the number of different species that live in an area
+Ecosystem | An ecosystem is a unit with all the organisms and their environment, in one area. A lake and a forest are examples. | k Ecosystem = a unit containing all of the organisms and their environment, interacting together, in a given area
+Why habitats are destroyed | People need more land for crops, animals and houses. They take natural resources. And they pollute fresh water and the sea. | i 🌾 Farming; 🏘️ Houses; ⛏️ Mining; 🛢️ Pollution
++How do we count? | You cannot count every plant in a field. Use a quadrat: a square frame. Put it down at random places and count inside it. | l b15-quad 2
++Work it out | Find the mean number in one quadrat. Then multiply by the number of quadrats that would fit in the whole field. | e estimate = mean per m² × area of the field
+@b15/for Deforestation
+Losing the forest | Deforestation is the cutting down of large areas of trees. | q f7
+Fewer species | Many species lose their home. Some of them become extinct, so biodiversity falls. | b Loss of habitat; Extinction; Lower biodiversity
+Loss of soil | Tree roots hold the soil. Without trees, rain washes the soil away. | l b15-soil 2
+Flooding | The soil goes into rivers and blocks them. There are no trees to take up water, so there are more floods. | q f2 X=with trees; Y=without trees
+More carbon dioxide | Trees take in carbon dioxide for photosynthesis. Fewer trees, and burning the wood, mean more carbon dioxide in the air. | f Fewer trees > Less photosynthesis > More carbon dioxide in the air
+@b15/end Endangered species
+Gone for ever | Extinct means that there are none left. Endangered means that there are very few, and they could become extinct. | k Extinct = no individuals of the species are left; Endangered = at risk of extinction
+Causes | Climate change, habitat destruction, hunting, overharvesting, pollution and introduced species. | i 🌡️ Climate change; 🪓 Habitat loss; 🏹 Hunting; 🎣 Overharvesting; 🛢️ Pollution; 🐀 Introduced species
+See it in the numbers | The number of animals fell for twenty years. Then hunting was banned, and the number started to rise again. | q n3
+Introduced species | People bring a new animal, such as a rat, to an island. It eats the eggs of birds that never needed to protect them. | f New predator arrives > It eats eggs and young > The native species disappears
+@b15/con Conservation
+We can help | Conservation means protecting species and their habitats. | b Monitor and protect species and habitats; Education; Captive breeding; Seed banks
+Protect | National parks protect habitats. Laws stop hunting and limit fishing. | i 🏞️ National parks; ⚖️ Laws; 🎣 Fishing limits
+Captive breeding | Zoos breed endangered animals and then release them into the wild. | f Breed in a zoo > Numbers increase > Release into the wild
+Seed banks | A seed bank keeps the seeds of many plants, cold and dry, for the future. | i 🌱 Seeds; ❄️ Cold; 📦 Dry
+Why bother? | Conservation keeps biodiversity, protects ecosystems, and saves resources such as food, medicines and wood. | b Keeps biodiversity; Protects ecosystems; Food, medicines, fuel and genes
+Small populations | If only a few animals are left, there is little variation. So one disease could kill all of them. | f Small population > Less genetic variation > Higher risk of extinction

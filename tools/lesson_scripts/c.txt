@@ -1,0 +1,384 @@
+@c1/states Solids, liquids and gases
+Three states of matter | Ice, water and steam are the same substance. What is different? Only the arrangement and the movement of the particles. | m states par E=8
+Solid | In a solid, the particles are close together in a regular pattern. They vibrate about fixed positions. So a solid keeps its shape. | m states par E=5
+Liquid | In a liquid, the particles are still close together, but with no pattern. They move past each other. So a liquid flows. | m states par E=50
+Gas | In a gas, the particles are far apart. They move quickly in all directions. So a gas fills its container, and you can squeeze it. | m states par E=96
+Changes of state | Melting, boiling and evaporation need energy. Condensing and freezing give out energy. | k Melting = solid → liquid; Boiling, evaporating = liquid → gas; Condensing = gas → liquid; Freezing = liquid → solid
+A heating curve | Heat ice, and the temperature rises. At the melting point it stays the same. The energy is used to overcome the forces between the particles, not to make them faster. | g time; temperature / °C; 0,-20 10,0 30,0 60,100 90,100 100,115; melting@20,0; boiling@75,100
+Gas pressure | Gas particles hit the walls. That makes pressure. If you heat a gas in a closed container, the particles hit the walls harder and more often, so the pressure increases. | m states par E=100
+@c1/diff Diffusion
+Mixing without stirring | Put a purple crystal in water and wait. The colour spreads by itself. | q d1
+Diffusion | Particles move from a region of higher concentration to a region of lower concentration, because of their random movement. This is diffusion. | p 🟣 1 1
+Gases are faster | Diffusion is fast in gases, because the particles are far apart and move quickly. It is slow in liquids, and it does not really happen in solids. | v Gas: fast; particles far apart // Liquid: slow; particles close together
+Two gases meet | Ammonia and hydrogen chloride start at the two ends of a tube. Where they meet, a white ring forms. | s c1/TUBE -
+Lighter is faster | The ring is nearer to the hydrogen chloride end. Ammonia has a lower relative molecular mass, so its molecules move faster. | v Ammonia: relative molecular mass 17; faster // Hydrogen chloride: relative molecular mass 36.5; slower
+Temperature | At a higher temperature the particles have more kinetic energy. So diffusion is faster. | i 🌡️ Higher temperature: faster; 🪶 Lower mass: faster
+@c2/emc Elements, compounds, mixtures and separation
+Three kinds of substance | Everything around you is made of elements, compounds and mixtures. | q e1 A=element; B=compound; C=mixture
+Elements | An element contains only one kind of atom. | k Element = a substance that contains only one kind of atom
+Compounds | In a compound, two or more elements are chemically joined. A compound has its own properties. Water is not like hydrogen or oxygen. | m molecules - w=H2O
+Mixtures | In a mixture, substances are together but not chemically joined. So you can separate them again. | k Compound = two or more elements chemically combined; Mixture = two or more substances together, not chemically combined
+Filtration | To separate sand from salt water, use filtration. The sand stays on the paper: it is the residue. The salt water goes through: it is the filtrate. | l c2-salt 2
+Crystallisation | To get the salt from the water, heat the solution, then leave it to cool. Crystals form. | l c2-salt 4
+Distillation | Simple distillation separates a liquid from a solution. Fractional distillation separates liquids with different boiling points. | l c12-dist 3
+Chromatography | Chromatography separates coloured substances. A pure dye gives only one spot. | l c2-chrom 4
+@c2/atom Atomic structure and the Periodic Table
+Inside an atom | An atom has a tiny nucleus in the centre. Electrons move around it in shells. | m atom - Z=6
+Protons and neutrons | The nucleus contains protons and neutrons. A proton has a charge of plus one. A neutron has no charge. | m atom pro Z=6
+Electrons | An electron has a charge of minus one and almost no mass. An atom has the same number of electrons and protons, so it is neutral. | m atom ele Z=6
+Two numbers | The atomic number is the number of protons. The mass number is the number of protons plus neutrons. | k Proton (atomic) number = number of protons; Nucleon (mass) number = protons + neutrons; Neutrons = mass number − atomic number
+Filling the shells | The first shell holds two electrons. The second holds eight. Sodium has eleven electrons: two, eight, one. | m atom she Z=11
+Group and period | Sodium has one outer electron, so it is in Group {I|one}. It has three shells, so it is in period 3. | m atom she Z=11
+Noble gases | Argon has a full outer shell: two, eight, eight. So it is unreactive. | m atom she Z=18
+@c2/iso Isotopes
+Same element, different mass | Carbon always has six protons. But not all carbon atoms have the same mass. | m atom neu Z=6
+The definition | Isotopes are atoms of the same element that have the same number of protons but different numbers of neutrons. | k Isotopes = different atoms of the same element that have the same number of protons but different numbers of neutrons
+Carbon 12 and carbon 14 | Carbon 12 has six neutrons. Carbon 14 has eight. | v Carbon-12: 6 protons; 6 neutrons; 6 electrons // Carbon-14: 6 protons; 8 neutrons; 6 electrons
+Same chemistry | Isotopes react in the same way, because they have the same number of electrons and the same electron arrangement. | b Same number of electrons; Same outer shell; Same chemical properties
++Relative atomic mass | The relative atomic mass is an average of all the isotopes. For chlorine it is 35.5, because it has more chlorine 35 than chlorine 37. | e 75% of 35 and 25% of 37 → 35.5
+@c2/ion Ions and ionic bonds
+Losing and gaining | Atoms are more stable with a full outer shell. Metals lose electrons to get one. Non-metals gain electrons. | m atom ele Z=11
+Sodium ion | Sodium loses one electron. Now it has eleven protons and ten electrons, so its charge is plus one. | m atom - Z=11 ion=1
+Chloride ion | Chlorine gains one electron. Now it has seventeen protons and eighteen electrons, so its charge is minus one. | m atom - Z=17 ion=1
+Ionic bond | An ionic bond is a strong electrostatic attraction between ions with opposite charges. | k Ionic bond = a strong electrostatic attraction between oppositely charged ions
+Giant lattice | In salt, millions of ions alternate in a regular pattern. This is a giant ionic lattice. | m nacl - w=b
+Properties | The forces are strong, so the melting point is high. A solid does not conduct electricity, because its ions cannot move. It conducts when it is molten or dissolved, because then the ions are free. | v Solid: high melting point; does not conduct // Molten or in water: ions can move; conducts
+@c2/cov Simple molecules and covalent bonds
+Sharing | Two non-metal atoms do not give electrons away. They share them. | m molecules pai w=H2
+Covalent bond | A covalent bond forms when a pair of electrons is shared between two atoms. Each atom gets a full outer shell. | k Covalent bond = a pair of electrons shared between two atoms, giving each a noble gas electronic configuration
+Water | In water, oxygen shares one pair with each hydrogen atom. | m molecules bon w=H2O
+Methane | Carbon makes four bonds, so methane has four hydrogen atoms. | m molecules elC w=CH4
+Double and triple bonds | Oxygen atoms share two pairs: a double bond. Nitrogen atoms share three pairs: a triple bond. | m molecules pai w=N2
+Properties | Simple molecules have low melting and boiling points. The forces between the molecules are weak. The covalent bonds inside them are strong, and they do not break when the substance boils. | v Weak: forces between molecules // Strong: covalent bonds inside molecules
+No conduction | They do not conduct electricity, because they have no ions and no free electrons. | b Low melting point; Low boiling point; Poor conductors
+@c2/giant Giant covalent structures
+Same atoms, different solids | A diamond and a pencil have something in common. Both contain only carbon atoms. | m diamond - w=d
+Diamond | In diamond, each carbon atom has four strong covalent bonds. This makes it very hard, with a very high melting point. We use it in cutting tools. | m diamond elC w=d
+Graphite | In graphite, each carbon atom has three covalent bonds. The atoms are in layers. | m diamond - w=g
+Soft and slippery | The forces between the layers are weak, so the layers slide. We use graphite as a lubricant. | m diamond lay w=g sl=0.5
+It conducts | Each atom has one free electron. These electrons move, so graphite conducts electricity. We use it for electrodes. | m diamond del w=g
++Silicon oxide | {Silicon(IV) oxide|Silicon four oxide} has a structure like diamond. Each silicon atom has four bonds, and each oxygen atom has two. It is hard too, with a high melting point. | m diamond elSi w=s
+@c2/met Metallic bonding
+Inside a metal | A metal is a giant lattice of positive ions, with electrons that are free to move. | m metal -
+The bond | Metallic bonding is the electrostatic attraction between the positive ions and the sea of delocalised electrons. | k Metallic bonding = the electrostatic attraction between the positive ions in a giant metallic lattice and a ‘sea’ of delocalised electrons
+Metals conduct | The free electrons can move through the metal. So it conducts electricity. | m metal ele cur=1
+Metals bend | Push the metal, and the layers slide over each other. The electrons still hold the ions together. So metals are malleable and ductile. | m metal - push=0.6
+Four structures | Now you know them all: ionic, simple molecular, giant covalent and metallic. | k Ionic = NaCl: high melting point, conducts when molten; Simple molecular = H₂O: low melting point; Giant covalent = diamond: very high melting point; Metallic = copper: conducts, malleable
+@c3/form Formulas and equations
+A formula tells you a lot | A molecular formula shows the number and type of atoms in one molecule. | m molecules - w=CO2
+Count the atoms | Carbon dioxide has one carbon atom and two oxygen atoms. The small number belongs to the atom before it. | e CO₂ = 1 carbon + 2 oxygen
+Formula of an ionic compound | The charges must add up to zero. Magnesium is two plus and chloride is one minus, so you need two chloride ions. | e Mg²⁺ + 2Cl⁻ → MgCl₂
+Balance an equation | Atoms do not disappear. So both sides must have the same number of each atom. | e 2H₂ + O₂ → 2H₂O
+How to balance | Change only the large numbers in front. Never change the small numbers in a formula. | v You can change: the large numbers in front // Never change: the small numbers
+State symbols | Write the state: s for solid, l for liquid, g for gas, and {aq|a q} for dissolved in water. | k (s) = solid; (l) = liquid; (g) = gas; (aq) = aqueous: dissolved in water
+Seven pairs | Hydrogen, nitrogen, oxygen and the halogens go around in pairs. So write {H₂, N₂, O₂ and Cl₂|H two, N two, O two and C L two}. | e H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂
+@c3/rel Relative masses
+Atoms are very light | One atom has a tiny mass. So we compare atoms with carbon 12. | b Carbon-12 = exactly 12; Hydrogen is about 1; Oxygen is about 16
+Relative atomic mass | Relative atomic mass is the average mass of the isotopes of an element, compared with one twelfth of the mass of an atom of carbon 12. | k Relative atomic mass, Aᵣ = the average mass of the isotopes of an element compared to 1/12th of the mass of an atom of ¹²C
+Relative molecular mass | For a molecule, add the relative atomic masses. For water: one plus one plus sixteen is eighteen. | e Mᵣ of H₂O = 1 + 1 + 16 = 18
+Another example | For calcium carbonate, add forty, twelve, and three times sixteen. The answer is one hundred. | e CaCO₃ = 40 + 12 + (3 × 16) = 100
+Mass is conserved | In a reaction, the total mass of the products is the same as the total mass of the reactants. | e 4 g hydrogen + 32 g oxygen → 36 g water
+Magnesium gets heavier | Heat magnesium in air, and its mass increases. Oxygen atoms from the air join with it. | l c3-mgo 4
+@c3/mole The mole
+A chemist's dozen | A dozen means twelve. A mole means {6.02 × 10²³|six point zero two times ten to the twenty-three} particles. This is the Avogadro constant. | e 1 mole = 6.02 × 10²³ particles
+From mass to moles | Divide the mass in grams by the molar mass. | e moles = mass ÷ molar mass
+Example | How many moles are in 36 grams of water? One mole is 18 grams. So 36 divided by 18 is two moles. | e 36 g ÷ 18 g/mol = 2 mol
+Gases | One mole of any gas takes up 24 cubic decimetres at room temperature and pressure. | e volume of gas = moles × 24 dm³
+Solutions | Concentration tells you how much is dissolved in one cubic decimetre. Divide the mass or the moles by the volume. Change cubic centimetres into cubic decimetres first: divide by 1000. | e concentration = amount ÷ volume in dm³
+Use the equation | The large numbers in an equation give the ratio of moles. One mole of methane needs two moles of oxygen. | e CH₄ + 2O₂ → CO₂ + 2H₂O
+Three steps | For any calculation: change the mass into moles, use the ratio, then change back into mass or volume. | f Mass → moles > Use the ratio > Moles → mass or volume
+@c4/ely Electrolysis
+Splitting with electricity | Electrolysis is the breakdown of an ionic compound, when molten or in aqueous solution, by the passage of electricity. | m electrolysis - w=pb on=1
+Electrodes | The cathode is the negative electrode. The anode is the positive electrode. | m electrolysis cat w=pb on=1
+Ions move | The electrolyte contains ions that can move. Positive ions go to the cathode. Negative ions go to the anode. | m electrolysis ipo w=pb on=1
+Molten lead bromide | {Molten lead(II) bromide|Molten lead two bromide} gives lead at the cathode and brown bromine at the anode. | m electrolysis dep w=pb on=1
+Concentrated salt water | Concentrated aqueous sodium chloride gives hydrogen at the cathode and chlorine at the anode. Sodium does not form, because it is more reactive than hydrogen. | m electrolysis - w=na on=1
+Dilute sulfuric acid | Dilute sulfuric acid gives hydrogen at the cathode and oxygen at the anode. | m electrolysis - w=su on=1
+Copper sulfate | With carbon electrodes, copper forms on the cathode and oxygen at the anode, and the blue colour fades. | m electrolysis dep w=cu on=1
+Copper electrodes | With copper electrodes, the anode dissolves and loses mass, and the cathode gains the same mass. This is how we refine copper. | m electrolysis - w=cc on=1
+Oil rig | At the cathode, positive ions gain electrons: reduction. At the anode, negative ions lose electrons: oxidation. | e cathode: Cu²⁺ + 2e⁻ → Cu
++Electroplating | To cover a spoon with silver, make the spoon the cathode and use a silver anode. | q y20
+@c4/fuel Hydrogen–oxygen fuel cells
+Electricity from hydrogen | A hydrogen–oxygen fuel cell uses hydrogen and oxygen to make electricity. The only chemical product is water. | q z1
+The reaction | Hydrogen plus oxygen makes water. | e 2H₂ + O₂ → 2H₂O
+Advantages | A car with a fuel cell makes no carbon dioxide while it drives. It is quiet, and it is quick to fill. | b Only water is made; Efficient; Quick to fill
+Disadvantages | Hydrogen is difficult to store, there are few filling stations, and most hydrogen is made from fossil fuels. | b Hard to store; Few filling stations; Often made from fossil fuels
+Compare with petrol | A petrol engine makes carbon dioxide and air pollutants. A fuel cell does not. | v Fuel cell: water only; needs hydrogen tanks // Petrol engine: carbon dioxide and pollutants; easy to store fuel
+@c5/exo Exothermic and endothermic reactions
+Hot or cold? | Some reactions make the surroundings hotter. Others make them colder. | l c5-temp 2
+Exothermic | An exothermic reaction transfers thermal energy to the surroundings. So the temperature of the surroundings increases. | k Exothermic = transfers thermal energy to the surroundings, leading to an increase in the temperature of the surroundings
+Endothermic | An endothermic reaction takes in thermal energy from the surroundings. So the temperature of the surroundings decreases. | k Endothermic = takes in thermal energy from the surroundings, leading to a decrease in the temperature of the surroundings
+Examples | Burning fuels and neutralisation are exothermic. The thermal decomposition of limestone is endothermic. | v Exothermic: combustion; neutralisation; hand warmers // Endothermic: thermal decomposition; cold packs
+Measure it | Mix the solutions in a polystyrene cup with a lid, because it is a good insulator. Record the temperature before and after. | l c5-temp 3
+Remember | Exo sounds like exit: energy goes out. En sounds like in: energy goes in. | v EXothermic: energy EXits // ENdothermic: energy goes IN
+@c5/path Reaction pathway diagrams
+Energy hills | A reaction pathway diagram shows the energy of the reactants and the products. | q p1
+Exothermic | In an exothermic reaction, the products have less energy than the reactants. The line ends lower than it starts. | g progress of reaction; energy; 0,60 18,60 35,95 55,25 72,20 100,20; reactants@8,60; products@88,20; Eₐ@35,95
+Endothermic | In an endothermic reaction, the products have more energy. The line ends higher. | g progress of reaction; energy; 0,25 18,25 40,92 60,66 75,62 100,62; reactants@8,25; products@88,62; Eₐ@40,92
+Enthalpy change | The difference between the two levels is the enthalpy change, delta H. It is negative for exothermic and positive for endothermic reactions. | v Exothermic: ΔH is negative // Endothermic: ΔH is positive
+Activation energy | Activation energy is the minimum energy that colliding particles must have to react. It is the height of the hill, from the reactants to the top. | k Activation energy, Eₐ = the minimum energy that colliding particles must have to react
+Catalysts | A catalyst gives a path with a lower activation energy. The hill is lower, but the start and the end stay the same. | q p9
+@c5/bond Bond breaking and bond making
+Break, then make | In a reaction, old bonds break and new bonds form. | f Bonds break > Atoms rearrange > New bonds form
+Energy in | Breaking bonds takes in energy. It is endothermic. | e bond breaking: energy in
+Energy out | Making bonds releases energy. It is exothermic. | e bond making: energy out
+Compare | If making bonds releases more energy than breaking bonds takes in, the reaction is exothermic. | v Exothermic: more energy out than in // Endothermic: more energy in than out
++Calculate | The enthalpy change is the energy to break bonds, minus the energy from making bonds. | e ΔH = energy in − energy out
++Example | Hydrogen and chlorine: 436 plus 242 is 678 in. Two times 431 is 862 out. The difference is minus 184, so it is exothermic. | e 678 − 862 = −184 kJ/mol
+@c6/chg Physical and chemical changes
+Two kinds of change | Melt ice, and you still have water. Burn wood, and the wood is gone. | i 🧊 Ice melts; 🔥 Wood burns
+Physical change | In a physical change, no new substance is made. It is usually easy to reverse. | k Physical change = no new substance is made; usually easy to reverse
+Chemical change | In a chemical change, one or more new substances are made. It is usually difficult to reverse. | k Chemical change = new substances are made; usually difficult to reverse
+Look for signs | A new colour, bubbles of gas, a solid that appears, or a change of temperature can show a chemical change. | i 🎨 New colour; 🫧 Gas; ⚪ New solid; 🌡️ Temperature change
+Which one? | Dissolving sugar and boiling water are physical changes. Rusting and cooking an egg are chemical changes. | v Physical: melting; boiling; dissolving // Chemical: burning; rusting; cooking
+@c6/rate Rate of reaction
+Fast and slow | An explosion takes less than a second. Rusting takes years. How can we change the rate of a reaction? | i 💥 Very fast; 🔩 Very slow
+Collision theory | Particles must collide to react. And they must collide with enough energy: at least the activation energy. | k Collision theory = particles must collide with at least the activation energy to react
+Concentration | A higher concentration means more particles in the same volume. So there are more collisions each second. | l c6-thio 3
+Surface area | Small pieces have a larger surface area than one large piece. So more particles can collide each second. | l c6-marble 4
+Temperature | At a higher temperature, particles move faster. They collide more often, and more of the collisions have enough energy. | b More kinetic energy; More frequent collisions; More particles have at least Eₐ
+Catalyst | A catalyst increases the rate and is unchanged at the end. It lowers the activation energy. | l c6-cat 2
+Measure it | Collect the gas in a syringe and read the volume every ten seconds. | l c6-marble 3
+Read the graph | The steepest part is the fastest. When the line is flat, the reaction has finished, because one reactant is used up. | g time / s; volume of gas / cm³; 0,0 10,30 20,50 35,68 50,77 65,80 80,80 100,80 / 0,0 10,14 20,27 35,43 50,56 65,66 80,74 100,80; small chips@20,50; large chips@35,43
+@c6/redox Redox
+Two reactions at once | Reduction and oxidation always happen together. So we call it redox. | f Reduction + oxidation > Redox
+Oxygen | Oxidation is the gain of oxygen. Reduction is the loss of oxygen. | k Oxidation = gain of oxygen; Reduction = loss of oxygen
+Example | {Copper(II) oxide|Copper two oxide} loses oxygen, so it is reduced. Carbon gains oxygen, so it is oxidised. | e 2CuO + C → 2Cu + CO₂
+In the lab | Heat black {copper(II) oxide|copper two oxide} with carbon. You get pink-brown copper. | l c9-carb 5
+Electrons | We can also use electrons. Oxidation is loss of electrons. Reduction is gain of electrons. Remember: oil rig. | v OIL: Oxidation Is Loss of electrons // RIG: Reduction Is Gain of electrons
+@c7/ind Indicators and the pH scale
+Acid or alkali? | Lemon juice is an acid. Soap is an alkali. An indicator shows you which one it is by its colour. | l c7-ph 1
+Litmus | Litmus is red in acid and blue in alkali. | v Acid: litmus is red // Alkali: litmus is blue
+Methyl orange | Methyl orange is red in acid and yellow in alkali. | v Acid: methyl orange is red // Alkali: methyl orange is yellow
+The pH scale | The pH scale goes from 0 to 14. Below 7 is acidic, 7 is neutral, and above 7 is alkaline. | q i6
+Universal indicator | Universal indicator has many colours. Match the colour with the chart to find the pH. | l c7-ph 2
+Ions | Acids give hydrogen ions in water. Alkalis give hydroxide ions. The more hydrogen ions, the lower the pH. | v Acids: H⁺ ions // Alkalis: OH⁻ ions
++Neutralisation | Hydrogen ions and hydroxide ions make water. This is neutralisation. | e H⁺ + OH⁻ → H₂O
+@c7/acid Reactions of acids and bases
+Three reactions to know | Acids react with metals, with bases and with carbonates. Each reaction makes a salt. | b Acid + metal; Acid + base; Acid + carbonate
+With metals | An acid and a metal make a salt and hydrogen. | e magnesium + hydrochloric acid → magnesium chloride + hydrogen
+With bases | An acid and a base make a salt and water. A base is a metal oxide or hydroxide. | e copper(II) oxide + sulfuric acid → copper(II) sulfate + water
+With carbonates | An acid and a carbonate make a salt, water and carbon dioxide. You see bubbles, and the gas turns limewater cloudy. | e calcium carbonate + hydrochloric acid → calcium chloride + water + carbon dioxide
+Name the salt | Hydrochloric acid makes chlorides. Sulfuric acid makes sulfates. Nitric acid makes nitrates. | k Hydrochloric acid = chloride; Sulfuric acid = sulfate; Nitric acid = nitrate
+Bases and alkalis | An alkali is a base that dissolves in water. Warm it with an ammonium salt, and you get ammonia gas. | k Base = neutralises an acid; Alkali = a base that is soluble in water
++Protons | An acid is a proton donor. A base is a proton acceptor. | k Acid = a proton (H⁺) donor; Base = a proton (H⁺) acceptor
+@c7/ox Oxides
+Burn an element | Burn an element in oxygen and you get an oxide. Is it acidic or basic? | q o6 group 1=basic; group 2=amphoteric; group 3=acidic
+Metal oxides | Oxides of metals are basic. Copper oxide and calcium oxide neutralise acids. | k Basic oxides = metal oxides, such as CuO and CaO
+Non-metal oxides | Oxides of non-metals are acidic. Sulfur dioxide and carbon dioxide neutralise alkalis. | k Acidic oxides = non-metal oxides, such as SO₂ and CO₂
+Amphoteric | A few oxides react with both acids and bases. They are amphoteric. Aluminium oxide and zinc oxide are examples. | k Amphoteric oxides = react with acids and with bases to make a salt and water, such as Al₂O₃ and ZnO
+How to remember | Look at the element. Metal: basic. Non-metal: acidic. | v Metal: basic oxide // Non-metal: acidic oxide
+@c7/salt Making soluble salts
+Blue crystals | How do you make pure, dry crystals of {copper(II) sulfate|copper two sulfate}? | l c7-cuso4 5
+React | Warm the acid and add black copper oxide until some is left over. This excess makes sure that all the acid is used up. | l c7-cuso4 1
+Filter | Filter to remove the extra copper oxide. The blue solution goes through. | l c7-cuso4 2
+Heat, then cool | Heat the solution until it is saturated. Then leave it to cool. Crystals form slowly. | l c7-cuso4 4
+Filter and dry | Filter off the crystals and dry them between filter papers. | f Excess solid > Filter > Heat to saturation > Cool > Filter and dry
+Two solutions | If the base dissolves, you cannot see an excess. So use titration to find the exact volumes. | l c7-titr 3
+Repeat without the indicator | Then mix the same volumes again without the indicator, and make crystals in the same way. | f Titrate with indicator > Repeat without indicator > Crystallise
+@c7/ins Insoluble and hydrated salts
+A solid from two solutions | Mix two clear solutions, and a solid appears. This is a precipitate. | q p1
+Precipitation | To make an insoluble salt, mix two soluble salts. Then filter, wash and dry the solid. | f Mix two solutions > Filter > Wash with distilled water > Dry
+Example | Lead nitrate and sodium sulfate make solid lead sulfate. | e Pb²⁺(aq) + SO₄²⁻(aq) → PbSO₄(s)
++Which salts dissolve? | All sodium, potassium and ammonium salts, and all nitrates, are soluble. Most chlorides dissolve, but not silver or lead. Most carbonates do not dissolve. | v Soluble: sodium, potassium, ammonium salts; nitrates; most chlorides and sulfates // Insoluble: silver and lead chloride; barium, calcium and lead sulfate; most carbonates
+Water in crystals | Blue {copper(II) sulfate|copper two sulfate} contains water. It is hydrated. Heat it and it becomes white and anhydrous. | l c10-water 1
+Water of crystallisation | Hydrated means chemically combined with water. Anhydrous means containing no water. | e CuSO₄·5H₂O ⇌ CuSO₄ + 5H₂O
+@c8/arr The Periodic Table
+A map of the elements | The Periodic Table puts all the elements in order of proton number. | q a3 P=metals; Q=non-metals
+Groups and periods | A column is a group. A row is a period. | v Group: a column; same number of outer electrons // Period: a row; same number of shells
+Same group, same chemistry | Elements in one group have the same number of outer electrons. So they react in a similar way. | q a6
+Metals and non-metals | Metals are on the left, and non-metals are on the right. Across a period, the elements change from metal to non-metal. | f Metal > Non-metal > Noble gas
+Predict | If you know the group, you can predict the charge of the ion. Group {I|one} makes plus one. Group {II|two} makes plus two. Group {VII|seven} makes minus one. | k Group I = 1+; Group II = 2+; Group VI = 2−; Group VII = 1−
+@c8/g1 Group I: the alkali metals
+Soft metals | Lithium, sodium and potassium are metals, but you can cut them with a knife. | i 🔪 Soft; 🪶 Low density; 🌡️ Low melting point
+In water | Put sodium in water. It floats, melts into a ball, moves and fizzes. | q g3
+The products | It makes sodium hydroxide, which is an alkali, and hydrogen gas. | e 2Na + 2H₂O → 2NaOH + H₂
+Down the group | Going down the group, the melting point decreases, the density increases, and the reactivity increases. | v Down Group I, decreases: melting point // Down Group I, increases: density; reactivity
+Why? | The outer electron is further from the nucleus, so it is easier to lose. Potassium reacts so fast that it burns with a lilac flame. | m atom ele Z=19
+Safety | We keep these metals in oil, so that they do not react with air and water. | b Kept in oil; Use small pieces; Wear eye protection; Use a screen
+@c8/g7 Group VII: the halogens
+A coloured family | Chlorine is a pale yellow-green gas. Bromine is a red-brown liquid. Iodine is a grey-black solid. | q h1 P=chlorine; Q=bromine; R=iodine
+In pairs | Their molecules have two atoms. | m molecules - w=Cl2
+Down the group | Going down, the density increases, but the reactivity decreases. This is the opposite of Group {I|one}. | v Down Group VII, increases: density; melting and boiling point // Down Group VII, decreases: reactivity
+Displacement | A more reactive halogen takes the place of a less reactive one. Add chlorine to potassium iodide: brown iodine appears. | l c8-halo 3
+The equation | Chlorine displaces iodine. | e Cl₂ + 2KI → 2KCl + I₂
+No reaction | But iodine cannot displace chlorine, because it is less reactive. | v Reacts: chlorine + bromide; chlorine + iodide; bromine + iodide // Does not react: iodine + chloride; iodine + bromide; bromine + chloride
+@c8/tm Transition elements
+Strong and useful | Iron, copper and nickel are transition elements. They are in the middle of the Periodic Table. | i 🔩 Iron; 🪙 Copper; 🧲 Nickel
+Properties | They have high densities, high melting points, and they are strong. | b High density; High melting point; Coloured compounds; Good catalysts
+Coloured compounds | Their compounds are coloured. Copper sulfate is blue. {Iron(II)|Iron two} compounds are green, and {iron(III)|iron three} compounds are brown. | q t2
+Catalysts | Many of them are catalysts. Iron is used to make ammonia. | k Iron = catalyst for making ammonia; Nickel = catalyst for making margarine
+More than one ion | They can make ions with different charges, such as {Fe²⁺ and Fe³⁺|iron two plus and iron three plus}. | e Fe²⁺ and Fe³⁺
+Compare with Group I | Group {I|one} metals are soft, light and very reactive. Transition elements are hard, dense and less reactive. | v Group I: soft; low density; low melting point // Transition elements: strong; high density; high melting point
+@c8/ng Noble gases
+Gases that do nothing | Helium, neon and argon are noble gases. They are very unreactive. | i 🎈 Helium; 💡 Argon; 🌃 Neon
+One atom at a time | They are monatomic: they go around as single atoms. | k Monatomic = made of single atoms, not molecules
+Why unreactive? | Their outer shell is full. They do not need to lose, gain or share electrons. | m atom she Z=10
+Uses | Helium has a very low density, so it fills balloons. Argon fills lamps, because the hot metal wire does not react with it. | k Helium = balloons: low density and does not burn; Argon = lamps: unreactive; Neon = bright signs
+@c9/prop Properties of metals
+What makes a metal? | Metals are shiny, and they conduct heat and electricity well. | i ✨ Shiny; ⚡ Conducts electricity; 🔥 Conducts heat; 🔨 Malleable
+Malleable and ductile | Malleable means that you can hammer it into a different shape. Ductile means that you can pull it into a wire. | m metal - push=0.5
+Compare | Non-metals are usually dull and brittle, with low melting points, and they do not conduct. | v Metals: conduct; malleable; ductile; high melting point // Non-metals: poor conductors; brittle; low melting point
+With acid | Many metals react with dilute acids to make a salt and hydrogen. | l c9-acid 2
+With water | Calcium reacts with cold water. Magnesium reacts very slowly with cold water, but fast with steam. | e Mg + H₂O → MgO + H₂
+With oxygen | Most metals react with oxygen to make a metal oxide. Gold does not, so it stays shiny. | e 2Mg + O₂ → 2MgO
+@c9/use Uses of metals
+The right metal for the job | We choose a metal because of its properties. | i ✈️ Aircraft; 🔌 Wires; 🥫 Food containers
+Aluminium for aircraft | Aluminium has a low density, so aircraft are light. | k Aircraft = low density
+Aluminium for food | Aluminium foil does not corrode, so it keeps food safe. | k Food containers = resistance to corrosion
+Overhead cables | Electric cables use aluminium, because it has a low density and conducts well. | k Overhead cables = low density and good electrical conductivity
+Copper wires | Copper conducts electricity very well and it is ductile. So we use it in electrical wiring. | k Electrical wiring = good electrical conductivity and ductility
+In the exam | Always give the use and the property that explains it. | e use + property = full marks
+@c9/all Alloys
+Better than pure | A pure metal is often too soft. So we mix it with another element. This mixture is an alloy. | k Alloy = a mixture of a metal with other elements
+Two to know | Brass is copper and zinc. Stainless steel is iron with chromium, nickel and carbon. | k Brass = copper + zinc; Stainless steel = iron + chromium, nickel and carbon
+A pure metal | In a pure metal, all the atoms have the same size. The layers slide easily. | m metal - al=p push=0.6
+An alloy | In an alloy, atoms of different sizes spoil the pattern. The layers cannot slide easily. So the alloy is harder and stronger. | m metal big al=a push=0.6
+Uses | Stainless steel is hard and does not rust. We use it for knives, forks and spoons. | i 🍴 Cutlery; 🏥 Medical tools; 🎺 Brass instruments
+@c9/rs The reactivity series
+A league table | Some metals react violently, others not at all. The reactivity series puts them in order. | b Potassium; Sodium; Calcium; Magnesium; Aluminium; (Carbon); Zinc; Iron; (Hydrogen); Copper; Silver; Gold
+With acid | Drop metals into acid. Magnesium gives bubbles very fast, zinc more slowly, and iron slowly. Copper does nothing: it is below hydrogen. | l c9-acid 2
+Displacement | A more reactive metal takes the place of a less reactive metal in a solution. | l c9-disp 3
+Example | Put zinc in blue copper sulfate. Pink-brown copper forms on the zinc, and the blue colour fades. | e Zn + CuSO₄ → ZnSO₄ + Cu
+Losing electrons | A more reactive metal loses electrons more easily and becomes a positive ion. | e Zn → Zn²⁺ + 2e⁻      Cu²⁺ + 2e⁻ → Cu
++The aluminium surprise | Aluminium is high in the series, but it seems unreactive. A thin layer of aluminium oxide covers it and protects it. | k Aluminium = protected by a thin, strong layer of aluminium oxide
+@c9/cor Corrosion of metals
+Rust | Iron and steel rust. Each year this destroys many tonnes of metal. | l c9-rust 3
+Two things are needed | Rusting needs oxygen and water. Take one away, and there is no rust. | l c9-rust 4
+What is rust? | Rust is hydrated {iron(III) oxide|iron three oxide}. | e iron + oxygen + water → hydrated iron(III) oxide
+Barriers | Paint, grease and plastic keep out oxygen and water. These are barrier methods. | i 🎨 Paint; 🛢️ Grease; 🧴 Plastic coating
+Galvanising | Galvanised steel has a layer of zinc. It is a barrier. And even if it is scratched, the zinc still protects the iron. | b A layer of zinc; A barrier; Sacrificial protection
+Sacrificial protection | Zinc is more reactive than iron. So the zinc loses electrons and corrodes first, and the iron stays safe. | k Sacrificial protection = a more reactive metal corrodes instead of the iron
+@c9/ext Extraction of metals
+From rock to metal | An ore is a rock that contains a metal compound. How do we get the metal out? | v Below carbon: heat with carbon; zinc, iron, copper // Above carbon: electrolysis; aluminium
+Iron ore | The main ore of iron is hematite. It goes into the blast furnace with coke and limestone. | s c9/FURN -
+Hot air | Hot air makes the coke burn. This gives heat and carbon dioxide. The carbon dioxide reacts with more coke to make carbon monoxide. | e C + O₂ → CO₂      CO₂ + C → 2CO
+Reduction | Carbon monoxide takes the oxygen away from the iron oxide. The iron melts and runs to the bottom. | e Fe₂O₃ + 3CO → 2Fe + 3CO₂
+Limestone | Limestone removes the sand. It makes slag, which floats on the iron. | e CaCO₃ → CaO + CO₂      CaO + SiO₂ → CaSiO₃
+Aluminium | The main ore of aluminium is bauxite. Aluminium is above carbon, so we use electrolysis. | q e7 X=carbon anodes (+); Y=carbon cathode (−); Z=molten aluminium
++Cryolite | Aluminium oxide is dissolved in molten cryolite. This lowers the working temperature, so it saves energy. The carbon anodes burn away, and they must be replaced. | e Al³⁺ + 3e⁻ → Al
+@c10/air Composition of air
+What are you breathing? | Air is a mixture of gases. | q a1 P=nitrogen; Q=oxygen; R=other gases
+The numbers | Clean, dry air is about 78 percent nitrogen and 21 percent oxygen. The rest is argon, carbon dioxide and other gases. | k Nitrogen = 78%; Oxygen = 21%; Argon, carbon dioxide and others = about 1%
+Measure the oxygen | Push air over hot copper. The oxygen reacts with the copper, so the volume becomes smaller. | l c10-oxy 2
+The result | From 100 cubic centimetres of air, about 79 are left. So about 21 percent was oxygen. | e 100 − 79 = 21 cm³ oxygen
+A common mistake | The most common gas in the air is nitrogen, not oxygen. And carbon dioxide is only about 0.04 percent. | b Nitrogen is the largest part; Carbon dioxide is only 0.04%
+@c10/pol Air pollutants
+What do we put in the air? | Burning fuels and other activities pollute the air. | i 🚗 Cars; 🏭 Factories; 🐄 Cattle; 🔥 Fires
+Carbon monoxide | Burn a fuel with too little oxygen, and you get carbon monoxide and particulates. Carbon monoxide is a toxic gas with no smell. | k Carbon monoxide = incomplete combustion; toxic; Particulates = incomplete combustion; lung problems and cancer
+Acid rain | Sulfur dioxide comes from fossil fuels that contain sulfur. Oxides of nitrogen come from hot car engines. Both make acid rain. | k Sulfur dioxide = burning fuels with sulfur; acid rain; Oxides of nitrogen = car engines; acid rain, breathing problems
+Carbon dioxide and methane | Carbon dioxide comes from complete combustion. Methane comes from decaying plants and from the stomachs of cattle. Both cause global warming. | k Carbon dioxide = complete combustion; Methane = decomposing vegetation and digestive gases of animals
+Solutions | Use low-sulfur fuels, and remove sulfur dioxide from factory gases with calcium oxide. | b Low-sulfur fuels; Desulfurisation with calcium oxide; Fewer car journeys
+Catalytic converter | A catalytic converter changes carbon monoxide and nitrogen monoxide into carbon dioxide and nitrogen. | e 2CO + 2NO → 2CO₂ + N₂
+@c10/ghg Greenhouse gases and climate
+A blanket around the Earth | Some gases in the air keep the Earth warm. The main ones are carbon dioxide and methane. | q g1 A=from the Sun; B=lost to space; C=sent back
+How it works | Energy from the Sun warms the Earth. The Earth emits thermal energy. Greenhouse gases absorb some of it, and less is lost to space. | f Sunlight warms the Earth > The Earth emits thermal energy > Greenhouse gases absorb it > Less energy is lost to space
+Too much | We burn more and more fossil fuels. So there is more carbon dioxide, and the Earth gets warmer. | f More fossil fuels > More carbon dioxide > Global warming > Climate change
+Effects | Ice melts, the sea level rises, and there are more storms, floods and droughts. | i 🧊 Ice melts; 🌊 Sea level rises; 🌪️ Storms; 🏜️ Droughts
+What can we do? | Plant trees, use wind and solar energy, use hydrogen fuel, and farm fewer cattle. | i 🌳 Plant trees; 💨 Wind power; ☀️ Solar power; 🚌 Public transport
+@c10/tst Testing for water
+Is it water? | Many liquids look like water. Two chemical tests can show that water is present. | l c10-water 0
+Copper sulfate | Anhydrous {copper(II) sulfate|copper two sulfate} is white. Water turns it blue. | l c10-water 1
+Cobalt chloride | Anhydrous {cobalt(II) chloride|cobalt two chloride} paper is blue. Water turns it pink. | l c10-water 2
+Is it pure? | These tests show that water is there. They do not show that it is pure. For that, measure the boiling point. Pure water boils at 100 degrees Celsius. | l c10-water 3
+Remember | Copper sulfate: white to blue. Cobalt chloride: blue to pink. | k Copper(II) sulfate = white → blue; Cobalt(II) chloride = blue → pink; Pure water = boils at 100 °C, freezes at 0 °C
+@c10/trt Water treatment
+From the river to your glass | River water has mud, bad smells and microbes. Four steps make it safe. | q t1 1=settling; 2=filtering; 3=carbon; 4=chlorine
+Sedimentation | First, the water stands in a tank. Large solids sink to the bottom. | l c10-clean 0
+Filtration | Then it goes through sand and gravel. This removes small insoluble solids. | l c10-clean 2
+Carbon | Carbon removes bad tastes and smells. | k Carbon = removes tastes and odours
+Chlorine | Last, chlorine kills the microbes. Clear water is not always safe water: only this step kills them. | k Chlorine = kills microbes
+In order | Sedimentation, filtration, carbon, chlorine. | f Sedimentation > Filtration > Carbon > Chlorination
+Distilled water | In chemistry experiments we use distilled water, because it has fewer impurities. | b Fewer chemical impurities; Better results
+@c11/trm Formulae, terms and names
+Chemistry of carbon | Organic chemistry is the chemistry of carbon. Carbon makes four bonds, so it can make long chains. | m organic elC w=b
+Hydrocarbon | A hydrocarbon is a compound that contains hydrogen and carbon only. | k Hydrocarbon = a compound that contains hydrogen and carbon only
+Names | The start of the name counts the carbon atoms. Meth is one, eth is two, prop is three and but is four. | k meth- = 1 carbon; eth- = 2 carbons; prop- = 3 carbons; but- = 4 carbons
+Endings | The end of the name tells you the family. A N E is an alkane, E N E is an alkene, and O L is an alcohol. | k -ane = alkane; -ene = alkene; -ol = alcohol
+Homologous series | A homologous series is a family of compounds with similar chemical properties and the same general formula. | b Same functional group; Same general formula; Each one has one more CH₂; Similar chemical properties
+Saturated? | A saturated compound has only single bonds between its carbon atoms. An unsaturated compound has a double bond. | m organic dob w=y
+@c11/fue Fuels
+Buried sunshine | Coal, natural gas and petroleum are fossil fuels. | i ⚫ Coal; 🔥 Natural gas; 🛢️ Petroleum
+Natural gas | The main part of natural gas is methane. | m organic - w=m
+Petroleum | Petroleum is a mixture of many hydrocarbons. We separate it by fractional distillation. | q f3 A=refinery gas; B=gasoline; C=naphtha; D=diesel oil; E=bitumen
+How the column works | The hot vapour goes up. The column is hot at the bottom and cooler at the top. Each fraction condenses at its own height. | f Heat the petroleum > Vapour rises > It cools > Each fraction condenses at its boiling point
+Top and bottom | At the top are small molecules: they have low boiling points and flow easily. At the bottom are large molecules, with high boiling points. | v Top: small molecules; low boiling point; runny; burns easily // Bottom: large molecules; high boiling point; thick
+Uses | Refinery gas for cooking, gasoline for cars, naphtha for chemicals, diesel for engines, and bitumen for roads. | k Refinery gas = heating and cooking; Gasoline = fuel for cars; Naphtha = making chemicals; Diesel oil = fuel for diesel engines; Bitumen = making roads
+@c11/alk Alkanes
+The simplest family | Alkanes have only single bonds. So they are saturated. | m organic bon w=e
+The first four | Methane, ethane, propane and butane. | m organic - w=p
+General formula | If there are n carbon atoms, there are two n plus two hydrogen atoms. | e CₙH₂ₙ₊₂
+Mostly unreactive | Alkanes do not react with most chemicals. But they burn very well. | k Alkanes = saturated, generally unreactive, but they burn
+Burning | With enough oxygen, methane burns to make carbon dioxide and water. | e CH₄ + 2O₂ → CO₂ + 2H₂O
+Larger molecules | As the molecules get larger, the boiling point increases. | q y3
+@c11/ene Alkenes
+A double bond | Alkenes have a double bond between two carbon atoms. So they are unsaturated. | m organic dob w=y
+General formula | If there are n carbon atoms, there are two n hydrogen atoms. | e CₙH₂ₙ
+The bromine test | Aqueous bromine is orange. An alkene makes it colourless. An alkane does not: it stays orange. | l c11-brom 2
+Why? | The double bond opens, and the bromine atoms join. This is an addition reaction: only one product is made. | e C₂H₄ + Br₂ → C₂H₄Br₂
+Cracking | We need more small molecules than petroleum gives us. So we crack large alkanes with heat and a catalyst. This makes smaller alkanes and alkenes, and sometimes hydrogen. | q e4 gas P=small molecules
+Example | Decane can make octane and ethene. | e C₁₀H₂₂ → C₈H₁₈ + C₂H₄
+@c11/eth Alcohols
+Ethanol | Ethanol is an alcohol. The O H group makes it an alcohol. | m organic elO w=o
+A fuel and a solvent | Ethanol burns with a clean flame. We also use it as a solvent. | i 🔥 Fuel; 🧴 Solvent
+Burning | With enough oxygen, ethanol makes carbon dioxide and water. | e C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O
++Fermentation | Yeast makes ethanol from glucose. It needs about 30 degrees Celsius and no oxygen. | e C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂
+From ethene | You can also make it from ethene and steam, at 300 degrees Celsius, with an acid catalyst. | e C₂H₄ + H₂O → C₂H₅OH
++Which is better? | Fermentation uses renewable plants, but it is slow and not pure. The ethene method is fast and pure, but it uses petroleum. | v Fermentation: renewable; slow; needs distillation // From ethene: fast; pure; not renewable
+Which fuel gives more energy? | You can compare fuels by heating the same mass of water with each one. | l c11-fuel 3
+@c11/pol Polymers
+Very long molecules | Plastic bags, clothes and bottles are made of polymers. | i 🛍️ Bags; 👕 Clothes; 🍾 Bottles
+Monomers | A polymer is a large molecule built from many small molecules called monomers. | k Polymer = a large molecule built up from many smaller molecules called monomers
+Addition polymerisation | The double bonds of ethene open, and the molecules join in a long chain: {poly(ethene)|poly ethene}. Nothing else is made. | m organic - w=q go=1
+Condensation polymerisation | In condensation polymerisation, a small molecule such as water is made each time two monomers join. Nylon is made in this way. | q p6
+Compare | Addition makes only the polymer. Condensation makes the polymer and a small molecule. | v Addition: monomer has C=C; only the polymer is made // Condensation: two kinds of monomer; polymer and water
+The problem | Most plastics do not decompose. They fill landfill sites, collect in the sea, and make toxic gases when they burn. | i 🗑️ Landfill; 🐢 Sea animals; ☁️ Toxic gases
+@c12/app Apparatus and terms
+The right tool | A good experiment starts with the right apparatus. | q e1
+Measuring volume | A measuring cylinder is quick. A burette and a volumetric pipette are much more accurate. | k Measuring cylinder = quick, less accurate; Volumetric pipette = one exact volume, such as 25.0 cm³; Burette = any volume, to 0.05 cm³; Gas syringe = volume of a gas
+Solutions | A solute dissolves in a solvent to make a solution. A saturated solution cannot dissolve any more at that temperature. | k Solute = the substance that dissolves; Solvent = the liquid that dissolves it; Solution = a mixture of the two; Saturated solution = contains the maximum concentration of solute at a specified temperature
+Residue and filtrate | After filtration, the residue stays on the paper, and the filtrate goes through. | l c2-salt 2
+Good results | Repeat your measurements and calculate a mean. Leave out results that are very different. | f Repeat the measurement > Leave out results that do not fit > Calculate the mean
+@c12/tit Titration
+Exactly enough | A titration finds the exact volume of acid that neutralises an alkali. | l c7-titr 3
+Fill the burette | Rinse the burette with the acid, then fill it. Read the scale at the bottom of the curve, at eye level. | l c7-titr 0
+Pipette the alkali | Use a pipette to put exactly 25 cubic centimetres of alkali into the flask. | l c7-titr 1
+Add the indicator | Add a few drops of methyl orange. The solution is yellow. Put a white tile under the flask to see the colour better. | l c7-titr 2
+Add acid slowly | Near the end, add the acid drop by drop. Stop when the colour just changes to orange. This is the end-point. | l c7-titr 4
+Repeat | Repeat until two results are very close, within 0.1 cubic centimetres. Use only these for the mean. | l c7-titr 5
+@c12/chr Chromatography
+What is in this ink? | Black ink is often a mixture of colours. Chromatography separates them. | l c2-chrom 4
+Set it up | Draw the start line in pencil, because ink would dissolve. Put small spots on it. | l c2-chrom 0
+Keep the spots above the solvent | The solvent must be below the line. If not, the spots dissolve in the beaker. | l c2-chrom 3
+Read it | One spot means a pure substance. Several spots mean a mixture. Spots at the same height can be the same substance. | v Pure: one spot // Mixture: two or more spots
+Rf value | Divide the distance moved by the substance by the distance moved by the solvent. The answer is always less than one. | e R_f = distance by substance ÷ distance by solvent
+Example | The spot moved 4 centimetres and the solvent moved 8. The {Rf|R F} value is 0.5. | e 4.0 cm ÷ 8.0 cm = 0.50
+@c12/sep Separation and purity
+Choose the method | How you separate a mixture depends on what is in it. | k Insoluble solid from a liquid = filtration; Soluble solid from a solution = crystallisation; Solvent from a solution = simple distillation; Two liquids = fractional distillation
+Filtration | Filter paper lets the liquid through but holds the insoluble solid. | l c2-salt 2
+Crystallisation | Heat the solution to remove some of the water. Then let it cool, and crystals form. | l c2-salt 4
+Simple distillation | The liquid boils, the vapour goes into the condenser, and it becomes liquid again. The dissolved solid stays in the flask. | l c12-dist 3
+Fractional distillation | Ethanol boils at 78 degrees Celsius and water at 100. In a fractionating column, ethanol comes out first. | v Ethanol: boils at 78 °C; collected first // Water: boils at 100 °C; collected later
+Is it pure? | A pure substance has an exact melting point and boiling point. An impurity lowers the melting point and raises the boiling point. | v Pure: sharp melting point; one spot on a chromatogram // Impure: melts over a range; boils at a higher temperature
+@c12/gas Tests for gases
+Which gas is it? | Most gases have no colour. A simple test tells you what it is. | l c12-gas 5
+Hydrogen | Put a lighted splint at the mouth of the tube. Hydrogen gives a pop sound. | l c12-gas 0
+Oxygen | Put in a glowing splint. Oxygen relights it. | l c12-gas 1
+Carbon dioxide | Bubble it through limewater. Carbon dioxide turns it milky. | l c12-gas 2
+Ammonia | Damp red litmus paper turns blue. Ammonia is the only common alkaline gas. | l c12-gas 3
+Chlorine | Chlorine bleaches damp litmus paper: it turns white. Chlorine is toxic, so the teacher does this one. | l c12-gas 4
+Remember | Pop, relight, milky, blue and bleached. | k Hydrogen = lighted splint: pop; Oxygen = glowing splint: relights; Carbon dioxide = limewater: milky; Ammonia = damp red litmus: blue; Chlorine = damp litmus: bleached
+@c12/cat Tests for positive ions
+A clean wire and a flame | Some metal ions give a colour to a flame. | l c12-ions 0
+Flame colours | Lithium is red, sodium is yellow, potassium is lilac, calcium is orange-red, barium is light green, and copper is blue-green. | k Lithium = red; Sodium = yellow; Potassium = lilac; Calcium = orange-red; Barium = light green; Copper(II) = blue-green
+Sodium hydroxide | Add a few drops of aqueous sodium hydroxide. Many metal ions make a coloured precipitate. | l c12-ions 1
+Coloured precipitates | {Copper(II)|Copper two} is light blue. {Iron(II)|Iron two} is green. {Iron(III)|Iron three} is red-brown. | k Copper(II) = light blue precipitate; Iron(II) = green precipitate; Iron(III) = red-brown precipitate
+White precipitates | Zinc and calcium both give a white precipitate. Add more sodium hydroxide: the zinc one dissolves, but the calcium one stays. | v Zinc: white; dissolves in excess // Calcium: white; does not dissolve in excess
+Ammonium | An ammonium salt gives no solid. Warm it with sodium hydroxide, and ammonia gas turns damp red litmus blue. | e NH₄⁺ + OH⁻ → NH₃ + H₂O
+@c12/ani Tests for negative ions
+The other half | Now find the negative ion. | b Carbonate; Chloride, bromide, iodide; Sulfate; Nitrate
+Carbonate | Add dilute acid. Bubbles of carbon dioxide turn limewater milky. | e CO₃²⁻ + 2H⁺ → CO₂ + H₂O
+Halides | Add dilute nitric acid, then aqueous silver nitrate. Chloride gives a white precipitate, bromide a cream one, and iodide a yellow one. | l c12-ions 3
+Sulfate | Add dilute nitric acid, then aqueous barium nitrate. Sulfate gives a white precipitate. | l c12-ions 4
+Nitrate | Add aqueous sodium hydroxide and aluminium foil, and warm gently. Ammonia gas shows nitrate. | k Nitrate = NaOH(aq) + aluminium foil, warm: ammonia is made
+Why the acid? | The nitric acid removes carbonate ions first, because they would also give a white precipitate. | v Chloride: white; Bromide: cream; Iodide: yellow // Sulfate: white with barium nitrate

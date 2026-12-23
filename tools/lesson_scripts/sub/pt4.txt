@@ -1,0 +1,376 @@
+@c12/cat
+Alguns iões de metais dão cor a uma chama.
+O lítio é vermelho, o sódio amarelo, o potássio lilás, o cálcio vermelho-alaranjado, o bário verde-claro e o cobre azul-esverdeado.
+Junte umas gotas de hidróxido de sódio aquoso. Muitos iões de metais formam um precipitado corado.
+O cobre(II) é azul-claro. O ferro(II) é verde. O ferro(III) é castanho-avermelhado.
+O zinco e o cálcio dão ambos um precipitado branco. Junte mais hidróxido de sódio: o do zinco dissolve-se, o do cálcio fica.
+Um sal de amónio não dá sólido. Aqueça-o com hidróxido de sódio, e o amoníaco torna azul o tornesol vermelho húmido.
+@c12/ani
+Agora encontre o ião negativo.
+Junte ácido diluído. As bolhas de dióxido de carbono tornam a água de cal leitosa.
+Junte ácido nítrico diluído e depois nitrato de prata aquoso. O cloreto dá um precipitado branco, o brometo um creme e o iodeto um amarelo.
+Junte ácido nítrico diluído e depois nitrato de bário aquoso. O sulfato dá um precipitado branco.
+Junte hidróxido de sódio aquoso e folha de alumínio e aqueça um pouco. O amoníaco mostra que há nitrato.
+O ácido nítrico retira primeiro os iões carbonato, porque também dariam um precipitado branco.
+@p1/meas
+A física começa com a medição. Escolha o instrumento certo e leia-o com cuidado.
+Leia uma proveta ao nível dos olhos, no fundo da superfície curva.
+Uma folha de papel é fina demais para medir. Por isso meça cem folhas e divida por cem.
+Uma oscilação de um pêndulo é curta demais para cronometrar bem. Por isso cronometre dez e divida por dez.
+Um escalar só tem tamanho. Massa, tempo, rapidez, energia e temperatura são escalares.
+Um vetor tem tamanho e direção. Força, peso, velocidade e aceleração são vetores.
+Uma força de 40 newtons para leste e outra de 30 newtons para norte atuam juntas. Desenhe um retângulo: a diagonal é a resultante. São 50 newtons.
+@p1/mot
+Rapidez é a distância percorrida numa unidade de tempo.
+Um corredor faz 100 metros em 12.5 segundos. A rapidez é de 8 metros por segundo.
+Velocidade é a rapidez numa dada direção.
+O declive de um gráfico distância-tempo é a rapidez. Uma linha mais inclinada é mais rápida. Uma linha plana significa que o objeto está parado.
+Aceleração é a variação da velocidade por unidade de tempo.
+Num gráfico rapidez-tempo, o declive é a aceleração. A área sob a linha é a distância.
+Sem resistência do ar, todos os objetos perto da Terra caem com a mesma aceleração: cerca de 9.8 metros por segundo ao quadrado.
+Um paraquedista cai cada vez mais depressa. A resistência do ar cresce até igualar o peso. Então a rapidez é constante: é a velocidade terminal.
+@p1/mw
+No dia a dia confundimo-los. Em física, massa e peso são diferentes.
+Massa é uma medida da quantidade de matéria num objeto em repouso.
+Peso é uma força gravitacional sobre um objeto com massa.
+O peso é a massa vezes a intensidade do campo gravítico. Na Terra, g é 9.8 newtons por quilograma.
+Um aluno tem uma massa de 50 quilogramas. O peso é de 490 newtons.
+Na Lua a gravidade é mais fraca. A massa continua a ser 50 quilogramas, mas o peso é só cerca de 80 newtons.
+@p1/den
+Um pedaço pequeno de ferro pode ser mais pesado do que um pedaço grande de madeira. O ferro é mais denso.
+Densidade é a massa por unidade de volume.
+Meça o comprimento, a largura e a altura. Multiplique para obter o volume. Depois meça a massa e divida.
+Baixe a pedra para dentro de água. O nível sobe. A diferença é o volume da pedra.
+Meça a massa de uma proveta vazia e depois com o líquido. A diferença é a massa do líquido.
+Uma pedra tem 54 gramas de massa e 20 centímetros cúbicos de volume. A densidade é de 2.7 gramas por centímetro cúbico.
+A água tem densidade de 1 grama por centímetro cúbico. Um objeto com menor densidade flutua. Um com maior densidade afunda.
+@p1/force
+Uma força pode mudar o tamanho, a forma ou o movimento de um objeto.
+Duas forças em sentidos opostos: subtraia. 30 newtons menos 12 newtons dá 18 newtons para a direita.
+Se a força resultante é zero, o objeto fica parado ou continua em linha reta com rapidez constante.
+Uma força resultante faz um objeto acelerar, no sentido da força.
+Pendure cargas numa mola. No início, o alongamento é proporcional à carga. O gráfico é uma linha reta.
+A partir de certa carga, a linha curva. Este ponto é o limite de proporcionalidade.
+Uma força pode fazer rodar um objeto. O momento é a força vezes a distância perpendicular ao eixo.
+Um objeto está em equilíbrio quando não há força resultante nem momento resultante.
+Pendure um cartão livremente. O centro de gravidade fica sempre por baixo do alfinete. Trace uma linha a partir de cada um de três furos: cruzam-se no centro de gravidade.
+Um objeto é mais estável se o centro de gravidade for baixo e a base for larga.
+@p1/press
+O mesmo peso numa área maior afunda menos. A pressão é menor.
+Pressão é a força por unidade de área.
+Uma caixa pesa 600 newtons e assenta em 0.5 metros quadrados. A pressão é de 1200 pascais.
+Num líquido, a pressão aumenta com a profundidade e com a densidade do líquido.
+A variação de pressão é a densidade, vezes g, vezes a variação de profundidade.
+Um mergulhador desce 10 metros. Mil vezes 9.8 vezes 10 são 98 000 pascais.
+@p2/stores
+A energia pode ser armazenada de várias formas.
+A energia passa entre armazenamentos por forças, correntes elétricas, aquecimento e ondas.
+A energia não pode ser criada nem destruída. É o princípio da conservação da energia.
+Uma lâmpada recebe 100 joules. 20 joules passam a luz e 80 aquecem o que está à volta. Nada se perde: apenas se espalha.
+Cada ressalto é mais baixo. Em cada um, alguma energia vai para a energia interna da bola e do chão.
+Numa central hidroelétrica, a água cai, uma turbina roda e um gerador produz eletricidade.
+@p2/calc
+Um objeto em movimento tem energia cinética. É metade da massa vezes a rapidez ao quadrado.
+Se a rapidez duplica, a energia cinética fica quatro vezes maior. Por isso os carros rápidos são tão perigosos.
+Uma bola de 0.5 quilogramas move-se a 6 metros por segundo. Metade vezes 0.5 vezes 36 são 9 joules.
+Levante um objeto e ele ganha energia potencial gravítica: massa, vezes g, vezes a variação de altura.
+Levante 2 quilogramas a 3 metros. 2 vezes 9.8 vezes 3 são cerca de 59 joules.
+Uma montanha-russa desce. A energia potencial gravítica passa a energia cinética.
+A eficiência diz que parte da energia é útil.
+@p2/res
+Usamos muitos recursos energéticos para produzir eletricidade.
+Um recurso renovável é reposto à medida que o usamos. Um não renovável vai acabar.
+O combustível aquece água. O vapor faz rodar uma turbina. A turbina faz rodar um gerador.
+Pense no custo, na fiabilidade, no tamanho e no efeito no ambiente. O vento é limpo, mas nem sempre sopra.
+O Sol é a fonte principal, exceto da energia geotérmica, nuclear e das marés.
+No Sol, núcleos de hidrogénio juntam-se e formam hélio. É a fusão nuclear, que liberta energia.
+@p2/work
+Em física, há trabalho quando uma força move algo.
+Empurre uma caixa com 50 newtons durante 4 metros. O trabalho realizado é de 200 joules.
+O trabalho realizado é igual à energia transferida. Ambos se medem em joules.
+Segure uma mala pesada, parado. Fica cansado, mas não realiza trabalho sobre ela, porque não se move.
+Para levantar algo, a força é o seu peso. Por isso o trabalho é o peso vezes a altura.
+Os travões de um carro realizam trabalho. A energia cinética passa a energia térmica e os travões aquecem.
+@p2/power
+Dois alunos sobem as mesmas escadas. Um corre. Fazem o mesmo trabalho, mas quem corre tem mais potência.
+Potência é o trabalho realizado por unidade de tempo, ou a energia transferida por unidade de tempo.
+A unidade é o watt. Um watt é um joule por segundo.
+Um aluno pesa 500 newtons e sobe 3 metros em 5 segundos. O trabalho é de 1500 joules, por isso a potência é de 300 watts.
+Nas escadas, use a altura vertical, não o comprimento das escadas.
+@p3/par
+Toda a matéria é feita de partículas, que nunca param de se mover.
+Sólido: juntas, padrão regular, a vibrar. Líquido: juntas, sem padrão, a deslizar. Gás: afastadas, rápidas.
+Uma temperatura mais alta significa que as partículas têm maior energia cinética média.
+Arrefeça uma substância até as partículas terem a menor energia cinética possível. É o zero absoluto, menos 273 graus Celsius.
+Veja fumo ao microscópio. Os pontos brilhantes movem-se em ziguezague ao acaso. As moléculas do ar batem neles de todos os lados.
+Os pontos são grandes e as moléculas são minúsculas e rápidas. Por isso o movimento browniano é uma prova do modelo de partículas.
+@p3/gas
+As partículas do gás batem nas paredes do recipiente. Cada choque é uma pequena força. Juntas fazem a pressão.
+Aqueça um gás num recipiente fechado. As partículas movem-se mais depressa, batem mais vezes e com mais força, e a pressão aumenta.
+Reduza o volume à mesma temperatura. As partículas batem mais vezes nas paredes e a pressão aumenta.
+A temperatura constante, a pressão vezes o volume mantém-se.
+Um gás tem 60 centímetros cúbicos a 100 quilopascais. Comprima-o para 20. A pressão passa a 300.
+@p3/exp
+Quando um sólido, um líquido ou um gás aquece, dilata-se.
+As partículas movem-se mais e precisam de mais espaço. As partículas em si não ficam maiores.
+Para o mesmo aumento de temperatura, os gases dilatam-se mais, depois os líquidos, e os sólidos menos.
+As pontes e as linhas de comboio têm folgas. Sem elas, dobravam num dia quente.
+Uma tira de dois metais dobra ao aquecer, porque um metal se dilata mais. Pode desligar um aquecedor.
+@p3/mb
+Aqueça gelo devagar e meça a temperatura.
+Enquanto o gelo derrete, a temperatura fica em zero. A energia vence as forças entre as partículas. O mesmo acontece quando a água ferve a 100 graus Celsius.
+A água também passa a gás abaixo do ponto de ebulição. As partículas com mais energia escapam da superfície.
+As partículas mais rápidas saem. A energia média das outras é menor e o líquido arrefece. É assim que o suor refresca.
+A evaporação é mais rápida com temperatura mais alta, maior área de superfície e ar em movimento.
+A ebulição acontece a uma só temperatura, em todo o líquido. A evaporação acontece a qualquer temperatura, só à superfície.
+@p3/con
+Deixe uma colher de metal em sopa quente e o cabo aquece. A energia térmica passa ao longo dela: é a condução.
+Aqueça quatro varetas com alfinetes presos com cera. O alfinete da vareta de cobre cai primeiro.
+As partículas quentes vibram mais. Batem nas vizinhas e passam a energia.
+Os metais têm eletrões livres. Movem-se depressa pelo metal e levam a energia.
+A madeira, o plástico e o ar são maus condutores: isolantes. Num gás, as partículas estão longe demais.
+@p3/conv
+Os líquidos e os gases levam energia térmica ao moverem-se. É a convecção.
+O líquido perto do aquecedor aquece e dilata-se. A densidade diminui, por isso sobe. O líquido mais frio e denso desce e ocupa o lugar.
+Não há convecção num sólido, porque as partículas não mudam de lugar.
+Um aquecedor aquece uma sala inteira. O mar e a terra criam ventos na costa.
+Sobe o ar quente, não o calor. As partículas não ficam mais leves: o ar fica menos denso.
+@p3/rad
+A energia do Sol chega até nós pelo espaço vazio. Não há lá partículas. Viaja como radiação infravermelha.
+Todos os objetos emitem radiação infravermelha. Os mais quentes emitem mais.
+As superfícies pretas e baças são as que melhor absorvem e melhor emitem. As prateadas e brilhantes são as piores, mas são as que melhor refletem.
+Ponha água quente numa lata preta e numa prateada. A lata preta arrefece mais depressa.
+Um objeto mais quente e com maior área de superfície perde energia mais depressa.
+@p3/use
+Uma garrafa térmica mantém bebidas quentes ou frias. Trava os três tipos de transferência.
+Entre as duas paredes há vácuo. Não há partículas, por isso não há condução nem convecção.
+O ar preso nas paredes e no telhado isola uma casa, porque o ar é mau condutor.
+Um tacho tem uma base de metal, que conduz bem, e um cabo de plástico, que não conduz.
+Um radiador aquece uma sala sobretudo por convecção: o ar quente sobe e circula pela sala.
+@p4/wav
+Uma onda transfere energia sem transferir matéria. Veja a partícula vermelha: sobe e desce, mas não viaja.
+Numa onda transversal, a vibração é perpendicular ao sentido de propagação. A luz e as ondas na água são transversais.
+Numa onda longitudinal, a vibração é paralela ao sentido de propagação. O som é longitudinal.
+O comprimento de onda é a distância de uma crista à seguinte. A amplitude vai do meio até à crista.
+A frequência é o número de ondas que passam num segundo. A unidade é o hertz.
+A rapidez é igual à frequência vezes o comprimento de onda.
+Numa tina de ondas, as ondas batem numa barreira e voltam: reflexão. Em água pouco funda abrandam e mudam de direção: refração.
+Numa abertura, as ondas espalham-se. É a difração. Espalham-se mais quando a abertura é da largura de cerca de um comprimento de onda.
+@p4/refl
+A luz reflete-se num espelho de forma muito regular.
+Desenhe uma linha perpendicular ao espelho. É a normal. Meça sempre os ângulos a partir da normal.
+O ângulo de incidência é igual ao ângulo de reflexão.
+A imagem num espelho plano tem o mesmo tamanho e está direita. Está à mesma distância atrás do espelho e é virtual.
+Dois espelhos a 45 graus permitem ver por cima de um muro.
+@p4/refr
+Uma palhinha na água parece dobrada, porque a luz muda de direção ao passar da água para o ar.
+A luz abranda no vidro. Aproxima-se da normal. O ângulo de refração é menor do que o de incidência.
+Quando volta ao ar, acelera e afasta-se da normal.
+O índice de refração é a velocidade da luz no ar a dividir pela velocidade no material. Também pode usar os ângulos.
+Envie luz do vidro para o ar e aumente o ângulo. No ângulo crítico, o raio refratado segue a superfície.
+Acima do ângulo crítico, nenhuma luz sai. É toda refletida para dentro.
+A luz viaja assim numa fibra de vidro. Usamos fibras para internet rápida, e os médicos usam-nas para ver dentro do corpo.
+@p4/lens
+Uma lente convergente desvia raios paralelos para se encontrarem num ponto: o foco principal.
+A distância focal vai do centro da lente ao foco principal.
+O raio um segue paralelo ao eixo e depois passa pelo foco. O raio dois passa a direito pelo centro da lente. A imagem está onde se cruzam.
+Se o objeto está mais longe do que o foco, a imagem é real e invertida. Pode vê-la num ecrã.
+Quando o objeto se aproxima do foco, a imagem aumenta e afasta-se da lente.
+Ponha o objeto entre a lente e o foco. Agora a imagem é virtual, direita e maior. É uma lupa.
+@p4/disp
+A luz branca é uma mistura de cores. Um prisma separa-as.
+Cada cor abranda de forma diferente no vidro. O violeta desvia-se mais e o vermelho menos.
+Vermelho, laranja, amarelo, verde, azul, anil e violeta.
+Do vermelho ao violeta, o comprimento de onda diminui e a frequência aumenta.
+@p4/em
+A luz visível é só uma pequena parte de uma grande família de ondas.
+Do maior comprimento de onda ao menor: ondas de rádio, micro-ondas, infravermelhos, luz visível, ultravioleta, raios X e raios gama.
+Todas viajam à mesma velocidade no vácuo: 300 milhões de metros por segundo.
+As ondas de rádio levam sinais de televisão. As micro-ondas servem para telemóveis e fornos. Os infravermelhos servem para comandos e câmaras que veem o calor.
+O ultravioleta deteta notas falsas. Os raios X mostram ossos partidos. Os raios gama matam células de cancro e esterilizam material.
+As micro-ondas aquecem as células. Os infravermelhos queimam a pele. O ultravioleta danifica a pele e os olhos. Os raios X e gama causam mutações.
+@p4/snd
+Todos os sons começam com uma vibração.
+O som passa pelo ar como compressões e rarefações.
+O som não viaja no vácuo. É mais rápido nos sólidos, mais lento nos líquidos e ainda mais lento nos gases.
+Uma amplitude maior é mais forte. Uma frequência maior é mais aguda.
+Os humanos ouvem de 20 hertz a 20 000 hertz. Acima disso é ultrassom.
+Um eco é um som refletido. Bata palmas perto de um muro e meça o tempo. O som vai e volta, por isso use o dobro da distância.
+No ar, a rapidez é de cerca de 330 a 350 metros por segundo.
+@p5/chg
+Tire uma camisola no escuro e pode ver faíscas. É a carga elétrica.
+A carga é positiva ou negativa. Cargas iguais repelem-se. Cargas diferentes atraem-se.
+Esfregue uma vareta de plástico com um pano. Os eletrões passam de um para o outro.
+O objeto que ganha eletrões fica negativo. O que perde eletrões fica positivo.
+Aproxime duas varetas carregadas. Se se repelem, têm a mesma carga. A repulsão é o único teste seguro.
+À volta de uma carga há um campo elétrico. Nessa região, outra carga sente uma força. As setas mostram o sentido da força numa carga positiva.
+@p5/cur
+Uma corrente elétrica é um fluxo de carga. Num metal, são eletrões que se movem.
+A corrente é a carga que passa num ponto num segundo.
+Passam 12 coulombs em 4 segundos. A corrente é de 3 amperes.
+Um amperímetro mede a corrente. Ligue-o em série, para toda a corrente passar por ele.
+A corrente convencional vai do positivo para o negativo. Os eletrões vão ao contrário, do negativo para o positivo.
+A corrente contínua, de uma pilha, corre sempre num sentido. A corrente alternada, da rede, muda sempre de sentido.
+@p5/vol
+Uma pilha realiza trabalho sobre a carga e empurra-a pelo circuito.
+Força eletromotriz é o trabalho realizado por uma fonte para mover uma unidade de carga por um circuito completo.
+Diferença de potencial é o trabalho realizado por uma unidade de carga ao passar por um componente.
+Ambas se medem em volts. Um volt é um joule por cada coulomb.
+Um voltímetro mede a diferença de potencial. Ligue-o em paralelo com o componente.
+O amperímetro liga-se em série. O voltímetro liga-se em paralelo.
+@p5/res
+A resistência diz como é difícil para a corrente passar.
+Uma diferença de potencial de 6 volts produz uma corrente de 2 amperes. A resistência é de 3 ohms.
+Mude o comprimento do fio e meça a tensão e a corrente.
+Um fio mais comprido tem mais resistência. Um mais grosso tem menos. Se duplicar o comprimento, duplica a resistência.
+Num fio de metal a temperatura constante, a corrente é proporcional à tensão. O gráfico é uma linha reta.
+O filamento de uma lâmpada aquece, por isso a resistência aumenta. A linha curva.
+@p5/pow
+Todos os aparelhos têm a potência na etiqueta.
+A potência é a corrente vezes a tensão.
+Uma lâmpada usa 0.5 amperes a 12 volts. A potência é de 6 watts.
+A energia é a corrente, vezes a tensão, vezes o tempo em segundos.
+Na conta da luz, a energia está em quilowatts-hora. É a potência em quilowatts vezes o tempo em horas.
+Um aquecedor de 2 quilowatts funciona 3 horas. São 6 quilowatts-hora. A 20 cêntimos cada, custa um euro e vinte.
+@p5/mag
+Um íman tem um polo norte e um polo sul. Polos iguais repelem-se e polos diferentes atraem-se.
+À volta de um íman há um campo magnético: uma região onde um polo magnético sente uma força.
+Fora do íman, as linhas vão do norte para o sul. Onde estão mais juntas, o campo é forte.
+Norte virado para sul: as linhas juntam-se e os ímanes atraem-se. Norte virado para norte: as linhas afastam-se e repelem-se.
+Ponha uma bússola pequena perto do íman, marque as duas pontas da agulha, avance e repita. Depois una os pontos.
+O ferro macio magnetiza-se facilmente e perde o magnetismo depressa. O aço mantém-no. Use aço para ímanes permanentes e ferro para eletroímanes.
+O ferro, o aço, o níquel e o cobalto são magnéticos. O cobre e o alumínio não.
+@p6/sym
+Os engenheiros de todo o mundo usam os mesmos símbolos para circuitos.
+Uma resistência limita a corrente. Uma resistência variável permite mudá-la, por exemplo para dar mais brilho a uma lâmpada.
+Um termístor muda com a temperatura. Quando aquece, a resistência diminui.
+Uma resistência dependente da luz muda com a luz. Com muita luz, a resistência é baixa.
+Um fusível derrete se a corrente for grande demais. Protege o circuito.
+Um díodo deixa passar a corrente só num sentido. Um díodo emissor de luz (LED) também, e dá luz.
+@p6/ser
+Num circuito em série, há só um caminho para a corrente.
+A corrente é igual em todos os pontos.
+As tensões nos componentes somadas dão a tensão da fonte.
+A resistência total é a soma de todas as resistências.
+Uma resistência de 4 ohms e uma de 8 em série dão 12 ohms. Com uma pilha de 6 volts, a corrente é de 0.5 amperes.
+Se uma lâmpada se funde, o caminho quebra-se e todas se apagam.
+@p6/par
+Num circuito em paralelo, a corrente tem mais de um caminho.
+A corrente da fonte é maior do que a de cada ramo. Os ramos somam-se.
+Cada ramo recebe a tensão completa da fonte.
+Duas resistências em paralelo têm menos resistência do que cada uma sozinha, porque há mais caminhos.
+Duas resistências de 6 ohms em paralelo dão 3 ohms.
+As lâmpadas de uma casa estão em paralelo. Cada uma recebe a tensão completa e, se uma se funde, as outras continuam acesas.
+@p6/haz
+A eletricidade da rede pode matar. Conheça os perigos.
+Se o plástico à volta de um fio está partido, pode tocar no metal e apanhar um choque elétrico.
+Demasiada corrente num cabo fino aquece-o. Pode começar um incêndio.
+A água conduz eletricidade. Nunca toque em interruptores com as mãos molhadas.
+Demasiadas fichas numa tomada puxam corrente a mais. É a sobrecarga.
+@p6/saf
+Um cabo da rede tem três fios: fase, neutro e terra.
+O interruptor tem de estar no fio de fase. Assim o aparelho é seguro quando está desligado.
+Um fusível é um fio fino. Se a corrente for grande demais, derrete e corta o circuito.
+O fusível deve ser um pouco maior do que a corrente normal. Se um aparelho usa 2.6 amperes, escolha um fusível de 3 amperes.
+Um disjuntor faz o mesmo, mas é mais rápido e pode voltar a ligar-se.
+Se o fio de fase toca na caixa de metal, passa uma grande corrente pelo fio de terra. O fusível derrete e ninguém apanha choque.
+Uma caixa de plástico não conduz. Por isso o aparelho não precisa de fio de terra.
+@p7/fld
+Um fio com corrente tem um campo magnético à volta.
+À volta de um fio reto, as linhas de campo são círculos. Estão mais juntas perto do fio, porque aí o campo é mais forte.
+Segure o fio com a mão direita. O polegar mostra a corrente. Os dedos mostram o campo.
+Inverta a corrente e o campo muda de sentido.
+Faça uma bobina: um solenoide. Agora o campo é como o de um íman em barra, com polo norte e polo sul.
+Dentro do solenoide, o campo é forte e uniforme.
+Ponha um núcleo de ferro macio no interior. O campo fica muito mais forte. Desligue a corrente e desaparece.
+Use uma corrente maior, mais voltas ou um núcleo de ferro.
+@p7/mot
+Ponha um fio entre dois ímanes e ligue a corrente. O fio move-se: há uma força sobre ele.
+Inverta a corrente ou o campo e a força muda de sentido. Inverta os dois e fica igual.
+Use a mão esquerda. Indicador: campo. Dedo médio: corrente. Polegar: força. Fazem todos ângulos retos.
+Numa bobina, a corrente sobe de um lado e desce do outro. Por isso um lado é empurrado para cima e o outro para baixo. A bobina roda.
+A cada meia volta, o comutador inverte a corrente na bobina. Assim a bobina continua a rodar no mesmo sentido.
+As escovas tocam no comutador e trazem a corrente para dentro e para fora.
+Uma corrente maior, mais voltas na bobina ou um íman mais forte fazem-na rodar mais depressa.
+@p7/ind
+Empurre um íman para dentro de uma bobina e a agulha move-se. Criou uma tensão.
+Mantenha o íman parado dentro da bobina. A agulha volta a zero.
+Puxe o íman para fora. A agulha move-se para o outro lado.
+Induz-se uma f.e.m. quando um condutor corta linhas de campo magnético ou quando muda o campo através de uma bobina.
+Mova o íman mais depressa, use um íman mais forte ou ponha mais voltas na bobina.
+A corrente induzida opõe-se sempre à mudança que a produz.
+@p7/gen
+Um gerador é uma bobina que roda num campo magnético. Os lados da bobina cortam as linhas de campo e induz-se uma tensão.
+Dois anéis coletores rodam com a bobina. As escovas tocam neles e levam a corrente ao circuito.
+Quando a bobina está horizontal, os lados cortam as linhas de campo mais depressa. A tensão é máxima.
+Quando está vertical, os lados movem-se ao longo das linhas. Não cortam nenhuma, por isso a tensão é zero.
+Rode a bobina mais depressa e os picos ficam mais altos e mais juntos.
+Um motor usa eletricidade para criar movimento. Um gerador usa movimento para criar eletricidade.
+@p7/tra
+Um transformador muda o valor de uma tensão alternada.
+Uma corrente alternada na bobina primária cria um campo magnético variável no núcleo de ferro. O campo variável induz uma tensão alternada na bobina secundária.
+Não funciona com corrente contínua, porque o campo não mudaria.
+Mais voltas na bobina secundária: a tensão sobe. Menos voltas: desce.
+A razão entre as tensões é igual à razão entre as voltas.
+230 volts, 1000 voltas na primária e 50 na secundária. A saída é de 11.5 volts.
+Enviamos a eletricidade a uma tensão muito alta. Assim a corrente é pequena e perde-se menos energia como calor nos cabos.
+@p8/atm
+Um átomo tem um núcleo minúsculo e positivo. Eletrões negativos movem-se à volta.
+O núcleo contém protões e neutrões. Tem quase toda a massa.
+O número de protões, Z, é o número de protões. O número de nucleões, A, é o número de protões e neutrões.
+Os isótopos de um elemento têm o mesmo número de protões mas números diferentes de neutrões.
+Na fissão, um núcleo grande divide-se em dois menores e liberta energia. Acontece nas centrais nucleares.
+Na fusão, dois núcleos pequenos juntam-se num maior. Acontece no Sol.
+@p8/det
+Há sempre alguma radiação à nossa volta. É a radiação de fundo.
+Vem do gás rádon, de rochas e edifícios, de alimentos e bebidas e dos raios cósmicos do espaço.
+Um detetor ligado a um contador mede a taxa de contagem, em contagens por segundo ou por minuto.
+Meça primeiro a radiação de fundo. Depois subtraia-a de todas as leituras.
+Mede 260 contagens por minuto. A de fundo é 20. Por isso a fonte dá 240.
+@p8/emi
+Um núcleo instável emite radiação. Há três tipos.
+Uma partícula alfa são dois protões e dois neutrões. A carga é mais dois. Ioniza muito, mas o papel trava-a.
+Uma partícula beta é um eletrão rápido do núcleo. A carga é menos um. Alguns milímetros de alumínio travam-na.
+Um raio gama é uma onda eletromagnética. Não tem carga nem massa. Só chumbo ou betão grosso trava a maior parte.
+Quanto mais uma radiação ioniza, menos penetra.
+As alfa e as beta desviam-se em sentidos opostos num campo elétrico ou magnético, porque têm cargas opostas. A gama não se desvia.
+Ponha papel, alumínio e chumbo em frente da fonte e veja a taxa de contagem.
+@p8/dec
+Ninguém sabe quando um núcleo vai decair. É aleatório e espontâneo.
+O decaimento radioativo é uma mudança num núcleo instável que emite partículas alfa, partículas beta ou radiação gama.
+No decaimento alfa, o núcleo perde dois protões e dois neutrões. O número de nucleões baixa quatro e o de protões baixa dois.
+No decaimento beta, um neutrão transforma-se num protão e num eletrão. O número de nucleões mantém-se e o de protões sobe um.
+Nos dois casos, o número de protões muda. Por isso torna-se um elemento diferente.
+A emissão gama não muda nenhum dos números. O núcleo só perde energia.
+@p8/hal
+Lance 100 dados e retire os seis. O número que resta diminui depressa no início, depois mais devagar.
+Meia-vida é o tempo que metade dos núcleos de um isótopo, em qualquer amostra, demora a decair.
+Comece em 80. Encontre 40 na curva e leia o tempo. É uma meia-vida. A meia-vida seguinte leva a 20.
+A meia-vida é de 8 dias. A taxa de contagem é 800. Após 24 dias passaram três meias-vidas: 400, 200, 100.
+Subtraia a radiação de fundo antes de calcular a meia-vida.
+@p8/use
+A radiação pode prejudicar células vivas. Mas também a usamos para salvar vidas.
+O uso depende do tipo de radiação e da meia-vida.
+Numa fábrica de papel, a radiação beta atravessa o papel. Se o papel é grosso demais, chegam menos partículas ao detetor.
+A radiação ionizante pode matar células, causar mutações e causar cancro.
+Reduza o tempo, mantenha uma grande distância e use proteção, como chumbo.
+Segure a fonte com pinças, nunca a aponte a pessoas e guarde-a numa caixa de chumbo.
+@p9/sol
+O Sistema Solar tem uma estrela, o Sol, e oito planetas em órbita à volta dele.
+Os quatro planetas interiores são pequenos e rochosos. Os quatro exteriores são grandes e feitos de gás.
+Entre Marte e Júpiter está a cintura de asteroides: milhares de pedaços de rocha.
+A gravidade do Sol mantém os planetas em órbita. Fica mais fraca com a distância.
+Um planeta mais longe do Sol move-se mais devagar e demora mais a dar a volta.
+Numa órbita, um planeta percorre dois pi r. Divida pelo tempo de uma órbita.
+A Terra roda sobre o seu eixo em 24 horas: dia e noite. Dá a volta ao Sol em cerca de 365 dias. O eixo é inclinado, por isso há estações.
+@p9/lig
+A luz é rápida, mas o espaço é enorme. Quando olha para uma estrela, vê luz antiga.
+A luz do Sol demora cerca de 500 segundos a chegar. São mais de oito minutos.
+Um ano-luz é a distância que a luz percorre num ano. É uma distância, não um tempo.
+A estrela mais próxima depois do Sol está a cerca de quatro anos-luz.
+No exame, nunca use ano-luz como um tempo.
+@p9/sun
+O Sol é uma estrela de tamanho médio. É feito sobretudo de hidrogénio e hélio.
+Irradia a maior parte da energia como infravermelhos, luz visível e ultravioleta.
+As estrelas funcionam com reações nucleares. Numa estrela estável, o hidrogénio transforma-se em hélio por fusão nuclear.
+A gravidade puxa para dentro. O gás quente empurra para fora. Numa estrela estável, os dois equilibram-se.
