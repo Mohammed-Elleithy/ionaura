@@ -1,0 +1,28 @@
+-- v95: questions added after the textbook check of P6 to P9
+insert into public.question_bank(chapter,qid,marks,kind,min_ms) values
+('p6','y1',1,'s',2500),
+('p6','y2',1,'s',2500),
+('p6','y3',1,'s',2500),
+('p6','y4',2,'s',4000),
+('p6','y5',1,'s',2500),
+('p6','y6',1,'s',2500),
+('p6','y7',1,'s',2500),
+('p7','y1',1,'s',2500),
+('p7','y2',2,'s',4000),
+('p7','y3',3,'s',4000),
+('p7','y4',1,'s',2500),
+('p7','y5',1,'s',2500),
+('p7','y6',1,'s',2500),
+('p8','y1',1,'s',2500),
+('p8','y2',1,'s',2500),
+('p8','y3',2,'s',4000),
+('p8','y4',2,'s',4000),
+('p8','y5',2,'s',4000),
+('p8','y6',1,'s',2500),
+('p8','y7',1,'s',2500),
+('p9','y1',2,'s',4000),
+('p9','y2',3,'s',4000),
+('p9','y3',1,'s',2500),
+('p9','y4',2,'s',4000),
+('p9','y5',1,'s',2500)
+on conflict (chapter,qid) do update set marks=excluded.marks,kind=excluded.kind,min_ms=excluded.min_ms;
