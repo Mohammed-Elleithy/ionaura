@@ -1,0 +1,69 @@
+/* Labels with lines for the simulators in the chapters and practicals. Runs after the lessons are loaded.
+   Each entry: 'chapter/SIM' or 'vl/practical': 'text@x,y|...' in the units of that drawing. A button hides or shows them. */
+(()=>{
+const L={
+'b4/ENZ':'substrate@180,66|active site@176,96|enzyme: a protein@90,170',
+'b5/PW':'lamp@40,114|pondweed@252,150|sodium hydrogencarbonate solution@205,195',
+'b8/MATCH':'antigen@180,76|pathogen@180,115',
+'b9/SPIRO':'trachea@186,30|lungs@140,70',
+'b9/DIFF':'oxygen molecules@60,60|thin wall of the alveolus@120,123|blood in the capillary@230,160',
+'b10/THERM':'hair@206,80|hair muscle@232,140|blood vessel near the skin@128,108|sweat gland@313,165',
+'b11/CYCLE':'muscle wall@46,86|lining of the uterus@70,92|egg@290,98',
+'b14/LITTER':'mesh bag@95,120|dead leaves@180,120|soil@320,190',
+'b15/FOREST':'trees hold the soil@112,100|soil@150,225|river@306,214',
+'p1/MOM':'pivot@180,112',
+'p3/GASBOX':'gas particles@90,60|piston@244,95',
+'p3/HEATIT':'particles@80,110',
+'p4/RAY':'normal@180,40|glass block@110,190',
+'p4/LENSIM':'converging lens@180,70|principal focus@216,129|principal axis@330,128',
+'p5/CHARGE':'insulating thread@250,50|hanging rod@250,130',
+'p5/OHM':'power supply@134,44|ammeter@338,92|wire being tested@170,170|voltmeter@218,236',
+'p6/BUILD':'battery@180,40|ammeter@16,70|lamp@118,200',
+'p7/INDUCE':'coil@194,110|sensitive meter@200,205',
+'p7/MOTOR':'magnet@50,60|axle@180,109|magnet@310,150',
+'p7/GENR':'magnet@34,40|rotating coil@100,56|lamp@280,56',
+'p7/TRANS':'iron core@180,30|primary coil@105,108|secondary coil@255,108',
+'p8/ABSORB':'detector@320,95',
+'c7/PHSIM':'test tube@151,60|solution@180,110',
+'c7/TITR':'clamp stand@48,60|burette with acid@117,85|tap@118,186|flask with alkali@118,286|white tile@165,303',
+'c7/SALTS':'beaker@110,90|acid@140,140|solid@180,188',
+'c8/ALK':'glass trough@20,110|water with indicator@180,170',
+'c8/HALO':'test tube@151,60|solution@180,120',
+'c9/MACID':'dilute acid@52,120|metal@305,187',
+'c9/FURN':'iron ore, coke, limestone@200,70|hot air pipe@112,206|brick furnace@276,150|tap hole@290,264',
+'c9/DISPL':'metal strip@180,44|beaker@91,78|salt solution@125,150',
+'c10/GREEN':'Sun@34,30|atmosphere with greenhouse gases@80,120|Earth@180,226',
+'c11/BROM':'test tube@151,60|aqueous bromine@180,130',
+'c12/IONS':'test tube@152,60|salt solution@180,160',
+'c12/GASES':'unknown gas@180,120|test tube@151,80',
+'vl/p3-rad':'thermometer@85,40|metal can@60,170',
+'vl/p3-cond':'metal rods@150,57|pin held by wax@270,66',
+'vl/b8-hand':'agar jelly@120,110|glass dish@66,120',
+'vl/c9-rust':'iron nail@70,150|oil@184,92|bung@292,36|drying agent@292,212',
+'vl/b9-yeast':'delivery tube@180,22|oil@95,111|yeast and glucose@95,165',
+'vl/c10-oxy':'gas syringe@73,87|copper@176,87|second syringe@292,87',
+'vl/b10-sweat':'thermometer@100,40|towel@70,140',
+'vl/c11-fuel':'thermometer@177,30|metal can with water@154,99|spirit burner@177,222|balance@230,262',
+'vl/p7-emag':'coil of wire@197,64|iron core@180,120|paper clips@180,222',
+'vl/p9-crater':'sand@292,254',
+'vl/p1-pend':'clamp@120,12',
+'vl/p1-dens':'measuring cylinder@204,60|water@250,190|balance@94,240',
+'vl/c2-chrom':'chromatography paper@180,90|start line@131,239|water@104,275',
+'vl/c7-cuso4':'dilute sulfuric acid@180,180|tripod@97,246|flame@180,250',
+'vl/b9-lime':'limewater@120,200|limewater@298,200'
+};
+let on=true;try{on=localStorage.getItem('ion-simlab')!=='0';}catch(e){}
+const n=v=>+(+v).toFixed(1);
+const draw=(q,w,h)=>{const k=w/360,A=q.split('|').map(z=>{const m=z.match(/^(.+)@([\d.]+),([\d.]+)$/);return{s:m[1],x:+m[2],y:+m[3],w:(m[1].length*6.6+14)*k};}).sort((a,b)=>a.y-b.y);const sum=a=>a.reduce((p,z)=>p+z.w+4,0);let U=A.filter(a=>a.y<h*.45),D=A.filter(a=>a.y>=h*.45);while(sum(U)>w-4&&U.length>1)D.unshift(U.pop());while(sum(D)>w-4&&D.length>1&&sum(U)+D[0].w<w-4)U.push(D.shift());
+ const lay=a=>{const f=Math.min(1,(w-4)/(sum(a)||1));a.sort((p,z)=>p.x-z.x);let e=2;a.forEach(z=>{z.f=f*k;z.w*=f;z.l=Math.max(e,z.x-z.w/2);e=z.l+z.w+4;});let r=w-2;for(let i=a.length-1;i>=0;i--){a[i].l=Math.min(a[i].l,r-a[i].w);r=a[i].l-4;}return a;};
+ return[[lay(U),-14*k,-4*k],[lay(D),h+15*k,h+4*k]].map(([a,y,e])=>a.map(z=>`<path d="M${n(z.l+z.w/2)} ${n(e)}L${z.x} ${z.y}" stroke="#fff" stroke-width="3.4" opacity=".8"/><path d="M${n(z.l+z.w/2)} ${n(e)}L${z.x} ${z.y}" stroke="#0f3d5e" stroke-width="1.4"/><circle cx="${z.x}" cy="${z.y}" r="2.8" fill="#0f3d5e" stroke="#fff"/><rect x="${n(z.l)}" y="${n(y-11*k)}" width="${n(z.w)}" height="${n(21*k)}" rx="6" fill="#0f3d5e"/><text x="${n(z.l+z.w/2)}" y="${n(y+4*k)}" font-size="${n(12.4*z.f)}" font-weight="700" text-anchor="middle" fill="#fff">${z.s}</text>`).join('')).join('');};
+const put=(el,q)=>{const s=el&&el.querySelector('svg[viewBox]');if(!s||s.dataset.lab)return;const[x,y,w,h]=s.getAttribute('viewBox').split(/[ ,]+/).map(Number),k=w/360;s.dataset.lab='1';const G='<g class="simlab" pointer-events="none">'+draw(q,w,h)+'</g>';let busy=false;
+ const box=()=>s.setAttribute('viewBox',on?`${x} ${n(y-28*k)} ${w} ${n(h+56*k)}`:`${x} ${y} ${w} ${h}`);
+ const add=()=>{if(busy)return;const g=s.querySelector('.simlab');if(on&&g===s.lastElementChild&&g)return;busy=true;if(g)g.remove();s.querySelectorAll('path[fill="none"][stroke="#333"][stroke-width="3"]').forEach(p=>{p.setAttribute('stroke','#54738a');});if(on)s.insertAdjacentHTML('beforeend',G);busy=false;};
+ new MutationObserver(add).observe(s,{childList:true});box();add();
+ const b=document.createElement('button');b.type='button';b.className='simlb';b.textContent='🏷️ Labels';b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;try{localStorage.setItem('ion-simlab',on?'1':'0');}catch(e){}b.setAttribute('aria-pressed',on);box();const g=s.querySelector('.simlab');if(g&&!on)g.remove();add();};s.insertAdjacentElement('afterend',b);};
+const wrap=(o,k,key)=>{const q=L[key];if(!q||!o[k]||o[k]._lab)return;const f=o[k].setup;o[k]={...o[k],_lab:1,setup(el,z){const r=f&&f.call(o[k],el,z);try{put(el&&el.querySelector?el:document,q);}catch(e){}return r;}};};
+(window.CHAPTERS||[]).forEach(c=>Object.keys(c.special||{}).forEach(k=>wrap(c.special,k,c.id+'/'+k)));
+if(window.P6&&P6.VL)Object.keys(P6.VL).forEach(k=>wrap(P6.VL,k,'vl/'+k));
+window.SIMLABS=L;
+})();

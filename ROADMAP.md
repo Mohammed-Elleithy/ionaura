@@ -187,7 +187,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: realistic + labelled practical pictures and simulators, electrolysis first (main session) 23 Dec 00:50. Do not edit labsteps.js, simulators or bench.js scenes
+WIP: none
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
@@ -200,3 +200,10 @@ Use them only as a model for level, style, mark allocation and topic spread; wri
 Note: tools/pages.py is behind the live public pages (school guide links, privacy and about edits were made by hand). Edit the .html files directly; do not run it without comparing.
 
 22 Dec (late): 4 more hands-on labs (19): c7-cuso4 and c2-salt (new 'prep' type in bench.js: one decision per step, poor choices change the product), p7-emag, c2-chrom; t117 covers them. Step pictures checked against the full method text.
+
+23 Dec (Mo's feedback: "bubbles with no labels", pour outside the bottle, "highly visual, highly labelled, realistic"):
+- ✅ Electrolysis simulator rebuilt in chapters/c4.js (ions, electrons, close-ups, half-equations, 5 electrolytes).
+- ✅ labsteps.js: realistic apparatus (gradients), labels with lines (NOTE table: '>text@x,y' = shown at the end, '<' = at the start), "What is happening" for all 369 steps; pour(x,..) = x is where the stream lands.
+- ✅ simlabs.js: labels with lines on 49 chapter and practical simulators, with a Labels button. Checked that no label gives away an answer.
+- ✅ Practicals page arranged by chapter with progress.
+- ⏳ Next: (1) the scenes in bench.js (26 virtual labs) to the same realistic, labelled style; (2) redraw the plainest simulators: C7 SALTS, C8 ALK/HALO, C9 DISPL, C11 BROM, C12 IONS/GASES, B5 PW, C10 WTR; (3) practicals for chapters that have none: B1 (microscope, onion cells), C3, C5 (temperature change), C6 (rate: marble and acid, thiosulfate, catalyst), P2 (power on stairs, efficiency).
