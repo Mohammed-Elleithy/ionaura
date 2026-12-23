@@ -11,7 +11,7 @@ async def main():
     await pg.click('#dT');await pg.wait_for_timeout(1500)
     await pg.click('[data-t="materials"]');await pg.wait_for_timeout(800)
     await pg.set_input_files('#mf','/tmp/Cells_worksheet.pdf');await pg.wait_for_timeout(1200)
-    await pg.click('.addl summary');await pg.fill('#lu','https://www.youtube.com/watch?v=abc');await pg.fill('#lt','Video: cells');await pg.click('#lf button');await pg.wait_for_timeout(800)
+    await pg.click('.addl summary:has-text("Add a link")');await pg.fill('#lu','https://www.youtube.com/watch?v=abc');await pg.fill('#lt','Video: cells');await pg.click('#lf button');await pg.wait_for_timeout(800)
     await pg.fill('.mdue >> nth=0','2026-12-17');await pg.dispatch_event('.mdue >> nth=0','change');await pg.wait_for_timeout(500)
     print('T:',(await pg.inner_text('#tb'))[:400].replace('\n',' | '))
     await pg.screenshot(path='/tmp/mat_t.png',full_page=True)
