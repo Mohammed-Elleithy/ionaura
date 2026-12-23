@@ -58,6 +58,9 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 - All textbook questions, practicals, activities, projects and practice questions, each with ✓ mark-scheme answers.
 - Interactive and never boring: animation, answers that appear on click, clickable quiz slides, a clickable menu. In the slideshow, everything hidden must also appear with the arrow key (he presents with the arrow), not only with a mouse click.
 
+- Keep one topic together: 3D picture slide, then the explanation or graph slide, then the textbook figure straight after. Do not copy the book's order when it splits a topic.
+- Send ONE final file. Before sending: run the audit (titles, animations, off-slide boxes, next-slide figures, every question answered), look at every slide, check against the list of his corrections. Never send versions one after another.
+
 **Website**
 - Same coverage as the book and syllabus, but with original wording, questions and pictures only.
 - TODO: page-by-page check of all 36 chapters against the book (only headings were checked before 23 Dec 2026). Record the result per chapter in CURRICULUM.md.
