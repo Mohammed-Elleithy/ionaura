@@ -188,7 +188,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
 WIP: hands-on labs 27-30 (c8-halo, b9-lime, p7-ind, b15-quad) in bench.js, scheduled session 23 Dec 02:40
-WIP: smart.js = interactive periodic table (#pt), Calculation gym (#eq), Balancing lab (#bal), search everything (main session) 23 Dec 02:30. Five-chapter practicals are DONE (73 practicals, 30 labs)
+WIP (main session, 23 Dec 02:50): marking written answers in engine.js/papers.js (new file mark.js). Not touching bench.js
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
