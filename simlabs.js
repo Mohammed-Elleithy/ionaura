@@ -44,7 +44,7 @@ const L={
 'vl/b9-yeast':'delivery tube@180,22|oil@95,111|yeast and glucose@95,165',
 'vl/c10-oxy':'gas syringe@73,87|copper@176,87|second syringe@292,87',
 'vl/b10-sweat':'thermometer@100,40|towel@70,140',
-'vl/c11-fuel':'thermometer@177,30|metal can with water@154,99|spirit burner@177,222|balance@230,262',
+'vl/c11-fuel':'thermometer@177,30|metal can with water@154,99|spirit burner@153,234|balance@251,260',
 'vl/p7-emag':'coil of wire@197,64|iron core@180,120|paper clips@180,222',
 'vl/p9-crater':'sand@292,254',
 'vl/p1-pend':'clamp@120,12',
