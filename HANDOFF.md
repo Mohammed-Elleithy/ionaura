@@ -6,6 +6,7 @@ Read this first, then `CURRICULUM.md` (every 0654 chapter and subtopic, with sta
 Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): every syllabus topic has content (40–60 original Cambridge-style questions, flashcards, worked examples), and the platform is the most impressive option for students, teachers, parents and schools. Work efficiently: one solid, tested, pushed piece of work per session.
 
 ## Rules that never change
+- Two chats work on this site. Before editing: `git pull --rebase`. Never save an older copy of `index.html` over the new one: change only your own lines. After publishing, `python3 tests/t146.py`, `t144.py` and `t147.py` must pass. New shared scripts go in the MUST list in `tools/bump.py`; new styles go in a .css file, not in index.html.
 - This repository is PUBLIC. Never write here: names of real schools or people, email addresses, prices, business plans or anything about students. Keep those in the private chat with the owner.
 - No adverts and no Google advert script anywhere on the site (removed 23 Dec 2026).
 - Database rules on storage.objects: always write `objects.name`, never just `name`, inside a sub-query (see migration_v100.sql).

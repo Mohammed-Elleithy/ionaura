@@ -45,10 +45,21 @@ with sync_playwright() as p:
             pg.eval_on_selector('#skp','e=>e.click()');pg.wait_for_timeout(110)
             if not pg.locator('#eng .qcard #skp').count():break
         print(w,lang,seen);assert opened and seen['with']>5 and seen['without']>3
-        go('#eq',900)
-        c=pg.locator('[data-cal],.eqc,a[href^="#eq-"],[data-eq]').first
-        if c.count():c.click();pg.wait_for_timeout(600)
-        if pg.locator('#eqi').count():assert pg.locator('.calcb').count()==1,'Error: equation practice'
+        for role in ('student','teacher'):
+            if role=='teacher':
+                pg.evaluate("document.getElementById('drs').click()");pg.wait_for_selector('#dT');pg.click('#dT');pg.wait_for_timeout(1200)
+            go('#eq',1000);opts=pg.evaluate("[...document.querySelectorAll('a[href^=\"#eq-\"]')].map(a=>a.getAttribute('href'))");assert opts,'Error: no formulas in the gym'
+            done=0
+            for o in opts[:6]:
+                go(o,700);assert pg.locator('.calcb:visible').count()==1,f'Error: no calculator in the gym before the arrangement is chosen {role} {o}'
+                if pg.locator('[data-f]').count():
+                    f=pg.evaluate("document.getElementById('app').dataset.form");pg.evaluate("f=>[...document.querySelectorAll('[data-f]')].find(b=>b.dataset.f===f).click()",f);pg.wait_for_timeout(300)
+                pg.wait_for_selector('#eqi');assert pg.locator('.calcb:visible').count()==1,f'Error: gym answer box without a calculator {role} {o}'
+                if not done:
+                    pg.locator('.calcb:visible').click();pg.wait_for_selector('.calcp');keys(pg,['6','×','7','=']);assert pg.inner_text('#cx')=='42';pg.screenshot(path=f'/tmp/gym_{role}_{w}.png');pg.click('.calcx')
+                done+=1
+            assert done>=4,'Error: too few gym questions checked'
+        pg.evaluate("document.getElementById('drs').click()");pg.wait_for_selector('#dS');pg.click('#dS');pg.wait_for_timeout(1000)
         go('#learn');assert not pg.locator('.calcb').count()
         pg.click('a[href="#calc"]');pg.wait_for_selector('.calcp');go('#home');assert not pg.locator('.calcp').count(),'Error: stays open on another page'
         if w<620:pg.click('#bmoreb');pg.wait_for_timeout(200);pg.click('#bmcalc');pg.wait_for_selector('.calcp');pg.click('.calcx')
