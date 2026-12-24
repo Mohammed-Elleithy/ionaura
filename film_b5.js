@@ -68,5 +68,6 @@ IonFilm.add('immune',{worlds:{sp:{...L0,bg:['#23485e','#060e14'],fog:['#12303f',
 {w:'vi',id:'v3',c:[[3.4,1.8,9.6,0,0,0],[2.0,1.2,8.6,0,0,0]],v:{ab:'ok'},hold:5,sc:'0.000 1 mm',say:'And there is a clever trick. Give the body a harmless form of the pathogen, or only its antigens. | The lymphocytes learn, and memory cells stay, but you do not get the disease. | This is a vaccination. | And when most people are immune, the disease cannot spread.'},
 {w:'sp',x:'out',c:[[1.0,.6,7.0,0,0,-2],[-5.0,2.2,13.0,0,0,-1]],hold:6.5,sc:'0.01 mm',say:'So your body is never alone in this fight. | Clean water. Clean hands. Clean food. Good treatment of waste and sewage. | The best way to win is to stop the invaders before they arrive.'}
 ]});
+Object.assign(IonFilm.W,{bact,yab});
 function near(D,z0,rr){const q=D.map(d=>d[0].position).filter(p=>p.z>-4&&p.z<3&&Math.abs(p.y)<2&&p.x>-1&&p.x<3.5).sort((a,b)=>b.z-a.z)[0];return q?[q.x,q.y+rr,q.z]:null;}
 })();
