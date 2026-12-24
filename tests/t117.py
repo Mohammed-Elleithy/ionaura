@@ -4,7 +4,7 @@ import os,sys,time,json
 SH=os.environ.get('SHOT','/tmp/t117_')
 QUAL=['b3-food','c12-ions','b6-amy','c9-disp','c8-halo','c12-gas']
 PREP=['c7-cuso4','c2-salt','c3-mgo','b1-onion','c12-dist','c9-carb']
-ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens','p7-emag','c2-chrom','p4-refr','b4-ph','c9-acid','p3-heat','p6-ser','c6-thio','c6-marble','b9-lime','p7-ind','b15-quad','c1-ions','c6-cat','c7-tabs','p4-rip']
+ALL=['p1-spring','p5-ohm','b2-osm','c1-cool','p4-lens','c7-titr','b4-temp','p1-pend','b5-light','b7-pot','p3-rad','c4-cu','p1-dens','p7-emag','c2-chrom','p4-refr','b4-ph','c9-acid','p3-heat','p6-ser','c6-thio','c6-marble','b9-lime','p7-ind','b15-quad','c1-ions','c6-cat','c7-tabs','p4-rip','b2-sa','c5-temp']
 IDS=sys.argv[1:] or ALL
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
@@ -98,7 +98,7 @@ with sync_playwright() as p:
         pg.locator(f'[data-c="{J(f"IonBench.X[`{id}`].con.a")}"]').click();pg.click('#bnx');pg.wait_for_selector('.brep');sc=pg.inner_text('.bsco');pg.screenshot(path=SH+id+'_4.png')
         t=pg.inner_text('#lbench');assert X['minR']<3 or 'You left it out' in t,t;assert 'NaN' not in t and 'undefined' not in t,t
         pg.click('#bsv');pg.wait_for_selector('.rin');R=pg.eval_on_selector_all('.rin','x=>x.map(i=>i.value)');f=sum(1 for r in R if r);print(id,sc,f,'/',len(R));assert f>=len(R)*.5 and not any('NaN' in r or 'undefined' in r for r in R),R
-        assert pg.locator('#lgr svg').count() or id in('c7-titr','b7-pot','c4-cu','p1-dens','c2-chrom','c9-acid','p6-ser','b9-lime','p7-ind','b15-quad','c7-tabs'),id
+        assert pg.locator('#lgr svg').count() or id in('c7-titr','b7-pot','c4-cu','p1-dens','c2-chrom','c9-acid','p6-ser','b9-lime','p7-ind','b15-quad','c7-tabs','c5-temp'),id
     # phone: no sideways scroll in any phase
     pg.set_viewport_size({'width':390,'height':800});J("location.hash='#lab-p1-spring'");pg.wait_for_timeout(500);pg.click('[data-ls="5"]');pg.wait_for_selector('.bplan')
     for i in range(2): pg.click(f'[data-p="{i}~1"]')

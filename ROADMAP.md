@@ -187,6 +187,7 @@ WIP: film for B11 Reproduction 24 Dec 02:45
 - WIP: films in the new style: wire, motor, waves, nucleus, universe, then new films c3 c5 c6 c7 c8 c10 c12 p1 p2 p3 p6 b13 b14 b15 (films session, 24 Dec)
 
 35. ✅ Film for B11 Reproduction, 'Making new life' (24 Dec, t148): 14 shots, 5:09, every section (strawberry runners and clones, gametes and fertilisation, the flower taken apart, a bee pollinates and a pollen tube grows, wind-pollinated grass, a seed germinating in cut-away soil, sperm and egg cell adaptations, puberty and a 28-day cycle with the lining of the uterus, HIV); voice, music and thumbnail. Made in the old style (one picture per shot): to be redone in the new style with the other old films.
+36. ✅ Two more hands-on labs (43 in all, t117; 24 Dec 04:35): agar cubes (B2, three cube sizes in acid, the pink fades from the outside in with a cut-open close-up, stop the clock when no pink is left, surface area : volume calculation, graph of mean time) and temperature changes (C5, four reactions in a polystyrene cup, read the start and the highest/lowest temperature, bar chart with a fall below zero, arrows for thermal energy given out or taken in; an open beaker or reading too early makes the changes too small). Public pages say 43. Note: tests/t95.py fails at the exam calculator (it still presses the old [data-c] keys; the calculator was replaced by calc.js on 24 Dec): the test needs updating, not caused by the labs.
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)

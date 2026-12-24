@@ -68,7 +68,7 @@ All 36 chapters were compared with every objective of the official 0654 syllabus
 24 Dec: B11 Reproduction has its film ('Making new life', all eight sections). The list of chapters still without a film is in HANDOFF.md.
 
 ## Hands-on labs (bench.js)
-41 labs where the student plans, measures and concludes. 23 Dec: added C8 halogen displacement, B9 inspired and expired air (limewater), P7 electromagnetic induction, B15 quadrats; later C12 testing for gases (unknown gases, four tests each).
+43 labs where the student plans, measures and concludes. 23 Dec: added C8 halogen displacement, B9 inspired and expired air (limewater), P7 electromagnetic induction, B15 quadrats; later C12 testing for gases (unknown gases, four tests each); 24 Dec: B2 agar cubes (surface area and diffusion), C5 temperature changes in reactions.
 
 ## Textbook check (23 December 2026)
 Done for all 36 chapters: every key word the book defines, and every line of the "I can" list at the end of each chapter (about 850 key words), was compared with the website, then the gaps were compared with the 2028–2029 syllabus. B1 and B4 were also read page by page.
