@@ -16,20 +16,22 @@ def say(k,y):
         o.append(voice.one(k,p))
         if i<len(P)-1:o.append(np.zeros(int(.36*SR),np.float32))
     return np.concatenate(o)
+# films with the new, more natural voice (tools/voice2.py): the whole piece between two | marks is spoken in one breath
+NEW=set(['forces'])
 k=None
 for id,S in F.items():
-    h=hashlib.md5(json.dumps([S,LEAD,GAP,HOLD,voice.SPEED,voice.ver(id)]).encode()).hexdigest()[:10]
+    h=hashlib.md5(json.dumps([S,LEAD,GAP,HOLD,voice.SPEED,'v2-1' if id in NEW else voice.ver(id)]).encode()).hexdigest()[:10]
     if sys.argv[1:] and id not in sys.argv[1:]:continue
     if old.get(id,{}).get('h')==h and os.path.exists(R+f'/audio/film-{id}-{h}.mp3'):continue
-    if k is None:
-        k=voice.engine()
+    if id in NEW:import voice2
+    elif k is None:k=voice.engine()
     A=[];p=0;at=[];st=[];en=[]
     def z(s):
         global p;n=int(s*SR);A.append(np.zeros(n,np.float32));p+=n
     for s in S:
         at.append(round(p/SR,2));z(s.get('lead') or LEAD);a1=[];e1=[]
         for y in [y.strip() for y in s['say'].split('|') if y.strip()]:
-            a=say(k,y);a1.append(round(p/SR,2));A.append(a);p+=len(a);e1.append(round(p/SR,2));z(GAP)
+            a=voice2.say(spoken(y)) if id in NEW else say(k,y);a1.append(round(p/SR,2));A.append(a);p+=len(a);e1.append(round(p/SR,2));z(.75 if id in NEW else GAP)
         z(s['hold']*.85 if s.get('hold') is not None else HOLD);st.append(a1);en.append(e1)
     w=np.concatenate(A);w=w/max(.01,np.abs(w).max())*.9;sf.write('/tmp/tts/film.wav',w,SR)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/tts/film.wav','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','24000','-ac','1','-c:a','libmp3lame','-b:a','40k',R+f'/audio/film-{id}-{h}.mp3'],check=True)

@@ -63,6 +63,13 @@ const card=()=>{if(inApp()||!matchMedia('(max-width:900px)').matches)return'';co
 let ct=0;const cardIn=n=>{clearTimeout(ct);if(!me||!/^(#home)?$/.test(location.hash)||$('getcard'))return;const w=D.querySelector('#app > .band .wrap');if(w&&!D.querySelector('#app > .loading')){const td=$('today');td?td.insertAdjacentHTML('afterend',card()):w.insertAdjacentHTML('afterbegin',card());cardOn();}else if(n>0)ct=setTimeout(()=>cardIn(n-1),500);};
 const cardOn=()=>{const b=$('gcx');if(b)b.onclick=()=>{ls('ion-app-later',String(Date.now()));$('getcard').remove();};};
 
+/* ---------- a new version of Ionaura ----------
+   An open tab, or a page that the browser brings back with Back, may be an old version. We look for a new one from time to time; when there is one, the next page that is opened loads it. */
+const verOf=t=>(t.match(/film\.js\?v=(\d+)/)||[])[1],mine=verOf([...D.scripts].map(q=>q.src).join(' '));let vt=0,fresh=false;
+const look=async()=>{if(!mine||fresh||navigator.onLine===false||Date.now()-vt<120e3)return;vt=Date.now();try{const r=await fetch(location.pathname+'?look='+Date.now(),{cache:'no-store'});const v=r.ok&&verOf(await r.text());if(v&&v>mine)fresh=true;}catch(e){}};
+addEventListener('hashchange',()=>{if(fresh&&!/^#(hw|chq|paper|play|live|solo)/.test(location.hash)){let last=0;try{last=+sessionStorage.getItem('ion-upd')||0;sessionStorage.setItem('ion-upd',String(Date.now()));}catch(e){return;}if(Date.now()-last>300e3)location.reload();}else look();});
+addEventListener('visibilitychange',()=>{if(!D.hidden)look();});addEventListener('pageshow',e=>{if(e.persisted)look();});setTimeout(look,150e3);
+
 /* ---------- keep the site on this device ---------- */
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')&&!/^\/demo\//.test(location.pathname))addEventListener('load',async()=>{try{await navigator.serviceWorker.register('/sw.js');const r=await navigator.serviceWorker.ready;setTimeout(()=>{if(navigator.onLine!==false&&r.active)r.active.postMessage('keep');},4000);}catch(e){}});
 window.IonApp={nav,badge,view,inApp};

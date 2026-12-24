@@ -1,0 +1,5 @@
+car.glb   Car Concept, model by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
+          Changed for Ionaura: smaller textures, fewer triangles, no logos or number plate, other paint colours. From github.com/KhronosGroup/glTF-Sample-Assets
+cone.glb  Traffic Cone, (c) 2024 hinndia, CC BY 4.0, and Poly Haven (CC0). Made smaller. From github.com/KhronosGroup/glTF-Sample-Assets
+*.exr     Photographs of places, CC0 1.0 (Poly Haven, from the npm package @pmndrs/assets).
+Voice of the new films: Pocket TTS by Kyutai (CC BY 4.0), a computer voice.

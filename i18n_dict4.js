@@ -275,7 +275,7 @@ I18N.add({
 "Films":["Filmes", "Películas"],
 "🎥 Films":["🎥 Filmes", "🎥 Películas"],
 "← Films":["← Filmes", "← Películas"],
-"One film for every chapter, in the order of the curriculum.":["Um filme para cada capítulo, pela ordem do currículo.","Una película para cada capítulo, en el orden del currículo."],"Open the chapter":["Abrir o capítulo","Abrir el capítulo"],
+"Continue where you stopped":["Continuar de onde ficou","Continuar donde lo dejaste"],"Parts of the film":["Partes do filme","Partes de la película"],"One film for every chapter, in the order of the curriculum.":["Um filme para cada capítulo, pela ordem do currículo.","Una película para cada capítulo, en el orden del currículo."],"Open the chapter":["Abrir o capítulo","Abrir el capítulo"],
 "Slow journeys inside things that you cannot see":["Viagens lentas ao interior do que não se vê", "Viajes lentos al interior de lo que no se ve"],
 "Slow journeys inside things that you cannot see. Pause at any time and drag to look around.":["Viagens lentas ao interior do que não se vê. Pause quando quiser e arraste para olhar à volta.", "Viajes lentos al interior de lo que no se ve. Pausa cuando quieras y arrastra para mirar alrededor."],
 "Pause and drag the picture to look around.":["Pause e arraste a imagem para olhar à volta.", "Pausa y arrastra la imagen para mirar alrededor."],
