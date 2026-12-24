@@ -157,7 +157,7 @@ const mount=(root,o)=>{
   if(run[q.id]&&!retry&&q.ty!=='drill'){cur.done=true;if($('mka')){$('mka').remove();$('chk').className='btn p';}$('fb').innerHTML=run[q.id].fb||'';$('chk').hidden=false;$('chk').textContent=i<pool.length-1||o.flow?'Next question':(HW?'Finish homework':'See my results');
    if(!HW){const t=document.createElement('button');t.className='btn g';t.textContent='Try again (practice)';t.onclick=()=>render(true);$('chk').after(t);}
    box.querySelectorAll('.qcard input,.qcard select,.qcard textarea,[data-o],[data-sb],[data-qc],[data-u],[data-d],#undo,#clr').forEach(el=>el.disabled=true);}
-  const top=box.getBoundingClientRect().top;if(top<0||top>innerHeight*0.6)box.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});};
+  if(o.calm){o.calm=0;return;}/* the chapter opens at its film */const top=box.getBoundingClientRect().top;if(top<0||top>innerHeight*0.6)box.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});};
  /* second, stronger hint: starts the answer but never gives all of it. try=true only checks that there is one */
  const hint2=(q,test)=>{if(q.ty==='mcq'){const w=q.o.map((_,k)=>k).filter(k=>k!==q.a);if(test)return true;const k=w[Math.floor(Math.random()*w.length)],b=box.querySelector(`[data-o="${k}"]`);if(!b)return'';b.disabled=true;b.classList.add('hout');if(cur.sel===k){cur.sel=null;b.setAttribute('aria-pressed',false);}return`It is not <b>${'ABCD'[k]}</b>. Now choose from the other three.`;}
   if(q.ty==='num'){const x=String(q.ex||''),i=x.lastIndexOf('='),l=x.slice(0,i).trim();if(i<4||!/[×÷+−\-*/]/.test(l)||new RegExp('(^|[^0-9.])'+String(q.a).replace('.','\\.')+'([^0-9]|$)').test(l))return'';return`Start of the working: ${l} = <b>?</b>`;}

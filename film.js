@@ -11,12 +11,23 @@ const TM=()=>window.FILM_TIMES||{};
 /* id, chapter, topics, title, one line, file, 3D model */
 const LIST=[
 ['cell','b1',['cells'],'Journey into a cell','From your skin to the DNA that made you','b3','cell-animal'],
+['food','b3',['carb','lip','pro','test'],'You are what you eat','The large molecules inside your food, and inside you','b5','starch'],
+['enzyme','b4',['cat','how','fac'],'The machines of life','Enzymes, and why they need the right conditions','b5','enzyme'],
+['root','b2',['osm','act','cmp'],'How a plant drinks','Osmosis, one water molecule at a time','b4','membrane'],
 ['leaf','b5',['leaf','photo'],'Journey into a leaf','From a tree, through a tiny gate, to the place where sugar is made','b','leaf'],
 ['gut','b6',['sys','dig','abs'],'Journey through the gut','What happens to a piece of bread after you swallow it','b2','gut'],
 ['blood','b7',['heart','ves','blood'],'One trip around the body','Follow a red blood cell from the heart and back again','b2','heart'],
+['immune','b8',['path','def','ctrl','imm','vac'],'The invaders','How disease spreads, and how your body fights back','b5','virus'],
 ['lungs','b9',['sys','exch'],'One breath','Follow the oxygen from the air into your blood','b2','lungs'],
+['nerves','b10',['ner','hor','hom','skn'],'Faster than thinking','How your body feels, reacts, and stays in balance','b6','neurone'],
+['genes','b12',['chr','div','wrd','crs','ped'],'From one cell to you','Genes, inheritance, and why you are different','b6','dna'],
+['water','c1',['states','diff'],'Ice, water, steam','The same molecules, three different worlds','c2','states'],
 ['salt','c2',['ion','atom'],'A grain of salt','Why it is a cube, and what happens in water','c1','nacl'],
+['ions','c4',['ely'],'Splitting with electricity','What the ions do when the current is on','c2','electrolysis'],
+['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','p4','waves'],
 ['wire','p5',['cur','res'],'Inside a wire','Follow the electrons from the battery to the light','p1','magnet'],
+['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','p4','motor'],
+['nucleus','p8',['emi','dec','hal'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','p3','nucleus'],
 ['universe','p9',['sol','lig','sun','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2','solar']
 ].map(a=>({id:a[0],ch:a[1],secs:a[2],t:a[3],d:a[4],f:a[5],m:a[6]})).filter(l=>(window.FILM_TIMES||{})[l.id]||/_f\.html/.test(location.pathname));/* a film appears when its voice is ready */
 const F={},have={};
@@ -80,7 +91,9 @@ const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)ret
   Sc.add(new T.HemisphereLight(w.sky??0xffffff,w.ground??0x445566,w.amb??.7));const ky=w.key||{};const kl=new T.DirectionalLight(ky.c??0xfff3dd,ky.i??2.4);kl.position.set(...(ky.p||[4,8,5]));if(ky.sh!==0){kl.castShadow=true;const r=ky.r||7;kl.shadow.mapSize.set(1024,1024);kl.shadow.bias=-.0006;kl.shadow.normalBias=.04;Object.assign(kl.shadow.camera,{left:-r,right:r,top:r,bottom:-r,far:40});}Sc.add(kl);const rl=new T.DirectionalLight(w.rim??0x9fd8ff,w.rimi??.9);rl.position.set(-5,2,-7);Sc.add(rl);Sc.add(rt);
   const K=more(Ion3D.kit(rt));K.scene=Sc;K.cam=cam;K.S=Math.sin;K.C=Math.cos;const x={K,S:Sc,def:w,rt};
   /* use a model of the 3D lab inside a film */
-  x.use=(mid,v={},p,sc)=>{const d=Ion3D.M[mid],g=new T.Group(),st={t:0,dt:0,play:true,v:{}};(d.ui||[]).forEach(c=>{if(c.k)st.v[c.k]=c.v;});Object.assign(st.v,v);if(p)g.position.set(...p);if(sc)g.scale.setScalar(sc);K.cur.add(g);const k=Ion3D.kit(g);k.st=st;k.scene=Sc;k.cam=cam;const a=d.build(k,st)||{};for(const q in v)if(a.set)a.set(q,v[q]);return{g,st,parts:k.parts,at:q=>{const P=k.parts.find(z=>z.k===q);if(!P||!P.at)return null;const o=new T.Vector3();P.at.isObject3D?P.at.getWorldPosition(o):g.localToWorld(o.copy(P.at));return o.toArray();},tick:(t,dt)=>{st.t=t;st.dt=dt;if(a.tick)a.tick(t,dt);}};};
+  x.use=(mid,v={},p,sc)=>{const d=Ion3D.M[mid],g=new T.Group(),st={t:0,dt:0,play:true,v:{}};(d.ui||[]).forEach(c=>{if(c.k)st.v[c.k]=c.v;});Object.assign(st.v,v);if(p)g.position.set(...p);if(sc)g.scale.setScalar(sc);K.cur.add(g);const k=Ion3D.kit(g);k.st=st;k.scene=Sc;k.cam=cam;const a=d.build(k,st)||{};for(const q in v)if(a.set)a.set(q,v[q]);return{g,st,m:a,set:(q,z)=>{st.v[q]=z;if(a.set)a.set(q,z);},parts:k.parts,at:q=>{const P=k.parts.find(z=>z.k===q);if(!P||!P.at)return null;const o=new T.Vector3();P.at.isObject3D?P.at.getWorldPosition(o):g.localToWorld(o.copy(P.at));return o.toArray();},tick:(t,dt)=>{st.t=t;st.dt=dt;if(a.tick)a.tick(t,dt);}};};
+  /* a 3D model on a quiet stage with floating dust. A shot sets the model with v:{key:value or p=>value}; hide:['part'] */
+  x.stage=(mid,v={},o={})=>{const m=x.use(mid,v,o.p,o.sc),d=K.dust(o.n||170,o.b||[-8,-4,-6,8,6,6],o.dust||0xcfe6ff,.05,.5);if(o.floor!==undefined)K.put(null,new T.PlaneGeometry(80,80),K.mat(o.fc||0x16222a,{r:.85,env:.25}),[0,o.floor,0],[-Math.PI/2,0,0]);if(o.glow)K.glow(o.glow,o.gs||14,[0,.5,-6],o.go||.22);let k0=-1,u=o.t0||4;const cur={};return{m,at:(q,dy=0)=>{const a=m.at(q);return a?[a[0],a[1]+dy,a[2]]:null;},tick(t,s){d.tick(t);u+=s.dt;const V=s.shot.v||{};for(const q in V){const z=typeof V[q]==='function'?V[q](s.p,s.s):V[q];if(cur[q]!==z){cur[q]=z;m.set(q,z);}}m.tick(u,s.dt);if(o.tick)o.tick(t,s,m);}};};
   const b=w.build(K,x)||{};x.o=b;x.tick=b.tick||(()=>{});x.p=(L,i)=>{const m=L[i][0]||L[i];return[m.position.x,m.position.y+(b.lh??.3),m.position.z];};return x;};
  for(let i=0;i<names.length;i++){wait.querySelector('u').style.width=(i/names.length*100)+'%';await new Promise(r=>setTimeout(r,o.shot?0:30));if(dead||!el.isConnected){kill();return;}W[names[i]]=build(names[i]);}
  const key=k=>{const s=S[k];if(s._c)return s._c;let c=s.c.map(a=>a.slice());if(!s.cut&&k>0&&S[k-1].w===s.w){const q=key(k-1);c.unshift(q[q.length-1]);}if(c.length<2)c.push(c[0].slice());return s._c=c;};
@@ -129,6 +142,8 @@ const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)ret
 const CHN={b:'Biology',c:'Chemistry',p:'Physics'};
 const card=(l,d)=>`<a class="fmcd" href="#film-${l.id}"><i style="background-image:url(${BASE}img/film/${l.id}.webp)"></i><span class="fmp">${d[l.id]?'✓':'▶'}</span><b>${esc(l.t)}</b><small>${esc(l.d)}</small><em>${TM()[l.id]?mmss(TM()[l.id].d):''}</em></a>`;
 const hub=app=>{stop();const d=get('done',{});app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#learn" class="back">← Curriculum</a><h1>🎥 Films</h1><p>Slow journeys inside things that you cannot see. Pause at any time and drag to look around.</p></div></div></section><section class="band"><div class="wrap">${['b','c','p'].map(k=>{const l=LIST.filter(x=>x.ch[0]===k);return l.length?`<h2>${CHN[k]}</h2><div class="fmgr">${l.map(x=>card(x,d)).join('')}</div>`:'';}).join('')}</div></section>`;};
+/* the film of a chapter, at the top of the chapter page */
+const banner=ch=>LIST.filter(l=>l.ch===ch).map(l=>`<section class="band fmbn"><div class="wrap"><a class="fmch" href="#film-${l.id}"><i style="background-image:url(${BASE}img/film/${l.id}.webp)"><span class="fmp">▶</span></i><div><small>🎥 <span>The film of this chapter</span></small><b>${esc(l.t)}</b><p>${esc(l.d)}</p><em>${TM()[l.id]?mmss(TM()[l.id].d):''}</em></div></a></div></section>`).join('');
 const view=(app,id,o={})=>{const L=LIST.find(x=>x.id===id);if(!L)return hub(app);app.innerHTML=`<section class="hero sm m3h"><div class="hw2"><div><a href="#films" class="back">← Films</a><h1>${esc(L.t)}</h1><p>${esc(L.d)}</p></div></div></section><section class="band fmbd"><div class="wrap"><div id="fmz"></div><p class="note">Pause and drag the picture to look around.</p></div></section>`;return mount(app.querySelector('#fmz'),id,o);};
-return{loud,panel,LIST,F,add:(id,d)=>{F[id]=d;},mount,hub,view,stop,card:l=>card(l,get('done',{})),of:(c,s)=>LIST.filter(x=>x.ch===c&&(!s||x.secs.includes(s)))};
+return{loud,panel,LIST,F,add:(id,d)=>{F[id]=d;},mount,banner,hub,view,stop,card:l=>card(l,get('done',{})),of:(c,s)=>LIST.filter(x=>x.ch===c&&(!s||x.secs.includes(s)))};
 })();

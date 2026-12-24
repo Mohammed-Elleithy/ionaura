@@ -296,7 +296,7 @@ I18N.add({
 "Voice":["Voz","Voz"],
 "Volume":["Volume","Volumen"],
 "Volume of the voice and the music":["Volume da voz e da música","Volumen de la voz y de la música"],
-"Language":["Idioma","Idioma"],"#/# complete":["#/# concluídas","#/# completadas"],"asked today":["pediu hoje","lo pidió hoy"],"asked yesterday":["pediu ontem","lo pidió ayer"],"asked # days ago":["pediu há # dias","lo pidió hace # días"],
+"The film of this chapter":["O filme deste capítulo","La película de este capítulo"],"Language":["Idioma","Idioma"],"#/# complete":["#/# concluídas","#/# completadas"],"asked today":["pediu hoje","lo pidió hoy"],"asked yesterday":["pediu ontem","lo pidió ayer"],"asked # days ago":["pediu há # dias","lo pidió hace # días"],
 "Didn't understand":["Não perceberam", "No lo entendieron"],
 "Looking for difficult questions…":["A procurar perguntas difíceis…", "Buscando preguntas difíciles…"],
 "Questions where your students pressed":["Perguntas em que os seus alunos carregaram em", "Preguntas en las que sus alumnos pulsaron"],
