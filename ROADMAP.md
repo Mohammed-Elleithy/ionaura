@@ -183,8 +183,9 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25a. ✅ Live polls in class (v77, t109) · Weekly homework plan (Homework > Weekly plan, t110)
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
-WIP: film for B11 Reproduction 24 Dec 02:45
 WIP: films redone in the new style (one picture per sentence): cell, immune, genes, root, leaf, enzyme, food (films session, from 24 Dec 03:30)
+
+35. ✅ Film for B11 Reproduction, 'Making new life' (24 Dec, t148): 14 shots, 5:09, every section (strawberry runners and clones, gametes and fertilisation, the flower taken apart, a bee pollinates and a pollen tube grows, wind-pollinated grass, a seed germinating in cut-away soil, sperm and egg cell adaptations, puberty and a 28-day cycle with the lining of the uterus, HIV); voice, music and thumbnail. Made in the old style (one picture per shot): to be redone in the new style with the other old films.
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
