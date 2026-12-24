@@ -115,7 +115,6 @@ table:[
 count:[
 [/^Begin with one/,{lab:[[[0,0,2],'oxygen: 1 atom',[0,.4,.4]],[[0,0,4],'hydrogen: 2',[-1.0,-.4,.3]]]}],
 [/^Carbon dioxide has/,{lab:[[[0,0,1.4],'carbon: 1 atom',[0,.35,.4]],[[0,0,3],'oxygen: 2 atoms',[1.1,-.2,.4],'dn']]}],
-[/^And the large numbers/,{lab:[[[0,0,2],'1 methane',[-4,.9,.4]],[[0,0,3.2],'2 oxygen',[-1.6,1.4,.4]],[[0,0,5],'1 carbon dioxide',[2.1,.4,.5]],[[0,0,6.4],'2 water',[4.9,1.3,.4],'dn']],ar:[{j:[0,0,3.6],p:[[-.45,.05,1.0],[.0,.05,1.0],[.5,.05,1.0]],c:0xffffff,at:.5,n:0}]}],
 [/^So, how many/,{lab:[[[0,0,2.6],'mass ÷ 18 = moles',[.4,.6,1.0]]]}],
 ],
 water:[
@@ -152,7 +151,7 @@ genes:[
 [/^To make egg cells/,{lab:[[[1,1,.6],'one pair',[-.3,1.1,.7]],[[3,3,1.4],'haploid: one from every pair',[-2.4,2.6,.7],'dn']]}],
 [/^An egg cell always/,{lab:[[[3,3,1],'one half: XX',[-4.6,1.9,.6]],[[3,3,1.8],'one half: XY',[1.6,-1.0,.8]]]}],
 [/^Now look at two pea/,{lab:[[[1,1,2.4],'all tall: Tt',[-2.0,-1.4,1.0]],[[2,2,.6],'dominant',[-4.9,-1.4,1.0]],[[3,3,.6],'recessive: hidden',[1.7,-1.4,1.0]]]}],
-[/^Take two of these/,{lab:[[[0,0,1.6],'heterozygous: Tt',[-2.5,2.3,.3],'dn'],[[2,2,.6],'one T is enough: tall',[1.0,-1.2,1]],[[3,3,.8],'tt: short',[4.0,-1.2,1]],[[4,4,.4],'3 tall : 1 short',[0,.6,.6]]]}],
+[/^Here are the same plants/,{lab:[[[0,0,1.6],'heterozygous: Tt',[-2.5,2.3,.3],'dn'],[[2,2,.6],'one T is enough: tall',[1.0,-1.2,1]],[[3,3,.8],'tt: short',[4.0,-1.2,1]],[[4,4,.4],'3 tall : 1 short',[0,.6,.6]]]}],
 [/^And if one parent/,{lab:[[[0,0,1],'Tt',[-2.6,2.3,.3],'dn'],[[0,0,1.8],'tt',[2.4,1.0,.3]],[[1,1,2.4],'1 tall : 1 short',[0,.6,.6]]]}],
 [/^You can follow/,{lab:[[[3,3,.6],'has the disease: 1 of 4',[-1.0,.4,.6]]]}],
 [/^Half from your/,{lab:[[[0,0,.4],'egg: 23',[-1.4,1.4,1]],[[0,0,1.6],'sperm: 23',[2.0,1.0,.8]]]}],
