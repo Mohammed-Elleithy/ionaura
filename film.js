@@ -10,35 +10,41 @@ const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src
 const TM=()=>window.FILM_TIMES||{};
 /* id, chapter, topics, title, one line, file, 3D model */
 const LIST=[
-['cell','b1',['chars','cells','micro','bact','spec','mag'],'Journey into a cell','From your skin to the DNA that made you','man+b3+b4+b6+x1+n4','cell-animal'],
+['cell','b1',['chars','cells','micro','bact','spec','mag'],'Journey into a cell','From your skin to the DNA that made you','man+b3+b4+b6+x1+n4+k+z1','cell-animal'],
 ['food','b3',['carb','lip','pro','test'],'You are what you eat','The large molecules inside your food, and inside you','man+b5+b6+n8','starch'],
 ['enzyme','b4',['cat','how','fac'],'The machines of life','Enzymes, and why they need the right conditions','man+b5+b6+n8','enzyme'],
 ['root','b2',['diff','osm','act','cmp'],'How a plant drinks','Osmosis, one water molecule at a time','b4+x1+n7','membrane'],
-['leaf','b5',['eq','use','leaf','test','rate'],'Journey into a leaf','From a tree, through a tiny gate, to the place where sugar is made','b+x1+n7','leaf'],
-['gut','b6',['diet','sys','dig','abs'],'Journey through the gut','What happens to the food that you eat','man+b2+b5+x1+n2','gut'],
-['blood','b7',['xp','wat','tr','trl','circ','heart','ves','blood'],'One trip around the body','Follow a red blood cell from the heart and back again','man+b2+b4+x1+n3','heart'],
+['leaf','b5',['eq','use','leaf','test','rate'],'Journey into a leaf','From a tree, through a tiny gate, to the place where sugar is made','b+x1+n7+k+z1','leaf'],
+['gut','b6',['diet','sys','dig','abs'],'Journey through the gut','What happens to the food that you eat','man+b2+b5+x1+n2+k+z1','gut'],
+['blood','b7',['xp','wat','tr','trl','circ','heart','ves','blood'],'One trip around the body','Follow a red blood cell from the heart and back again','man+b2+b4+x1+n3+k+z1','heart'],
 ['immune','b8',['path','def','ctrl','imm','vac'],'The invaders','How disease spreads, and how your body fights back','man+b5+n5','virus'],
-['lungs','b9',['sys','exch','air','exe','aer','ana'],'One breath','Follow the oxygen from the air into your blood','man+b2+b4+x1+n3','lungs'],
+['lungs','b9',['sys','exch','air','exe','aer','ana'],'One breath','Follow the oxygen from the air into your blood','man+b2+b4+x1+n3+k+z1','lungs'],
 ['nerves','b10',['ner','hor','hom','skn'],'Faster than thinking','How your body feels, reacts, and stays in balance','man+b6+n1','neurone'],
 ['repro','b11',['asx','sex','flo','win','ger','hum','pub','sti'],'Making new life','Reproduction in plants and in people','b7','flower'],
 ['genes','b12',['chr','div','wrd','crs','ped'],'From one cell to you','Genes, inheritance, and why you are different','man+b3+b6+n6','dna'],
+['evolution','b13',['var','nat','sel','drg'],'The best survive','Variation, natural selection, and medicine','k+man+n24','dna'],
+['cycle','b14',['eng','web','car'],'Nothing is wasted','Energy and carbon in nature','k+man+n24','leaf'],
+['nature','b15',['bio','for','end','con'],'What we can still save','People and nature','k+man+n24','leaf'],
 ['water','c1',['states','diff'],'Ice, water, steam','The same molecules, three different worlds','c2+x2+n7+n9','states'],
-['salt','c2',['emc','atom','iso','ion','cov','giant','met'],'A grain of salt','Why it is a cube, and what happens in water','c1+c2+x2+n9+n10','nacl'],
+['salt','c2',['emc','atom','iso','ion','cov','giant','met'],'A grain of salt','Why it is a cube, and what happens in water','c1+c2+x2+n9+n10+k+z1','nacl'],
 ['count','c3',['form','rel','mole'],'Counting what you cannot see','Formulas, equations and the mole','k+n20','molecules'],
 ['ions','c4',['ely','fuel'],'Splitting with electricity','What the ions do when the current is on','c2+x2+n9','electrolysis'],
 ['energy','c5',['exo','path','bond'],'Hot and cold','Where the energy of a reaction comes from','k+man+n17','metal'],
 ['rate','c6',['chg','rate','redox'],'Fast and slow','Why some reactions need a second, and others need years','k+man+n17','metal'],
 ['acid','c7',['ind','acid','ox','salt','ins'],'Sour and soapy','Acids, bases and salts','k+n18','states'],
 ['table','c8',['arr','g1','g7','tm','ng'],'The table that knows the future','The Periodic Table of the elements','k+n18','atom'],
-['metals','c9',['prop','use','all','rs','cor','ext'],'From rock to rocket','Metals: how we find them, use them and lose them','c2+x2+c3+n9+n11','metal'],
+['metals','c9',['prop','use','all','rs','cor','ext'],'From rock to rocket','Metals: how we find them, use them and lose them','c2+x2+c3+n9+n11+k+z1','metal'],
 ['air','c10',['air','pol','ghg','tst','trt'],'The air that we share','Air, climate and clean water','k+p4+n13+n19','molecules'],
 ['carbon','c11',['trm','fue','alk','ene','eth','pol'],'The element that builds everything','Carbon, from natural gas to plastic','c3+n11','organic'],
 ['detective','c12',['app','tit','chr','sep','gas','cat','ani'],'The chemist as a detective','How to separate, measure and identify substances','k+n18+n19','molecules'],
 ['forces','p1',['meas','mot','mw','den','force','press'],'What makes things move','Motion, forces, density and pressure','k+man+n19+n20+n21','waves'],
+['work','p2',['stores','calc','res','work','power'],'The law without an exception','Energy, work and power','k+p4+n13+n19+n22','star'],
+['heat','p3',['par','gas','exp','mb','con','conv','rad','use'],'Everything is moving','Heat, and how it travels','@c+k+n22','states'],
 ['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','p4+x2+n14','waves'],
 ['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','p1+x2+n12','magnet'],
-['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','p4+n13','motor'],
-['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','@c+p3+x2+n15','nucleus'],
+['circuits','p6',['sym','ser','par','haz','saf'],'One path, or many','Electric circuits, and how to stay safe','k+n23','solenoid'],
+['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','p4+n13+k+z1','motor'],
+['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','@c+p3+x2+n15+k+z1','nucleus'],
 ['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2+x2+n16','solar']
 ].map(a=>({id:a[0],ch:a[1],secs:a[2],t:a[3],d:a[4],f:a[5],m:a[6]})).filter(l=>(window.FILM_TIMES||{})[l.id]||/_f\.html/.test(location.pathname));/* a film appears when its voice is ready */
 const F={},have={},M2={};
@@ -78,7 +84,7 @@ const panel=(host,L)=>{const p=document.createElement('div');p.className='vpan';
 const score=(id,h,ok)=>{const a=new Audio();let bad=!ok;a.preload='auto';if(ok)a.src=ROOT+'audio/film-'+id+'-m-'+h+'.mp3';a.onerror=()=>{bad=true;};return{el:a,go(t,r){if(bad)return;a.playbackRate=r;try{if(Math.abs(a.currentTime-t)>.25)a.currentTime=t;}catch(e){}const p=a.play();if(p)p.catch(()=>{});},sync(t){if(!bad&&!a.paused&&Math.abs(a.currentTime-t)>.3&&!a.seeking)try{a.currentTime=t;}catch(e){}},stop(){a.pause();},kill(){a.pause();a.removeAttribute('src');}};};
 
 /* ---------- the player ---------- */
-const load=async L=>{T=await Ion3D.engine();if(!have[L.f])have[L.f]=Ion3D.load(L.ch[0]).then(async()=>{for(const f of L.f.split('+'))if(f[0]==='@')await Ion3D.load(f.slice(1));/* models of another subject */else if(!have['-'+f]){await js('film_'+f+'.js');if(f==='man')await IonFilm.W.wait;have['-'+f]=1;}}).catch(e=>{delete have[L.f];throw e;});await have[L.f];return F[L.id];};
+const load=async L=>{T=await Ion3D.engine();if(!have[L.f])have[L.f]=Ion3D.load(L.ch[0]).then(async()=>{for(const f of L.f.split('+'))if(f[0]==='@')await Ion3D.load(f.slice(1));/* models of another subject */else if(!have['-'+f]){await js('film_'+f+'.js');if(f==='man')await IonFilm.W.wait;have['-'+f]=1;}}).catch(e=>{delete have[L.f];throw e;});await have[L.f];if(IonFilm.Z&&IonFilm.Z[L.id])IonFilm.Z[L.id]();return F[L.id];};
 /* times when there is no voice file yet: from the number of letters */
 const guess=S=>{let t=0;const at=[],s=[];S.forEach(x=>{at.push(t);let q=t+.9;const L=[];(x.say||'').split('|').map(y=>y.trim()).filter(Boolean).forEach(y=>{L.push(+q.toFixed(2));q+=y.length/12.5+.8;});s.push(L);t=q+(x.hold??2);});return{at,s,d:t,v:0};};
 const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)return;
