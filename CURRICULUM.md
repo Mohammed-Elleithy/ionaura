@@ -89,3 +89,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **P3 to P5 (23 Dec):** read in full; 23 questions added (v94). No required content was missing. The filament lamp and diode graphs in the book are not required: one lamp question was added as Extra. Which of solid, liquid and gas expands most is also Extra.
 
 **P6 to P9 (23 Dec):** read in full; 25 questions added (v95). No required content was missing. Rocky and gas planets, and galaxy speeds as evidence for the Big Bang, are now Extra. **The textbook check is complete.**
+
+**Paper 6 sets (24 Dec 23:50):** 56 ten-mark practical sets (Biology 20, Chemistry 17, Physics 19). Second sets added for P3 (insulation, conduction and convection), P4 (refraction in a block), P6 (resistors in parallel), P7 (transformer turns), P8 (absorption and background count) and P9 (Solar System scale and data), so every physics chapter has at least two.
