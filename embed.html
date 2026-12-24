@@ -236,6 +236,7 @@ body.prall .tabs,body.prall .codebox,body.prall #app section.hero,body.prall #tb
 .langsel{padding:0 6px;font-weight:700;cursor:pointer}.langsel option,#flang option{color:#0b2e33;background:#fff;font-weight:600}#flang{font:inherit;background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:2px 4px}
 .misc{background:var(--panel);border-radius:14px;padding:12px 16px;margin:10px 0}.misc small{color:var(--soft);font-weight:700}.misc p{margin:6px 0}.pzl{display:flex;gap:10px;align-items:flex-start;font-weight:400}.pzl input{margin-top:4px;flex:none;width:18px;height:18px}.puzt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.pzi svg{max-width:360px;width:100%;height:auto}.misc summary{cursor:pointer}.knt{font-size:.82rem;opacity:.8;margin:8px 0 0}
 .land .lh{font-size:30px;margin-top:0}.land h2{margin-top:30px}.land .aud{margin:18px 0}.how{display:grid;gap:8px;padding-left:22px}.land details{background:var(--panel);border-radius:12px;padding:10px 14px;margin:8px 0}.land summary{cursor:pointer;font-weight:700}
+.demotop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;background:#ffd23f;color:#1b1b1b;font-size:15px;padding:8px 14px;text-align:center}.demotop a{background:#0b2e33;color:#fff!important;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 18px;white-space:nowrap}@media(max-width:560px){.demotop .dtx{display:none}}body.gaming .demotop{display:none}@media print{.demotop{display:none}}.demoreal{margin:16px 0;text-align:center}
 .demorib{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:50;background:#0b2e33;color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:94vw;text-align:center}.demorib .lnk{color:#ffd23f;font-weight:700}
 .wkbars{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;height:140px;align-items:end;margin:8px 0 18px}.wkbars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}.wkbars i{display:block;background:#2f7d6d;border-radius:6px 6px 0 0;min-height:2px}.wkbars small{color:var(--soft);font-size:11px;margin-top:4px;line-height:1.25;height:2.5em;overflow:hidden}.sfold>summary h2{display:inline;font-size:1.25rem}#invt{width:100%;font:inherit;font-size:14.5px}
 .fcw{max-width:640px;margin:0 auto}.fcard{perspective:1200px;height:260px;cursor:pointer;margin:14px 0}.fcin{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fcard.flip .fcin{transform:rotateY(180deg)}.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;border:2px solid var(--line)}.fcf{background:var(--panel)}.fcf b{font:700 28px Lexend,sans-serif}.fcb{background:var(--bg);transform:rotateY(180deg);font-size:19px;line-height:1.5}.fcf small,.fcb small{position:absolute;top:12px;left:16px;color:var(--soft);font-size:12px}.fcbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.fcprog{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.fcprog i{display:block;height:100%;background:var(--bio)}
@@ -406,6 +407,7 @@ html.look-aura .warnrow td{background:rgba(255,166,25,.16)}
 html.look-aura .inbox a.un{background:rgba(66,213,144,.16)}
 html.look-aura .bub.me{background:rgba(71,209,140,.16)}
 html.look-aura .pcode{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+html.look-aura .demotop{background:rgba(255,201,25,.16);color:var(--ink)}
 html.look-aura .lookhint{background:rgba(255,213,25,.16);color:var(--ink);border-color:rgba(255,255,255,.18)}
 html.look-aura .bml [aria-pressed=true]{color:var(--ink)}
 html.look-aura .covb{background:rgba(63,216,129,.16)}
@@ -639,7 +641,7 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 @media(max-width:700px){.qcard{grid-template-columns:minmax(0,1fr)}.vis{width:100%;max-width:520px;justify-self:center}}
 @media(min-width:701px) and (max-width:980px){.qcard{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}.qcard h3{font-size:19px}}
-</style><link rel="stylesheet" href="papers.css?v=202612240100"><link rel="stylesheet" href="m3d.css?v=202612240100"><link rel="stylesheet" href="vid.css?v=202612240100"><link rel="stylesheet" href="film.css?v=202612240100">
+</style><link rel="stylesheet" href="papers.css?v=202612240104"><link rel="stylesheet" href="m3d.css?v=202612240104"><link rel="stylesheet" href="vid.css?v=202612240104"><link rel="stylesheet" href="film.css?v=202612240104">
 <style>html,body{height:100%;margin:0;background:var(--bg)}body{display:flex;flex-direction:column;overflow:hidden}#app{flex:1;min-height:0;overflow:auto;padding:0}
 #app .band,#app .wrap{padding:0;margin:0;max-width:none;height:100%}#app .vd{max-width:none;height:100%;border-radius:0;box-shadow:none}#app .vds0{flex:1;min-height:0;height:auto}
 #app .fm{max-width:none;height:100%;border-radius:0}#app .fms{flex:1;min-height:0;max-height:none;aspect-ratio:auto;height:auto}
@@ -648,7 +650,7 @@ textarea{width:100%;padding:12px;line-height:1.5;margin:12px 0 0;min-height:110p
 .emx{display:grid;place-items:center;height:100%;text-align:center;padding:20px}
 @media(max-width:860px){#app .v3{height:auto}#app .v3s{height:62vh}}</style></head><body><main id="app"><p class="emx">Loading…</p></main>
 <div id="em"><b id="emt"></b><a id="ema" href="/" target="_blank" rel="noopener">Ion<i>aura</i> ↗</a></div>
-<script>(function(){var V='?v=202612240100',app=document.getElementById('app'),$=function(i){return document.getElementById(i)};
+<script>(function(){var V='?v=202612240104',app=document.getElementById('app'),$=function(i){return document.getElementById(i)};
 function js(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u+V;s.onload=ok;s.onerror=no;document.head.append(s)})}
 function all(L){return L.reduce(function(p,u){return p.then(function(){return js(u)})},Promise.resolve())}
 var h=location.hash.slice(1),m;function bad(t){app.innerHTML='<p class="emx">'+t+'</p>'}

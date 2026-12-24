@@ -296,7 +296,7 @@ I18N.add({
 "Voice":["Voz","Voz"],
 "Volume":["Volume","Volumen"],
 "Volume of the voice and the music":["Volume da voz e da música","Volumen de la voz y de la música"],
-"The film of this chapter":["O filme deste capítulo","La película de este capítulo"],"Language":["Idioma","Idioma"],"#/# complete":["#/# concluídas","#/# completadas"],"asked today":["pediu hoje","lo pidió hoy"],"asked yesterday":["pediu ontem","lo pidió ayer"],"asked # days ago":["pediu há # dias","lo pidió hace # días"],
+"The film of this chapter":["O filme deste capítulo","La película de este capítulo"],"You are in the demo.":["Está na demonstração.","Estás en la demo."],"Classes and students are made up.":["As turmas e os alunos são inventados.","Las clases y los alumnos son inventados."],"Leave the demo":["Sair da demonstração","Salir de la demo"],"Do you have an Ionaura account, or want one?":["Tem uma conta Ionaura ou quer criar uma?","¿Tienes una cuenta de Ionaura o quieres crear una?"],"Go to the real log-in page":["Ir para a página de início de sessão real","Ir a la página de acceso real"],"Language":["Idioma","Idioma"],"#/# complete":["#/# concluídas","#/# completadas"],"asked today":["pediu hoje","lo pidió hoy"],"asked yesterday":["pediu ontem","lo pidió ayer"],"asked # days ago":["pediu há # dias","lo pidió hace # días"],
 "Didn't understand":["Não perceberam", "No lo entendieron"],
 "Looking for difficult questions…":["A procurar perguntas difíceis…", "Buscando preguntas difíciles…"],
 "Questions where your students pressed":["Perguntas em que os seus alunos carregaram em", "Preguntas en las que sus alumnos pulsaron"],
