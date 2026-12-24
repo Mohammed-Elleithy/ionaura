@@ -184,6 +184,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 25. ✅ Team mode for Ionaura Challenge (v78, t111) · School guide (school-guide.html, built by tools/school_guide.py) · Staged hints (t112)
 
 WIP: film for B11 Reproduction 24 Dec 02:45
+WIP: films redone in the new style (one picture per sentence): cell, immune, genes, root, leaf, enzyme, food (films session, from 24 Dec 03:30)
 
 ## Waiting to run live (SQL)
 (none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
