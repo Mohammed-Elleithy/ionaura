@@ -20,7 +20,7 @@ def say(k,y):
 NEW=set(['forces','waves','work'])
 k=None
 for id,S in F.items():
-    h=hashlib.md5(json.dumps([S,LEAD,GAP,HOLD,voice.SPEED,'v2-1' if id in NEW else voice.ver(id)]).encode()).hexdigest()[:10]
+    h=hashlib.md5(json.dumps([S,LEAD,GAP,HOLD,voice.SPEED,('v2-2' if id=='forces' else 'v2-1') if id in NEW else voice.ver(id)]).encode()).hexdigest()[:10]
     if sys.argv[1:] and id not in sys.argv[1:]:continue
     if old.get(id,{}).get('h')==h and os.path.exists(R+f'/audio/film-{id}-{h}.mp3'):continue
     if id in NEW:import voice2
