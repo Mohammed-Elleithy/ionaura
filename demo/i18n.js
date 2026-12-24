@@ -75,7 +75,7 @@ let run=function(root){
 }
 I18N.run=run;
 // point links to the public pages at the translated versions
-const relink=root=>{if(idx<0||!root.querySelectorAll)return;root.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');const m=h.match(/^(\/?)(schools|about|privacy|trust|teachers|students|parents)\.html(#.*)?$/);if(m)a.setAttribute('href',m[1]+m[2]+'.'+lang+'.html'+(m[3]||''));});};
+const relink=root=>{if(idx<0||!root.querySelectorAll)return;root.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');const m=h.match(/^(\/?)(schools|about|privacy|trust|teachers|students|parents|features|faq|status|contact|terms)\.html(#.*)?$/);if(m)a.setAttribute('href',m[1]+m[2]+'.'+lang+'.html'+(m[3]||''));});};
 const run0=run;run=r=>{run0(r);relink(r);};I18N.run=run;
 const setSel=()=>{const f=document.getElementById('flang');if(f)f.value=lang;};if(document.readyState==='loading')addEventListener('DOMContentLoaded',setSel);else setSel();
 if(idx>=0){
