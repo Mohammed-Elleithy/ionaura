@@ -39,7 +39,7 @@ const LIST=[
 ['detective','c12',['app','tit','chr','sep','gas','cat','ani'],'The chemist as a detective','How to separate, measure and identify substances','k+n18+n19','molecules'],
 ['forces','p1',['meas','mot','mw','den','force','press'],'What makes things move','Motion, forces, density and pressure','r+v1','waves'],
 ['work','p2',['stores','calc','res','work','power'],'The law without an exception','Energy, work and power','r+v3','star'],
-['heat','p3',['par','gas','exp','mb','con','conv','rad','use'],'Everything is moving','Heat, and how it travels','@c+k+n22','states'],
+['heat','p3',['par','gas','exp','mb','con','conv','rad','use'],'Everything is moving','Heat, and how it travels','k+r+e+v7','states'],
 ['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','r+v2','waves'],
 ['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','r+e+v4','magnet'],
 ['circuits','p6',['sym','ser','par','haz','saf'],'One path, or many','Electric circuits, and how to stay safe','r+e+v5','solenoid'],
@@ -167,7 +167,7 @@ const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)ret
   if(!on){if(drag||fade)draw();return;}
   if(dt>.045){if(++slow>40&&fx&&pr<=1.25){fx=null;slow=0;}else if(slow>40&&pr>1){pr=Math.max(1,pr*.8);R.setPixelRatio(pr);slow=0;size();}}else if(slow>0)slow--;
   /* the voice is the only clock: picture, words and music follow it. If the sound waits for the internet, everything waits. */
-  if(snd){const c=au.currentTime;if(au.error||(c<t-3&&!au.seeking&&au.readyState>2&&!far++)){if(au.error)snd=false;else{try{au.currentTime=t;}catch(e){}}}else if(far>3)snd=false;else if(c!==ac){ac=c;ap=now;t=c;}else if(!au.paused&&!au.ended&&au.readyState>2&&now-ap<260)t=c+(now-ap)/1000*sp;const w=!au.ended&&(au.readyState<3||now-ap>700);if(w!==wt){wt=w;root.classList.toggle('buf',w);if(mv){if(w)music.stop();else music.go(t,sp);}}}else t+=rd*sp;
+  if(snd){const c=au.currentTime;if(au.error||(c<t-3&&!au.seeking&&au.readyState>2&&!far++)){if(au.error)snd=false;else{try{au.currentTime=t;}catch(e){}}}else if(far>3)snd=false;else if(c<t-3&&au.readyState<3){/* the sound is still loading: keep the place that the student chose */}else if(c!==ac){ac=c;ap=now;t=c;}else if(!au.paused&&!au.ended&&au.readyState>2&&now-ap<260)t=c+(now-ap)/1000*sp;const w=!au.ended&&(au.readyState<3||now-ap>700);if(w!==wt){wt=w;root.classList.toggle('buf',w);if(mv){if(w)music.stop();else music.go(t,sp);}}}else t+=rd*sp;
   if(mv)music.sync(t);if(t>=END-.1){t=END-.06;draw();finish();return;}draw();};
  const jump=d=>{let k=0;while(k<N-1&&t>=at[k+1])k++;const v=d<0?(t-at[k]>3?k:Math.max(0,k-1)):k+1;if(v>=N)return setT(END-.3);setT(at[v]+.01);if(on){if(snd){const r=au.play();if(r)r.catch(()=>{});}if(mv)music.go(t,sp);}};
  const SP=[.8,1,1.2,1.5],act={prev:()=>jump(-1),next:()=>jump(1),pp:()=>on?pause():go(),re:()=>{setT(0);go();},sp:()=>{sp=SP[(SP.indexOf(sp)+1)%4];put('sp',sp);au.playbackRate=sp;music.el.playbackRate=sp;ui();},cc:()=>{cc=cc?0:1;put('cc',cc);ui();},vol:()=>pan.toggle(),mu:()=>{setM(mv?0:55);},so:()=>{setV(vo?0:100);},fs:()=>{const f=document.fullscreenElement;if(f)document.exitFullscreen();else if(root.classList.contains('fs'))root.classList.remove('fs');else if(root.requestFullscreen)root.requestFullscreen().catch(()=>root.classList.add('fs'));else root.classList.add('fs');}};
