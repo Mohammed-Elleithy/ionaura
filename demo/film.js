@@ -41,8 +41,8 @@ const LIST=[
 ['work','p2',['stores','calc','res','work','power'],'The law without an exception','Energy, work and power','r+v3','star'],
 ['heat','p3',['par','gas','exp','mb','con','conv','rad','use'],'Everything is moving','Heat, and how it travels','@c+k+n22','states'],
 ['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','r+v2','waves'],
-['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','p1+x2+n12+n31','magnet'],
-['circuits','p6',['sym','ser','par','haz','saf'],'One path, or many','Electric circuits, and how to stay safe','k+n23+n34','solenoid'],
+['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','r+e+v4','magnet'],
+['circuits','p6',['sym','ser','par','haz','saf'],'One path, or many','Electric circuits, and how to stay safe','r+e+v5','solenoid'],
 ['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','p4+n13+n30+k+z1','motor'],
 ['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','@c+p3+x2+n15+n25+k+z1','nucleus'],
 ['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2+x2+n16','solar']

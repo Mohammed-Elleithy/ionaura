@@ -111,4 +111,4 @@ The owner did not like the older physics films: too fast, words not explained, n
 - A shot with a `title` starts a new part: it gets a button under the film and its own music. `mu:` is the mood of the music (curious, drive, focus, calm, wonder, epic), made by tools/score2.py.
 - Voice: tools/voice2.py (add the film to NEW in tools/films.py). Look at the pictures of the car and other moving things from close by, from the side and from the front.
 - After recording, compare the seconds in bd, wd and the animations with the real length of each sentence.
-- Done: P1 (film_v1.js), P4 (film_v2.js), P2 (film_v3.js). Next: P5, P6, P7, P3, P9, P8, then chemistry and biology. The owner chose voice 1 (the woman, the one in voice2.py). Always publish a film only when its new sound is ready: until then the live film would have no voice.
+- Done: P1 (film_v1.js), P4 (film_v2.js), P2 (film_v3.js), P5 (film_v4.js), P6 (film_v5.js; both with the electric kit film_e.js). Next: P7, P3, P9, P8, then chemistry and biology. The owner chose voice 1 (the woman, the one in voice2.py). Always publish a film only when its new sound is ready: until then the live film would have no voice.
