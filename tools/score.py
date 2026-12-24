@@ -6,8 +6,8 @@ sys.modules.setdefault('pyaudio',types.ModuleType('pyaudio'))
 import tinysoundfont;from scipy.signal import fftconvolve,butter,sosfilt;import soundfile as sf
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SR=44100;SF2=os.environ.get('SF2','/tmp/mus/sf_urish.sf2')
 P=R+'/films/times.js';T=json.loads(open(P).read().split('FILM_TIMES=',1)[1].rstrip(';\n'))
-js="const F={};global.IonFilm={add:(i,d)=>F[i]=d.shots.map(s=>s.w)};global.window=global;for(const f of require('fs').readdirSync(%s).filter(f=>/^film_.*js$/.test(f)))require(%s+'/'+f);console.log(JSON.stringify(F))"%(json.dumps(R),json.dumps(R))
-W=json.loads(subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdout)
+# the places come from tools/filmlist.js
+W=json.loads(subprocess.run(['node',R+'/tools/filmlist.js','w'],capture_output=True,text=True,check=True).stdout)
 MIX=2 # version of the mix
 KEY={'leaf':0,'lungs':-2,'blood':-4,'gut':1,'cell':3}
 # chords in D minor: name -> notes (bass first), scale tones for the melody

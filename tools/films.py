@@ -3,8 +3,8 @@
 writes audio/film-<id>.mp3 and films/times.js. Only films whose words or pauses changed are made again.  tools/films.py [id ...]"""
 import sys,os,json,re,subprocess,hashlib,glob,numpy as np,soundfile as sf
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SR=24000;LEAD,GAP,HOLD=.8,.5,1.8
-js="const F={};global.IonFilm={add:(i,d)=>F[i]=d.shots.map(s=>({say:s.say||'',hold:s.hold,lead:s.lead}))};global.window=global;for(const f of %s)require(f);console.log(JSON.stringify(F))"%json.dumps(sorted(glob.glob(R+'/film_*.js')))
-F=json.loads(subprocess.run(['node','-e',js],capture_output=True,text=True,check=True).stdout)
+# the words come from tools/filmlist.js
+F=json.loads(subprocess.run(['node',R+'/tools/filmlist.js'],capture_output=True,text=True,check=True).stdout)
 P=R+'/films/times.js';os.makedirs(R+'/films',exist_ok=True)
 old=json.loads(open(P).read().split("FILM_TIMES=",1)[1].rstrip(';\n')) if os.path.exists(P) else {}
 def spoken(s):
@@ -18,7 +18,7 @@ def say(k,y):
     return np.concatenate(o)
 k=None
 for id,S in F.items():
-    h=hashlib.md5(json.dumps([S,LEAD,GAP,HOLD,voice.SPEED,voice.VER]).encode()).hexdigest()[:10]
+    h=hashlib.md5(json.dumps([S,LEAD,GAP,HOLD,voice.SPEED,voice.ver(id)]).encode()).hexdigest()[:10]
     if sys.argv[1:] and id not in sys.argv[1:]:continue
     if old.get(id,{}).get('h')==h and os.path.exists(R+f'/audio/film-{id}-{h}.mp3'):continue
     if k is None:

@@ -7,7 +7,7 @@ one=lambda p:voice.one(k,spoken(p))
 if __name__=='__main__':
     k=voice.engine();w0=sys.argv[1]
     for key,title,B in load(w0):
-        T=[spoken(b[1]) for b in B];h=hashlib.md5(('|'.join(T)+'#4').encode()).hexdigest()[:10];b=OUT+key.replace('/','-')
+        T=[spoken(b[1]) for b in B];h=hashlib.md5(('|'.join(T)+'#%d'%voice.ver(key)).encode()).hexdigest()[:10];b=OUT+key.replace('/','-')
         if os.path.exists(b+'.json') and json.load(open(b+'.json'))['h']==h:continue
         t0=time.time();A=[np.zeros(int(.3*SR),np.float32)];at=[];cs=[];p=len(A[0])
         for _,raw,_v in B:

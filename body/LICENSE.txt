@@ -1,0 +1,5 @@
+The files in this folder are 3D models of the human body.
+Source: BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan.
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+Changes: parts were joined, made simpler, moved to another scale and saved in a small binary format.
+These changed files are shared under the same licence (CC Attribution-Share Alike 2.1 Japan).

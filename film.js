@@ -10,27 +10,31 @@ const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src
 const TM=()=>window.FILM_TIMES||{};
 /* id, chapter, topics, title, one line, file, 3D model */
 const LIST=[
-['cell','b1',['cells'],'Journey into a cell','From your skin to the DNA that made you','b3','cell-animal'],
+['cell','b1',['chars','cells','micro','bact','spec','mag'],'Journey into a cell','From your skin to the DNA that made you','b3+x1','cell-animal'],
 ['food','b3',['carb','lip','pro','test'],'You are what you eat','The large molecules inside your food, and inside you','b5','starch'],
 ['enzyme','b4',['cat','how','fac'],'The machines of life','Enzymes, and why they need the right conditions','b5','enzyme'],
-['root','b2',['osm','act','cmp'],'How a plant drinks','Osmosis, one water molecule at a time','b4','membrane'],
-['leaf','b5',['leaf','photo'],'Journey into a leaf','From a tree, through a tiny gate, to the place where sugar is made','b','leaf'],
-['gut','b6',['sys','dig','abs'],'Journey through the gut','What happens to a piece of bread after you swallow it','b2','gut'],
-['blood','b7',['heart','ves','blood'],'One trip around the body','Follow a red blood cell from the heart and back again','b2','heart'],
+['root','b2',['diff','osm','act','cmp'],'How a plant drinks','Osmosis, one water molecule at a time','b4+x1','membrane'],
+['leaf','b5',['eq','use','leaf','test','rate'],'Journey into a leaf','From a tree, through a tiny gate, to the place where sugar is made','b+x1','leaf'],
+['gut','b6',['diet','sys','dig','abs'],'Journey through the gut','What happens to the food that you eat','man+b2+b5+x1+n2','gut'],
+['blood','b7',['xp','wat','tr','trl','circ','heart','ves','blood'],'One trip around the body','Follow a red blood cell from the heart and back again','man+b2+b4+x1+n3','heart'],
 ['immune','b8',['path','def','ctrl','imm','vac'],'The invaders','How disease spreads, and how your body fights back','b5','virus'],
-['lungs','b9',['sys','exch'],'One breath','Follow the oxygen from the air into your blood','b2','lungs'],
-['nerves','b10',['ner','hor','hom','skn'],'Faster than thinking','How your body feels, reacts, and stays in balance','b6','neurone'],
-['genes','b12',['chr','div','wrd','crs','ped'],'From one cell to you','Genes, inheritance, and why you are different','b6','dna'],
-['water','c1',['states','diff'],'Ice, water, steam','The same molecules, three different worlds','c2','states'],
-['salt','c2',['ion','atom'],'A grain of salt','Why it is a cube, and what happens in water','c1','nacl'],
-['ions','c4',['ely'],'Splitting with electricity','What the ions do when the current is on','c2','electrolysis'],
-['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','p4','waves'],
-['wire','p5',['cur','res'],'Inside a wire','Follow the electrons from the battery to the light','p1','magnet'],
+['lungs','b9',['sys','exch','air','exe','aer','ana'],'One breath','Follow the oxygen from the air into your blood','man+b2+b4+x1+n3','lungs'],
+['nerves','b10',['ner','hor','hom','skn'],'Faster than thinking','How your body feels, reacts, and stays in balance','man+b6+n1','neurone'],
+['genes','b12',['chr','div','wrd','crs','ped'],'From one cell to you','Genes, inheritance, and why you are different','b6+x1','dna'],
+['water','c1',['states','diff'],'Ice, water, steam','The same molecules, three different worlds','c2+x2','states'],
+['salt','c2',['emc','atom','iso','ion','cov','giant','met'],'A grain of salt','Why it is a cube, and what happens in water','c1+x2','nacl'],
+['ions','c4',['ely','fuel'],'Splitting with electricity','What the ions do when the current is on','c2+x2','electrolysis'],
+['metals','c9',['prop','use','all','rs','cor','ext'],'From rock to rocket','Metals: how we find them, use them and lose them','c3','metal'],
+['carbon','c11',['trm','fue','alk','ene','eth','pol'],'The element that builds everything','Carbon, from natural gas to plastic','c3','organic'],
+['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','p4+x2','waves'],
+['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','p1+x2','magnet'],
 ['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','p4','motor'],
-['nucleus','p8',['emi','dec','hal'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','p3','nucleus'],
-['universe','p9',['sol','lig','sun','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2','solar']
+['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','p3+x2','nucleus'],
+['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2+x2','solar']
 ].map(a=>({id:a[0],ch:a[1],secs:a[2],t:a[3],d:a[4],f:a[5],m:a[6]})).filter(l=>(window.FILM_TIMES||{})[l.id]||/_f\.html/.test(location.pathname));/* a film appears when its voice is ready */
-const F={},have={};
+const F={},have={},M2={};
+/* film_x*.js add scenes to a film: more(id,{worlds},[[before which shot (number in the first film),shot,shot],...]) */
+const join=id=>{const d=F[id],m=M2[id];if(!d||!m||d.full)return;d.full=1;Object.assign(d.worlds,m[0]);const o=d.shots;d.shots=o.flatMap((s,i)=>[...m[1].filter(a=>a[0]===i).flatMap(a=>a.slice(1)),s]);d.shots.forEach((s,i)=>{if(i)delete s.title;});};
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=clamp(x);return x*x*x*(x*(x*6-15)+10);},mix=(a,b,t)=>a+(b-a)*t;
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||/ax-calm|calm/.test(document.documentElement.className);
@@ -65,11 +69,11 @@ const panel=(host,L)=>{const p=document.createElement('div');p.className='vpan';
 const score=(id,h,ok)=>{const a=new Audio();let bad=!ok;a.preload='auto';if(ok)a.src=ROOT+'audio/film-'+id+'-m-'+h+'.mp3';a.onerror=()=>{bad=true;};return{el:a,go(t,r){if(bad)return;a.playbackRate=r;try{if(Math.abs(a.currentTime-t)>.25)a.currentTime=t;}catch(e){}const p=a.play();if(p)p.catch(()=>{});},sync(t){if(!bad&&!a.paused&&Math.abs(a.currentTime-t)>.3&&!a.seeking)try{a.currentTime=t;}catch(e){}},stop(){a.pause();},kill(){a.pause();a.removeAttribute('src');}};};
 
 /* ---------- the player ---------- */
-const load=async L=>{T=await Ion3D.engine();if(!have[L.f])have[L.f]=Ion3D.load(L.f[0]).then(()=>js('film_'+L.f+'.js')).catch(e=>{delete have[L.f];throw e;});await have[L.f];return F[L.id];};
+const load=async L=>{T=await Ion3D.engine();if(!have[L.f])have[L.f]=Ion3D.load(L.ch[0]).then(async()=>{for(const f of L.f.split('+'))if(!have['-'+f]){await js('film_'+f+'.js');if(f==='man')await IonFilm.W.wait;have['-'+f]=1;}}).catch(e=>{delete have[L.f];throw e;});await have[L.f];return F[L.id];};
 /* times when there is no voice file yet: from the number of letters */
 const guess=S=>{let t=0;const at=[],s=[];S.forEach(x=>{at.push(t);let q=t+.9;const L=[];(x.say||'').split('|').map(y=>y.trim()).filter(Boolean).forEach(y=>{L.push(+q.toFixed(2));q+=y.length/12.5+.8;});s.push(L);t=q+(x.hold??2);});return{at,s,d:t,v:0};};
 const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)return;
- el.innerHTML=`<div class="fm" tabindex="0"><div class="fms"><canvas class="fmg"></canvas><canvas class="fmo" aria-hidden="true"></canvas><div class="fmv" aria-hidden="true"></div><div class="fml" aria-hidden="true"></div><div class="fmt" aria-hidden="true"><b></b><span></span></div><p class="fmz" hidden><i></i><span></span></p><p class="fmc" aria-live="off"></p><p class="fmw"><span>Getting the film ready…</span><i><u></u></i></p><button type="button" class="fmb" hidden aria-label="Play">▶</button></div>
+ el.innerHTML=`<div class="fm" tabindex="0"><div class="fms"><canvas class="fmg"></canvas><canvas class="fmo" aria-hidden="true"></canvas><div class="fmv" aria-hidden="true"></div><div class="fml" aria-hidden="true"></div><div class="fmt" aria-hidden="true"><b></b><span></span></div><p class="fmwh" hidden></p><p class="fmz" hidden><i></i><span></span></p><p class="fmc" aria-live="off"></p><p class="fmw"><span>Getting the film ready…</span><i><u></u></i></p><button type="button" class="fmb" hidden aria-label="Play">▶</button></div>
  <div class="fmu"><div class="fmr"><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Place in the film"></div><div class="fmk"><button type="button" data-c="prev" aria-label="Back" title="Back">⏮</button><button type="button" data-c="pp" class="pp" aria-label="Play or pause" title="Play or pause">▶</button><button type="button" data-c="next" aria-label="Next" title="Next">⏭</button><span class="tm">0:00</span><b></b><button type="button" data-c="sp" aria-label="Speed" title="Speed">1×</button><button type="button" data-c="cc" aria-label="Words on the screen" title="Words on the screen">CC</button><button type="button" data-c="vol" aria-label="Volume of the voice and the music" title="Volume of the voice and the music">🔊<i>🎵</i></button><button type="button" data-c="fs" aria-label="Full screen" title="Full screen">⛶</button></div></div></div>`;
  const root=el.querySelector('.fm'),$=s=>root.querySelector(s),stage=$('.fms'),cv=$('.fmg'),ov=$('.fmo'),ox=ov.getContext('2d'),wait=$('.fmw'),labs=$('.fml'),cap=$('.fmc'),rg=$('.fmr input'),big=$('.fmb');
  const bad=t=>{wait.innerHTML=t;};if(!Ion3D.webgl()){bad('<b>This device cannot show 3D.</b> <span>Try a newer browser.</span>');return;}
@@ -96,23 +100,27 @@ const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)ret
   x.stage=(mid,v={},o={})=>{const m=x.use(mid,v,o.p,o.sc),d=K.dust(o.n||170,o.b||[-8,-4,-6,8,6,6],o.dust||0xcfe6ff,.05,.5);if(o.floor!==undefined)K.put(null,new T.PlaneGeometry(80,80),K.mat(o.fc||0x16222a,{r:.85,env:.25}),[0,o.floor,0],[-Math.PI/2,0,0]);if(o.glow)K.glow(o.glow,o.gs||14,[0,.5,-6],o.go||.22);let k0=-1,u=o.t0||4;const cur={};return{m,at:(q,dy=0)=>{const a=m.at(q);return a?[a[0],a[1]+dy,a[2]]:null;},tick(t,s){d.tick(t);u+=s.dt;const V=s.shot.v||{};for(const q in V){const z=typeof V[q]==='function'?V[q](s.p,s.s):V[q];if(cur[q]!==z){cur[q]=z;m.set(q,z);}}m.tick(u,s.dt);if(o.tick)o.tick(t,s,m);}};};
   const b=w.build(K,x)||{};x.o=b;x.tick=b.tick||(()=>{});x.p=(L,i)=>{const m=L[i][0]||L[i];return[m.position.x,m.position.y+(b.lh??.3),m.position.z];};return x;};
  for(let i=0;i<names.length;i++){wait.querySelector('u').style.width=(i/names.length*100)+'%';await new Promise(r=>setTimeout(r,o.shot?0:30));if(dead||!el.isConnected){kill();return;}W[names[i]]=build(names[i]);}
- const key=k=>{const s=S[k];if(s._c)return s._c;let c=s.c.map(a=>a.slice());if(!s.cut&&k>0&&S[k-1].w===s.w){const q=key(k-1);c.unshift(q[q.length-1]);}if(c.length<2)c.push(c[0].slice());return s._c=c;};
+ const key=k=>{const s=S[k];if(s._c)return s._c;if(s.cj){const c=s.cj.map(a=>a.slice());if(!s.cut&&k>0&&S[k-1].w===s.w){const q=key(k-1);c[0]=q[q.length-1];}return s._c=c;}let c=s.c.map(a=>a.slice());if(!s.cut&&k>0&&S[k-1].w===s.w){const q=key(k-1);c.unshift(q[q.length-1]);}if(c.length<2)c.push(c[0].slice());return s._c=c;};
  const spline=(P,p)=>{const n=P.length-1,x=clamp(p)*n,i=Math.min(n-1,Math.floor(x)),u=x-i,a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(n,i+2)];return b.map((_,j)=>.5*((2*b[j])+(-a[j]+c[j])*u+(2*a[j]-5*b[j]+4*c[j]-d[j])*u*u+(-a[j]+3*b[j]-3*c[j]+d[j])*u*u*u));};
  const fin=k=>k<N-1?at[k+1]:END;
- const place=(k,tt)=>{const s=S[k],p=clamp((tt-at[k])/(fin(k)-at[k])),c=spline(key(k),s.lin?p:mix(p,sm(p),.8)),q=calm()?0:1,h=Math.hypot(c[0]-c[3],c[1]-c[4],c[2]-c[5]);
+ /* which sentence is spoken now: [number, part 0..1, seconds] */
+ const sent=(k,tt)=>{const st=TT.s[k]||[],en=TT.e&&TT.e[k]||[];let j=-1;for(let i=0;i<st.length;i++)if(tt>=st[i]-.05)j=i;if(j<0)return[-1,0,0];const e=j+1<st.length?st[j+1]:fin(k);return[j,clamp((tt-st[j])/Math.max(.5,e-st[j])),tt-st[j]];};
+ /* cj: a place of the camera at the start and then one for every sentence */
+ const cams=(k,tt)=>{const s=S[k];if(!s.cj)return null;const J=key(k),st=TT.s[k]||[];let c=J[0].slice();for(let i=1;i<J.length;i++){const a=(st[i-1]??fin(k))-1,d=(i<st.length?st[i]-1:fin(k))-a,u=sm((tt-a)/Math.min(s.mv||3.4,Math.max(1.5,d)));if(u>0)c=c.map((v,q)=>mix(v,J[i][q],u));}const h=.035*Math.sin((tt-at[k])*.16);const X=c[0]-c[3],Z=c[2]-c[5];c[0]=c[3]+X*Math.cos(h)+Z*Math.sin(h);c[2]=c[5]+Z*Math.cos(h)-X*Math.sin(h);return c;};
+ const place=(k,tt)=>{const s=S[k],p=clamp((tt-at[k])/(fin(k)-at[k])),c=cams(k,tt)||spline(key(k),s.lin?p:mix(p,sm(p),.8)),q=calm()?0:1,h=Math.hypot(c[0]-c[3],c[1]-c[4],c[2]-c[5]);
   let dx=c[0]-c[3],dy=c[1]-c[4],dz=c[2]-c[5];if(yaw||pit){const r=Math.hypot(dx,dz),e=clamp(Math.atan2(dy,r)+pit,-1.4,1.4),a=Math.atan2(dx,dz)+yaw,H=Math.hypot(r,dy);dx=H*Math.cos(e)*Math.sin(a);dz=H*Math.cos(e)*Math.cos(a);dy=H*Math.sin(e);}
   cam.position.set(c[3]+dx+q*h*.006*Math.sin(tt*.47),c[4]+dy+q*h*.006*Math.sin(tt*.61+1),c[5]+dz);cam.lookAt(c[3]+q*h*.004*Math.sin(tt*.33+2),c[4]+q*h*.004*Math.sin(tt*.41),c[5]);
   const w=W[s.w].def,f=(s.fov||w.fov||42)*Math.PI/180,A=stage.clientWidth/Math.max(1,stage.clientHeight);cam.aspect=A;cam.fov=2*Math.atan(Math.tan(f/2)*clamp(1.5/A,1,1.75))*180/Math.PI;cam.near=w.near||.03;cam.far=w.far||120;cam.updateProjectionMatrix();return p;};
  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(fx){fx.setPixelRatio(pr);fx.setSize(w,h);}ov.width=Math.round(w*Math.min(1.25,pr));ov.height=Math.round(h*Math.min(1.25,pr));draw(true);};
  const pv=()=>new T.Vector3();
  let LB=[];const setLabs=k=>{labs.innerHTML='';LB=(S[k].lab||[]).map(l=>{const e=document.createElement('div');e.className='fmn'+(l[3]?' '+l[3]:'');e.innerHTML=`<i></i><b>${esc(l[1])}</b>`;labs.append(e);return{e,a:l[0],p:l[2],b:l[4]};});};
- const labels=(k,p,tk)=>{const w=stage.clientWidth,h=stage.clientHeight;LB.forEach(l=>{const P=(typeof l.p==='function'?l.p(W[S[k].w],t):l.p)||[0,0,1e4],v=pv().set(...P).project(cam),vis=v.z<1&&Math.abs(v.x)<.97&&Math.abs(v.y)<.95&&p>l.a&&p<(l.b||.985);l.e.classList.toggle('in',vis);if(v.z<1){const X=(v.x*.5+.5)*w,Y=(-v.y*.5+.5)*h;l.e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;l.e.classList.toggle('fl',X>w*.68);l.e.classList.toggle('fr',X<w*.2);}});};
+ const labels=(k,p,tk)=>{const jj=sent(k,t),w=stage.clientWidth,h=stage.clientHeight;LB.forEach(l=>{const P=(typeof l.p==='function'?l.p(W[S[k].w],t):l.p)||[0,0,1e4],v=pv().set(...P).project(cam),on=Array.isArray(l.a)?(jj[0]>l.a[0]||jj[0]===l.a[0]&&jj[2]>(l.a[2]||.4))&&jj[0]<=(l.a[1]??l.a[0]):p>l.a&&p<(l.b||.985),vis=v.z<1&&Math.abs(v.x)<.97&&Math.abs(v.y)<.95&&on;l.e.classList.toggle('in',vis);if(v.z<1){const X=(v.x*.5+.5)*w,Y=(-v.y*.5+.5)*h;l.e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;l.e.classList.toggle('fl',X>w*.68);l.e.classList.toggle('fr',X<w*.2);}});};
  let sc0='';const words=(k,tt)=>{const s=S[k],Q=(s.say||'').split('|').map(x=>x.trim()).filter(Boolean),st=TT.s[k]||[];let i=-1;for(let j=0;j<Q.length;j++)if(tt>=st[j]-.05)i=j;const e=TT.e&&TT.e[k]?TT.e[k][i]:null;const tx=i>=0&&(!e||tt<e+1.4)?Q[i].replace(/\{([^|}]*)\/([^}]*)\}/g,'$1'):'';if(cap.dataset.t!==tx){cap.dataset.t=tx;cap.textContent=tx;cap.classList.toggle('in',!!tx);}
-  const z=$('.fmz'),q=s.sc||'';if(q!==sc0){sc0=q;z.hidden=!q;if(q){z.querySelector('span').textContent=q;z.classList.remove('go');void z.offsetWidth;z.classList.add('go');}}
+  const wh=$('.fmwh');if(wh.dataset.t!==(s.at||'')){wh.dataset.t=s.at||'';wh.innerHTML=(s.at||'').split('>').map((x,i,A)=>x.trim()?`<b${i===A.length-1?' class="on"':''}>${esc(x.trim())}</b>`:'').join('<i>›</i>');wh.hidden=!s.at;}const z=$('.fmz'),q=s.sc||'';if(q!==sc0){sc0=q;z.hidden=!q;if(q){z.querySelector('span').textContent=q;z.classList.remove('go');void z.offsetWidth;z.classList.add('go');}}
   const h=$('.fmt'),tl=s.title&&tt-at[k]<6.2&&tt-at[k]>.3;h.classList.toggle('in',!!tl);if(tl&&h.dataset.k!==String(k)){h.dataset.k=k;h.querySelector('b').textContent=s.title;h.querySelector('span').textContent=s.sub||'';}};
  const draw=hard=>{if(dead)return;let k=0;while(k<N-1&&t>=at[k+1])k++;const s=S[k];
   if(k!==k0){if(!hard&&!o.shot&&k0>=0&&k===k0+1&&S[k0].w!==s.w&&!calm()){place(k0,at[k]-.001);render(W[S[k0].w]);ox.globalAlpha=1;ox.clearRect(0,0,ov.width,ov.height);ox.drawImage(cv,0,0,ov.width,ov.height);fade={t:0,out:s.x==='out'};ov.style.opacity=1;ov.style.transform='none';}else if(hard||k!==k0+1){fade=null;ov.style.opacity=0;}k0=k;setLabs(k);}
-  const w=W[s.w],p=place(k,t),dt=Math.min(.1,Math.max(0,t-tp));tp=t;w.tick(t,{k,p,dt,s:t-at[k],id:s.id||'',shot:s,cam});render(w);labels(k,p);words(k,t);rg.value=t;rg.style.setProperty('--p',t/END*100+'%');$('.tm').textContent=mmss(t)+' / '+mmss(END);};
+  const w=W[s.w],p=place(k,t),dt=Math.min(.1,Math.max(0,t-tp));tp=t;const jq=sent(k,t);if(IonFilm.W.bend)IonFilm.W.bend.value=0;w.tick(t,{k,p,dt,s:t-at[k],id:s.id||'',shot:s,cam,j:jq[0],q:jq[1],z:jq[2]});render(w);labels(k,p);words(k,t);rg.value=t;rg.style.setProperty('--p',t/END*100+'%');$('.tm').textContent=mmss(t)+' / '+mmss(END);};
  loud(music.el,mv);loud(au,vo);const setV=v=>{vo=v;put('vo',v);loud(au,v);ui();},setM=v=>{const w=mv;mv=v;put('mv',v);loud(music.el,v);if(!v)music.stop();else if(!w&&on)music.go(t,sp);ui();},pan=panel($('.fmu'),[['🔊','Voice',vo,setV],['🎵','Music',mv,setM]]);
  const ui=()=>{$('.pp').textContent=on?'⏸':'▶';big.hidden=on||!!root.querySelector('.fme');$('[data-c=sp]').textContent=sp+'×';for(const[c,v]of[['cc',cc],['vol',vo||mv]])$('[data-c='+c+']').classList.toggle('off',!v);cap.hidden=!cc;root.classList.toggle('play',on);};
  const pause=()=>{on=false;au.pause();music.stop();ui();};
@@ -144,6 +152,6 @@ const card=(l,d)=>`<a class="fmcd" href="#film-${l.id}"><i style="background-ima
 const hub=app=>{stop();const d=get('done',{});app.innerHTML=`<section class="hero sm"><div class="hw2"><div><a href="#learn" class="back">← Curriculum</a><h1>🎥 Films</h1><p>Slow journeys inside things that you cannot see. Pause at any time and drag to look around.</p></div></div></section><section class="band"><div class="wrap">${['b','c','p'].map(k=>{const l=LIST.filter(x=>x.ch[0]===k);return l.length?`<h2>${CHN[k]}</h2><div class="fmgr">${l.map(x=>card(x,d)).join('')}</div>`:'';}).join('')}</div></section>`;};
 /* the film of a chapter, at the top of the chapter page */
 const banner=ch=>LIST.filter(l=>l.ch===ch).map(l=>`<section class="band fmbn"><div class="wrap"><a class="fmch" href="#film-${l.id}"><i style="background-image:url(${BASE}img/film/${l.id}.webp)"><span class="fmp">▶</span></i><div><small>🎥 <span>The film of this chapter</span></small><b>${esc(l.t)}</b><p>${esc(l.d)}</p><em>${TM()[l.id]?mmss(TM()[l.id].d):''}</em></div></a></div></section>`).join('');
-const view=(app,id,o={})=>{const L=LIST.find(x=>x.id===id);if(!L)return hub(app);app.innerHTML=`<section class="hero sm m3h"><div class="hw2"><div><a href="#films" class="back">← Films</a><h1>${esc(L.t)}</h1><p>${esc(L.d)}</p></div></div></section><section class="band fmbd"><div class="wrap"><div id="fmz"></div><p class="note">Pause and drag the picture to look around.</p></div></section>`;return mount(app.querySelector('#fmz'),id,o);};
-return{loud,panel,LIST,F,add:(id,d)=>{F[id]=d;},mount,banner,hub,view,stop,card:l=>card(l,get('done',{})),of:(c,s)=>LIST.filter(x=>x.ch===c&&(!s||x.secs.includes(s)))};
+const view=(app,id,o={})=>{const L=LIST.find(x=>x.id===id);if(!L)return hub(app);app.innerHTML=`<section class="hero sm m3h"><div class="hw2"><div><a href="#films" class="back">← Films</a><h1>${esc(L.t)}</h1><p>${esc(L.d)}</p></div></div></section><section class="band fmbd"><div class="wrap"><div id="fmz"></div><p class="note">Pause and drag the picture to look around.</p>${/man/.test(L.f)?'<p class="note fmcr">Human body models: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP.</p>':''}</div></section>`;return mount(app.querySelector('#fmz'),id,o);};
+return{loud,panel,LIST,F,add:(id,d)=>{F[id]=d;join(id);},more:(id,w,s)=>{M2[id]=[w,s];join(id);},W:{},mount,banner,hub,view,stop,card:l=>card(l,get('done',{})),of:(c,s)=>LIST.filter(x=>x.ch===c&&(!s||x.secs.includes(s)))};
 })();

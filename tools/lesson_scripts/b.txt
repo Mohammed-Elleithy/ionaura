@@ -136,12 +136,12 @@ Vascular bundle | The vein contains xylem, which brings water and mineral ions, 
 Stomata and guard cells | In the lower epidermis there are small holes, the stomata. Guard cells open and close them. Carbon dioxide goes in, and oxygen and water vapour go out. | m leaf gua
 @b5/test Starch tests: light, chlorophyll and carbon dioxide
 What does a plant need? | A plant makes glucose, and then starch. So if we find starch in a leaf, photosynthesis has happened. | l b5-starch 5
-Remove the starch first | Put the plant in the dark for two days. It uses up its starch. This is called destarching. Now any new starch must come from the experiment. | b Dark for 48 hours; Starch is used up; Now start the experiment
+Remove the starch first | Put the plant in the dark for two days. It uses up the starch that it has. This is called destarching. Now any new starch must come from the experiment. | b Dark for 48 hours; Starch is used up; Now start the experiment
 Is light needed? | Cover part of a leaf with black paper and leave the plant in light. | l b5-starch 0
 Is chlorophyll needed? | Use a variegated leaf. It is green in some parts and white in others. | l b5-starch 1
 Is carbon dioxide needed? | Close one leaf in a flask with sodium hydroxide, which absorbs carbon dioxide. | l b5-starch 2
 Test the leaf | Put the leaf in boiling water to kill it. Turn off the flame. Then warm it in ethanol to remove the green colour. Wash it, and add iodine solution. | l b5-starch 4
-Results | Blue-black shows starch. The covered part, the white parts, and the leaf without carbon dioxide stay orange-brown. So light, chlorophyll and carbon dioxide are all needed. | v Blue-black (starch): leaf in light; green parts; leaf with carbon dioxide // Orange-brown (no starch): covered part; white parts; leaf without carbon dioxide
+Results | Blue-black means that starch is there. The covered part, the white parts, and the leaf without carbon dioxide stay orange-brown. So light, chlorophyll and carbon dioxide are all needed. | v Blue-black (starch): leaf in light; green parts; leaf with carbon dioxide // Orange-brown (no starch): covered part; white parts; leaf without carbon dioxide
 @b5/rate Rate of photosynthesis
 Counting bubbles | Pondweed gives out bubbles of oxygen in the light. More bubbles in one minute means a faster rate. | l b5-light 2
 Move the lamp | Move the lamp further away. Less light reaches the plant, and the number of bubbles falls. | l b5-light 3

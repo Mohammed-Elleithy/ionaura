@@ -2,13 +2,14 @@
 """Build lessons/<chapter>.js and lessons/index.js from the lesson scripts (kept outside the repo in work/vid) and the timing files of the recorded narration."""
 import sys,os,json,re,shutil
 sys.path.insert(0,'/home/claude/work/vid');from lib import *
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import voice
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A='/home/claude/work/vid/audio2/';os.makedirs(R+'/lessons',exist_ok=True);os.makedirs(R+'/audio',exist_ok=True)
 D={};I={};miss=[];KEEP=set()
 for key,title,B in load():
     c,s=key.split('/');f=A+key.replace('/','-');T=[]
     if os.path.exists(f+'.json'):
         j=json.load(open(f+'.json'));t=[spoken(b[1]) for b in B];import hashlib
-        if j['h']!=hashlib.md5(('|'.join(t)+'#4').encode()).hexdigest()[:10]:j=None
+        if j['h']!=hashlib.md5(('|'.join(t)+'#%d'%voice.ver(key)).encode()).hexdigest()[:10]:j=None
     else:j=None
     if not j:
         miss.append(key);at=[];p=.25
