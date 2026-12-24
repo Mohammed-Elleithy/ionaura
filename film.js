@@ -25,13 +25,15 @@ const LIST=[
 ['water','c1',['states','diff'],'Ice, water, steam','The same molecules, three different worlds','c2+x2+n7+n9','states'],
 ['salt','c2',['emc','atom','iso','ion','cov','giant','met'],'A grain of salt','Why it is a cube, and what happens in water','c1+c2+x2+n9+n10','nacl'],
 ['ions','c4',['ely','fuel'],'Splitting with electricity','What the ions do when the current is on','c2+x2+n9','electrolysis'],
+['energy','c5',['exo','path','bond'],'Hot and cold','Where the energy of a reaction comes from','k+man+n17','metal'],
+['rate','c6',['chg','rate','redox'],'Fast and slow','Why some reactions need a second, and others need years','k+man+n17','metal'],
 ['metals','c9',['prop','use','all','rs','cor','ext'],'From rock to rocket','Metals: how we find them, use them and lose them','c2+x2+c3+n9+n11','metal'],
 ['carbon','c11',['trm','fue','alk','ene','eth','pol'],'The element that builds everything','Carbon, from natural gas to plastic','c3+n11','organic'],
-['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','p4+x2','waves'],
-['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','p1+x2','magnet'],
-['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','p4','motor'],
-['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','p3+x2','nucleus'],
-['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2+x2','solar']
+['waves','p4',['wav','refl','refr','lens','disp','em','snd'],'Energy on the move','Waves, light and sound','p4+x2+n14','waves'],
+['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','p1+x2+n12','magnet'],
+['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','p4+n13','motor'],
+['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','@c+p3+x2+n15','nucleus'],
+['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2+x2+n16','solar']
 ].map(a=>({id:a[0],ch:a[1],secs:a[2],t:a[3],d:a[4],f:a[5],m:a[6]})).filter(l=>(window.FILM_TIMES||{})[l.id]||/_f\.html/.test(location.pathname));/* a film appears when its voice is ready */
 const F={},have={},M2={};
 /* film_x*.js add scenes to a film: more(id,{worlds},[[before which shot (number in the first film),shot,shot],...]) */
@@ -70,7 +72,7 @@ const panel=(host,L)=>{const p=document.createElement('div');p.className='vpan';
 const score=(id,h,ok)=>{const a=new Audio();let bad=!ok;a.preload='auto';if(ok)a.src=ROOT+'audio/film-'+id+'-m-'+h+'.mp3';a.onerror=()=>{bad=true;};return{el:a,go(t,r){if(bad)return;a.playbackRate=r;try{if(Math.abs(a.currentTime-t)>.25)a.currentTime=t;}catch(e){}const p=a.play();if(p)p.catch(()=>{});},sync(t){if(!bad&&!a.paused&&Math.abs(a.currentTime-t)>.3&&!a.seeking)try{a.currentTime=t;}catch(e){}},stop(){a.pause();},kill(){a.pause();a.removeAttribute('src');}};};
 
 /* ---------- the player ---------- */
-const load=async L=>{T=await Ion3D.engine();if(!have[L.f])have[L.f]=Ion3D.load(L.ch[0]).then(async()=>{for(const f of L.f.split('+'))if(!have['-'+f]){await js('film_'+f+'.js');if(f==='man')await IonFilm.W.wait;have['-'+f]=1;}}).catch(e=>{delete have[L.f];throw e;});await have[L.f];return F[L.id];};
+const load=async L=>{T=await Ion3D.engine();if(!have[L.f])have[L.f]=Ion3D.load(L.ch[0]).then(async()=>{for(const f of L.f.split('+'))if(f[0]==='@')await Ion3D.load(f.slice(1));/* models of another subject */else if(!have['-'+f]){await js('film_'+f+'.js');if(f==='man')await IonFilm.W.wait;have['-'+f]=1;}}).catch(e=>{delete have[L.f];throw e;});await have[L.f];return F[L.id];};
 /* times when there is no voice file yet: from the number of letters */
 const guess=S=>{let t=0;const at=[],s=[];S.forEach(x=>{at.push(t);let q=t+.9;const L=[];(x.say||'').split('|').map(y=>y.trim()).filter(Boolean).forEach(y=>{L.push(+q.toFixed(2));q+=y.length/12.5+.8;});s.push(L);t=q+(x.hold??2);});return{at,s,d:t,v:0};};
 const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)return;
