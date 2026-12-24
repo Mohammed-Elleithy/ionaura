@@ -20,9 +20,10 @@ const sheet=()=>{if($('bmore'))return close();
  const L=MORE[me.role](x.sci),s=D.createElement('div');s.id='bmore';s.className='bmore';
  const dark=D.documentElement.classList.contains('look-aura');
  s.innerHTML=`<div class="bms" role="dialog" aria-modal="true" aria-label="More"><div class="bmh"><b>More</b><button type="button" class="nb" id="bmx" aria-label="Close">✕</button></div><div class="bmg">${L.map(l=>`<a href="${l[0]}"><span>${l[1]}</span><b>${l[2]}</b></a>`).join('')}${me.owner?'<a href="#owner"><span>🛡️</span><b>Approvals</b></a>':''}${inApp()?'':'<a href="#getapp"><span>📲</span><b>Get the app</b></a>'}
- <button type="button" data-k="helpbtn"><span>❓</span><b>Help</b></button><button type="button" data-k="sndb"><span>${x.sound?'🔔':'🔕'}</span><b>${x.sound?'Mute sounds':'Turn sounds on'}</b></button><button type="button" data-k="thm"><span>${dark?'☀️':'🌙'}</span><b>${dark?'Light mode':'Dark mode'}</b></button></div>
+ ${me.role==='student'||me.role==='teacher'?'<button type="button" id="bmcalc"><span>🧮</span><b>Calculator</b></button>':''}<button type="button" data-k="helpbtn"><span>❓</span><b>Help</b></button><button type="button" data-k="sndb"><span>${x.sound?'🔔':'🔕'}</span><b>${x.sound?'Mute sounds':'Turn sounds on'}</b></button><button type="button" data-k="thm"><span>${dark?'☀️':'🌙'}</span><b>${dark?'Light mode':'Dark mode'}</b></button></div>
  <div class="bml noi18n" role="group" aria-label="Language">${Object.entries(I18N.LANGS).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${k===I18N.lang}">${v}</button>`).join('')}</div><button type="button" class="btn g bmo" data-k="out">Log out</button></div>`;
  D.body.appendChild(s);$('bmoreb').setAttribute('aria-expanded','true');$('bmx').onclick=close;s.onclick=e=>{if(e.target===s||e.target.closest('a'))close();};
+ if($('bmcalc'))$('bmcalc').onclick=()=>{close();window.IonCalc&&IonCalc.open();};
  s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{close();const o=$(b.dataset.k);if(o)o.click();});
  s.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{close();const l=$('langsel');l.value=b.dataset.l;l.dispatchEvent(new Event('change'));});
  $('bmx').focus();};

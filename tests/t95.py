@@ -24,9 +24,10 @@ with sync_playwright() as p:
         if i<38: pg.click(f'[data-bq="{i}"][data-j="{q["a"] if i<30 else (q["a"]+1)%4}"]')
     assert pg.inner_text('#xcn').startswith('38/40');pg.screenshot(path=SH+'sit2.png')
     pg.reload();pg.wait_for_timeout(1500);go('#papers');pg.click('.presume a');pg.wait_for_selector('.xpaper');assert pg.inner_text('#xcn').startswith('38/40')
-    for t in ('pt','calc'): pg.click(f'[data-tool={t}]');pg.wait_for_timeout(150);pg.screenshot(path=SH+t+'.png')
+    for t in ('calc','pt'): pg.click(f'[data-tool={t}]');pg.wait_for_timeout(150);pg.screenshot(path=SH+t+'.png')
+    pg.click('.xth button')
     for k in ['2','×','(','3','+','4',')','=']: pg.click(f'[data-c="{k}"]')
-    assert pg.inner_text('#cx')=='14';pg.click('.xth button')
+    assert pg.inner_text('#cx')=='14';pg.click('.calcx')
     pg.click('#xfin');assert '39, 40' in pg.inner_text('.xun2');pg.click('#xyes');pg.wait_for_selector('#xres');assert pg.inner_text('.xsum .big b').replace('\n','').startswith('30/40'),pg.inner_text('.xsum .big')
     pg.screenshot(path=SH+'res2.png');pg.click('#xsv');pg.wait_for_timeout(500);go('#papers');assert '30/40' in pg.inner_text('.pcard.p2')
     assert pg.evaluate("()=>{const e=document.createElement('div');e.className='xpaper';document.body.append(e);const c=getComputedStyle(e).backgroundColor;e.remove();return c}")=='rgb(255, 255, 255)','exam paper must stay white in the dark theme'
