@@ -4,7 +4,7 @@ import os,re,sys,glob,hashlib,subprocess,difflib,numpy as np,soundfile as sf
 SR=24000;TEMPO=.93;REF=os.environ.get('VREF','/tmp/tts/v_af_heart.wav');C='/tmp/tts/cache';os.makedirs(C,exist_ok=True)
 N={w:i for i,w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
 N.update({w:20+10*i for i,w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split())})
-AL={'traveled':'travelled','breaks':'brakes','meter':'metre','meters':'metres','centimeter':'centimetre','centimeters':'centimetres','millimeters':'millimetres','center':'centre','gray':'grey','kg':'kilograms','km':'kilometres','kilogram':'kilograms','tons':'tonnes','percent':'per cent','ok':'okay','newton':'newtons','grams':'grams','gram':'grams','cm':'centimetres','mm':'millimetres','m':'metres','s':'seconds','n':'newtons'}
+AL={'color':'colour','colors':'colours','fiber':'fibre','fibers':'fibres','sign':'sine','hz':'hertz','traveled':'travelled','breaks':'brakes','meter':'metre','meters':'metres','centimeter':'centimetre','centimeters':'centimetres','millimeters':'millimetres','center':'centre','gray':'grey','kg':'kilograms','km':'kilometres','kilogram':'kilograms','tons':'tonnes','percent':'per cent','ok':'okay','newton':'newtons','grams':'grams','gram':'grams','cm':'centimetres','mm':'millimetres','m':'metres','s':'seconds','n':'newtons'}
 def norm(t):
     t=t.lower().replace('½',' half ').replace('+',' plus ').replace('×',' times ').replace('=',' is ').replace('%',' percent');t=re.sub(r'(\d),(\d{3})',r'\1\2',t);t=re.sub(r'(\d+)\.(\d+)',lambda m:m[1]+' point '+' '.join(m[2]),t)
     w=[AL.get(x,x) for x in re.sub(r"[^a-z0-9 ]",' ',t.replace("'",'').replace('-',' ').replace('–',' ')).split()];o=[];i=0
@@ -53,6 +53,12 @@ def one(p):
         if len(a)/SR<len(p)/24 or len(a)/SR>len(p)/9+2:n+=4
         if best is None or n<best[0]:best=(n,a,k)
         if n==0:break
+    # the voice sometimes starts with a small extra sound ('fred' for 'red'): take it away, 25 ms at a time
+    if best[0]:
+        for c in range(1,11):
+            b=best[1][int(c*.025*SR):].copy();f=int(.012*SR);b[:f]*=np.linspace(0,1,f);n,k=miss(p,asr.hear(b) or '')
+            if n<best[0]:best=(n,b,k)
+            if n==0:break
     if best[0]:print('  check:',p[:70],'|',best[2],flush=True)
     return best[1]
 def say(t):
