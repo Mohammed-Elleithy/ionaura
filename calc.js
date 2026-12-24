@@ -70,7 +70,7 @@ const mk=()=>{const b=D.createElement('button');b.type='button';b.className='btn
 const put=()=>{D.querySelectorAll('.eqbox .eqq').forEach(q=>{if(!q.querySelector('.calcb')){const t=q.querySelector('.eqt');if(t)t.after(mk());}});
  D.querySelectorAll('.qcard[data-calc]').forEach(q=>{if(q.querySelector('.calcb'))return;const n=q.querySelector('.num,.dt'),a=q.querySelector('.num');if(a)a.after(mk());else{const k=q.querySelector('.acts');if(k)k.before(mk());}});
  D.querySelectorAll(BOX).forEach(i=>{const at=i.closest('form')||(i.id==='resok'?i:i.closest('label')||i);if(at.dataset.cb)return;at.dataset.cb=1;const b=mk();if(i.id==='resok')at.before(b,' ');else at.after(b);});};
-let q=0;const soon=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;put();});};
+let q=0;const soon=()=>{if(q)return;q=1;setTimeout(()=>{q=0;put();},0);};
 const start=()=>{const a=$('app');if(!a)return;new MutationObserver(soon).observe(a,{childList:true,subtree:true});put();};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
 return{open,close,work,show,needs:q=>/^(num|drill)$/.test(q.ty)||/Calculate|Determine|Estimate/.test(q.cw||'')||q.ty==='table'};})();
