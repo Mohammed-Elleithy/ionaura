@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 import os
 SH=os.environ.get('SHOT','/tmp/t115_')
-NEW=['foodt','sugar','pond','leafst','lipase','visk','coolc','gasdif','mgo','hydrate','cuplate','brine','stairs','bounce']
+NEW=['foodt','sugar','pond','leafst','lipase','visk','coolc','gasdif','mgo','hydrate','cuplate','brine','stairs','bounce','insul','block','parres','trans','absorb','planets']
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':900,'height':1000});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file:///tmp/demo/index.html');pg.wait_for_timeout(700)
