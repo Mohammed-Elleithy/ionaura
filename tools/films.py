@@ -36,7 +36,8 @@ for id,S in F.items():
     w=np.concatenate(A);w=w/max(.01,np.abs(w).max())*.9;sf.write('/tmp/tts/film.wav',w,SR)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/tts/film.wav','-af','loudnorm=I=-17:TP=-1.5:LRA=9','-ar','24000','-ac','1','-c:a','libmp3lame','-b:a','40k',R+f'/audio/film-{id}-{h}.mp3'],check=True)
     for q in glob.glob(R+f'/audio/film-{id}*.mp3'):
-        if not q.endswith(f'-{h}.mp3'):os.remove(q)
+        if not q.endswith(f'-{h}.mp3') and __import__("time").time()-os.path.getmtime(q)>4*86400:os.remove(q) # an open page may still use the older sound: keep it for 4 days
     old[id]={'h':h,'d':round(p/SR,2),'at':at,'s':st,'e':en};print(id,round(p/SR),'s','fixed endings',voice.clean.n,flush=True)
 old={i:old[i] for i in F if i in old}
 open(P,'w').write('/* made by tools/films.py */window.FILM_TIMES='+json.dumps(old,separators=(',',':'))+';\n')
+subprocess.run([sys.executable,R+'/tools/subs.py']+sys.argv[1:],check=True) # the subtitles, in parts of two lines

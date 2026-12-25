@@ -21,7 +21,7 @@ def score(id):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/mus/m.wav','-c:a','libmp3lame','-b:a','64k',R+f"/audio/film-{id}-m-{t['h']}{MIX2}.mp3"],check=True)
     import glob
     for q in glob.glob(R+f'/audio/film-{id}-m-*.mp3'):
-        if not q.endswith(f"{t['h']}{MIX2}.mp3"):os.remove(q)
+        if not q.endswith(f"{t['h']}{MIX2}.mp3") and __import__("time").time()-os.path.getmtime(q)>4*86400:os.remove(q) # an open page may still use the older sound: keep it for 4 days
     print(id,round(end),'s music,',len(cut),'parts',flush=True)
 def part(id,no,at,m,end,final):
     rnd=random.Random(id+'s3'+str(no));seg=[]
