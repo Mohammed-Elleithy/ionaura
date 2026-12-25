@@ -66,6 +66,7 @@ All 36 chapters were compared with every objective of the official 0654 syllabus
 
 ## Films (one for each chapter)
 24 Dec: B11 Reproduction has its film ('Making new life', all eight sections). The list of chapters still without a film is in HANDOFF.md.
+25 Dec: films in the new style for C1, C2 and C3 (C3 covers C3.1 formulas and equations, C3.2 relative masses and reacting masses, C3.3 the mole, molar mass, gas volume, concentration, mole ratios and limiting reactants).
 
 ## Hands-on labs (bench.js)
 43 labs where the student plans, measures and concludes. 23 Dec: added C8 halogen displacement, B9 inspired and expired air (limewater), P7 electromagnetic induction, B15 quadrats; later C12 testing for gases (unknown gases, four tests each); 24 Dec: B2 agar cubes (surface area and diffusion), C5 temperature changes in reactions.

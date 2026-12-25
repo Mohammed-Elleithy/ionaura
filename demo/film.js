@@ -27,7 +27,7 @@ const LIST=[
 ['nature','b15',['bio','for','end','con'],'What we can still save','People and nature','k+man+n24','leaf'],
 ['water','c1',['states','diff'],'Ice, water, steam','The same molecules, three different worlds','k+r+v10','states'],
 ['salt','c2',['emc','atom','iso','ion','cov','giant','met'],'A grain of salt','Why it is a cube, and what happens in water','k+r+e+v11','nacl'],
-['count','c3',['form','rel','mole'],'Counting what you cannot see','Formulas, equations and the mole','k+n20+n26','molecules'],
+['count','c3',['form','rel','mole'],'Counting what you cannot see','Formulas, equations and the mole','k+r+v12','molecules'],
 ['ions','c4',['ely','fuel'],'Splitting with electricity','What the ions do when the current is on','c2+x2+n9+n27','electrolysis'],
 ['energy','c5',['exo','path','bond'],'Hot and cold','Where the energy of a reaction comes from','k+man+n17+n36','metal'],
 ['rate','c6',['chg','rate','redox'],'Fast and slow','Why some reactions need a second, and others need years','k+man+n17+n32','metal'],
