@@ -105,4 +105,4 @@ def part(id,no,at,m,end,final):
         g=np.clip((np.median(L)/L)**k,1/lim,lim);return x*np.interp(np.arange(len(x)),np.arange(len(g))*h,g)[:,None]
     x=level(x,5,1.0,6);x=level(x,1.2,.75,3);x*=10**(-18/20)/np.sqrt((x**2).mean());x=np.tanh(x*1.6)/1.6
     f1=int(.4*SR);x[:f1]*=np.linspace(0,1,f1)[:,None];e=int((end+(1 if final else 2.6))*SR);x=x[:e];f2=int((3 if final else 2.6)*SR);x[-f2:]*=np.linspace(1,0,f2)[:,None]**1.3;return x.astype(np.float32)
-for id in sys.argv[1:]:score(id);T[id]['m']=T[id]['h']+str(MIX2);open(P,'w').write('/* made by tools/films.py */window.FILM_TIMES='+json.dumps(T,separators=(',',':'))+';\n')
+for id in sys.argv[1:]:score(id);m=T[id]['h']+str(MIX2);T=json.loads(open(P).read().split('FILM_TIMES=',1)[1].rstrip(';\n'));T[id]['m']=m;open(P,'w').write('/* made by tools/films.py */window.FILM_TIMES='+json.dumps(T,separators=(',',':'))+';\n')
