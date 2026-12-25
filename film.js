@@ -20,7 +20,7 @@ const LIST=[
 ['immune','b8',['path','def','ctrl','imm','vac'],'The invaders','How disease spreads, and how your body fights back','man+b5+n5+l+r+v29','virus'],
 ['lungs','b9',['sys','exch','air','exe','aer','ana'],'One breath','Follow the oxygen from the air into your blood','man+b2+b4+x1+n3+k+z1+l+r+v30','lungs'],
 ['nerves','b10',['ner','hor','hom','skn'],'Faster than thinking','How your body feels, reacts, and stays in balance','man+b6+n1+l+r+v31','neurone'],
-['repro','b11',['asx','sex','flo','win','ger','hum','pub','sti'],'Making new life','Reproduction in plants and in people','b7','flower'],
+['repro','b11',['asx','sex','flo','win','ger','hum','pub','sti'],'Making new life','Reproduction in plants and in people','b7+l+r+v32','flower'],
 ['genes','b12',['chr','div','wrd','crs','ped'],'From one cell to you','Genes, inheritance, and why you are different','man+b3+b6+n6+n28+l+r+v33','dna'],
 ['evolution','b13',['var','nat','sel','drg'],'The best survive','Variation, natural selection, and medicine','k+man+n24+l+r+v34','dna'],
 ['cycle','b14',['eng','web','car'],'Nothing is wasted','Energy and carbon in nature','k+man+n24+l+r+v35','leaf'],
