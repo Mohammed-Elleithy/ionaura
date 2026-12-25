@@ -45,7 +45,7 @@ const LIST=[
 ['circuits','p6',['sym','ser','par','haz','saf'],'One path, or many','Electric circuits, and how to stay safe','r+e+v5','solenoid'],
 ['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','r+e+v6','motor'],
 ['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','@c+p3+x2+n15+n25+k+z1','nucleus'],
-['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','p2+x2+n16','solar']
+['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','r+v8','solar']
 ].map(a=>({id:a[0],ch:a[1],secs:a[2],t:a[3],d:a[4],f:a[5],m:a[6]})).filter(l=>(window.FILM_TIMES||{})[l.id]||/_f\.html/.test(location.pathname));/* a film appears when its voice is ready */
 const F={},have={},M2={};
 /* film_x*.js add scenes to a film: more(id,{worlds},[[before which shot (number in the first film),shot,shot],...]) */

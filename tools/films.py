@@ -17,7 +17,7 @@ def say(k,y):
         if i<len(P)-1:o.append(np.zeros(int(.36*SR),np.float32))
     return np.concatenate(o)
 # films with the new, more natural voice (tools/voice2.py): the whole piece between two | marks is spoken in one breath
-NEW=set(['forces','waves','work','wire','circuits','motor','heat'])
+NEW=set(['forces','waves','work','wire','circuits','motor','heat','universe'])
 k=None
 for id,S in F.items():
     h=hashlib.md5(json.dumps([S,LEAD,GAP,HOLD,voice.SPEED,('v2-2' if id=='forces' else 'v2-1') if id in NEW else voice.ver(id)]).encode()).hexdigest()[:10]
