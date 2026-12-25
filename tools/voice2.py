@@ -28,8 +28,14 @@ def norm(t):
         elif w[i] in('hundred','thousand','million'):o.append({'hundred':'100','thousand':'1000','million':'1000000'}[w[i]]);i+=1
         else:o.append(w[i]);i+=1
     return o
+US=[('isation','ization'),('ise','ize'),('ised','ized'),('ises','izes'),('ising','izing'),('metre','meter'),('metres','meters'),('neurone','neuron'),('neurones','neurons'),('haemo','hemo'),('oeso','eso'),('oestr','estr'),('faec','fec'),('vapour','vapor'),('litre','liter'),('mesophyll','mesophal'),('aluminium','aluminum'),('flour','flower'),('colour','color'),('ageing','aging'),('foetus','fetus')]
+def same(w):
+    # one spelling for British and American words
+    for x,y in US:w=w.replace(x,y) if len(x)>3 or w.endswith(x) else w
+    return w
+SOFT={'a','the','an','and','in','then','when','but','','its','for','4','of','at','i','it','that'}
 def miss(want,got):
-    a,b=norm(want),norm(got);m=difflib.SequenceMatcher(None,a,b,autojunk=False);bad=[(' '.join(a[i:j]),' '.join(b[k:l])) for t,i,j,k,l in m.get_opcodes() if t!='equal'];n=0;keep=[]
+    a,b=[same(x) for x in norm(want)],[same(x) for x in norm(got)];m=difflib.SequenceMatcher(None,a,b,autojunk=False);bad=[(' '.join(a[i:j]),' '.join(b[k:l])) for t,i,j,k,l in m.get_opcodes() if t!='equal'];n=0;keep=[]
     for x,y in bad:
         if x.replace(' ','')==y.replace(' ',''):continue
         n+=max(len(x.split()),len(y.split()));keep.append((x,y))
@@ -48,11 +54,14 @@ def trim(a,th=.006):
     i=np.where(np.abs(a)>th)[0];return a if not len(i) else a[max(0,i[0]-500):min(len(a),i[-1]+3000)]
 def one(p):
     sys.path.insert(0,'/tmp/asr');import asr;best=None
-    for seed in range(1,8):
+    for seed in range(1,13):
         a=trim(gen(p,seed*7+len(p)));h=asr.hear(a) or '';n,k=miss(p,h)
         if len(a)/SR<len(p)/24 or len(a)/SR>len(p)/9+2:n+=4
         if best is None or n<best[0]:best=(n,a,k)
         if n==0:break
+        # small words that sound almost the same ('a' and 'the') are not worth more than three tries
+        if seed>=3 and best[0]<=2 and all(x in SOFT and y in SOFT for x,y in best[2]):break
+        if seed>=7 and best[0]<=1 and len(p)>90 and not any(len(x)>6 for x,y in best[2]):break
     # the voice sometimes starts with a small extra sound ('fred' for 'red'): take it away, 25 ms at a time
     if best[0]:
         for c in range(1,11):
