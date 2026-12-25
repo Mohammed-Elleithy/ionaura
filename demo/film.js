@@ -31,7 +31,7 @@ const LIST=[
 ['ions','c4',['ely','fuel'],'Splitting with electricity','What the ions do when the current is on','k+r+e+v13','electrolysis'],
 ['energy','c5',['exo','path','bond'],'Hot and cold','Where the energy of a reaction comes from','k+r+v14','metal'],
 ['rate','c6',['chg','rate','redox'],'Fast and slow','Why some reactions need a second, and others need years','k+r+v15','metal'],
-['acid','c7',['ind','acid','ox','salt','ins'],'Sour and soapy','Acids, bases and salts','k+n18','states'],
+['acid','c7',['ind','acid','ox','salt','ins'],'Sour and soapy','Acids, bases and salts','k+r+v16','states'],
 ['table','c8',['arr','g1','g7','tm','ng'],'The table that knows the future','The Periodic Table of the elements','k+n18','atom'],
 ['metals','c9',['prop','use','all','rs','cor','ext'],'From rock to rocket','Metals: how we find them, use them and lose them','c2+x2+c3+n9+n11+k+z1','metal'],
 ['air','c10',['air','pol','ghg','tst','trt'],'The air that we share','Air, climate and clean water','k+p4+n13+n19','molecules'],

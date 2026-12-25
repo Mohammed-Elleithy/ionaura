@@ -73,5 +73,5 @@ def say(t):
     for i,p in enumerate(G):
         a=one(p);a=a/max(.05,np.sqrt((a[np.abs(a)>.01]**2).mean()))*.09;o.append(a)
         if i<len(G)-1:o.append(np.zeros(int(.42*SR),np.float32))
-    a=np.concatenate(o);a=np.clip(a,-.98,.98);sf.write(C+'/x.wav',a,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i',C+'/x.wav','-af',f'atempo={TEMPO}','-ar',str(SR),f],check=True)
+    a=np.concatenate(o);a=np.clip(a,-.98,.98);sf.write(C+f'/x{os.getpid()}.wav',a,SR);subprocess.run(['ffmpeg','-y','-loglevel','error','-i',C+f'/x{os.getpid()}.wav','-af',f'atempo={TEMPO}','-ar',str(SR),f],check=True)
     return sf.read(f,dtype='float32')[0]
