@@ -179,3 +179,8 @@ const Q=[
 const SECS=[['diet','Diet and nutrients'],['sys','The digestive system'],['dig','Physical and chemical digestion'],['prac','Investigating digestion'],['abs','Absorption and assimilation']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'b6',code:'B6',title:'Human nutrition',subject:'Biology',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{GUTQ,DIG},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+
+/* 25 Dec: 14th multiple-choice question */
+(window.CHAPTERS||[]).find(c=>c.id==='b6').questions.push(
+{id:'d15',s:'dig',ty:'mcq',cw:'Explain',p:'Bile does not contain any enzymes. How does bile help the digestion of fats?',art:'',o:['It breaks large fat drops into small droplets, which gives lipase a larger surface area','It breaks fats down into fatty acids and glycerol by chemical digestion','It makes the contents of the small intestine more acidic, so lipase works faster','It absorbs the fats from the small intestine and carries them into the blood'],a:0,h:'Bile works like washing-up liquid on oil.',ex:'Bile emulsifies fats: it breaks large drops into many small droplets. This is physical digestion. The larger surface area lets lipase digest the fat faster. Bile is also alkaline, so it neutralises the acid from the stomach.',tip:'Emulsify = break into small droplets. No new substances are made.',pr:'3D large oil drop splitting into many small droplets with lipase around them'}
+);

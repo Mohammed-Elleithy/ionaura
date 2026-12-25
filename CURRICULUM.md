@@ -12,7 +12,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B1 Cells and organisms | B1.01 Characteristics of living organisms · B1.02 Cell structure · B1.03 Specialised cells · B1.04 Sizes of specimens | ✅ 74 |
 | B2 Movement into and out of cells | B2.01 Diffusion · B2.02 Osmosis · B2.03 Active transport | ✅ 45 |
 | B3 Biological molecules | B3.01 Carbohydrates, fats and proteins | ✅ 40 |
-| B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | ✅ 41 |
+| B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | ✅ 47 |
 | B5 Plant nutrition | B5.01 Photosynthesis · B5.02 Leaves · B5.03 Factors affecting photosynthesis | ✅ 62 |
 | B6 Human nutrition | B6.01 Diet · B6.02 Digestive system · B6.03 Digestion | ✅ 60 |
 | B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ✅ 60 (syllabus B8 and B9) |
@@ -22,7 +22,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
 | B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 39 |
 | B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 38 |
-| B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ✅ 37 |
+| B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ✅ 52 |
 | B15 Human influences on ecosystems | B15.01 Habitat destruction · B15.02 Conservation | ✅ 39 |
 
 ## Chemistry
@@ -92,3 +92,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **P6 to P9 (23 Dec):** read in full; 25 questions added (v95). No required content was missing. Rocky and gas planets, and galaxy speeds as evidence for the Big Bang, are now Extra. **The textbook check is complete.**
 
 **Paper 6 sets (24 Dec 23:50):** 56 ten-mark practical sets (Biology 20, Chemistry 17, Physics 19). Second sets added for P3 (insulation, conduction and convection), P4 (refraction in a block), P6 (resistors in parallel), P7 (transformer turns), P8 (absorption and background count) and P9 (Solar System scale and data), so every physics chapter has at least two.
+
+**Top-up (25 Dec 23:40):** B14 39 → 52 (pond food web set, leaf-bag decomposition data set, Extra pyramid of numbers; pyramids are not in the 0654 syllabus, topic B18, so they are Extra). B4 and B6 got a 14th multiple-choice question. Every chapter now has at least 40 questions and at least 14 multiple-choice questions (counts in the table above may be older than the real numbers for other chapters).

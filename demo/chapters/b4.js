@@ -97,3 +97,8 @@ M('f10','fac','Predict','An enzyme from a human is heated to 80 °C for ten minu
 const SECS=[['cat','Biological catalysts'],['how','How enzymes work'],['fac','Temperature and pH'],['prac','Enzyme practicals']];
 (window.CHAPTERS=window.CHAPTERS||[]).push({id:'b4',code:'B4',title:'Enzymes',subject:'Biology',curriculum:'IGCSE',syllabus:'0654',level:'Extended',sections:SECS,special:{ENZ},questions:SECS.flatMap(([k])=>Q.filter(q=>q.s===k))});
 }
+
+/* 25 Dec: 14th multiple-choice question */
+(window.CHAPTERS||[]).find(c=>c.id==='b4').questions.push(
+{id:'f11',s:'fac',ty:'mcq',cw:'Explain',x:1,p:'A student boils a solution of amylase, cools it to 37 °C and then adds starch. After 20 minutes the iodine test still gives a blue-black colour. Why?',art:'',o:['Boiling changed the shape of the active site for good, so starch no longer fits','Cooling to 37 °C slowed the amylase down, so it needs more time to work','Boiling killed the amylase, but it will come back to life in warm water','The starch was denatured by the hot water, so it cannot be digested'],a:0,h:'Does a denatured enzyme get its shape back when it cools?',ex:'At high temperature the bonds that hold the enzyme in shape break. The active site changes shape permanently (the enzyme is denatured), so starch can no longer fit and no enzyme–substrate complexes form. Cooling does not reverse this.',tip:'Enzymes are proteins, not living things: say "denatured", never "killed".',pr:'3D amylase molecule with a twisted active site that starch cannot enter'}
+);

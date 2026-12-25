@@ -141,7 +141,6 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 **Not building yet** (per plan §14): MIS replacement, attendance/behaviour, AI tutor before content, marketplace, student-to-student chat.
 
 ## Work queue for each session (top first; tick off and move on)
-WIP: B14 top-up to 48 questions (pond structured set, decomposition practical data, Extra pyramid), 14th MCQ for B4 and B6 25 Dec 23:40
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
 2. ✅ B7 Transport: 60 questions (20 MCQ; potometer, heart-rate and blood-vessel structured questions), 10 diagrams, potometer simulator and heartbeat simulator, 24 flashcards, 4 worked examples, 3 practicals (potometer, stain, exercise and heart rate) with 2 new virtual labs, Paper 6 potometer set; t98 (22 Dec)
@@ -192,8 +191,11 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 38. ✅ Film C1 States of matter rebuilt in the new style (film_v10.js, 25 Dec 03:31: water molecules, heating and cooling curves, diffusion). Next film: C2.
 39. ✅ Film C3 Stoichiometry rebuilt in the new style (film_v12.js, 25 Dec 04:35; 22 scenes, 10 min): molecules counted atom by atom, ion charges that add up to zero (MgCl₂, Al₂O₃), balanced equations in which the atoms fly to their new partners, state symbols, a beam balance for Ar and Mr, reacting masses, counting nails by weighing, one mole of carbon, water and salt on three balances, 24 dm³ of three gases, concentration in g/dm³ and cm³ to dm³, moles in an equation, the limiting reactant. Every sentence was checked with the speech recogniser (three were spoken again). New: tools/voice_setup.sh sets up the voice and music tools in a fresh container. Next film: C4.
 
+40. ✅ B14 top-up, 39 → 52 questions (25 Dec 23:40): a pond food web with five trophic levels (Paper 4 set of five parts: tertiary and quaternary consumer, longest chain, 9% energy transfer, why few herons, what happens when the snails die), leaf bags in soil with two mesh sizes (Paper 6 data set: plot, 78% mass lost, why earthworms speed it up, why dry the leaves, control variable), an Extra pyramid of numbers, and two misconception questions (plants respire too; fewer spiders than grasshoppers). Three new diagrams drawn in code. B4 and B6 now have 14 multiple-choice questions each (boiled amylase, how bile helps lipase). Every chapter now has at least 40 questions and 14 multiple-choice questions. SQL: migration_v101.sql.
+
 ## Waiting to run live (SQL)
-(none: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
+- migration_v101.sql: question_bank rows for the 15 new questions (B14 t1-t13, B4 f11, B6 d15). Tested on a local copy of the database. Until it runs, these answers are saved but not mark-capped.
+(earlier: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
 
 ## When Mo uploads mock questions
 Use them only as a model for level, style, mark allocation and topic spread; write new original questions. Never publish Cambridge or publisher questions on the public site.
