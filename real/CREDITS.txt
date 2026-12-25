@@ -3,3 +3,7 @@ car.glb   Car Concept, model by Eric Chadwick, (c) 2024 Darmstadt Graphics Group
 cone.glb  Traffic Cone, (c) 2024 hinndia, CC BY 4.0, and Poly Haven (CC0). Made smaller. From github.com/KhronosGroup/glTF-Sample-Assets
 *.exr     Photographs of places, CC0 1.0 (Poly Haven, from the npm package @pmndrs/assets).
 Voice of the new films: Pocket TTS by Kyutai (CC BY 4.0), a computer voice.
+trees.glb  Trees made with EZ-Tree by Daniel Greenheck, MIT licence.
+zoo/*.glb and vendor/zoo.js  Moving animals: animaJS by maxliebscher (c) 2026, MIT licence (its notices for Insect World and Three.js apply). The bison, cow and fawn started as models from Tripo Studio.
+turtle.glb, seabass.glb  PolyAqua by Henry Luo, MIT licence.   foxglove.glb  PolyFlora by Henry Luo, MIT licence.
+forest.exr  Photograph of places, CC0 1.0 (Poly Haven, from @pmndrs/assets).
