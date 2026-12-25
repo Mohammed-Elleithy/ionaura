@@ -10,7 +10,7 @@ const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src
 const TM=()=>window.FILM_TIMES||{};
 /* id, chapter, topics, title, one line, file, 3D model */
 const LIST=[
-['cell','b1',['chars','cells','micro','bact','spec','mag'],'Journey into a cell','From your skin to the DNA that made you','man+b3+b4+b6+x1+n4+k+z1','cell-animal'],
+['cell','b1',['chars','cells','micro','bact','spec','mag'],'Journey into a cell','From your skin to the DNA that made you','man+b3+b4+b6+x1+n4+k+z1+l+r+v22','cell-animal'],
 ['food','b3',['carb','lip','pro','test'],'You are what you eat','The large molecules inside your food, and inside you','man+b5+b6+n8','starch'],
 ['enzyme','b4',['cat','how','fac'],'The machines of life','Enzymes, and why they need the right conditions','man+b5+b6+n8','enzyme'],
 ['root','b2',['diff','osm','act','cmp'],'How a plant drinks','Osmosis, one water molecule at a time','b4+x1+n7+k+n29','membrane'],
