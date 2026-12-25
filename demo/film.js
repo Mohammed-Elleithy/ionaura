@@ -44,7 +44,7 @@ const LIST=[
 ['wire','p5',['chg','cur','vol','res','pow','mag'],'Inside a wire','Follow the electrons from the battery to the light','r+e+v4','magnet'],
 ['circuits','p6',['sym','ser','par','haz','saf'],'One path, or many','Electric circuits, and how to stay safe','r+e+v5','solenoid'],
 ['motor','p7',['fld','mot','ind','gen','tra'],'The invisible force','How magnets and electricity move the world','r+e+v6','motor'],
-['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','@c+p3+x2+n15+n25+k+z1','nucleus'],
+['nucleus','p8',['atm','det','emi','dec','hal','use'],'Inside a nucleus','Alpha, beta, gamma, and why nobody can say when','k+r+v9','nucleus'],
 ['universe','p9',['sol','lig','sun','cyc','gal'],'To the edge of the Universe','From the Earth to the first moment of time','r+v8','solar']
 ].map(a=>({id:a[0],ch:a[1],secs:a[2],t:a[3],d:a[4],f:a[5],m:a[6]})).filter(l=>(window.FILM_TIMES||{})[l.id]||/_f\.html/.test(location.pathname));/* a film appears when its voice is ready */
 const F={},have={},M2={};
@@ -137,7 +137,7 @@ const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)ret
  const place=(k,tt)=>{const s=S[k],p=clamp((tt-at[k])/(fin(k)-at[k])),c=fly(k,tt,cams(k,tt)||spline(key(k),s.lin?p:mix(p,sm(p),.8))),q=calm()?0:1,h=Math.hypot(c[0]-c[3],c[1]-c[4],c[2]-c[5]);
   let dx=c[0]-c[3],dy=c[1]-c[4],dz=c[2]-c[5];if(yaw||pit){const r=Math.hypot(dx,dz),e=clamp(Math.atan2(dy,r)+pit,-1.4,1.4),a=Math.atan2(dx,dz)+yaw,H=Math.hypot(r,dy);dx=H*Math.cos(e)*Math.sin(a);dz=H*Math.cos(e)*Math.cos(a);dy=H*Math.sin(e);}
   cam.position.set(c[3]+dx+q*h*.006*Math.sin(tt*.47),c[4]+dy+q*h*.006*Math.sin(tt*.61+1),c[5]+dz);cam.lookAt(c[3]+q*h*.004*Math.sin(tt*.33+2),c[4]+q*h*.004*Math.sin(tt*.41),c[5]);
-  const w=W[s.w].def,f=(s.fov||w.fov||42)*Math.PI/180,A=stage.clientWidth/Math.max(1,stage.clientHeight);cam.aspect=A;cam.fov=2*Math.atan(Math.tan(f/2)*clamp(1.5/A,1,1.75))*180/Math.PI;cam.near=w.near||.03;cam.far=w.far||120;{const w1=stage.clientWidth,h1=stage.clientHeight;if(w1&&h1){const nr=w1<700,b=bo*(S[k].bs??1);if(b&&nr){cam.fov*=1+.22*b;cam.fov=Math.min(cam.fov,100);}cam.setViewOffset(w1,h1,nr?0:w1*.215*b,h1*(nr?.045-.15*b:.045),w1,h1);}}cam.updateProjectionMatrix();return p;};
+  const w=W[s.w].def,f=(s.fov||w.fov||42)*Math.PI/180,A=stage.clientWidth/Math.max(1,stage.clientHeight);cam.aspect=A;cam.fov=2*Math.atan(Math.tan(f/2)*clamp(1.5/A,1,1.75))*180/Math.PI;cam.near=w.near||.03;cam.far=w.far||120;{const w1=stage.clientWidth,h1=stage.clientHeight;if(w1&&h1){const nr=w1<700,b=bo*(S[k].bs??1);if(b&&nr){cam.fov*=1+.22*b;cam.fov=Math.min(cam.fov,100);}cam.setViewOffset(w1,h1,nr?0:w1*.215*b,h1*(nr?.045-.27*b:.045),w1,h1);}}cam.updateProjectionMatrix();return p;};
  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(fx){fx.setPixelRatio(pr);fx.setSize(w,h);}ov.width=Math.round(w*Math.min(1.25,pr));ov.height=Math.round(h*Math.min(1.25,pr));draw(true);};
  const pv=()=>new T.Vector3();
  let LB=[];const setLabs=k=>{labs.innerHTML='';LB=(S[k].lab||[]).concat((S[k].ar||[]).filter(a=>a.l).map(a=>[[a.j[0],a.j[1]??a.j[0],(a.j[2]||.3)+.5],a.l,x=>{const q=(AR[k]||[]).find(z=>z.d===a);return q?q.cv.getPoint(a.at??.5).toArray():null;},'ar'+(a.dn?' dn':'')])).map(l=>{const e=document.createElement('div');e.className='fmn'+(l[3]?' '+l[3]:'');e.innerHTML=`<i></i><b>${esc(l[1])}</b>`;labs.append(e);return{e,a:l[0],p:l[2],b:l[4],d:/dn/.test(l[3]||'')};});};
