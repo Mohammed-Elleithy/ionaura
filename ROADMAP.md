@@ -141,6 +141,7 @@ Legend: ✅ done and tested · 🟡 partly there · ⏳ to do (Claude) · 👤 n
 **Not building yet** (per plan §14): MIS replacement, attendance/behaviour, AI tutor before content, marketplace, student-to-student chat.
 
 ## Work queue for each session (top first; tick off and move on)
+WIP: B14 top-up to 48 questions (pond structured set, decomposition practical data, Extra pyramid), 14th MCQ for B4 and B6 25 Dec 23:40
 Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOFF.md and CURRICULUM.md first. The order rotates Biology → Chemistry → Physics so all three sciences grow together. Mo asked (22 Dec) that nothing in the curriculum is missed, so B7 is no longer held back.
 1. ✅ P2 Energy, work and power: 59 questions (19 MCQ, roller-coaster and stair-climb structured questions, 9 new diagrams, skate-ramp and stair-power simulators), 17 flashcards, 7 worked examples (22 Dec)
 2. ✅ B7 Transport: 60 questions (20 MCQ; potometer, heart-rate and blood-vessel structured questions), 10 diagrams, potometer simulator and heartbeat simulator, 24 flashcards, 4 worked examples, 3 practicals (potometer, stain, exercise and heart rate) with 2 new virtual labs, Paper 6 potometer set; t98 (22 Dec)
