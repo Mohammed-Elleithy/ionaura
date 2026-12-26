@@ -7,3 +7,4 @@ trees.glb  Trees made with EZ-Tree by Daniel Greenheck, MIT licence.
 zoo/*.glb and vendor/zoo.js  Moving animals: animaJS by maxliebscher (c) 2026, MIT licence (its notices for Insect World and Three.js apply). The bison, cow and fawn started as models from Tripo Studio.
 turtle.glb, seabass.glb  PolyAqua by Henry Luo, MIT licence.   foxglove.glb  PolyFlora by Henry Luo, MIT licence.
 forest.exr  Photograph of places, CC0 1.0 (Poly Haven, from @pmndrs/assets).
+reef/*.glb  Corals and reef fish: PolyAqua by Henry Luo, MIT licence.   zoo/brown-bear.glb  animaJS, MIT licence (shown white as a polar bear).
