@@ -163,7 +163,8 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 20. ✅ B13 Variation and selection (38; t105)
 21. ✅ P9 Space physics (38; t105)
 - 26 Dec: B13 film made new (film_v42.js, 18 min, 60 scenes, checked with every figure of the chapter). Next films in the main chat: B2, then B3, B4, B5, B11, B12.
-- 26 Dec — WIP: film B3 Biological molecules (film_v44.js), being made in the main chat: please do not start it.
+- 26 Dec: B3 film made new (film_v44.js, 10 min 28 s, 48 scenes).
+- 26 Dec 04:40 — WIP: C10 top-up (scheduled run): please do not start it.
 - 26 Dec: B2 film made new (film_v43.js, 15 min 31 s, 47 scenes).
 22. ✅ B14 Organisms and their environment (37; t106)
 23. ✅ B15 Human influences on ecosystems (39; t106)

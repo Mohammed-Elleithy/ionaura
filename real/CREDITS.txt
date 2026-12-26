@@ -11,3 +11,4 @@ reef/*.glb  Corals and reef fish: PolyAqua by Henry Luo, MIT licence.   zoo/brow
 people/*.glb  People from the Microsoft Rocketbox Avatar Library, (c) Microsoft, MIT licence. Made smaller for Ionaura.
 saguaro.glb, cabbage.glb  PolyFlora by Henry Luo, MIT licence.   reef/seahorse.glb, reef/red-sea-fan.glb, reef/blue-shark.glb  PolyAqua by Henry Luo, MIT licence.
 zoo/b13.glb, zoo/b13-far.glb  Dogs, cattle, sheep, horses and great tit: animaJS by maxliebscher, MIT licence.
+zoo/b03.glb, zoo/b03-far.glb  Swallow and great tit: animaJS by maxliebscher, MIT licence.
