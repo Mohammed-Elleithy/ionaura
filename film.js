@@ -103,7 +103,7 @@ const mount=async(el,id,o={})=>{stop();const L=LIST.find(x=>x.id===id);if(!L)ret
  let D;try{D=await load(L);}catch(e){bad('<b>The film did not load.</b> <span>Check the internet and try again.</span>');return;}
  if(!el.isConnected||!D)return;const S=D.shots,GG=D.gg||1;/* the events in these films were written for a slower voice */if(TM()[id]&&TM()[id].at.length!==S.length)console.error('film '+id+': '+S.length+' scenes, but sound for '+TM()[id].at.length);const TT=TM()[id]&&TM()[id].at.length===S.length?TM()[id]:guess(S),at=TT.at,END=TT.d,N=S.length;rg.max=END;
  let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!o.shot});}catch(e){bad('<b>This device cannot show 3D.</b>');return;}
- let pr=Math.min(devicePixelRatio||1,innerWidth<700?1.5:1.75);R.setPixelRatio(pr);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+ let pr=Math.min(devicePixelRatio||1,innerWidth<700?1.5:1.75);if(D.sh3)pr=Math.min(pr,1.25);R.setPixelRatio(pr);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
  const pm=new T.PMREMGenerator(R),env=pm.fromScene(new T.RoomEnvironment(),.04).texture,cam=new T.PerspectiveCamera(40,1.6,.02,300);
  /* a soft glow around bright things; switched off by itself on slow devices */
  let fx=null;try{const rt=new T.WebGLRenderTarget(16,16,{type:T.HalfFloatType,samples:4});fx=new T.EffectComposer(R,rt);const a=new T.RenderPass(new T.Scene(),cam),bl=new T.UnrealBloomPass(new T.Vector2(16,16),.55,.75,.72);fx.addPass(a);fx.addPass(bl);fx.addPass(new T.OutputPass());fx.a=a;fx.bl=bl;}catch(e){fx=null;}

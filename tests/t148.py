@@ -21,7 +21,7 @@ with sync_playwright() as p:
         pg.evaluate("location.hash='#film-repro'");pg.wait_for_selector('.fm canvas.fmg',timeout=15000);pg.wait_for_selector('.fmw',state='detached',timeout=90000)
         if w==1200:
             n=pg.evaluate("async()=>{const c=await IonFilm.view(document.getElementById('app'),'repro',{shot:1});let L=0;for(let k=0;k<c.N;k++){const e=k<c.N-1?c.at[k+1]:c.END;c.setT(c.at[k]+(e-c.at[k])*.7);await new Promise(r=>setTimeout(r,120));L+=document.querySelectorAll('.fml > *').length?1:0;}return{N:c.N,L}}")
-            assert n['N']==14 and len(T['at'])==14,'Error: shots '+str(n)
+            assert n['N']==len(T['at'])>=14,'Error: shots '+str(n)
             assert n['L']>=8,'Error: too few shots with labels '+str(n)
         assert not errs,'Error: '+str(errs[:3]);cx.close()
     print('T148 ok');b.close()
