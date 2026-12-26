@@ -587,4 +587,63 @@ do $$ declare n int; begin
 end $$;
 rollback;
 select 'v100 file access ok';
+
+-- v110: teacher trial. Everything works with made-up students; no real person can be reached until approval.
+reset role;
+select set_config('request.jwt.claim.sub','',false), set_config('request.jwt.claim.role','',false);
+begin;
+insert into auth.users(id,email,raw_user_meta_data) values
+ ('aaaaaaaa-1100-0000-0000-000000000001','new@v110school.test','{"want":"teacher","full_name":"New Teacher"}'),('aaaaaaaa-1100-0000-0000-000000000002','kid@v110.test','{"full_name":"Real Kid"}'),
+ ('aaaaaaaa-1100-0000-0000-000000000003','par@v110.test','{"want":"parent"}'),('aaaaaaaa-1100-0000-0000-000000000004','real@v110.test','{}'),('aaaaaaaa-1100-0000-0000-000000000005','t@gmail.com','{"want":"teacher"}');
+update public.profiles set role='teacher' where id='aaaaaaaa-1100-0000-0000-000000000004';
+insert into public.classes(id,name,teacher_id,join_code) values ('aaaaaaaa-1100-0000-0000-00000000000c','Real','aaaaaaaa-1100-0000-0000-000000000004','V110RR');
+create or replace function pg_temp.must_fail(q text, what text) returns void language plpgsql as $f$ begin begin execute q; exception when others then return; end; raise exception 'FAIL v110: allowed: %', what; end $f$;
+create or replace function pg_temp.be(u text) returns void language sql as $f$ select set_config('request.jwt.claim.sub',u,true), set_config('request.jwt.claim.role','authenticated',true); select null::void; $f$;
+grant select, insert, update, delete on storage.objects to authenticated;
+select pg_temp.be('aaaaaaaa-1100-0000-0000-000000000001'); set local role authenticated;
+do $$ declare c uuid; n int; code text; a record; begin
+  c := public.start_trial();
+  if (select role||trial::text from public.profiles where id=auth.uid()) <> 'teachertrue' then raise exception 'FAIL v110: not a trial teacher'; end if;
+  select count(*) into n from public.profiles where class_id=c; if n <> 12 then raise exception 'FAIL v110: % example students', n; end if;
+  select count(*) into n from public.attempts; if n < 100 then raise exception 'FAIL v110: only % example answers', n; end if;
+  if (select count(distinct total) from public.assessment_results) < 6 then raise exception 'FAIL v110: example marks all alike'; end if;
+  if exists (select 1 from public.assessment_results r join public.assessments s on s.id=r.assessment_id where r.total > 50 or jsonb_array_length(r.marks) <> jsonb_array_length(s.questions)) then raise exception 'FAIL v110: marks do not fit'; end if;
+  if public.start_trial() <> c then raise exception 'FAIL v110: started twice'; end if;
+  if exists (select 1 from public.classes where id <> c) then raise exception 'FAIL v110: sees other classes'; end if;
+  update public.assessment_results set total = 11 where student_id = (select id from public.profiles where class_id=c limit 1);
+  perform pg_temp.must_fail(format('select public.add_students(%L, array[''Real Name''])', c), 'typing real students');
+  perform pg_temp.must_fail(format('update public.classes set roster=array[''Real Name''] where id=%L', c), 'class list');
+  perform pg_temp.must_fail('insert into public.classes(name,teacher_id,join_code) values (''x'',auth.uid(),''V110XX'')', 'second class');
+  perform pg_temp.must_fail(format('select public.add_coteacher(%L,''real@v110.test'')', c), 'co-teacher');
+  perform pg_temp.must_fail('insert into public.departments(name,head_id,join_code) values (''d'',auth.uid(),''V110DD'')', 'department');
+  perform pg_temp.must_fail('update public.profiles set trial=false where id=auth.uid()', 'ending the trial by hand');
+  perform pg_temp.must_fail('select public.remove_practice()', 'remove_practice in trial');
+  perform pg_temp.must_fail('select public.trial_cleanup(''aaaaaaaa-1100-0000-0000-000000000004'')', 'cleanup of another teacher');
+  for n in 1..10 loop insert into storage.objects(bucket_id,name) values ('materials', c||'/f'||n||'.pdf'); end loop;
+  perform pg_temp.must_fail(format('insert into storage.objects(bucket_id,name) values (''materials'',%L)', c||'/f11.pdf'), '11th file');
+  perform set_config('ion.t', (select join_code from public.classes where id=c), true); perform set_config('ion.c', c::text, true); perform set_config('ion.s', (select id::text from public.profiles where class_id=c limit 1), true);
+end $$;
+select pg_temp.be('aaaaaaaa-1100-0000-0000-000000000002');
+select pg_temp.must_fail(format('select public.join_class(%L)', current_setting('ion.t')), 'a real student joining');
+select pg_temp.be('aaaaaaaa-1100-0000-0000-000000000004');
+select pg_temp.must_fail(format('select public.add_coteacher(%L,%L)','aaaaaaaa-1100-0000-0000-00000000000c','new@v110school.test'), 'trial teacher added to a real class');
+reset role;
+select pg_temp.must_fail(format('insert into public.parent_links values (%L,%L)','aaaaaaaa-1100-0000-0000-000000000003',current_setting('ion.s')), 'parent of a made-up student');
+select pg_temp.be((select u.id::text from auth.users u where public.email_domain(u.email) is not null and u.id in (select admin_id from public.schools) limit 1));
+-- approval lifts the limits and keeps the teacher's work
+select set_config('triad.approving','yes',true); update public.profiles set trial=false where id='aaaaaaaa-1100-0000-0000-000000000001'; select set_config('triad.approving','',true);
+select pg_temp.be('aaaaaaaa-1100-0000-0000-000000000002'); set local role authenticated;
+select public.join_class(current_setting('ion.t'));
+select pg_temp.be('aaaaaaaa-1100-0000-0000-000000000001');
+do $$ begin insert into public.classes(name,teacher_id,join_code) values ('Mine',auth.uid(),'V110MM'); perform public.remove_practice();
+  if (select count(*) from public.classes) <> 1 then raise exception 'FAIL v110: practice class not removed'; end if; end $$;
+-- a personal email can try too, and can go back to being a student
+select pg_temp.be('aaaaaaaa-1100-0000-0000-000000000005');
+do $$ begin perform public.start_trial(); perform pg_temp.must_fail('select public.request_teacher(''x'')','full access with a personal email'); perform public.end_trial();
+  if (select role||trial::text from public.profiles where id=auth.uid()) <> 'studentfalse' then raise exception 'FAIL v110: end_trial'; end if; end $$;
+reset role;
+do $$ begin if exists (select 1 from public.profiles where sample) or exists (select 1 from auth.users where raw_app_meta_data ? 'sample') then raise exception 'FAIL v110: example students left behind'; end if;
+  if not exists (select 1 from public.profiles where id='aaaaaaaa-1100-0000-0000-000000000002') then raise exception 'FAIL v110: cleanup deleted a real student'; end if; end $$;
+rollback;
+select 'v110 teacher trial ok';
 \echo DB TESTS PASSED
