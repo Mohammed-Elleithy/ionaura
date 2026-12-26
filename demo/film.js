@@ -22,7 +22,7 @@ const LIST=[
 ['nerves','b10',['ner','hor','hom','skn'],'Faster than thinking','How your body feels, reacts, and stays in balance','man+b6+n1+l+r+v31','neurone'],
 ['repro','b11',['asx','sex','flo','win','ger','hum','pub','sti'],'Making new life','Reproduction in plants and in people','b7+l+r+v32','flower'],
 ['genes','b12',['chr','div','wrd','crs','ped'],'From one cell to you','Genes, inheritance, and why you are different','man+b3+b6+n6+n28+l+r+v33','dna'],
-['evolution','b13',['var','nat','sel','drg'],'The best survive','Variation, natural selection, and medicine','k+man+n24+l+r+v34','dna'],
+['evolution','b13',['var','nat','sel','drg'],'The best survive','Variation, natural selection, and medicine','r+n+v42','dna'],
 ['cycle','b14',['eng','web','car'],'Nothing is wasted','Energy and carbon in nature','r+n+v40+v41','leaf'],
 ['nature','b15',['bio','for','end','con'],'What we can still save','People and nature','r+n+v40','leaf'],
 ['water','c1',['states','diff'],'Ice, water, steam','The same molecules, three different worlds','k+r+v10','states'],
