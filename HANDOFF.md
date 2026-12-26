@@ -10,6 +10,7 @@ Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): ev
 - This repository is PUBLIC. Never write here: names of real schools or people, email addresses, prices, business plans or anything about students. Keep those in the private chat with the owner.
 - No adverts and no Google advert script anywhere on the site (removed 23 Dec 2026).
 - Database rules on storage.objects: always write `objects.name`, never just `name`, inside a sub-query (see migration_v100.sql).
+- Teacher trial (migration_v110.sql, LIVE): a new teacher is `role='teacher', trial=true` with a practice class of `sample` students. The database (triggers `trial_guard`, `protect_profile`) refuses real people until `decide_teacher`. Any NEW way to add a student, parent or colleague must also refuse `is_trial(...)`. Tests: tests/db/test.sql (v110), tests/t149.py.
 - Questions are original and Cambridge-style. Never copy past papers or textbook text. Off-syllabus content is marked `xt:1` and its text starts "Extra (not examinable)". Supplement (Extended) content is marked `x:1`.
 - Use the official 0654 2025–2027 syllabus (cambridgeinternational.org, 664572-2025-2027-syllabus.pdf) to decide Core / Supplement / Extra.
 - Portuguese is formal ("o seu"; never "tu" or "você"). Every new interface string needs pt + es entries (i18n_dict4.js, before `"Language":["Idioma","Idioma"],`; "#" stands for any number; a chapter code such as B1 must be in its own element because its digit breaks matching).
