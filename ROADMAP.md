@@ -193,6 +193,8 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 
 40. ✅ B14 top-up, 39 → 52 questions (25 Dec 23:40): a pond food web with five trophic levels (Paper 4 set of five parts: tertiary and quaternary consumer, longest chain, 9% energy transfer, why few herons, what happens when the snails die), leaf bags in soil with two mesh sizes (Paper 6 data set: plot, 78% mass lost, why earthworms speed it up, why dry the leaves, control variable), an Extra pyramid of numbers, and two misconception questions (plants respire too; fewer spiders than grasshoppers). Three new diagrams drawn in code. B4 and B6 now have 14 multiple-choice questions each (boiled amylase, how bile helps lipase). Every chapter now has at least 40 questions and 14 multiple-choice questions. SQL: migration_v101.sql.
 
+WIP: film B14 remade in the realistic style (like B15) 26 Dec 02:40
+
 ## Waiting to run live (SQL)
 - migration_v101.sql: question_bank rows for the 15 new questions (B14 t1-t13, B4 f11, B6 d15). Tested on a local copy of the database. Until it runs, these answers are saved but not mark-capped.
 (earlier: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
