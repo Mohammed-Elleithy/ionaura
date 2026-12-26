@@ -52,3 +52,5 @@
 .nq{display:inline-flex;align-items:center;vertical-align:middle;gap:.08em}.nq i{display:inline-flex;flex-direction:column;align-items:flex-end;font:700 .62em/1.08 Inter,Arial,sans-serif}.nq i b:first-child{color:#ffd23f}.nq i b:last-child{color:#ff9a8a}.nq.big{font-size:1.9em}
 /* phone: the path of the scene stays on one line, above the board */
 @media(max-width:700px){.fmwh{flex-wrap:nowrap;max-width:94%}.fmwh b{white-space:nowrap}.fmwh b:not(.on){min-width:0;overflow:hidden;text-overflow:ellipsis}}
+
+.fmk .sk{position:relative;font-size:1.85em;line-height:1}.fmk .sk i{position:absolute;inset:0;display:grid;place-items:center;font:700 9px/1 Inter,system-ui,sans-serif;padding-top:3px}.fmsk{position:absolute;top:50%;transform:translateY(-50%);padding:10px 16px;border-radius:99px;background:rgba(4,18,26,.72);color:#fff;font-weight:700;pointer-events:none;z-index:5;animation:fmsk .65s ease-out both}.fmsk.l{left:12%}.fmsk.r{right:12%}@keyframes fmsk{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
