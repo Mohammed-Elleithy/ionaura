@@ -51,7 +51,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | P5 Electricity and magnetism | P5.01 Electric charge · P5.02 Current, voltage and resistance · P5.03 Electrical energy and electrical power · P5.04 Magnetism | ✅ 44 |
 | P6 Electric circuits | P6.01 Describing circuits · P6.02 Resistors · P6.03 Circuit calculations · P6.04 Electrical safety | ✅ 39 |
 | P7 Electromagnetic effects | P7.01 Magnetic effect of current · P7.02 Force on a current-carrying conductor · P7.03 The d.c. motor · P7.04 Electromagnetic induction · P7.05 The a.c. generator · P7.06 The transformer | ✅ 38 |
-| P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ✅ 38 |
+| P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ✅ 60 |
 | P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ✅ 38 |
 
 Totals on 22 Dec 2026: 16 of 36 chapters exist (784 questions). 20 chapters missing, 4 to top up.
@@ -97,3 +97,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (25 Dec 23:40):** B14 39 → 52 (pond food web set, leaf-bag decomposition data set, Extra pyramid of numbers; pyramids are not in the 0654 syllabus, topic B18, so they are Extra). B4 and B6 got a 14th multiple-choice question. Every chapter now has at least 40 questions and at least 14 multiple-choice questions (counts in the table above may be older than the real numbers for other chapters).
 
 **Top-up (26 Dec 04:35):** C10 43 → 59 (engine and nitrogen monoxide, flue gas desulfurisation set, rain pH data set, greenhouse effect in four steps, both climate and acid rain, catalytic converter simulator). Checked against the 0654 2025-2027 syllabus: substances in natural water (dissolved oxygen, nitrates, phosphates, sewage, plastics) are not in 0654, so that question is Extra.
+
+**Top-up (27 Dec 00:10):** P8 45 → 60 (sterilising and food irradiation, radiotherapy, thorium decay chain, charge of a nucleus, time-distance-shielding, half-life from a table, background count; decay simulator). Checked against the 0654 2025-2027 syllabus P5: every statement of P5.1 and P5.2.1-P5.2.5 now has questions. Half-life calculations with background correction are excluded by the syllabus, so the new half-life question gives counts with background already subtracted. Not checked against the textbook in this run (PDF not available).
