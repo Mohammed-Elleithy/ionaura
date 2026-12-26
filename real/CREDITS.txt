@@ -8,3 +8,6 @@ zoo/*.glb and vendor/zoo.js  Moving animals: animaJS by maxliebscher (c) 2026, M
 turtle.glb, seabass.glb  PolyAqua by Henry Luo, MIT licence.   foxglove.glb  PolyFlora by Henry Luo, MIT licence.
 forest.exr  Photograph of places, CC0 1.0 (Poly Haven, from @pmndrs/assets).
 reef/*.glb  Corals and reef fish: PolyAqua by Henry Luo, MIT licence.   zoo/brown-bear.glb  animaJS, MIT licence (shown white as a polar bear).
+people/*.glb  People from the Microsoft Rocketbox Avatar Library, (c) Microsoft, MIT licence. Made smaller for Ionaura.
+saguaro.glb, cabbage.glb  PolyFlora by Henry Luo, MIT licence.   reef/seahorse.glb, reef/red-sea-fan.glb, reef/blue-shark.glb  PolyAqua by Henry Luo, MIT licence.
+zoo/b13.glb, zoo/b13-far.glb  Dogs, cattle, sheep, horses and great tit: animaJS by maxliebscher, MIT licence.
