@@ -173,3 +173,4 @@ details.wk>summary{list-style:none;display:flex;align-items:center;justify-conte
 /* demo strip and whole-subject buttons (kept here, not in index.html, so that an old copy of the page cannot remove them) */
 .demotop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;background:#ffd23f;color:#1b1b1b;font-size:15px;padding:8px 14px;text-align:center}.demotop a{background:#0b2e33;color:#fff!important;font-weight:700;text-decoration:none;border-radius:99px;padding:8px 18px;white-space:nowrap}@media(max-width:560px){.demotop .dtx{display:none}}body.gaming .demotop{display:none}@media print{.demotop{display:none}}.demoreal{margin:16px 0;text-align:center}
 .gsubs{margin:10px 0 14px}.gsubs .gchip{min-height:46px;padding-left:16px;padding-right:16px}
+.gapb .tag{display:inline-block;margin:2px 4px 2px 0}@media(max-width:699px){.gapb td.gpw{grid-column:1/-1!important;width:100%!important}.gapb .kpis{margin:8px 0}}
