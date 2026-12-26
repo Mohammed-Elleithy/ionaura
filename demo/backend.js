@@ -259,6 +259,10 @@ const S=()=>{
   async deleteEvent(i){ok(await sb.from('calendar_events').delete().eq('id',i));},
   async myTeacherRequest(){const r=await sb.from('teacher_requests').select('*').eq('user_id',uid).maybeSingle();return r.error?null:r.data;},
   async mySchool(){const r=await sb.from('schools').select('*').eq('admin_id',uid).order('created_at',{ascending:false}).limit(1);return r.error?null:(r.data[0]||null);},
+  async setGaps(g){return ok(await sb.rpc('set_gaps',{p_assessment:g.assessment,p_title:g.title,p_check_title:g.checkTitle,p_n:g.n,p_due:g.due,p_check_at:g.checkAt,p_rows:g.rows}));},
+  async focusFor(aid){return ok(await sb.from('homework_focus').select('homework_id,student_id,step,chapters').eq('assessment_id',aid));},
+  async focusOf(hid){return ok(await sb.from('homework_focus').select('student_id,chapters').eq('homework_id',hid));},
+  async myFocus(hid){const r=ok(await sb.from('homework_focus').select('chapters').eq('homework_id',hid).eq('student_id',uid));return r[0]?r[0].chapters:null;},
   async startTrial(){return ok(await sb.rpc('start_trial'));},
   async endTrial(){ok(await sb.rpc('end_trial'));await sb.auth.updateUser({data:{want:null}});},
   async removePractice(){ok(await sb.rpc('remove_practice'));},
@@ -520,6 +524,10 @@ const D=()=>{
   async deleteEvent(i){db.cal=(db.cal||[]).filter(e=>e.id!==i);save();},
   async myTeacherRequest(){return null;},
   async mySchool(){return U().role==='school'?db.school:null;},
+  async setGaps(g){const c=(db.assess||[]).find(x=>x.id===g.assessment).class_id,un=[...new Set(g.rows.flatMap(r=>r.ch))].sort(),now=new Date().toISOString();db.focus=db.focus||[];const mk=(t,n,due,pub,step)=>{const h={id:id(),class_id:c,title:t,chapter:'__personal',question_ids:[String(n),'gaps',...un],due_at:due,...(pub?{publish_at:pub}:{}),created_by:me(),created_at:now};db.homework.push(h);g.rows.forEach(r=>db.focus.push({homework_id:h.id,student_id:r.s,assessment_id:g.assessment,step,chapters:r.ch}));return h.id;};const h=mk(g.title,g.n,g.due,null,1);if(g.checkAt)mk(g.checkTitle,Math.min(8,g.n),new Date(+new Date(g.checkAt)+7*864e5).toISOString(),g.checkAt,2);save();return h;},
+  async focusFor(aid){return delay((db.focus||[]).filter(f=>f.assessment_id===aid&&db.homework.some(h=>h.id===f.homework_id)));},
+  async focusOf(hid){return delay((db.focus||[]).filter(f=>f.homework_id===hid));},
+  async myFocus(hid){const f=(db.focus||[]).find(x=>x.homework_id===hid&&x.student_id===me());return f?f.chapters:null;},
   async startTrial(){const u=U();u.role='teacher';u.trial=true;const c=db.classes[0];if(c){c.teacher_id=db.me;c.sample=true;}save();},
   async endTrial(){const u=U();u.role='student';u.trial=false;u.want=null;save();},
   async removePractice(){db.classes=db.classes.filter(c=>!c.sample);save();},
@@ -570,7 +578,7 @@ const D=()=>{
 const READS=new Set(['behList','behReasons','houList','houReasons','classes','students','totals','classHomework','myClass','myAttempts','myHomework','mySubmissions','materials','assessments','results','studentResults','myResults',
  'peopleNames','coteachers','libList','schoolAssessments','sharedReports','gameList','qsList','cbList','myChildren','childData','mySchool','myTeacherRequest','classById','classesOf',
  'submissionsFor','hwAttempts','hwAttemptsMine','classAttempts','studentAttempts','studentSubmissions','attemptsSince','calEvents','plans','allPlans','catchups','schoolTeachers','myDepts','deptMembers','notesFor','notes',
- 'templateResults','secondMarks','allowance','images','board','leaderboard','challengeBoard','myParentCode','myParentCount','integrityFlags','writtenToReview']);
+ 'templateResults','secondMarks','allowance','images','board','leaderboard','challengeBoard','myParentCode','myParentCount','integrityFlags','writtenToReview','focusFor','focusOf','myFocus']);
 const SAFE=new Set(['pollState','myPoll','pollVote','session','profile','onAuth','g2Host','g2Status','g2Answers','gameInfo','msgThreads','msgMessages','msgUnread','msgContacts','materialUrl','pendingStudents','teacherRequests','ownerKpis','msgReports','auditLog','myExport']);
 const withCache=api=>{const C=new Map(),TTL=20000;const clone=v=>{try{return v==null?v:structuredClone(v);}catch(e){return JSON.parse(JSON.stringify(v));}};
  Object.keys(api).forEach(k=>{const f=api[k];if(typeof f!=='function')return;
@@ -585,7 +593,7 @@ const netErr=e=>navigator.onLine===false||/failed to fetch|networkerror|load fai
 const idb=(()=>{let d=null;const open=()=>d=d||new Promise((y,n)=>{const r=indexedDB.open('ion-offline',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>y(r.result);r.onerror=()=>{d=null;n(r.error);};});
  const op=(m,f)=>open().then(x=>new Promise((y,n)=>{const r=f(x.transaction('k',m).objectStore('k'));r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error);}));
  return{get:k=>op('readonly',s=>s.get(k)).catch(()=>undefined),put:(k,v)=>op('readwrite',s=>s.put(v,k)).catch(()=>{}),clear:()=>op('readwrite',s=>s.clear()).catch(()=>{})};})();
-const KEEP=new Set(['myAttempts','myHomework','mySubmissions','myClass','hwAttemptsMine','images','accGet','calEvents','houList']);
+const KEEP=new Set(['myFocus','myAttempts','myHomework','mySubmissions','myClass','hwAttemptsMine','images','accGet','calEvents','houList']);
 const withOffline=api=>{let who=null;const FREE=new Set(['session','onAuth','signOut','_signOut','setLang','clearCache','keepFor','isNetErr','signIn','signUp']);
  const orSlow=(p,ms)=>new Promise((y,n)=>{const t=setTimeout(()=>n(new Error('Slow connection')),ms);p.then(v=>{clearTimeout(t);y(v);},e=>{clearTimeout(t);n(e);});});
  Object.keys(api).forEach(k=>{const f=api[k];if(typeof f!=='function'||FREE.has(k))return;

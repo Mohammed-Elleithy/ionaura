@@ -646,4 +646,37 @@ do $$ begin if exists (select 1 from public.profiles where sample) or exists (se
   if not exists (select 1 from public.profiles where id='aaaaaaaa-1100-0000-0000-000000000002') then raise exception 'FAIL v110: cleanup deleted a real student'; end if; end $$;
 rollback;
 select 'v110 teacher trial ok';
+
+-- v111: Fix these gaps. Each student sees only their own topics; nobody else's teacher or class can set or read them.
+reset role;
+select set_config('request.jwt.claim.sub','',false), set_config('request.jwt.claim.role','',false);
+begin;
+insert into auth.users(id,email) select ('aaaaaaaa-1110-0000-0000-00000000000'||n)::uuid,'g'||n||'@v111.test' from generate_series(1,5) n;
+update public.profiles set role='teacher' where id in ('aaaaaaaa-1110-0000-0000-000000000001','aaaaaaaa-1110-0000-0000-000000000002');
+insert into public.classes(id,name,teacher_id,join_code) values ('aaaaaaaa-1110-0000-0000-00000000000a','A','aaaaaaaa-1110-0000-0000-000000000001','V111AA'),('aaaaaaaa-1110-0000-0000-00000000000b','B','aaaaaaaa-1110-0000-0000-000000000002','V111BB');
+update public.profiles set class_id='aaaaaaaa-1110-0000-0000-00000000000a' where id in ('aaaaaaaa-1110-0000-0000-000000000003','aaaaaaaa-1110-0000-0000-000000000004');
+update public.profiles set class_id='aaaaaaaa-1110-0000-0000-00000000000b' where id='aaaaaaaa-1110-0000-0000-000000000005';
+insert into public.assessments(id,class_id,title,questions,created_by) values ('aaaaaaaa-1110-0000-0000-0000000000aa','aaaaaaaa-1110-0000-0000-00000000000a','M','[]','aaaaaaaa-1110-0000-0000-000000000001');
+create or replace function pg_temp.must_fail(q text, what text) returns void language plpgsql as $f$ begin begin execute q; exception when others then return; end; raise exception 'FAIL v111: allowed: %', what; end $f$;
+create or replace function pg_temp.be(u text) returns void language sql as $f$ select set_config('request.jwt.claim.sub',u,true), set_config('request.jwt.claim.role','authenticated',true); select null::void; $f$;
+create or replace function pg_temp.g(rows text) returns uuid language sql as $f$ select public.set_gaps('aaaaaaaa-1110-0000-0000-0000000000aa','T','C',10,now()+interval '7 days',now()+interval '21 days',rows::jsonb) $f$;
+select pg_temp.be('aaaaaaaa-1110-0000-0000-000000000001'); set local role authenticated;
+select pg_temp.g('[{"s":"aaaaaaaa-1110-0000-0000-000000000003","ch":["b1","c2"]},{"s":"aaaaaaaa-1110-0000-0000-000000000004","ch":["p1"]}]');
+do $$ begin
+  if (select count(*) from public.homework_focus) <> 4 then raise exception 'FAIL v111: teacher does not see all rows'; end if;
+  if (select question_ids from public.homework where title='T') <> array['10','gaps','b1','c2','p1'] then raise exception 'FAIL v111: question ids'; end if;
+end $$;
+select pg_temp.must_fail($q$select pg_temp.g('[{"s":"aaaaaaaa-1110-0000-0000-000000000005","ch":["p1"]}]')$q$,'a student of another class');
+do $$ begin if (select count(*) from public.homework) <> 2 then raise exception 'FAIL v111: half-made homework left behind'; end if; end $$;
+select pg_temp.be('aaaaaaaa-1110-0000-0000-000000000003');
+do $$ begin
+  if (select count(*) from public.homework_focus) <> 1 then raise exception 'FAIL v111: a student sees more than their own open homework'; end if;
+  if (select chapters from public.homework_focus) <> array['b1','c2'] then raise exception 'FAIL v111: wrong topics'; end if;
+end $$;
+select pg_temp.must_fail($q$select pg_temp.g('[{"s":"aaaaaaaa-1110-0000-0000-000000000003","ch":["p1"]}]')$q$,'a student setting gaps');
+select pg_temp.be('aaaaaaaa-1110-0000-0000-000000000002');
+do $$ begin if exists (select 1 from public.homework_focus) then raise exception 'FAIL v111: another teacher sees them'; end if; end $$;
+select pg_temp.must_fail($q$select pg_temp.g('[{"s":"aaaaaaaa-1110-0000-0000-000000000003","ch":["p1"]}]')$q$,'another teacher setting gaps');
+reset role; rollback;
+select 'v111 gaps ok';
 \echo DB TESTS PASSED
