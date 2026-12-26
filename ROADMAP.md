@@ -162,6 +162,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 19. ✅ P8 Nuclear physics (38; t105)
 20. ✅ B13 Variation and selection (38; t105)
 21. ✅ P9 Space physics (38; t105)
+- 26 Dec 02:50 — WIP: film B13 Variation and selection (film_v42.js, new worlds with real people, dogs, cacti, moths). Being made in the main chat: please do not start it.
 22. ✅ B14 Organisms and their environment (37; t106)
 23. ✅ B15 Human influences on ecosystems (39; t106)
 24. ✅ Top-ups: C1 39, C4 40, B3 40, B4 41; hints added to all older explain questions (22 Dec)
