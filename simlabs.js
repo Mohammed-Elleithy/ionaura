@@ -33,6 +33,7 @@ const L={
 'c9/FURN':'iron ore, coke, limestone@200,70|hot air pipe@112,206|brick furnace@276,150|tap hole@290,264',
 'c9/DISPL':'metal strip@180,44|beaker@91,78|salt solution@125,150',
 'c10/WTR':'glass@122,60|water@180,150',
+'c10/CATSIM':'exhaust from the engine@40,64|catalyst on a honeycomb@180,48|to the air@318,64',
 'c10/GREEN':'Sun@34,30|atmosphere with greenhouse gases@80,120|Earth@180,226',
 'c11/BROM':'test tube@151,60|aqueous bromine@180,130',
 'c12/IONS':'test tube@152,60|salt solution@180,160|Bunsen burner@300,204',

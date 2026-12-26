@@ -164,7 +164,6 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 21. ✅ P9 Space physics (38; t105)
 - 26 Dec: B13 film made new (film_v42.js, 18 min, 60 scenes, checked with every figure of the chapter). Next films in the main chat: B2, then B3, B4, B5, B11, B12.
 - 26 Dec — WIP: film B3 Biological molecules (film_v44.js), being made in the main chat: please do not start it.
-- 26 Dec 04:40 — WIP: C10 top-up (scheduled run): please do not start it.
 - 26 Dec: B2 film made new (film_v43.js, 15 min 31 s, 47 scenes).
 22. ✅ B14 Organisms and their environment (37; t106)
 23. ✅ B15 Human influences on ecosystems (39; t106)
@@ -199,7 +198,10 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 
 41. ✅ Film B14 'Nothing is wasted' made new with real-looking nature (film_v41.js, 26 Dec 03:30; 19 scenes, about 10 min): a young oak where a caterpillar eats a leaf and a great tit lands and eats it, the fox standing still while arrows show its heat, energy 10 000 → 1000 → 100 → 10 kJ on a board, wheat for people against cows, a food web with the rats removed, introduced rats on an island, overharvesting, the forest floor with fungus threads, mushrooms and bacteria, carbon followed from the air into an oak leaf, a box of 2500 air particles with one carbon dioxide (0.04 %), coal in a rock face, combustion in a town, a felled forest, the whole cycle. New voice, music and cover picture; t150, t152 pass. Next biology film to make new: B13.
 
+42. ✅ C10 top-up, 43 → 59 questions (26 Dec 04:35): nitrogen monoxide made from the air in a hot engine (cut-away cylinder), particulates, a Paper 4 set on flue gas desulfurisation (tower diagram with sulfur dioxide in and out: acid rain, 95% removed, neutralisation, why a fine spray, other ways), a Paper 6 data set of rain pH downwind of a power station (plot, pattern, distilled water, pH meter), the greenhouse effect in four numbered steps (label question), one change that helps both climate and acid rain, an Extra match on substances in river water. New catalytic converter simulator (CATSIM: warm the converter and watch 2CO + 2NO become 2CO₂ + N₂; atoms are counted correctly), a new Paper 6 set 'Acid rain near a power station' (57 sets: Chemistry 18), 4 flashcards, 1 worked example. t153. SQL: migration_v112.sql.
+
 ## Waiting to run live (SQL)
+- migration_v112.sql: question_bank rows for the 16 new C10 questions (k1-k16). Until it runs, these answers are saved but not mark-capped.
 - migration_v101.sql: question_bank rows for the 15 new questions (B14 t1-t13, B4 f11, B6 d15). Tested on a local copy of the database. Until it runs, these answers are saved but not mark-capped.
 (earlier: v42-v45 and v50-v79 were run live on 22 Dec, v80 too)
 

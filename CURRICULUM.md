@@ -37,7 +37,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | C7 Acids, bases and salts | C7.01 Characteristic properties of acids and bases · C7.02 Oxides · C7.03 Preparation of salts | ✅ 55 |
 | C8 The Periodic Table | C8.01 Arrangement of elements · C8.02 Group I properties · C8.03 Group VII properties · C8.04 Transition elements · C8.05 The noble gases | ✅ 42 |
 | C9 Metals | C9.01 Properties of metals · C9.02 Uses of metals · C9.03 Alloys and their properties · C9.04 Reactivity series · C9.05 Corrosion of metals · C9.06 Extraction of metals | ✅ 41 |
-| C10 Chemistry of the environment | C10.01 Air quality and climate · C10.02 Water | ✅ 39 |
+| C10 Chemistry of the environment | C10.01 Air quality and climate · C10.02 Water | ✅ 59 |
 | C11 Organic chemistry | C11.01 Formulae and terminology · C11.02 Naming organic compounds · C11.03 Alkanes · C11.04 Alkenes · C11.05 Alcohols · C11.06 Fuels · C11.07 Polymers | ✅ 39 |
 | C12 Experimental techniques and chemical analysis | C12.01 Experimental design · C12.02 Separation and purification · C12.03 Chromatography · C12.04 Identification of ions and gases · C12.05 Acid–base titrations | ✅ 38 |
 
@@ -95,3 +95,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Paper 6 sets (24 Dec 23:50):** 56 ten-mark practical sets (Biology 20, Chemistry 17, Physics 19). Second sets added for P3 (insulation, conduction and convection), P4 (refraction in a block), P6 (resistors in parallel), P7 (transformer turns), P8 (absorption and background count) and P9 (Solar System scale and data), so every physics chapter has at least two.
 
 **Top-up (25 Dec 23:40):** B14 39 → 52 (pond food web set, leaf-bag decomposition data set, Extra pyramid of numbers; pyramids are not in the 0654 syllabus, topic B18, so they are Extra). B4 and B6 got a 14th multiple-choice question. Every chapter now has at least 40 questions and at least 14 multiple-choice questions (counts in the table above may be older than the real numbers for other chapters).
+
+**Top-up (26 Dec 04:35):** C10 43 → 59 (engine and nitrogen monoxide, flue gas desulfurisation set, rain pH data set, greenhouse effect in four steps, both climate and acid rain, catalytic converter simulator). Checked against the 0654 2025-2027 syllabus: substances in natural water (dissolved oxygen, nitrates, phosphates, sewage, plastics) are not in 0654, so that question is Extra.
