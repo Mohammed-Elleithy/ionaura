@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Add a version stamp to every local script in index.html so browsers always load matching files after an update."""
 import re,time,sys
+# never publish a file that still has the leftovers of an unfinished merge (this happened on 26 Dec 2026)
+import subprocess as _sp,sys as _sys
+_bad=_sp.run(['git','grep','-lE','^(<<<<<<<|>>>>>>>) '],capture_output=True,text=True).stdout.split()
+if _bad:_sys.exit('STOP: unfinished merge in '+', '.join(_bad))
+
 p=sys.argv[1] if len(sys.argv)>1 else 'index.html'
 v=time.strftime('%Y%m%d%H%M')
 if p=='index.html':

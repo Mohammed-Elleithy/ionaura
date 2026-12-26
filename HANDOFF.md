@@ -11,6 +11,7 @@ Launch-ready for the three IGCSE sciences (0654 Biology, Chemistry, Physics): ev
 - No adverts and no Google advert script anywhere on the site (removed 23 Dec 2026).
 - Database rules on storage.objects: always write `objects.name`, never just `name`, inside a sub-query (see migration_v100.sql).
 - Teacher trial (migration_v110.sql, LIVE): a new teacher is `role='teacher', trial=true` with a practice class of `sample` students. The database (triggers `trial_guard`, `protect_profile`) refuses real people until `decide_teacher`. Any NEW way to add a student, parent or colleague must also refuse `is_trial(...)`. Tests: tests/db/test.sql (v110), tests/t149.py.
+- Publish step by step: `git pull --rebase` must finish without a conflict BEFORE bump.py, commit and push. bump.py stops if a merge is unfinished.
 - Fix these gaps (migration_v111.sql): homework from mock marks. `homework` row with chapter `__personal` and question_ids `[N,'gaps',...]`; `homework_focus` holds each student's own chapters (a student reads only their own row; never put per-student topics in `homework`, the class can read it). Tests: tests/db/test.sql (v111), tests/t151.py.
 - Questions are original and Cambridge-style. Never copy past papers or textbook text. Off-syllabus content is marked `xt:1` and its text starts "Extra (not examinable)". Supplement (Extended) content is marked `x:1`.
 - Use the official 0654 2025–2027 syllabus (cambridgeinternational.org, 664572-2025-2027-syllabus.pdf) to decide Core / Supplement / Extra.
