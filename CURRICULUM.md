@@ -66,6 +66,7 @@ All 36 chapters were compared with every objective of the official 0654 syllabus
 
 ## Films (one for each chapter)
 24 Dec: B11 Reproduction has its film ('Making new life', all eight sections). The list of chapters still without a film is in HANDOFF.md.
+26 Dec: B14 film made new with realistic nature (film_v41.js): every section (energy flow and the 10 % rule, food chains and trophic levels, food webs and what people change, decomposers, the carbon cycle with photosynthesis, feeding, respiration, decomposition, fossil fuels and combustion, 0.04 % carbon dioxide).
 25 Dec: films in the new style for C1, C2 and C3 (C3 covers C3.1 formulas and equations, C3.2 relative masses and reacting masses, C3.3 the mole, molar mass, gas volume, concentration, mole ratios and limiting reactants).
 
 ## Hands-on labs (bench.js)
