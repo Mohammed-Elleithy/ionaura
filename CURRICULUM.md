@@ -28,7 +28,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 ## Chemistry
 | Ch | Subtopics | Status |
 |---|---|---|
-| C1 States of matter | C1.01 Solids, liquids and gases · C1.02 Diffusion | ✅ 39 |
+| C1 States of matter | C1.01 Solids, liquids and gases · C1.02 Diffusion | ✅ 60 |
 | C2 Atoms, elements and compounds | C2.01 Elements, compounds and mixtures · C2.02 Atomic structure and the Periodic Table · C2.03 Isotopes · C2.04 Chemical bonding · C2.05 Ions and ionic bonds · C2.06 Simple molecules and covalent bonds · C2.07 Giant covalent structures · C2.08 Metallic bonding | ✅ 53 |
 | C3 Stoichiometry | C3.01 Chemical formulae and equations · C3.02 Relative masses of atoms and molecules · C3.03 The mole and the Avogadro constant | ✅ 67 |
 | C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | ✅ 40 |
@@ -101,3 +101,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (27 Dec 00:10):** P8 45 → 60 (sterilising and food irradiation, radiotherapy, thorium decay chain, charge of a nucleus, time-distance-shielding, half-life from a table, background count; decay simulator). Checked against the 0654 2025-2027 syllabus P5: every statement of P5.1 and P5.2.1-P5.2.5 now has questions. Half-life calculations with background correction are excluded by the syllabus, so the new half-life question gives counts with background already subtracted. Not checked against the textbook in this run (PDF not available).
 
 **Top-up (27 Dec 03:10):** B12 42 → 60 (karyotype set, alleles on a chromosome pair, life cycle with chromosome numbers, meiosis in plants, second family tree set, seedling data set for Paper 6, family simulator). Checked against the 0654 2025-2027 syllabus B16: B16.1 (chromosomes, genes, alleles, sex, haploid and diploid), B16.2 (mitosis and meiosis) and B16.3 (all twelve statements) have questions. Ratios stay within 1 : 1 and 3 : 1 as the syllabus says. Not checked against the textbook in this run (PDF not available).
+
+**Top-up (27 Dec 04:40):** C1 43 → 60 (tyre set, wax cooling data set for Paper 6, litmus and ammonia diffusion data set, heating curve regions, changes of state in everyday life, energy during boiling, bromine in a vacuum; gas in a cylinder simulator GASLAW). Checked against the 0654 2025-2027 syllabus C1: C1.1.1-6 (properties, particle structure, changes of state, temperature and pressure and the volume of a gas, heating and cooling curves) and C1.2.1-2 (diffusion, relative molecular mass) now each have several questions. Explanations of gas behaviour and of energy during a change of state are marked Supplement (x:1), as before in this chapter. Not checked again page by page against the textbook in this session (it was not available).
