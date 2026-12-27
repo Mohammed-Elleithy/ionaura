@@ -256,6 +256,9 @@ const S=()=>{
   async calEvents(){const r=await sb.from('calendar_events').select('*').order('starts_on');if(r.error)return[];return r.data;},
   async addEvent(e){return ok(await sb.from('calendar_events').insert({...e,owner_id:uid}).select().single());},
   async updateEvent(i,p){return ok(await sb.from('calendar_events').update(p).eq('id',i).select().single());},
+  async updateHomework(i,p){return ok(await sb.from('homework').update(p).eq('id',i).select().single());},
+  /* private link for the phone calendar: 'get' | 'on' | 'new' | 'off' */
+  async calLink(a){let tz=null;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}const k=ok(await sb.rpc('calendar_link',{p_action:a,p_tz:tz}));return k?`${C.supabaseUrl}/rest/v1/rpc/cal_feed?k=${k}&apikey=${encodeURIComponent(C.supabaseAnonKey)}`:null;},
   async deleteEvent(i){ok(await sb.from('calendar_events').delete().eq('id',i));},
   async myTeacherRequest(){const r=await sb.from('teacher_requests').select('*').eq('user_id',uid).maybeSingle();return r.error?null:r.data;},
   async mySchool(){const r=await sb.from('schools').select('*').eq('admin_id',uid).order('created_at',{ascending:false}).limit(1);return r.error?null:(r.data[0]||null);},
@@ -523,6 +526,8 @@ const D=()=>{
   async calEvents(){const u=U();return delay((db.cal||[]).filter(e=>e.scope==='personal'?e.owner_id===me():e.scope==='class'?(db.classes.some(c=>c.id===e.class_id&&c.teacher_id===me())||u.class_id===e.class_id):(u.role!=='student'&&u.school_id===e.school_id)));},
   async addEvent(e){const r={...e,id:id(),owner_id:me(),done:false,created_at:new Date().toISOString()};(db.cal=db.cal||[]).push(r);save();return r;},
   async updateEvent(i,p){const e=(db.cal||[]).find(x=>x.id===i);Object.assign(e,p);save();return e;},
+  async updateHomework(i,p){const h=db.homework.find(x=>x.id===i);Object.assign(h,p);save();return h;},
+  async calLink(a){if(a==='get')return null;throw new Error('The phone calendar link works on the real site.');},
   async deleteEvent(i){db.cal=(db.cal||[]).filter(e=>e.id!==i);save();},
   async myTeacherRequest(){return null;},
   async mySchool(){return U().role==='school'?db.school:null;},

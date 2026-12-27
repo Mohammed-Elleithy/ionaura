@@ -679,4 +679,36 @@ do $$ begin if exists (select 1 from public.homework_focus) then raise exception
 select pg_temp.must_fail($q$select pg_temp.g('[{"s":"aaaaaaaa-1110-0000-0000-000000000003","ch":["p1"]}]')$q$,'another teacher setting gaps');
 reset role; rollback;
 select 'v111 gaps ok';
+
+-- v120: the private calendar link shows one teacher's own calendar, and nothing after it is switched off
+reset role;
+select set_config('request.jwt.claim.sub','',false), set_config('request.jwt.claim.role','',false);
+begin;
+insert into auth.users(id,email) select ('aaaaaaaa-1200-0000-0000-00000000000'||n)::uuid,'c'||n||'@v120.test' from generate_series(1,3) n;
+update public.profiles set role='teacher' where id in ('aaaaaaaa-1200-0000-0000-000000000001','aaaaaaaa-1200-0000-0000-000000000002');
+insert into public.classes(id,name,teacher_id,join_code) values ('aaaaaaaa-1200-0000-0000-00000000000a','Class A','aaaaaaaa-1200-0000-0000-000000000001','V120AA'),('aaaaaaaa-1200-0000-0000-00000000000b','Class B','aaaaaaaa-1200-0000-0000-000000000002','V120BB');
+insert into public.homework(class_id,title,chapter,question_ids,due_at,created_by) values ('aaaaaaaa-1200-0000-0000-00000000000a','Enzymes','b4','{x}',now()+interval '3 days','aaaaaaaa-1200-0000-0000-000000000001'),('aaaaaaaa-1200-0000-0000-00000000000b','Secret','b4','{x}',now()+interval '3 days','aaaaaaaa-1200-0000-0000-000000000002');
+insert into public.calendar_events(scope,owner_id,title,starts_on,start_time,remind_min,notes) values ('personal','aaaaaaaa-1200-0000-0000-000000000001','Parents, meeting; one','2027-07-08','16:00',30,E'a\nb'),('personal','aaaaaaaa-1200-0000-0000-000000000002','Private B','2027-07-08','16:00',null,null);
+insert into public.calendar_events(scope,owner_id,title,starts_on,start_time,repeat_weekly,repeat_until) values ('personal','aaaaaaaa-1200-0000-0000-000000000001','Duty',current_date,'12:30',true,current_date+21);
+create or replace function pg_temp.must_fail(q text, what text) returns void language plpgsql as $f$ begin begin execute q; exception when others then return; end; raise exception 'FAIL v120: allowed: %', what; end $f$;
+create or replace function pg_temp.be(u text) returns void language sql as $f$ select set_config('request.jwt.claim.sub',u,true), set_config('request.jwt.claim.role','authenticated',true); select null::void; $f$;
+select pg_temp.be('aaaaaaaa-1200-0000-0000-000000000001'); set local role authenticated;
+do $$ declare k text := public.calendar_link('on','Europe/Lisbon'); begin
+  if public.calendar_link('get') <> k or public.calendar_link('on','Europe/Madrid') <> k then raise exception 'FAIL v120: the link changed by itself'; end if;
+  perform public.calendar_link('on','Europe/Lisbon'); perform set_config('ion.k',k,true); end $$;
+select pg_temp.must_fail('select * from public.calendar_links','reading the table of links');
+select pg_temp.be('aaaaaaaa-1200-0000-0000-000000000003'); select pg_temp.must_fail($q$select public.calendar_link('on')$q$,'a student making a link');
+reset role; set local role anon;
+do $$ declare f text := convert_from(public.cal_feed(current_setting('ion.k'))::bytea,'UTF8'); begin
+  if f not like '%DTSTART:20270708T150000Z%' or f not like '%TRIGGER:-PT30M%' then raise exception 'FAIL v120: time or alarm: %', f; end if;
+  if position('SUMMARY:Parents\, meeting\; one' in f)=0 or position('DESCRIPTION:a\nb' in f)=0 then raise exception 'FAIL v120: text not escaped: %', f; end if;
+  if f like '%Secret%' or f like '%Private B%' then raise exception 'FAIL v120: shows another teacher''s calendar'; end if;
+  if f not like '%Class A: Enzymes (due)%' then raise exception 'FAIL v120: homework missing'; end if;
+  if (select count(*) from regexp_matches(f,'SUMMARY:Duty','g')) <> 4 then raise exception 'FAIL v120: weekly events'; end if;
+  if convert_from(public.cal_feed('x')::bytea,'UTF8') <> 'Not found' or convert_from(public.cal_feed('')::bytea,'UTF8') <> 'Not found' then raise exception 'FAIL v120: wrong code accepted'; end if;
+end $$;
+reset role; select pg_temp.be('aaaaaaaa-1200-0000-0000-000000000001'); set local role authenticated; select public.calendar_link('off');
+do $$ begin if convert_from(public.cal_feed(current_setting('ion.k'))::bytea,'UTF8') <> 'Not found' then raise exception 'FAIL v120: works after it was switched off'; end if; end $$;
+reset role; rollback;
+select 'v120 calendar link ok';
 \echo DB TESTS PASSED
