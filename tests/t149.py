@@ -14,7 +14,7 @@ with sync_playwright() as p:
         pg.add_init_script(f"localStorage.setItem('ion-lang','{lang}');localStorage.setItem('ion-tour-done','1')")
         pg.goto(B+'/demo/');pg.wait_for_selector('#dT');pg.evaluate("document.body.classList.remove('demo');for(const e of document.querySelectorAll('.tabs,#af'))e.style.setProperty('display','block','important');document.getElementById('tR').click()");pg.click('[data-r=teacher]')
         pg.fill('#nm','New Teacher');pg.fill('#em','new.teacher@gmail.com');pg.fill('#sn','Some School');pg.fill('#sj','Biology');pg.fill('#pw','long-enough-1');pg.click('#go')
-        pg.wait_for_selector('#trst');pg.wait_for_timeout(700)
+        pg.click('#wsk');pg.wait_for_selector('#trst');pg.wait_for_timeout(700)
         assert W[lang][0] in pg.inner_text('#tribar'),pg.inner_text('#tribar')
         assert not pg.locator('#ncf').is_visible() and not pg.locator('#ncb').count() and not pg.locator('#cpy').count() and not pg.locator('#rmpr').count(),'Error: real-class tools shown'
         pg.screenshot(path=f'/tmp/trial_{w}_{lang}.png')
