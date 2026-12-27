@@ -14,7 +14,7 @@ if p=='index.html':
 s=open(p).read()
 if p=='index.html':
     # Two chats publish this site. If an old copy of index.html is saved over a newer one, scripts disappear without a sound (calc.js, 24 Dec 2026).
-    MUST=[('calc.js','engine.js'),('quick.js','app.js')]  # (file, load it before this one). Add every new shared file here.
+    MUST=[('calc.js','engine.js'),('quick.js','app.js'),('card.js','app.js')]  # (file, load it before this one). Add every new shared file here.
     for f,before in MUST:
         if f'src="{f}' not in s:
             s=re.sub(r'(<script src="'+re.escape(before)+')',f'<script src="{f}"></script>\n\\1',s,count=1);print('PUT BACK: index.html had lost',f)
@@ -24,3 +24,4 @@ open(p,'w').write(s);print('version',v)
 if p=='index.html':
     subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_demo.py')])
     subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'embed.py')])
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'sample_report.py')],check=True)
