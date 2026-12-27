@@ -24,6 +24,7 @@ const L={
 'p7/GENR':'magnet@34,40|rotating coil@100,56|lamp@280,56',
 'p7/TRANS':'iron core@180,30|primary coil@105,108|secondary coil@255,108',
 'p8/ABSORB':'detector@320,95',
+'b12/FAMILY':'children@36,186',
 'p8/DECAY':'nucleus@80,40|nuclide symbol@80,232',
 'c7/PHSIM':'test tube@151,60|solution@180,110',
 'c7/TITR':'clamp stand@48,60|burette with acid@117,85|tap@118,186|flask with alkali@118,286|white tile@165,303',

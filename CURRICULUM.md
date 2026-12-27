@@ -20,7 +20,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ✅ 39 |
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ✅ 38 |
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
-| B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 39 |
+| B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 60 |
 | B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 38 |
 | B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ✅ 52 |
 | B15 Human influences on ecosystems | B15.01 Habitat destruction · B15.02 Conservation | ✅ 39 |
@@ -99,3 +99,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (26 Dec 04:35):** C10 43 → 59 (engine and nitrogen monoxide, flue gas desulfurisation set, rain pH data set, greenhouse effect in four steps, both climate and acid rain, catalytic converter simulator). Checked against the 0654 2025-2027 syllabus: substances in natural water (dissolved oxygen, nitrates, phosphates, sewage, plastics) are not in 0654, so that question is Extra.
 
 **Top-up (27 Dec 00:10):** P8 45 → 60 (sterilising and food irradiation, radiotherapy, thorium decay chain, charge of a nucleus, time-distance-shielding, half-life from a table, background count; decay simulator). Checked against the 0654 2025-2027 syllabus P5: every statement of P5.1 and P5.2.1-P5.2.5 now has questions. Half-life calculations with background correction are excluded by the syllabus, so the new half-life question gives counts with background already subtracted. Not checked against the textbook in this run (PDF not available).
+
+**Top-up (27 Dec 03:10):** B12 42 → 60 (karyotype set, alleles on a chromosome pair, life cycle with chromosome numbers, meiosis in plants, second family tree set, seedling data set for Paper 6, family simulator). Checked against the 0654 2025-2027 syllabus B16: B16.1 (chromosomes, genes, alleles, sex, haploid and diploid), B16.2 (mitosis and meiosis) and B16.3 (all twelve statements) have questions. Ratios stay within 1 : 1 and 3 : 1 as the syllabus says. Not checked against the textbook in this run (PDF not available).
