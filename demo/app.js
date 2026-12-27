@@ -421,13 +421,17 @@ const qkTab=async(cid,tab)=>{tState.cid=cid;tState.tab=tab;if(['','#home','#'].i
 const qkPress=async sel=>{const e=await qkWait(sel);if(!e)throw new Error('The page is slow to open. Try again.');e.click();setTimeout(()=>{if(e.isConnected)e.scrollIntoView({block:'center',behavior:'smooth'});},300);};
 const qkX={me:()=>me,B,CHM,CHS,cid:()=>tState.cid,toast:t=>E.toast(t),refresh:()=>{if(['','#home','#'].includes(location.hash)&&$('ctabs'))teacherHome();},show:id=>{tState.cid=id;tState.tab='students';if(['','#home','#'].includes(location.hash))teacherHome();},
  search:w=>{srch();const i=$('smq');if(i){i.value=w;i.dispatchEvent(new Event('input'));}},
- setHomework:async({cid,topics,due,n,title})=>{
-  if(!topics.some(t=>t.sec))return B.createHomework({class_id:cid,title,chapter:'__personal',question_ids:[String(n),...new Set(topics.map(t=>t.ch))],due_at:due.toISOString()});
-  const ks=[],each=Math.max(1,Math.ceil(n/topics.length));for(const t of topics){const L=CHM[t.ch].questions.filter(q=>!q.xt&&!isDrill(q)&&(!t.sec||q.s===t.sec)),seen=new Set();let k=0;for(const q of shuf(L)){if(k>=each)break;if(q.grp){if(seen.has(q.grp))continue;seen.add(q.grp);L.filter(x=>x.grp===q.grp).forEach(x=>{ks.push(t.ch+'/'+x.id);k++;});}else{ks.push(t.ch+'/'+q.id);k++;}}}
+ setHomework:async({cid,topics,due,n,title,spread})=>{
+  if(!spread&&!topics.some(t=>t.sec))return B.createHomework({class_id:cid,title,chapter:'__personal',question_ids:[String(n),...new Set(topics.map(t=>t.ch))],due_at:due.toISOString()});
+  const ks=[],each=Math.max(1,Math.ceil(n/topics.length));for(const t of topics){const L=CHM[t.ch].questions.filter(q=>!q.xt&&!isDrill(q)&&(!t.sec||q.s===t.sec)),seen=new Set();let k=0;
+   /* spread: one question from every section in turn, so that the whole chapter is covered */
+   const by={};shuf(L).forEach(q=>(by[q.s]=by[q.s]||[]).push(q));const S=CHM[t.ch].sections.map(x=>by[x[0]]).filter(Boolean),O=[];for(let r=0;S.some(x=>x[r]);r++)S.forEach(x=>{if(x[r])O.push(x[r]);});
+   for(const q of spread?O:shuf(L)){if(k>=each)break;if(spread&&q.grp)continue;if(q.grp){if(seen.has(q.grp))continue;seen.add(q.grp);L.filter(x=>x.grp===q.grp).forEach(x=>{ks.push(t.ch+'/'+x.id);k++;});}else{ks.push(t.ch+'/'+q.id);k++;}}}
   if(!ks.length)throw new Error('There are no questions for this topic yet.');const one=new Set(ks.map(k=>k.split('/')[0])).size===1,c0=ks[0].split('/')[0];
   return B.createHomework({class_id:cid,title,chapter:one?c0:'mix',question_ids:one?ks.map(k=>k.slice(c0.length+1)):ks,due_at:due.toISOString()});},
  open:async t=>{const c=t.cid,H={game:'#live',papers:'#papers',message:'#messages',cal:'#cal',bank:'#bank',poll:'#poll-'+c,lesson:'#lesson-'+c,student:'#st-'+t.student}[t.k];if(H){location.hash=H;return;}
   if((t.k==='mark'||t.k==='gaps')&&t.aid){const h='#as-'+t.aid;if(location.hash===h)await assessView(t.aid);else location.hash=h;if(t.k==='gaps'){await qkWait('.gapb');const e=$('gpo');if(e&&!document.querySelector('.gapb .kpis'))e.click();const g=await qkWait('.gapb');if(g)g.scrollIntoView({block:'start',behavior:'smooth'});}else{const g=await qkWait('#mg');if(g)g.scrollIntoView({block:'start',behavior:'smooth'});}return;}
+  if(t.k==='mock'){await qkTab(c,'homework');await qkPress('#npp');const f=await qkWait('#sp');if(!f)throw new Error('The page is slow to open. Try again.');const put=(id,v)=>{const e=$(id);if(e&&v){e.value=v;e.dispatchEvent(new Event('change'));}};put('spp',String(t.paper||2));put('spk',t.len||'1');if(t.cov)put('sps','cov');if(t.due&&!isNaN(t.due))put('spd',new Date(t.due-t.due.getTimezoneOffset()*6e4).toISOString().slice(0,16));f.scrollIntoView({block:'start',behavior:'smooth'});return;}
   if(t.k==='sheet')return qkSheet(c);
   const TB={newtest:'assess',mark:'assess',gaps:'assess',report:'reports',help:'help',hwstatus:'homework',progress:'progress',pred:'pred',behave:'behave',house:'house',plan:'tplan',materials:'materials'}[t.k]||'students';await qkTab(c,TB);
   const P={newtest:'#nas',mark:'#nas',gaps:'#nas',report:'#rall',students:me.trial?null:'#rost',exit:'#exitb'}[t.k];if(P)await qkPress(P);
