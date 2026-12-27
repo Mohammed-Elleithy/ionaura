@@ -52,11 +52,33 @@ def gen(t,seed):
     r=P.generate(t,g);return np.array(r.samples,np.float32)
 def trim(a,th=.006):
     i=np.where(np.abs(a)>th)[0];return a if not len(i) else a[max(0,i[0]-500):min(len(a),i[-1]+3000)]
+def rep(want,got):
+    # words that the voice says two times, although they are only once in the text ('165 and 165 and 169')
+    a,b=[same(x) for x in norm(want)],[same(x) for x in norm(got)];A=' '.join(a);o=[]
+    for n in range(1,9):
+        for i in range(len(b)-n):
+            g=b[i:i+n]
+            for gap in(0,1):
+                if b[i+n+gap:i+2*n+gap]==g and (n>1 or g[0].isdigit() or len(g[0])>2) and ' '.join(b[i:i+2*n+gap]) not in A:o.append(' '.join(b[i:i+2*n+gap]))
+    return o
+def twice(p,a,asr):
+    # the recogniser does not hear repeated words in a long piece: listen again in short parts, cut where it is quiet
+    Z=np.zeros(2400,np.float32);w=int(.25*SR)
+    for W in(4.2,6):
+        i=0
+        while i<len(a):
+            e=min(len(a),i+int(W*SR))
+            if e<len(a):
+                q=np.abs(a[e-int(1.8*SR):e]);c=np.convolve(q,np.ones(w)/w,'same');e=e-int(1.8*SR)+int(np.argmin(c[w:-w]))+w
+            if rep(p,asr.hear(np.concatenate([Z,a[i:e],Z])) or ''):return 1
+            i=e
+    return 0
 def one(p):
     sys.path.insert(0,'/tmp/asr');import asr;best=None
     for seed in range(1,13):
         a=trim(gen(p,seed*7+len(p)));h=asr.hear(a) or '';n,k=miss(p,h)
         if len(a)/SR<len(p)/24 or len(a)/SR>len(p)/9+2:n+=4
+        if n<=2 and len(a)/SR>2.5 and twice(p,a,asr):n+=5;k=k+[('','said two times')]
         if best is None or n<best[0]:best=(n,a,k)
         if n==0:break
         # small words that sound almost the same ('a' and 'the') are not worth more than three tries
@@ -71,7 +93,7 @@ def one(p):
     if best[0]:print('  check:',p[:70],'|',best[2],flush=True)
     return best[1]
 def say(t):
-    f=f"{C}/{hashlib.md5((t+REF+str(TEMPO)+'2').encode()).hexdigest()}.wav"
+    f=f"{C}/{hashlib.md5((t+REF+str(TEMPO)+'3').encode()).hexdigest()}.wav"
     if os.path.exists(f):return sf.read(f,dtype='float32')[0]
     # pieces of one or two sentences, so that every word can be checked
     S=re.split(r'(?<=[.!?])\s+',t.strip());G=[]
