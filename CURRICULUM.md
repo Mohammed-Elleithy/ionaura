@@ -17,7 +17,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B6 Human nutrition | B6.01 Diet · B6.02 Digestive system · B6.03 Digestion | ✅ 60 |
 | B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ✅ 60 (syllabus B8 and B9) |
 | B8 Diseases and immunity | B8.01 Pathogens and transmissible diseases · B8.02 The immune response | ✅ 40 |
-| B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ✅ 39 |
+| B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ✅ 60 |
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ✅ 38 |
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
 | B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 60 |
@@ -105,3 +105,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (27 Dec 04:40):** C1 43 → 60 (tyre set, wax cooling data set for Paper 6, litmus and ammonia diffusion data set, heating curve regions, changes of state in everyday life, energy during boiling, bromine in a vacuum; gas in a cylinder simulator GASLAW). Checked against the 0654 2025-2027 syllabus C1: C1.1.1-6 (properties, particle structure, changes of state, temperature and pressure and the volume of a gas, heating and cooling curves) and C1.2.1-2 (diffusion, relative molecular mass) now each have several questions. Explanations of gas behaviour and of energy during a change of state are marked Supplement (x:1), as before in this chapter. Not checked again page by page against the textbook in this session (it was not available).
 
 **Top-up (28 Dec 00:20):** P7 45 → 60 (rod on rails set, compasses round a solenoid, which actions induce an e.m.f., coil position and the e.m.f. graph set, how a transformer works, Ip Vp = Is Vs, charger turns; rod on rails simulator RAILSIM). Checked against the 0654 2025-2027 syllabus P4.5 (P4.5.1-P4.5.6): every statement has questions. Relays, loudspeakers, charged beams and the direction of the induced e.m.f. are not in 0654 and were not added.
+
+**Top-up (28 Dec 02:40):** B9 43 → 60 (alveoli and capillaries set, good ventilation, limewater tubes, limewater timing data set for Paper 6, what the brain detects, steps to faster breathing, balanced equation, sprinter's word equation, oxygen uptake graph set; muscle and oxygen debt simulator LACTIC). Checked against the 0654 2025-2027 syllabus B11.1 (1-7) and B12.1 (1-9): every statement has questions. Yeast is not in 0654 B12.1; the older yeast data set (n5-n7) is not marked Extra and should be checked. Not checked against the textbook in this run (PDF not available).
