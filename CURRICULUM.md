@@ -31,7 +31,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | C1 States of matter | C1.01 Solids, liquids and gases · C1.02 Diffusion | ✅ 60 |
 | C2 Atoms, elements and compounds | C2.01 Elements, compounds and mixtures · C2.02 Atomic structure and the Periodic Table · C2.03 Isotopes · C2.04 Chemical bonding · C2.05 Ions and ionic bonds · C2.06 Simple molecules and covalent bonds · C2.07 Giant covalent structures · C2.08 Metallic bonding | ✅ 53 |
 | C3 Stoichiometry | C3.01 Chemical formulae and equations · C3.02 Relative masses of atoms and molecules · C3.03 The mole and the Avogadro constant | ✅ 67 |
-| C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | ✅ 40 |
+| C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | ✅ 60 |
 | C5 Chemical energetics | C5.01 Exothermic and endothermic reactions | ✅ 39 |
 | C6 Chemical reactions | C6.01 Physical and chemical changes · C6.02 Rate of reaction · C6.03 Redox reactions | ✅ 38 |
 | C7 Acids, bases and salts | C7.01 Characteristic properties of acids and bases · C7.02 Oxides · C7.03 Preparation of salts | ✅ 55 |
@@ -113,3 +113,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (28 Dec 23:40):** P6 46 → 60 (series and parallel combined set, kitchen circuit and trip switch set, measuring branch currents set for Paper 6, motor with a variable resistor; trip switch simulator TRIPSIM). Checked against the 0654 2025-2027 syllabus P4.3 and P4.4: every statement now has questions (motor symbol, choosing trip switch settings, currents at a junction, p.d.s in series and parallel in one circuit). Not checked against the textbook in this run.
 
 **Top-up (29 Dec 02:35):** B10 44 → 60 (drawing-pin reflex set with the CNS and PNS, why the reflex comes before pain, impulse time; reaction time with music set for Paper 6; glucose and glucagon during a run set (Supplement); role of the nervous system; sensory neurone in the skin; vasoconstriction of arterioles; drawing-pin simulator PINSIM). Checked against the 0654 2025-2027 syllabus B13.1 (1-7), B13.2 (1-4) and B13.3 (1-5): every statement now has questions (the role of the nervous system and the sensory neurone in the skin had none before). Tropic responses and synapses are not in the 0654 syllabus, so they were not added.
+
+**Top-up (29 Dec 04:35):** C4 44 → 60 (molten lead(II) bromide set, copper electrodes in copper(II) sulfate data set for Paper 6, charge transfer with numbered arrows, gain or loss of electrons, cathode half-equations quick-fire, observations at the anode, products that cannot form at a cathode, fuel cell car data table, why the lamp does not light; copper(II) sulfate simulator CUSIM). Checked against the 0654 2025-2027 syllabus C4.1 (1-8) and C4.2 (1-2): every statement has questions. Anode half-equations are still not asked (0654 asks only for the cathode). Not checked against the textbook in this run.
