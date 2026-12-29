@@ -215,6 +215,8 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 
 50. ✅ B10 top-up, 44 → 60 questions (29 Dec 02:35): a Paper 4 set on stepping on a drawing pin with the whole pathway drawn (leg, spinal cord, brain; effector, which neurones are in the CNS and PNS, why the foot is lifted before pain is felt, time for an impulse along a 0.96 m neurone), a drawing-pin simulator PINSIM (cut the sensory neurone, the motor neurone or the way to the brain and watch the impulses: lifted or not, felt or not), a Paper 6 set on reaction time with music (two rulers drawn, anomalous result, mean without it, conclusion, fair test), a Supplement set on glucose and glucagon during a two-hour run (two graphs on one time axis; name the hormone, why glucose falls, how the liver brings it back, negative feedback), the role of the nervous system, a sensory neurone leaving a skin receptor, and vasoconstriction of arterioles. 5 flashcards, 2 worked examples; t165; migration v125.
 
+WIP: C4 top-up 29 Dec 04:35
+
 ## Waiting to run live (SQL)
 - migration_v125.sql: question_bank rows for the 16 new B10 questions (w1-w16). Until it runs, these answers are saved but not mark-capped.
 - migration_v124.sql: question_bank rows for the 14 new P6 questions (w1-w14). Until it runs, these answers are saved but not mark-capped.
