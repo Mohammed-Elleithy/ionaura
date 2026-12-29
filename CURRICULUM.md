@@ -52,7 +52,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | P6 Electric circuits | P6.01 Describing circuits · P6.02 Resistors · P6.03 Circuit calculations · P6.04 Electrical safety | ✅ 60 |
 | P7 Electromagnetic effects | P7.01 Magnetic effect of current · P7.02 Force on a current-carrying conductor · P7.03 The d.c. motor · P7.04 Electromagnetic induction · P7.05 The a.c. generator · P7.06 The transformer | ✅ 60 |
 | P8 Nuclear physics | P8.01 The nuclear atom · P8.02 Radioactivity | ✅ 60 |
-| P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ✅ 38 |
+| P9 Space physics | P9.01 The Solar System · P9.02 The Sun as a star · P9.03 The life cycle of stars · P9.04 Galaxies and the Universe | ✅ 60 |
 
 Totals on 22 Dec 2026: 16 of 36 chapters exist (784 questions). 20 chapters missing, 4 to top up.
 
@@ -115,3 +115,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (29 Dec 02:35):** B10 44 → 60 (drawing-pin reflex set with the CNS and PNS, why the reflex comes before pain, impulse time; reaction time with music set for Paper 6; glucose and glucagon during a run set (Supplement); role of the nervous system; sensory neurone in the skin; vasoconstriction of arterioles; drawing-pin simulator PINSIM). Checked against the 0654 2025-2027 syllabus B13.1 (1-7), B13.2 (1-4) and B13.3 (1-5): every statement now has questions (the role of the nervous system and the sensory neurone in the skin had none before). Tropic responses and synapses are not in the 0654 syllabus, so they were not added.
 
 **Top-up (29 Dec 04:35):** C4 44 → 60 (molten lead(II) bromide set, copper electrodes in copper(II) sulfate data set for Paper 6, charge transfer with numbered arrows, gain or loss of electrons, cathode half-equations quick-fire, observations at the anode, products that cannot form at a cathode, fuel cell car data table, why the lamp does not light; copper(II) sulfate simulator CUSIM). Checked against the 0654 2025-2027 syllabus C4.1 (1-8) and C4.2 (1-2): every statement has questions. Anode half-equations are still not asked (0654 asks only for the cathode). Not checked against the textbook in this run.
+
+**Top-up (29 Dec 23:40):** P9 47 → 60 (gravity switched off set, orbital speed graph set for Paper 6, Mars period from v = 2πr ÷ T, planets, moons and minor planets, the Moon held by the Earth, light-year in metres, mass of the Sun, protostar to stable star, elements from a supernova in the Earth, history of the Universe; orbit simulator ORBSIM). Checked against the 0654 2025-2027 syllabus P6.1 (Solar System) and P6.2.1-P6.2.3 (the Sun, the life cycle of stars, galaxies and the Universe): every statement has questions. Day and night, seasons and the phases of the Moon belong to 0625, not 0654, so they were not added. Not checked against the textbook in this run.
