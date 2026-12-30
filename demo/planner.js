@@ -44,7 +44,8 @@ const ui=C=>{const{B,E,CHS,CHM,SUBJ,subjOf,esc,CAL,PRA}=C,$=i=>document.getEleme
  const title=u=>u.rev?'Practise, review and short test':u.secs.map(k=>secN(u.ch,k)).join(' + ');
  const isShared=r=>!!r.shared;
  const guess=(c,x)=>{const wk=[0,0,0,0,0,0,0];x.all.filter(e=>e.kind==='lesson'&&e.repeat_weekly&&(e.class_id===c.id||(e.scope==='personal'&&e.title.toLowerCase().includes(c.name.toLowerCase())))).forEach(e=>wk[pd(e.starts_on).getDay()]++);const y=+CAL.yearStart.slice(0,4)+1,last=/\b11\b|y11/i.test(c.name),S=SUBJ.map(s=>s[0]).filter(s=>CHS.some(h=>subjOf(h)===s)),mine=S.filter(s=>String(c.subject||C.me().subject||'').includes(s));return{v:1,sub:mine.length?mine:S,wk,len:60,start:x.today,exam:last?`${y}-04-26`:`${y+1}-04-24`,rev:6,mode:'early',off:[],est:{},cov0:(c.covered||[]).filter(k=>!k.includes('|')),_wk:wk.some(Boolean)};};
- const tab=async(c,tb)=>{tb.innerHTML='<div class="loading">Loading…</div>';let R,x;try{[R,x]=await Promise.all([B.plans(c.id),X(c.id)]);}catch(e){tb.innerHTML=/teaching_plans|schema cache|relation/.test(e.message)?'<p class="note">The teaching plan needs a quick database update.</p>':`<div class="fbk no">${esc(e.message)}</div>`;return;}
+ const tab=async(c,tb)=>{tb.innerHTML='<div class="loading">Loading…</div>';let R,x;try{[R,x]=await Promise.all([B.plans(c.id),X(c.id)]);}catch(e){if(!tb.isConnected)return;tb.innerHTML=/teaching_plans|schema cache|relation/.test(e.message)?'<p class="note">The teaching plan needs a quick database update.</p>':`<div class="fbk no">${esc(e.message)}</div>`;return;}
+  if(!tb.isConnected||!C.me())return; /* another tab was opened meanwhile */
   const me=C.me().id,mine=R.find(r=>r.owner_id===me),oth=R.filter(r=>r.owner_id!==me);if(!mine)return form(c,tb,x,null,oth);view(c,tb,x,mine,oth);};
  /* ---------- settings ---------- */
  const form=(c,tb,x,row,oth)=>{const P=row?JSON.parse(JSON.stringify(row.plan)):guess(c,x),cov=new Set(c.covered||[]);
