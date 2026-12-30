@@ -21,7 +21,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ✅ 60 |
 | B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
 | B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 60 |
-| B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 38 |
+| B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 60 |
 | B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ✅ 52 |
 | B15 Human influences on ecosystems | B15.01 Habitat destruction · B15.02 Conservation | ✅ 39 |
 
@@ -117,3 +117,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (29 Dec 04:35):** C4 44 → 60 (molten lead(II) bromide set, copper electrodes in copper(II) sulfate data set for Paper 6, charge transfer with numbered arrows, gain or loss of electrons, cathode half-equations quick-fire, observations at the anode, products that cannot form at a cathode, fuel cell car data table, why the lamp does not light; copper(II) sulfate simulator CUSIM). Checked against the 0654 2025-2027 syllabus C4.1 (1-8) and C4.2 (1-2): every statement has questions. Anode half-equations are still not asked (0654 asks only for the cathode). Not checked against the textbook in this run.
 
 **Top-up (29 Dec 23:40):** P9 47 → 60 (gravity switched off set, orbital speed graph set for Paper 6, Mars period from v = 2πr ÷ T, planets, moons and minor planets, the Moon held by the Earth, light-year in metres, mass of the Sun, protostar to stable star, elements from a supernova in the Earth, history of the Universe; orbit simulator ORBSIM). Checked against the 0654 2025-2027 syllabus P6.1 (Solar System) and P6.2.1-P6.2.3 (the Sun, the life cycle of stars, galaxies and the Universe): every statement has questions. Day and night, seasons and the phases of the Moon belong to 0625, not 0654, so they were not added. Not checked against the textbook in this run.
+
+**Top-up (30 Dec 02:35):** B13 44 → 60 (leaf lengths data set for Paper 6 with a ruler and a histogram, resistant bacteria in a hospital graph set, breeding short wheat set with a results table, chart for tongue rolling, why only genetic variation is selected; breeding simulator BREEDSIM). Checked against the 0654 2025-2027 syllabus B14 (drugs, antibiotics, resistance, MRSA) and B17 (variation, continuous and discontinuous, mutation, natural selection, antibiotic resistance, selective breeding): every statement has questions. The rate of mutation (radiation, chemicals) stays Extra. Not checked against the textbook in this run.
