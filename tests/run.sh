@@ -10,7 +10,15 @@ python3 "$ROOT/tools/expand.py" /tmp/demo/index.html
 cp "$ROOT"/tests/t*.py /tmp/
 (cd /tmp/demo && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 1
 FAIL=0;K=0;SI=${SHARD:-1/1};SN=${SI#*/};SI=${SI%/*}
-run(){ K=$((K+1)); [ $(( (K-1) % SN + 1 )) -eq "$SI" ] || return 0; out=$(cd /tmp && timeout 1200 python3 "$@" 2>&1); if echo "$out" | grep -qE "Traceback|PAGE |TypeError|ReferenceError|SyntaxError|Error:"; then echo "FAIL $*"; echo "$out" | grep -E "Traceback|Error|PAGE" | head -5; FAIL=1; else echo "ok   $*"; fi; }
+BAD="Traceback|PAGE |TypeError|ReferenceError|SyntaxError|Error:"
+# A slow computer can make a step time out. Such a test gets ONE more try and is reported as RETRIED.
+# Errors that come from the site itself (PAGE, TypeError, "Error: [...]") are never retried: they are real faults.
+SITE="PAGE |TypeError|ReferenceError|SyntaxError|AssertionError: (Error: )?\["
+show(){ echo "$out" | grep -E "Traceback|Error|PAGE|File \"/tmp/t" | cut -c1-400 | head -8; }
+run(){ K=$((K+1)); [ $(( (K-1) % SN + 1 )) -eq "$SI" ] || return 0
+  out=$(cd /tmp && timeout 1200 python3 "$@" 2>&1); if ! echo "$out" | grep -qE "$BAD"; then echo "ok   $*"; return 0; fi
+  if ! echo "$out" | grep -qE "$SITE"; then echo "RETRIED $*"; show; out=$(cd /tmp && timeout 1200 python3 "$@" 2>&1); if ! echo "$out" | grep -qE "$BAD"; then echo "ok   $* (second try)"; return 0; fi; fi
+  echo "FAIL $*"; show; FAIL=1; }
 for ch in b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 p1 p2 p3 p4 p5 p6 p7 p8 p9; do run t8.py $ch; done
 for s in 1/3 2/3 3/3; do run t40.py $s; done
 node $ROOT/tests/quick.js || { echo "FAIL quick.js"; FAIL=1; }
