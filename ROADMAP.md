@@ -162,7 +162,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 19. ✅ P8 Nuclear physics (38; t105)
 20. ✅ B13 Variation and selection (38; t105)
 21. ✅ P9 Space physics (38; t105)
-- 27 Dec: B13 film repaired after the owner's review (film_v42.js, 22 min, 83 scenes). STOP (27 Dec): B13 approved, B4 is made new. The owner wants a pause after B4: start no new film until he says so. Next would be B5.
+- 27 Dec: B13 film repaired after the owner's review (film_v42.js, 22 min, 83 scenes). STOP (27 Dec): B13 approved, B4 is made new. 30 Dec: he said continue; B5 is made new. The main chat makes the films (the nightly chat does not). Next: B11, B12.
 - 26 Dec: B3 film made new (film_v44.js, 10 min 28 s, 48 scenes).
 - 26 Dec: B2 film made new (film_v43.js, 15 min 31 s, 47 scenes).
 22. ✅ B14 Organisms and their environment (37; t106)
