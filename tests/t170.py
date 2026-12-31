@@ -11,6 +11,12 @@ R={'#dT':['home','cal','messages','live','bank','library','materials','plan','pa
 found={}
 with sync_playwright() as p:
     b=p.chromium.launch()
+    # pages that need a real item: take one of each from the demo data
+    pg=b.new_page();pg.goto('http://127.0.0.1:8765/index.html');pg.wait_for_selector('#dT');pg.click('#dT');pg.wait_for_timeout(1500)
+    X=pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('triad-demo-db')),f=k=>((d[k]||[])[0]||{}).id;return{as:f('assess'),hw:f('homework'),keys:Object.keys(d)}}");pg.close();print(X)
+    assert X['as'] and X['hw'],X
+    R['#dT']+=['as-'+str(X['as']),'card-'+str(X['as']),'hwr-'+str(X['hw'])];R['#dS']+=['hw-'+str(X['hw']),'fix','plan']
+    R['#dT'].remove('card-x')
     for role,pages in R.items():
         if len(sys.argv)>2 and role not in sys.argv[2:]: continue
         for how in ('leave','out'):
