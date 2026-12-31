@@ -1774,7 +1774,7 @@ const cbPanel=async(root,getGrid)=>{const host=document.createElement('details')
  g.addEventListener('focusin',e=>{if(e.target.matches('.tnote'))cbLast=e.target;});
  let L=[];const draw=()=>{const o=host.querySelector('#cbl');if(!host.isConnected||!o)return; /* the teacher has moved on */
   o.innerHTML=L.length?`<div class="cbs">${L.map(c=>`<span class="cbc"><button type="button" class="lnk" data-cbu="${esc(c.id)}">${esc(c.body)}</button> <button type="button" class="cbx" data-cbd="${esc(c.id)}" aria-label="Delete this comment">×</button></span>`).join('')}</div>`:'<p class="note">No saved comments yet.</p>';};
- try{L=await B.cbList();}catch(e){if(host.isConnected)host.querySelector('#cbl').innerHTML=noMig(e)?'<p class="note">The comment bank needs a database update (migration v21).</p>':errBox(e);return;}draw();
+ try{L=await B.cbList();}catch(e){if(host.isConnected)host.querySelector('#cbl').innerHTML=noMig(e)?'<p class="note">The comment bank needs a database update (migration v21).</p>':errBox(e);return;}if(!host.isConnected)return;draw();
  host.onclick=async e=>{const u=e.target.closest('[data-cbu]'),d=e.target.closest('[data-cbd]');
   if(u){const c=L.find(x=>x.id===u.dataset.cbu);if(!cbLast||!document.body.contains(cbLast)){E.toast('Click a comment box in the grid first.');return;}cbLast.value=(cbLast.value.trim()?cbLast.value.trim()+' ':'')+c.body;cbLast.dispatchEvent(new Event('input',{bubbles:true}));cbLast.focus();}
   if(d){try{await B.cbDel(d.dataset.cbd);L=L.filter(x=>x.id!==d.dataset.cbd);draw();}catch(x){E.toast(x.message);}}};
