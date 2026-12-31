@@ -225,6 +225,8 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 
 55. ✅ P5 top-up, 52 → 60 questions (30 Dec 23:40): a Paper 6 set on finding the resistance of a coil with an analogue ammeter that has two scales (0–1 A and 0–5 A, terminals drawn) and a digital voltmeter with three ranges (record 0.64 A from the right scale, why the smaller range is more precise, R = 4.80 ÷ 0.64 = 7.5 Ω, which digital range gives the most precise reading and what OL means, one advantage of a digital meter), a set on a 9.0 V battery with a lamp and a resistor (Supplement: work done by the battery = e.m.f. × charge = 27 J; Core: p.d. across the resistor 3.0 V; Supplement: 18 J transferred in the lamp, with the 9 J in the resistor). New simulator METERSIM: change the supply, switch the ammeter between its 1 A and 5 A terminals and the voltmeter between 2 V, 20 V and 200 V; the needle hits the end stop when the current is too large, the display shows OL on overload, and readings can be recorded in a table that works out the resistance. Two new diagrams drawn in code, 4 flashcards, 2 worked examples. t172. SQL: migration_v130.sql. Checked against the 0654 2025-2027 syllabus P4.1 and P4.2: every statement now has questions (the analogue and digital meters with different ranges and e.m.f./p.d. as work per unit charge were the thin points). Not checked against the textbook in this run.
 
+WIP: B11 top-up 2026-12-31 02:40
+
 ## Waiting to run live (SQL)
 - migration_v130.sql: question_bank rows for the 8 new P5 questions (w1-w8). Until it runs, these answers are saved but not mark-capped.
 - migration_v129.sql: question_bank rows for the 14 new C9 questions (w1-w14). Until it runs, these answers are saved but not mark-capped.
