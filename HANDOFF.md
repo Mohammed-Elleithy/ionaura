@@ -142,3 +142,8 @@ GAPS FOUND IN THE OTHER FILMS BY THE FIGURE CHECK (26 Dec; look first if the fil
 - Use `still` only for loading. Never put it on a save that has another step after it.
 - Check with `python3 tests/t170.py` (leaves and logs out of every page on a slow connection) and `python3 tests/t171.py` (random class tabs). Both run on GitHub.
 - `tests/run.sh` tries a test a second time if it only timed out (prints RETRIED). Errors from the site itself always fail.
+
+## Owner's rules for films (31 Dec 2026)
+- Use the TEXTBOOK'S OWN examples (same animals, same letters, same activities), with our own drawings and our own words. Never swap an example for another one without asking the owner first.
+- Before a film is built, send the owner a short list of its scenes and examples, and wait for his yes. One film at a time. Do not start the next one by yourself.
+- B11 (film_v47.js) and B12 (film_v48.js: chinchillas G/g, beads A/a, guinea pigs R/r) are done.
