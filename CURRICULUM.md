@@ -19,7 +19,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B8 Diseases and immunity | B8.01 Pathogens and transmissible diseases · B8.02 The immune response | ✅ 40 |
 | B9 Gas exchange and respiration | B9.01 Gas exchange in humans · B9.02 Respiration | ✅ 60 |
 | B10 Coordination and response | B10.01 The nervous system · B10.02 Hormones · B10.03 Homeostasis | ✅ 60 |
-| B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 38 |
+| B11 Reproduction | B11.01 Asexual and sexual reproduction · B11.02 Sexual reproduction in plants · B11.03 Sexual reproduction in humans · B11.04 Sexually transmitted infections | ✅ 60 (31 Dec: seeds and temperature, 32-day cycle, pollen, POLLSIM) |
 | B12 Inheritance | B12.01 Chromosomes and genes · B12.02 Cell division · B12.03 Monohybrid inheritance | ✅ 60 |
 | B13 Variation and selection | B13.01 Variation · B13.02 Selection · B13.03 Drugs | ✅ 60 |
 | B14 Organisms and their environment | B14.01 Energy flow · B14.02 Food chains and food webs · B14.03 Carbon cycle | ✅ 52 |
