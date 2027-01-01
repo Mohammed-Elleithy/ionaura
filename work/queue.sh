@@ -1,3 +1,5 @@
+# records the films in /tmp/queue.list one after another (add or move lines at any time)
 cd /home/claude/ionaura
-while pgrep -f "tools/films.py blood" >/dev/null; do sleep 5; done
-for id in immune lungs nerves water salt count ions energy rate acid table metals air carbon detective $(cat /tmp/queue.more 2>/dev/null); do python3 tools/films.py $id > /tmp/recq_$id.log 2>&1; echo "$id $(date)" >> /tmp/queue.done; done
+while true; do while pgrep -f "tools/films.py" >/dev/null; do sleep 4; done
+id=$(head -1 /tmp/queue.list); [ -z "$id" ] && { sleep 10; continue; }; sed -i 1d /tmp/queue.list
+python3 tools/films.py $id > /tmp/recq_$id.log 2>&1; echo "$id $(date)" >> /tmp/queue.done; done

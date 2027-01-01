@@ -18,5 +18,5 @@ else:
     for i,l in sv.items():f=f.replace(line(f,i),l)
     for i,l in st.items():
         if T[i]['h']==oT[i]['h']:T[i]=l
-    t=open(ex).read();open(ex,'w').write(re.sub(r'film_v\d+\.js\n','',t))
+    t=open(ex).read();open(ex,'w').write(re.sub(r'film_v[g\d]+\.js\n','',t))
 open(R+'film.js','w').write(f);wr(T)
