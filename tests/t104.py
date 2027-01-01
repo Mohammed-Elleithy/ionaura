@@ -24,6 +24,8 @@ with sync_playwright() as p:
     print(pg.inner_text('#inD').split('\n')[1:])
     lab('p7-motor');pg.wait_for_timeout(700);pg.screenshot(path=SH+'motor.png');d1=pg.inner_text('#mtd');pg.click('#mtR');assert pg.inner_text('#mtd')!=d1;pg.click('#mtM');assert pg.inner_text('#mtd')==d1
     lab('b12-model')
+    for h in (900,860,820): pg.set_viewport_size({'width':1200,'height':h});assert pg.evaluate("()=>{const d=document.getElementById('demorib');return !d||getComputedStyle(d).position==='static'}"),'Error: the demo bar lies over the page'
+    pg.set_viewport_size({'width':1200,'height':900})
     for _ in range(10): pg.click('#bdN')
     p1=int(pg.inner_text('#bdp'));w1=int(pg.inner_text('#bdw'));print('purple of 200',p1);assert p1+w1==200 and 120<=p1<=178,f'purple {p1} white {w1} parents '+pg.input_value('#bdA')+' '+pg.input_value('#bdB')+' '+pg.inner_text('#bdQ');pg.screenshot(path=SH+'breed.png')
     lab('c12-ions')
