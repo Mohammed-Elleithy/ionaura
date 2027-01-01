@@ -1,0 +1,10 @@
+/* ---------- the seven specialised cells in a row ---------- */
+const sevw=(K,x)=>{const T=K.T;const X=[-6,-4.25,-2.55,-.85,1.35,3.9,5.95],G=X.map(q=>K.group(null,[q,0,0]));const wl=phy(K,{color:0xa8c860,roughness:.5,clearcoat:.3}),wr=phy(K,{color:0xe4dc9c,roughness:.45,clearcoat:.4}),nu=phy(K,{color:0x7a5ac8,roughness:.4,clearcoat:.4}),va=phy(K,{color:0x8ad0ee,roughness:.15,clearcoat:1});
+K.in(G[0],()=>{K.box(null,.75,1.2,.4,wr,[-.35,0,0],null,.1);K.vtube(null,[[-.1,0,0],[.5,.06,0],[1.0,-.04,0]],()=>.15,wr,30,16);K.sph(null,.14,nu,[-.45,.3,.17],1,20);K.box(null,.34,.5,.1,va,[-.33,-.2,.18],null,.05);});
+K.in(G[1],()=>{K.box(null,.85,1.9,.4,wl,[0,0,0],null,.16);K.box(null,.42,1.2,.08,va,[0,.05,.2],null,.04);for(let k=0;k<14;k++)K.sph(null,.095,phy(K,{color:0x349a30,roughness:.35,clearcoat:.5}),[k%2?.3:-.3,.75-Math.floor(k/2)*.24,.2],1,14);K.sph(null,.12,nu,[0,-.75,.2],1,18);});
+const rb=new T.Mesh(rbcG(K),phy(K,{color:0xd0201c,roughness:.35,clearcoat:.6,side:2}));G[2].add(rb);rb.rotation.set(1.1,0,.3);
+K.in(G[3],()=>{K.box(null,.8,1.5,.4,phy(K,{color:0xf0a8ae,roughness:.4,clearcoat:.5}),[0,-.25,0],null,.12);K.sph(null,.17,nu,[0,-.55,.17],[1,1.2,.6],20);});const ci=[...Array(14)].map((_,i)=>{const g=K.group(G[3],[-.34+Math.floor(i/2)*.113,.48,i%2?.1:-.1]);K.in(g,()=>K.vtube(null,[[0,0,0],[.01,.2,0],[.05,.42,0]],()=>.018,phy(K,{color:0xfbd8d4,roughness:.4}),10,6));return g;});
+K.in(G[4],()=>{const q=K.group();q.scale.setScalar(.215);K.in(q,()=>neuw(K));});
+let sp;K.in(G[5],()=>{const q=K.group(null,[.42,0,0]);K.in(q,()=>{sp=spz(K,.9);});});
+K.in(G[6],()=>{K.sph(null,.78,phy(K,{color:0x9ad8f0,roughness:.2,transparent:true,opacity:.28,clearcoat:.9,depthWrite:false}),[0,0,0],1,40);K.sph(null,.62,phy(K,{color:0xf0d0a8,roughness:.35,transparent:true,opacity:.75,clearcoat:.6}),[0,0,0],1,40);K.sph(null,.2,phy(K,{color:0xd04a6a,roughness:.4}),[.1,.05,.55],1,22);});
+return{tick(t,s){rb.rotation.z=.3+.2*S(t*.6);ci.forEach((g,i)=>g.rotation.z=.35*S(t*5-Math.floor(i/2)*.7));sp.sw(t);}};};

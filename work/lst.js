@@ -1,0 +1,4 @@
+const {execSync}=require('child_process');global.window=global;const D={};const fs=require('fs'),R='/home/claude/ionaura';
+global.IonFilm={W:{},F:D,add:(i,d)=>{if(D[i]&&D[i].nl&&!d.nl)return;D[i]=d;},more(){}};
+const src=fs.readFileSync(R+'/film.js','utf8'),a=src.indexOf('const LIST=['),LIST=eval(src.slice(a+11,src.indexOf('].map(',a)+1));const l=LIST.find(q=>q[0]===process.argv[2]);
+for(const f of l[5].split('+'))require(R+'/film_'+f+'.js');D[l[0]].shots.forEach((s,i)=>{const o=[];if(s.lab)o.push('L '+s.lab.map(q=>`${q[0][0]}@${q[0][2]} ${q[1]}`).join('; '));if(s.wd)o.push('W '+s.wd.map(q=>`${q[0]}@${q[2]} ${q[3]}`).join('; '));if(s.bd)o.push('B '+s.bd.map(b=>b.h+b.j.join(',')+': '+b.calc.map(c=>`${c[0]}@${c[1]} ${String(c[2]).replace(/<[^>]*>/g,'').slice(0,26)}`).join('; ')).join(' // '));for(const k of['ht','bt','rt'])if(s[k]!==undefined)o.push(k+JSON.stringify(s[k]));if(o.length)console.log(i,s.w+'/'+(s.id||''),o.join(' | '));});
