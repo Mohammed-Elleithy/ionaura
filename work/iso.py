@@ -12,6 +12,7 @@ if sys.argv[1]=='off':
     for a in sys.argv[2:]:
         i,n=a.split('=');sv[i]=line(f,i);f=f.replace(sv[i],line(old,i));open(ex,'a').write(f'film_v{n}.js\n')
         if T[i]['h']!=oT[i]['h']:st[i]=T[i];T[i]=oT[i]
+        subprocess.run('git checkout HEAD -- '+' '.join(x for x in subprocess.run(['git','-C',R,'ls-tree','--name-only','HEAD','audio/'],capture_output=True,text=True).stdout.split() if re.match(r'audio/film-%s-(m-)?%s'%(i,oT[i]['h']),x)),shell=True,cwd=R)
     json.dump([sv,st],open('/tmp/iso.json','w'))
 else:
     sv,st=json.load(open('/tmp/iso.json'));oT=rd(show('films/times.js'))
