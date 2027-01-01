@@ -152,3 +152,7 @@ GAPS FOUND IN THE OTHER FILMS BY THE FIGURE CHECK (26 Dec; look first if the fil
 - Measured on the owner's laptop: the new B11 film needed more than 25 seconds the first time. Causes: the whole voice and music (17 MB) were downloaded at the same time as the pictures, the files of each place were asked for one after another, and a 9.5 MB animal pack was used for one horse and one foal.
 - Now: all places are asked for together; voice and music start loading when the film is ready (`hear` in film.js); `zoo:['horse']` (1.6 MB) replaces `zoo:['b13']` in B4 and B11, checked picture by picture.
 - RULE for new films: never load a big pack for a few animals. Make a small one: `python3 tools/zoopack.py b13 horse horse foal`.
+
+## Large schools (1 Jan 2027)
+- Access rules on big tables (attempts, submissions) use `user_id in (select visible_students())` (migration v137), worked out once for each query. NEVER call a function such as teaches_student(user_id) in a rule on a table that can hold many rows: it runs for every row. Measured with 600,000 answers: 1.5 s before, 8 ms after.
+- The website never gets more than 1000 rows in one reply. Use `all(()=>query.order(...))` with a complete order (end with `id`). Class answers come from `attOf` (loaded once, then only new ones). Test: `node tests/rows.js`.

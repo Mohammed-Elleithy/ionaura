@@ -70,6 +70,19 @@ const S=()=>{
  const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,lock:async(n,t,fn)=>await fn()}});
  const all=async(q)=>{let out=[],from=0;for(;;){const r=ok(await q().range(from,from+999));out=out.concat(r);if(r.length<1000)break;from+=1000;}return out;};
  let uid=null,sUser=null;
+ /* The answers of a whole class (tens of thousands of rows after a year). They are loaded once, a few students at a time in parallel,
+    and kept in memory until the page is closed or the teacher logs out. Later calls fetch only new answers and new teacher marks. */
+ let AC={};const ACOL='id,user_id,chapter,question_id,got,out_of,first_try,kind,teacher_got,created_at',top=r=>r.reduce((m,x)=>x.id>m?x.id:m,0);
+ const attOf=async(list,since)=>{const ids=[...new Set(list)],s=since?since.toISOString():null,now=new Date(Date.now()-6e5).toISOString();if(!ids.length)return[];
+  const need=ids.filter(u=>!AC[u]||(AC[u].from&&(!s||s<AC[u].from))),have=ids.filter(u=>!need.includes(u)),parts=[];for(let i=0;i<need.length;i+=5)parts.push(need.slice(i,i+5));
+  /* the newest answer at the start: every part that is loaded after this moment contains everything up to it */
+  let H=0;if(parts.length){const h=ok(await sb.from('attempts').select('id').in('user_id',need).order('id',{ascending:false}).limit(1));H=h.length?h[0].id:0;}
+  const load=async us=>{const r=await all(()=>{let q=sb.from('attempts').select(ACOL).in('user_id',us).order('id');if(s)q=q.gte('created_at',s);return q;}),M={},t=Math.max(H,top(r));us.forEach(u=>M[u]={from:s,rows:[],top:t,sync:now});r.forEach(x=>M[x.user_id].rows.push(x));Object.assign(AC,M);};
+  const fresh=async()=>{if(!have.length)return;const lo=Math.min(...have.map(u=>AC[u].top)),sy=have.map(u=>AC[u].sync).sort()[0];
+   const[N,T]=await Promise.all([all(()=>sb.from('attempts').select(ACOL).in('user_id',have).gt('id',lo).order('id')),all(()=>sb.from('attempts').select('id,user_id,teacher_got').in('user_id',have).gt('teacher_at',sy).order('id'))]);
+   N.forEach(x=>{const c=AC[x.user_id];if(x.id>c.top)c.rows.push(x);});const g=Math.max(top(N),...have.map(u=>AC[u].top));const by={};T.forEach(x=>by[x.id]=x.teacher_got);have.forEach(u=>{const c=AC[u];if(T.length)c.rows.forEach(x=>{if(x.id in by)x.teacher_got=by[x.id];});c.top=g;c.sync=now;});};
+  let k=0;const work=async()=>{while(k<parts.length)await load(parts[k++]);};await Promise.all([fresh(),...Array.from({length:Math.min(6,parts.length)},work)]);
+  return ids.flatMap(u=>AC[u].rows).filter(x=>!s||Date.parse(x.created_at)>=+since).sort((a,b)=>a.created_at<b.created_at?-1:a.created_at>b.created_at?1:a.id-b.id).map(x=>({...x}));};
  const rpcj=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);if(r.data&&r.data.error)throw new Error(r.data.error);return r.data;};
  return{live:true,
   async session(){
@@ -81,7 +94,7 @@ const S=()=>{
   async signUp(email,password,name,extra){const r=ok(await sb.auth.signUp({email,password,options:{data:{full_name:name,lang:(window.I18N&&I18N.lang)||'en',...(extra||{})},emailRedirectTo:location.origin+location.pathname}}));return{needsConfirm:!r.session};},
   async signIn(email,password){ok(await sb.auth.signInWithPassword({email,password}));},
   async signOut(){try{Object.keys(localStorage).filter(k=>k.startsWith('ion-me-')).forEach(k=>localStorage.removeItem(k));}catch(e){}return this._signOut();},
-  async _signOut(){await sb.auth.signOut();uid=null;},
+  async _signOut(){await sb.auth.signOut();uid=null;AC={};},
   async moveStudent(student,to_class){const r=await sb.rpc('move_student',{student,to_class});if(r.error)throw new Error(r.error.message);},
   async archiveClass(cid,flag){ok(await sb.from('classes').update({archived:!!flag}).eq('id',cid));},
   async auditLog(){const r=await sb.from('audit_log').select('*').order('at',{ascending:false}).limit(200);return r.error?null:r.data;},
@@ -108,8 +121,8 @@ const S=()=>{
   async gameCreate(g){const r=await sb.from('games').insert({...g,host_id:uid}).select().single();if(r.error)throw new Error(r.error.message);return r.data;},
   async gameState(id,state){const r=await sb.from('games').update({state,...(state==='ended'?{ended_at:new Date().toISOString()}:{})}).eq('id',id);if(r.error)throw new Error(r.error.message);},
   async gameSave(id,rows){if(rows.length){const r=await sb.from('game_results').upsert(rows.map(x=>({...x,game_id:id})));if(r.error)throw new Error(r.error.message);}await this.gameState(id,'ended');},
-  async behList(o){let q=sb.from('behaviour_points').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).limit(1000);if(o.ids){if(!o.ids.length)return[];q=q.in('student_id',o.ids);}if(o.since)q=q.gte('created_at',o.since.toISOString());const r=await q;if(r.error){if(/behaviour_points|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data;},
-  async houList(o){let q=sb.from('house_awards').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).limit(1000);if(o.ids){if(!o.ids.length)return[];q=q.in('student_id',o.ids);}if(o.since)q=q.gte('created_at',o.since.toISOString());const r=await q;if(r.error){if(/house_awards|schema cache|relation/i.test(r.error.message))return null;throw new Error(r.error.message);}return r.data;},
+  async behList(o){if(o.ids&&!o.ids.length)return[];try{return await all(()=>{let q=sb.from('behaviour_points').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).order('id');if(o.ids)q=q.in('student_id',o.ids);if(o.since)q=q.gte('created_at',o.since.toISOString());return q;});}catch(e){if(/behaviour_points|schema cache|relation/i.test(e.message))return null;throw e;}},
+  async houList(o){if(o.ids&&!o.ids.length)return[];try{return await all(()=>{let q=sb.from('house_awards').select('id,student_id,class_id,given_by,given_name,reason,points,note,created_at,removed_at').order('created_at',{ascending:false}).order('id');if(o.ids)q=q.in('student_id',o.ids);if(o.since)q=q.gte('created_at',o.since.toISOString());return q;});}catch(e){if(/house_awards|schema cache|relation/i.test(e.message))return null;throw e;}},
   async behGive(ids,reason,points,note){return rpcj('give_behaviour',{p_students:ids,p_reason:reason,p_points:points,p_note:note||null});},
   async houGive(ids,reason,points,note){return rpcj('give_house',{p_students:ids,p_reason:reason,p_points:points,p_note:note||null});},
   async behRemove(id){return rpcj('remove_behaviour',{p_id:id});},
@@ -162,7 +175,7 @@ const S=()=>{
   async g2Team(id,u,t){return rpcj('game_set_team',{p_game:id,p_user:u||null,p_team:t==null?null:t});},
   async g2Host(id,since){const[g,p,e]=await Promise.all([sb.from('games').select('state,ends_at,shared,started_at').eq('id',id).single(),sb.from('game_players').select('user_id,name,nick,av,score,correct,answered,streak,st,seen_at,team').eq('game_id',id),sb.from('game_events').select('id,kind,actor,target,amount').eq('game_id',id).gt('id',since||0).order('id').limit(40)]);
    for(const r of[g,p,e])if(r.error)throw new Error(r.error.message);return{game:g.data,players:p.data,events:e.data};},
-  async g2Answers(id){const r=await sb.from('game_answers').select('user_id,qi,correct').eq('game_id',id).limit(20000);if(r.error)throw new Error(r.error.message);return r.data;},
+  async g2Answers(id){return all(()=>sb.from('game_answers').select('user_id,qi,correct').eq('game_id',id).order('user_id').order('qi'));},
   async gameInfo(code){const r=await sb.rpc('game_info',{gcode:code});if(r.error)throw new Error(r.error.message);return r.data;},
   async gameList(){const g=await sb.from('games').select('id,code,mode,title,created_at,settings').eq('host_id',uid).eq('state','ended').order('created_at',{ascending:false}).limit(10);if(g.error)throw new Error(g.error.message);if(!g.data.length)return[];const r=await sb.from('game_results').select('game_id,correct,answered').in('game_id',g.data.map(x=>x.id));const R=r.error?[]:r.data;return g.data.map(x=>{const l=R.filter(y=>y.game_id===x.id);const A=l.reduce((t,y)=>t+(y.answered||0),0);return{...x,players:l.length,avg:A?l.reduce((t,y)=>t+y.correct,0)/A:null};});},
   async gameChannel(code,on){try{await sb.realtime.setAuth();}catch(e){}const ch=sb.channel('game:'+code,{config:{private:true,broadcast:{self:false}}});ch.on('broadcast',{event:'m'},p=>on(p.payload));
@@ -183,7 +196,7 @@ const S=()=>{
   async setName(n){ok(await sb.from('profiles').update({full_name:n}).eq('id',uid));},
   async joinClass(c){return ok(await sb.rpc('join_class',{code:c}));},
   async myClass(cid){if(!cid)return null;const r=await sb.from('classes').select('id,name,covered,subject').eq('id',cid).maybeSingle();if(r.error&&/covered|subject/.test(r.error.message))return ok(await sb.from('classes').select('id,name').eq('id',cid).maybeSingle());return ok(r);},
-  async myAttempts(){return all(()=>sb.from('attempts').select('id,chapter,question_id,got,out_of,first_try,kind,mode,homework_id,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},
+  async myAttempts(){return all(()=>sb.from('attempts').select('id,chapter,question_id,got,out_of,first_try,kind,mode,homework_id,created_at').eq('user_id',uid).order('created_at',{ascending:true}).order('id'));},
   async addAttempt(a){return ok(await sb.from('attempts').insert({...a,user_id:uid}).select('id,created_at').single());},
   async myHomework(cid){if(!cid)return[];return ok(await sb.from('homework').select('*').eq('class_id',cid).order('created_at',{ascending:false}));},
   async mySubmissions(){return ok(await sb.from('submissions').select('*').eq('user_id',uid));},
@@ -194,7 +207,7 @@ const S=()=>{
   async createClass(name,subject){const row={name,join_code:code(),teacher_id:uid};if(subject)row.subject=subject;const r=await sb.from('classes').insert(row).select().single();if(r.error&&/subject/.test(r.error.message)){delete row.subject;return ok(await sb.from('classes').insert(row).select().single());}return ok(r);},
   async students(cid){const r=await sb.from('profiles').select('id,full_name,class_id,hidden').eq('class_id',cid).eq('role','student').order('full_name');if(r.error&&/hidden/.test(r.error.message))return ok(await sb.from('profiles').select('id,full_name,class_id').eq('class_id',cid).eq('role','student').order('full_name'));return ok(r).filter(p=>!p.hidden);},
   async totals(ids){if(!ids.length)return[];return ok(await sb.from('student_totals').select('*').in('user_id',ids));},
-  async attemptsSince(ids,since){if(!ids.length)return[];return all(()=>sb.from('attempts').select('user_id,chapter,question_id,got,out_of,first_try,kind,created_at').in('user_id',ids).gte('created_at',since.toISOString()));},
+  async attemptsSince(ids,since){return attOf(ids,since);},
   async classHomework(cid){return ok(await sb.from('homework').select('*').eq('class_id',cid).order('created_at',{ascending:false}));},
   async createHomework(h){return ok(await sb.from('homework').insert({...h,created_by:uid}).select().single());},
   async qsList(){return ok(await sb.from('question_sets').select('*').order('updated_at',{ascending:false}))||[];},
@@ -202,13 +215,13 @@ const S=()=>{
   async qsDel(i){ok(await sb.from('question_sets').delete().eq('id',i));},
   async deleteHomework(id){ok(await sb.from('homework').delete().eq('id',id));},
   async submissionsFor(hid){return ok(await sb.from('submissions').select('*').eq('homework_id',hid));},
-  async hwAttempts(hid){return all(()=>sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,kind,answer,teacher_got,created_at').eq('homework_id',hid));},
+  async hwAttempts(hid){return all(()=>sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,kind,answer,teacher_got,created_at').eq('homework_id',hid).order('id'));},
   async writtenToReview(ids,since){if(!ids.length)return[];return ok(await sb.from('attempts').select('id,user_id,chapter,question_id,got,out_of,kind,answer,teacher_got,teacher_note,teacher_at,created_at').in('user_id',ids).gte('created_at',since.toISOString()).not('answer->text','is',null).order('created_at',{ascending:false}).limit(200));},
   async setMarks(ids,m,note){return ok(await sb.rpc('set_teacher_marks',{p_ids:ids,p_mark:m,p_note:note}));},
   async myFeedback(){const r=await sb.from('attempts').select('id,chapter,question_id,got,out_of,answer,teacher_got,teacher_note,teacher_at').eq('user_id',uid).not('teacher_at','is',null).order('teacher_at',{ascending:false}).limit(40);return r.error?[]:r.data;},
   async setMark(id,m){ok(await sb.rpc('set_teacher_mark',{attempt_id:id,mark:m}));},
-  async studentAttempts(uid){return all(()=>sb.from('attempts').select('chapter,question_id,got,out_of,first_try,kind,mode,homework_id,teacher_got,created_at').eq('user_id',uid).order('created_at',{ascending:true}));},
-  async classAttempts(ids){if(!ids.length)return[];return all(()=>sb.from('attempts').select('user_id,chapter,question_id,got,out_of,first_try,kind,teacher_got,created_at').in('user_id',ids).order('created_at',{ascending:true}));},
+  async studentAttempts(uid){return all(()=>sb.from('attempts').select('chapter,question_id,got,out_of,first_try,kind,mode,homework_id,teacher_got,created_at').eq('user_id',uid).order('created_at',{ascending:true}).order('id'));},
+  async classAttempts(ids){return attOf(ids,null);},
   async studentSubmissions(uid){return ok(await sb.from('submissions').select('*').eq('user_id',uid));},
   async setSubject(v){const r=await sb.rpc('set_my_subject',{s:v});if(r.error)throw new Error(r.error.message);},
   async materials(cid){const r=await sb.from('materials').select('*').eq('class_id',cid).order('created_at',{ascending:false});if(r.error){if(/materials|schema cache/.test(r.error.message))return null;throw new Error(r.error.message);}return r.data;},
@@ -217,7 +230,7 @@ const S=()=>{
   async updateMaterial(i,p){return ok(await sb.from('materials').update(p).eq('id',i).select().single());},
   async deleteMaterial(m){if(m.path)await sb.storage.from('materials').remove([m.path]);ok(await sb.from('materials').delete().eq('id',m.id));},
   async materialUrl(m){if(m.kind==='link')return m.url;const r=await sb.storage.from('materials').createSignedUrl(m.path,3600);if(r.error)throw new Error(r.error.message);return r.data.signedUrl;},
-  async materialDone(ids){if(!ids.length)return[];const r=await sb.from('material_done').select('*').in('material_id',ids);return r.error?[]:r.data;},
+  async materialDone(ids){if(!ids.length)return[];try{return await all(()=>sb.from('material_done').select('*').in('material_id',ids).order('material_id').order('user_id'));}catch(e){return[];}},
   async setMaterialDone(mid,on){if(on)ok(await sb.from('material_done').upsert({material_id:mid,user_id:uid}));else ok(await sb.from('material_done').delete().eq('material_id',mid).eq('user_id',uid));},
   async deleteClass(c){const m=await sb.from('materials').select('path').eq('class_id',c.id);const paths=(m.error?[]:m.data).map(x=>x.path).filter(Boolean);if(paths.length)await sb.storage.from('materials').remove(paths);const r=await sb.from('classes').delete().eq('id',c.id).eq('teacher_id',uid).select('id');if(r.error)throw new Error(r.error.message);if(!r.data.length)throw new Error('Only the teacher who owns this class can delete it.');},
   // ----- parents -----
@@ -295,7 +308,7 @@ const S=()=>{
   async peopleNames(ids){if(!ids.length)return[];return ok(await sb.from('profiles').select('id,full_name').in('id',ids));},
   async classesOf(tids){if(!tids.length)return[];return ok(await sb.from('classes').select('*').in('teacher_id',tids).order('name'));},
   async setRoster(cid,r){ok(await sb.from('classes').update({roster:r}).eq('id',cid));},
-  async notesFor(ids,kind){if(!ids.length)return[];let q=sb.from('student_notes').select('*').in('student_id',ids).order('created_at',{ascending:false});if(kind)q=q.eq('kind',kind);return ok(await q);},
+  async notesFor(ids,kind){if(!ids.length)return[];return all(()=>{let q=sb.from('student_notes').select('*').in('student_id',ids).order('created_at',{ascending:false}).order('id');if(kind)q=q.eq('kind',kind);return q;});},
   async notes(sid){return ok(await sb.from('student_notes').select('*').eq('student_id',sid).order('created_at',{ascending:false}));},
   async addNote(n){return ok(await sb.from('student_notes').insert({...n,author_id:uid}).select().single());},
   async updateNote(i,p){return ok(await sb.from('student_notes').update({...p,updated_at:new Date().toISOString()}).eq('id',i).select().single());},

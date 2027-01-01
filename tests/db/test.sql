@@ -733,3 +733,31 @@ do $$ declare c text; r jsonb; i int; ok boolean := false; begin
   begin perform count(*) from public.link_tries; ok := true; exception when insufficient_privilege then null; end; if ok then raise exception 'FAIL v136: tries can be read'; end if;
 end $$;
 rollback;
+
+-- v137: the fast rule (visible_students) allows exactly the same students as the old rule, for random users
+reset role; select set_config('request.jwt.claim.role','postgres',false);
+begin;
+set local session_replication_role = replica;
+create function pg_temp.u(n int) returns uuid language sql immutable as $f$ select ('cccccccc-1370-4000-8000-'||lpad(n::text,12,'0'))::uuid $f$;
+select setseed(.37);
+insert into auth.users(id,email) select pg_temp.u(n),'r'||n||'@v137.test' from generate_series(1,140) n;
+insert into public.schools(id,name,domains,status,admin_id) select pg_temp.u(1000+n),'S'||n,'{v137.test}',case when n=4 then 'pending' else 'approved' end,pg_temp.u(n) from generate_series(1,4) n;
+insert into public.profiles(id,full_name,role,school_id) select pg_temp.u(n),'P'||n,case when n<=3 then 'school' when n<=40 then 'teacher' when n<=120 then 'student' else 'parent' end,case when n<=40 and random()<.8 then pg_temp.u(1001+(random()*3)::int) end from generate_series(1,140) n on conflict (id) do update set role=excluded.role,school_id=excluded.school_id,class_id=null;
+insert into public.classes(id,name,join_code,teacher_id) select pg_temp.u(2000+n),'C'||n,'V137'||n,pg_temp.u(4+(random()*36)::int) from generate_series(1,25) n;
+update public.profiles set class_id=pg_temp.u(2001+(random()*24)::int) where id>=pg_temp.u(41) and id<=pg_temp.u(120) and random()<.9;
+insert into public.class_teachers(class_id,teacher_id) select pg_temp.u(2001+(random()*24)::int),pg_temp.u(4+(random()*36)::int) from generate_series(1,20) on conflict do nothing;
+insert into public.departments(id,name,head_id,join_code) select pg_temp.u(3000+n),'D'||n,pg_temp.u(4+(random()*30)::int),'V137D'||n from generate_series(1,6) n;
+insert into public.department_members(department_id,teacher_id) select pg_temp.u(3001+(random()*5)::int),pg_temp.u(4+(random()*36)::int) from generate_series(1,25) on conflict do nothing;
+insert into public.parent_links(parent_id,student_id) select pg_temp.u(121+(random()*19)::int),pg_temp.u(41+(random()*79)::int) from generate_series(1,40) on conflict do nothing;
+set local session_replication_role = origin;
+do $$ declare w record; a int; b int; seen int := 0; begin
+  for w in select id from public.profiles where id::text like 'cccccccc-1370-%' loop
+    perform set_config('request.jwt.claim.sub',w.id::text,true);
+    select count(*) into a from public.profiles p where (public.teaches_student(p.id) or public.oversees_student(p.id) or public.is_parent_of(p.id)) is distinct from (p.id in (select public.visible_students()));
+    if a <> 0 then raise exception 'FAIL v137: % students differ for user %', a, w.id; end if;
+    select count(distinct x) into b from public.visible_students() x; seen := seen + b;
+  end loop;
+  if seen < 200 then raise exception 'FAIL v137: the test world is too empty (%)', seen; end if;
+  raise notice 'v137: same students for 140 users, % pairs', seen;
+end $$;
+rollback;
