@@ -1,0 +1,6 @@
+import sys;sys.path.insert(0,'/tmp');from gap import gap
+gap('g4','wire',[
+(20,"""{w:'ivg',id:'fil',ht:4,title:'A lamp is different',mu:'curious',at:'Resistance > The filament lamp',hold:2.8,cj:[[-.5,.2,8.8,0,0,0],[.3,.1,7.8,0,0,0]],say:'Now do the same with a filament lamp. At first, the line is straight. But at higher voltages, it bends. The current still rises, but more and more slowly. So the resistance of the lamp gets larger. Why?'}"""),
+(20,"""{w:'hot',id:'x',ht:3,mu:'focus',at:'Resistance > The filament lamp',hold:2.8,cj:[[-.8,.4,9,0,0,0],[.4,.3,8.2,0,0,0]],lab:[[[0,0,2],'ion',[-1.2,.9,.4]],[[0,0,7],'electron',[.3,-.9,.6]]],say:'A larger current makes the thin wire very hot. Its ions vibrate more strongly. So the electrons hit them more often, and it is harder to get through. It is like running through a crowd of people who are jumping around.'}"""),
+(20,"""{w:'ivg',id:'all',bt:[1,4,8],title:'Three graphs to know',mu:'focus',at:'Resistance > Three graphs',hold:3.4,cj:[[-.3,.2,10,0,0,0],[.2,.1,9.5,0,0,0]],say:'So remember three graphs. A resistor: a straight line. A filament lamp: a curve. And a diode: the current flows in one direction only. In the other direction, it is zero.'}"""),
+])

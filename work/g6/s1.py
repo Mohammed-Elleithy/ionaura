@@ -1,0 +1,4 @@
+import sys;sys.path.insert(0,'/tmp');from gap import gap
+gap('g6','motor',[
+(33,"""{w:'grd',id:'x',title:'The national grid',mu:'epic',at:'Transformers > The national grid',hold:3.2,cj:[[-5.5,3.4,11.5,-3.2,2.3,0],[-3.5,3.3,11.5,-2.4,2.3,0],[4,3.2,11,3.2,1.9,0]],lab:[[[0,0,2],'power station',[-8.5,2.95,-2.9]],[[0,0,4],'step-up transformer',[-5.8,1.5,.3]],[[0,0,8],'power lines',[.1,4.5,.6]],[[1,1,.5],'substation',[4.6,1.5,.3]],[[1,1,6],'homes',[8.3,1.5,.4]]],wd:[[1,1,1.5,'national grid','all the power lines, pylons and transformers of a country']],say:'Here is the whole way. At the power station, a transformer makes the voltage very high. Tall towers, called pylons, carry the power lines across the country. | Near a town, there is a substation. Here, the voltage is made lower again, step by step. And at the end, it arrives in the homes, with two hundred and thirty volts.'}"""),
+])
