@@ -12,7 +12,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | B1 Cells and organisms | B1.01 Characteristics of living organisms · B1.02 Cell structure · B1.03 Specialised cells · B1.04 Sizes of specimens | ✅ 74 |
 | B2 Movement into and out of cells | B2.01 Diffusion · B2.02 Osmosis · B2.03 Active transport | ✅ 52 |
 | B3 Biological molecules | B3.01 Carbohydrates, fats and proteins | ✅ 60 (1 Jan: glucose polymers set, unknown solutions set with a water control, emulsion test, MOLBUILD) |
-| B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | ✅ 47 |
+| B4 Enzymes | B4.01 Biological catalysts · B4.02 Factors that affect enzymes | ✅ 60 (1 Jan: enzyme and substrate shapes set, three enzymes and pH, amylase on a spotting tile, COLLSIM) |
 | B5 Plant nutrition | B5.01 Photosynthesis · B5.02 Leaves · B5.03 Factors affecting photosynthesis | ✅ 65 |
 | B6 Human nutrition | B6.01 Diet · B6.02 Digestive system · B6.03 Digestion | ✅ 76 |
 | B7 Transport | B7.01 Transport in plants · B7.02 Transport in animals | ✅ 83 (syllabus B8 and B9) |
@@ -129,3 +129,5 @@ Done for all 36 chapters: every key word the book defines, and every line of the
 **Top-up (31 Dec 04:35):** C12 46 → 60 (titration set with burette readings and concordant mean, food colourings chromatogram set for Paper 6 with a ruler, hydrogen and ammonia tests drawn, lighted splint is not a test for carbon dioxide, excess sodium hydroxide with zinc ions, boiling point and purity; chromatography simulator CHROMSIM). Checked against the 0654 2025-2027 syllabus C12.1-C12.5: apparatus, titration with burette, volumetric pipette and indicator, chromatography of coloured substances and Rf, separation and purity from melting and boiling points, and the listed tests for anions, cations (ammonium, calcium, copper(II), iron(II), iron(III), zinc), gases and flame tests (lithium, sodium, potassium, copper(II)). Locating agents and aluminium ions are not in the 0654 list and were not added. Not checked against the textbook in this run.
 
 **Top-up (1 Jan 2027 02:40):** C8 50 → 60 (Period 3 set with electronic configurations, conductivity and ion charges; iron(II) and iron(III) set (Supplement: variable oxidation numbers); lithium, sodium and potassium timed on water set for Paper 6 with a stopwatch dial; ion simulator IONSIM). Checked against the 0654 2025-2027 syllabus C8.1-C8.5: every statement now has questions. Not checked against the textbook in this run.
+
+**Top-up (1 Jan 2027 04:40):** B4 47 → 60 (enzyme X and four substrate shapes set with specificity and the enzyme–substrate complex, three digestive enzymes on one pH graph set, amylase and iodine on a spotting tile data set for Paper 6, warming and effective collisions in order; collision simulator COLLSIM). Checked against the 0654 2025-2027 syllabus statements on enzymes: every Core and Supplement statement has questions. Not checked against the textbook in this run.
