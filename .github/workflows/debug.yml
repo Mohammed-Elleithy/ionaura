@@ -1,0 +1,21 @@
+name: debug
+on:
+  push:
+    branches: [test-debug]
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - run: |
+          cp -r "$PWD" /tmp/demo; rm -rf /tmp/demo/.git
+          sed -i 's#supabaseUrl: "[^"]*"#supabaseUrl: "YOUR-URL"#' /tmp/demo/config.js
+          python3 tools/expand.py /tmp/demo/index.html
+          cd /tmp && python3 /tmp/demo/tools/dbg.py 2>&1 || true
