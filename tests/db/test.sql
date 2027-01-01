@@ -712,3 +712,24 @@ do $$ begin if convert_from(public.cal_feed(current_setting('ion.k'))::bytea,'UT
 reset role; rollback;
 select 'v120 calendar link ok';
 \echo DB TESTS PASSED
+
+-- v136: a parent code cannot be guessed
+reset role; select set_config('request.jwt.claim.role','postgres',false);
+begin;
+insert into auth.users(id,email) select ('bbbbbbbb-1360-0000-0000-00000000000'||n)::uuid,'p'||n||'@v136.test' from generate_series(1,3) n;
+insert into public.profiles(id,full_name,role) values ('bbbbbbbb-1360-0000-0000-000000000001','Sam Student','student'),('bbbbbbbb-1360-0000-0000-000000000002','Pia Parent','parent'),('bbbbbbbb-1360-0000-0000-000000000003','Paul Parent','parent') on conflict (id) do update set role=excluded.role, full_name=excluded.full_name;
+set local role authenticated;
+do $$ declare c text; r jsonb; i int; ok boolean := false; begin
+  perform set_config('request.jwt.claim.sub','bbbbbbbb-1360-0000-0000-000000000001',true);
+  c := public.my_parent_code();
+  if length(c) <> 10 or c ~ '[01OIL]' then raise exception 'FAIL v136: code %', c; end if;
+  if public.my_parent_code() <> c then raise exception 'FAIL v136: the code changed by itself'; end if;
+  perform set_config('request.jwt.claim.sub','bbbbbbbb-1360-0000-0000-000000000002',true);
+  for i in 1..10 loop r := public.link_child2('WRONG'||i); if r->>'error' not like 'That code%' then raise exception 'FAIL v136: try % gave %', i, r; end if; end loop;
+  r := public.link_child2(c); if r->>'error' not like 'Too many%' then raise exception 'FAIL v136: no limit: %', r; end if;
+  perform set_config('request.jwt.claim.sub','bbbbbbbb-1360-0000-0000-000000000003',true);
+  r := public.link_child2(lower(substr(c,1,5)||' '||substr(c,6))); if r->>'name' <> 'Sam' then raise exception 'FAIL v136: right code refused: %', r; end if;
+  begin perform public.link_child(c); ok := true; exception when others then null; end; if ok then raise exception 'FAIL v136: the old way still works'; end if;
+  begin perform count(*) from public.link_tries; ok := true; exception when insufficient_privilege then null; end; if ok then raise exception 'FAIL v136: tries can be read'; end if;
+end $$;
+rollback;
