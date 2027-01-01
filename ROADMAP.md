@@ -162,7 +162,7 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 19. ✅ P8 Nuclear physics (38; t105)
 20. ✅ B13 Variation and selection (38; t105)
 21. ✅ P9 Space physics (38; t105)
-- 27 Dec: B13 film repaired after the owner's review (film_v42.js, 22 min, 83 scenes). STOP (27 Dec): B13 approved, B4 is made new. 30 Dec: he said continue; B5 is made new. The main chat makes the films (the nightly chat does not). 31 Dec: B11 (film_v47.js) and B12 (film_v48.js) are made new. 1 Jan 2027: B1 (film_v49.js) is made new. Next: B6 to B10, then look at B2, B3, B14, B15 again. 1 Jan: B6 Human nutrition is made new (film_v50.js); B7, B8, B9 and B10 follow.
+- 27 Dec: B13 film repaired after the owner's review (film_v42.js, 22 min, 83 scenes). STOP (27 Dec): B13 approved, B4 is made new. 30 Dec: he said continue; B5 is made new. The main chat makes the films (the nightly chat does not). 31 Dec: B11 (film_v47.js) and B12 (film_v48.js) are made new. 1 Jan 2027: B1 (film_v49.js) is made new. Next: B6 to B10, then look at B2, B3, B14, B15 again. 1 Jan: B6 Human nutrition (film_v50.js) and B7 Transport (film_v51.js) are made new; B8, B9, B10 and B14 follow, and extra scenes for the chemistry and physics films (film_vg*.js).
 - 26 Dec: B3 film made new (film_v44.js, 10 min 28 s, 48 scenes).
 - 26 Dec: B2 film made new (film_v43.js, 15 min 31 s, 47 scenes).
 22. ✅ B14 Organisms and their environment (37; t106)
