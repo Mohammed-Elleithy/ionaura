@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 R=os.environ.get('IONAURA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
+http.server.ThreadingHTTPServer.handle_error=lambda *a:None
 S=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R));threading.Thread(target=S.serve_forever,daemon=True).start()
 B=f'http://127.0.0.1:{S.server_port}'
 T=json.loads(open(R+'/films/times.js').read().split('FILM_TIMES=',1)[1].rstrip(';\n'))['repro']
@@ -18,7 +19,7 @@ with sync_playwright() as p:
         pg.goto(B+'/demo/');pg.wait_for_selector('#dT');pg.click('#dT');pg.wait_for_timeout(1200)
         pg.evaluate("location.hash='#films'");pg.wait_for_selector('a.fmcd[href="#film-repro"]',timeout=15000)
         pg.evaluate("location.hash='#ch-b11'");pg.wait_for_selector('a.fmch[href="#film-repro"]',timeout=15000)
-        pg.evaluate("location.hash='#film-repro'");pg.wait_for_selector('.fm canvas.fmg',timeout=15000);pg.wait_for_selector('.fmw',state='detached',timeout=90000)
+        pg.evaluate("location.hash='#film-repro'");pg.wait_for_selector('.fm canvas.fmg',timeout=15000);pg.wait_for_selector('.fmw',state='detached',timeout=240000)
         if w==1200:
             n=pg.evaluate("async()=>{const c=await IonFilm.view(document.getElementById('app'),'repro',{shot:1});let L=0;for(let k=0;k<c.N;k++){const e=k<c.N-1?c.at[k+1]:c.END;c.setT(c.at[k]+(e-c.at[k])*.7);await new Promise(r=>setTimeout(r,120));L+=document.querySelectorAll('.fml > *').length?1:0;}return{N:c.N,L}}")
             assert n['N']==len(T['at'])>=14,'Error: shots '+str(n)

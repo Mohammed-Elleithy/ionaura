@@ -147,3 +147,8 @@ GAPS FOUND IN THE OTHER FILMS BY THE FIGURE CHECK (26 Dec; look first if the fil
 - Use the TEXTBOOK'S OWN examples (same animals, same letters, same activities), with our own drawings and our own words. Never swap an example for another one without asking the owner first.
 - Before a film is built, send the owner a short list of its scenes and examples, and wait for his yes. One film at a time. Do not start the next one by yourself.
 - B11 (film_v47.js) and B12 (film_v48.js: chinchillas G/g, beads A/a, guinea pigs R/r) are done.
+
+## Films must start quickly (1 Jan 2027)
+- Measured on the owner's laptop: the new B11 film needed more than 25 seconds the first time. Causes: the whole voice and music (17 MB) were downloaded at the same time as the pictures, the files of each place were asked for one after another, and a 9.5 MB animal pack was used for one horse and one foal.
+- Now: all places are asked for together; voice and music start loading when the film is ready (`hear` in film.js); `zoo:['horse']` (1.6 MB) replaces `zoo:['b13']` in B4 and B11, checked picture by picture.
+- RULE for new films: never load a big pack for a few animals. Make a small one: `python3 tools/zoopack.py b13 horse horse foal`.

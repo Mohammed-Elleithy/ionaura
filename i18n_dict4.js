@@ -1370,4 +1370,5 @@ I18N.add({
 "New link made. The old one no longer works.":["Nova ligação criada. A antiga já não funciona.", "Enlace nuevo creado. El anterior ya no funciona."],
 "Switched off":["Desligado", "Desactivado"],
 "The phone calendar link works on the real site.":["A ligação ao calendário do telemóvel funciona no site real.", "El enlace del calendario del móvil funciona en el sitio real."],
+"The first time takes longer: the film is being downloaded.":["A primeira vez demora mais: o filme está a ser transferido.", "La primera vez tarda más: la película se está descargando."],
 });
