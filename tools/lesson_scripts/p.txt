@@ -3,16 +3,16 @@ Measure it well | Physics starts with measurement. Choose the right instrument, 
 Volume | Read a measuring cylinder at eye level, at the bottom of the curved surface. | l p1-dens 1
 Very small things | One sheet of paper is too thin to measure. So measure one hundred sheets and divide by one hundred. | e thickness of 1 sheet = thickness of 100 sheets ÷ 100
 A short time | One swing of a pendulum is too short to time well. So time ten swings and divide by ten. | l p1-pend 2
-Scalars | A scalar has only a size. Mass, time, speed, energy and temperature are scalars. | v Scalar (size only): distance; speed; time; mass; energy; temperature // Vector (size and direction): force; weight; velocity; acceleration; momentum
+Scalars | A scalar has only a size. Mass, time, speed, energy and temperature are scalars. | v Scalar (size only): distance; speed; time; mass; energy; temperature // Vector (size and direction): force; weight; velocity; acceleration; gravitational field strength
 Vectors | A vector has a size and a direction. Force, weight, velocity and acceleration are vectors. | k Scalar = has magnitude (size) only; Vector = has magnitude and direction
-+Two vectors at right angles | A force of 40 newtons to the east and 30 newtons to the north act together. Draw a rectangle: the diagonal is the resultant. It is 50 newtons. | q m5
++Two vectors at right angles | A force of 40 newtons to the east and 30 newtons to the north act together. Draw a rectangle: the diagonal is the resultant. It is 50 newtons. | x vectors
 @p1/mot Motion
 How fast? | Speed is the distance travelled in one unit of time. | e speed = distance ÷ time
 Example | A runner goes 100 metres in 12.5 seconds. The speed is 8 metres per second. | e 100 m ÷ 12.5 s = 8.0 m/s
 Velocity | Velocity is speed in a given direction. | k Speed = distance travelled per unit time; Velocity = speed in a given direction
 Distance–time graph | The gradient of a distance–time graph is the speed. A steeper line is faster. A flat line means that the object is at rest. | g time / s; distance / m; 0,0 30,60 60,60 100,100; moving fast@15,30; at rest@45,60; moving slowly@82,81
 Acceleration | Acceleration is the change in velocity per unit time. | e a = Δv ÷ Δt
-Speed–time graph | On a speed–time graph, the gradient is the acceleration. The area under the line is the distance. | g time / s; speed / m/s; 0,0 30,70 75,70 100,0; accelerating@15,35; constant speed@52,70; slowing down@88,34
+Speed–time graph | On a speed–time graph, the gradient is the acceleration. The area under the line is the distance. | g time / s; speed / m/s; 0,0 30,70 75,70 100,0; area under the line = distance@area; accelerating@15,35; constant speed@52,70; slowing down@88,34
 Falling | Without air resistance, all objects near the Earth fall with the same acceleration: about 9.8 metres per second squared. | e g = 9.8 m/s²
 +With air resistance | A skydiver falls faster and faster. Air resistance grows until it equals the weight. Then the speed is constant: this is terminal velocity. | g time; speed; 0,0 10,34 20,57 32,74 46,84 60,88 80,90 100,90; terminal velocity@80,90
 @p1/mw Mass and weight
@@ -32,7 +32,7 @@ Example | A stone has a mass of 54 grams and a volume of 20 cubic centimetres. T
 Float or sink? | Water has a density of 1 gram per cubic centimetre. An object with a lower density floats. An object with a higher density sinks. | v Floats: density less than 1.0 g/cm³ // Sinks: density more than 1.0 g/cm³
 @p1/force Forces and moments
 What can a force do? | A force can change the size, the shape or the motion of an object. | i 🏃 Motion; 🎈 Shape; 📏 Size
-Resultant force | Two forces in opposite directions: subtract them. 30 newtons minus 12 newtons gives 18 newtons to the right. | q f2
+Resultant force | Two forces in opposite directions: subtract them. 30 newtons minus 12 newtons gives 18 newtons to the right. | x resultant
 Balanced forces | If the resultant force is zero, the object stays at rest, or it keeps moving in a straight line at constant speed. | k No resultant force = stays at rest, or moves in a straight line at constant speed
 Force and acceleration | A resultant force makes an object accelerate, in the direction of the force. | e F = m × a
 Stretch a spring | Hang loads on a spring. At first, the extension is proportional to the load. The graph is a straight line. | l p1-spring 2
@@ -57,7 +57,7 @@ A bouncing ball | Each bounce is lower. At each bounce, some energy goes to the 
 Follow the chain | In a hydroelectric power station, water falls, a turbine turns, and a generator makes electricity. | f Gravitational potential > Kinetic > Electrical > Useful at home
 @p2/calc Energy calculations
 Kinetic energy | A moving object has kinetic energy. It is half, times the mass, times the speed squared. | e E_k = ½ × m × v²
-Speed matters most | If the speed doubles, the kinetic energy becomes four times larger. That is why fast cars are so dangerous. | q y4
+Speed matters most | If the speed doubles, the kinetic energy becomes four times larger. That is why fast cars are so dangerous. | g speed / m/s; kinetic energy / kJ; 0,0 5,12.5 10,50 15,112.5 20,200 25,312.5; 10@x=10,50; 20@x=20,200; 50@y=50,10; 200@y=200,20; 2 × the speed, 4 × the energy@20,200
 Example | A ball of 0.5 kilograms moves at 6 metres per second. Half, times 0.5, times 36 is 9 joules. | e ½ × 0.5 × 6² = 9 J
 Gravitational potential energy | Lift an object, and it gains gravitational potential energy: mass, times g, times the change in height. | e ΔE_p = m × g × Δh
 Example | Lift 2 kilograms by 3 metres. 2 times 9.8 times 3 is about 59 joules. | e 2 × 9.8 × 3 = 58.8 J
@@ -97,14 +97,14 @@ Squeeze it | Make the volume smaller at the same temperature. The particles hit 
 +The equation | At constant temperature, pressure times volume stays the same. | e p × V = constant
 +Example | A gas has a volume of 60 cubic centimetres at 100 kilopascals. Squeeze it to 20. The pressure becomes 300. | e 100 × 60 = 300 × 20
 @p3/exp Thermal expansion
-Hot things grow | When a solid, a liquid or a gas gets hotter, it expands. | q e2
+Hot things grow | When a solid, a liquid or a gas gets hotter, it expands. | x ballring
 Why? | The particles move more, so they need more space. The particles themselves do not get larger. | v Write: the particles move further apart // Do not write: the particles expand
 +Gases expand most | For the same rise in temperature, gases expand the most, then liquids, and solids the least. | f Solid: least > Liquid: more > Gas: most
 Problems | Bridges and railway lines have gaps. If they did not, they would bend on a hot day. | i 🌉 Gaps in bridges; 🛤️ Gaps in railways
 Useful | A strip of two metals bends when it gets hot, because one metal expands more. It can switch a heater off. | q e5
 @p3/mb Melting, boiling and evaporation
 Heating ice | Heat ice slowly and measure the temperature. | l p3-heat 1
-The flat parts | While the ice melts, the temperature stays at zero. The energy overcomes the forces between the particles. The same happens when the water boils at 100 degrees Celsius. | g time; temperature / °C; 0,-20 10,0 30,0 60,100 90,100 100,115; melting@20,0; boiling@75,100
+The flat parts | While the ice melts, the temperature stays at zero. The energy overcomes the forces between the particles. The same happens when the water boils at 100 degrees Celsius. | g time; temperature / °C; 0,-20 10,0 30,0 60,100 90,100 100,115; 0 °C@y=0,0; 100 °C@y=100,60; melting@20,0; boiling@75,100
 Evaporation | Water also changes into a gas below its boiling point. The particles with the most energy escape from the surface. | k Evaporation = more energetic particles escape from the surface of a liquid
 It cools | The fastest particles leave. So the average energy of the others is lower, and the liquid gets colder. This is how sweat cools you. | l b10-sweat 3
 Faster | Evaporation is faster with a higher temperature, a larger surface area and moving air. | i 🌡️ Higher temperature; 📐 Larger surface; 💨 Moving air
@@ -116,7 +116,7 @@ How it works | The hot particles vibrate more. They hit their neighbours and pas
 Why metals are best | Metals have free electrons. They move quickly through the metal and carry the energy. | m metal ele -
 Insulators | Wood, plastic and air are poor conductors: insulators. In a gas, the particles are too far apart. | v Good conductors: copper; aluminium; iron // Insulators: wood; plastic; glass; air
 @p3/conv Convection
-Hot air rises | Liquids and gases carry thermal energy by moving. This is convection. | q v2 A=hot: rises; B=cooler: sinks
+Hot air rises | Liquids and gases carry thermal energy by moving. This is convection. | q v2 A=!hot: rises^-76,0; B=!cooler: sinks^86,0
 How it works | The liquid near the heater gets hot and expands. Its density decreases, so it rises. Cooler, denser liquid sinks and takes its place. | o Heated > Expands: less dense > Rises > Cools and sinks
 Not in solids | Convection cannot happen in a solid, because its particles cannot move from place to place. | v Convection: in liquids; in gases // No convection: in solids
 Examples | A heater warms a whole room. The sea and the land make winds at the coast. | i 🌡️ Room heater; 🌬️ Sea breeze; 🫖 Kettle
@@ -147,7 +147,7 @@ Bouncing light | Light bounces off a mirror in a very regular way. | q l1
 The normal | Draw a line at right angles to the mirror. This is the normal. Always measure the angles from the normal. | k Normal = a line at right angles to the surface; Angle of incidence = between the incident ray and the normal; Angle of reflection = between the reflected ray and the normal
 The law | The angle of incidence equals the angle of reflection. | e i = r
 The image | The image in a plane mirror is the same size and upright. It is the same distance behind the mirror, and it is virtual. | b Same size; Same distance behind the mirror; Virtual; Left and right are swapped
-A periscope | Two mirrors at 45 degrees let you see over a wall. | q y1
++A periscope | Two mirrors at 45 degrees let you see over a wall. | q y1
 @p4/refr Refraction and total internal reflection
 A bent straw | A straw in water looks bent, because light changes direction when it goes from water into air. | l p4-refr 1
 Into glass | Light slows down in glass. It bends towards the normal. The angle of refraction is smaller than the angle of incidence. | q f1
@@ -185,7 +185,7 @@ Echo | An echo is a reflected sound. Clap near a wall and time it. The sound goe
 Speed of sound | In air, the speed is about 330 to 350 metres per second. | e speed = 2 × distance ÷ time
 @p5/chg Electric charge
 A crackling jumper | Pull off a jumper in the dark, and you may see sparks. This is electric charge. | i ⚡ Sparks; 🎈 Balloon sticks to a wall
-Two kinds | Charge is positive or negative. Like charges repel. Unlike charges attract. | q c1 picture 1=like charges repel; picture 2=unlike charges attract
+Two kinds | Charge is positive or negative. Like charges repel. Unlike charges attract. | x charges
 Rub it | Rub a plastic rod with a cloth. Electrons move from one to the other. | q c4
 Only electrons move | The object that gains electrons becomes negative. The object that loses electrons becomes positive. | v Gains electrons: negative // Loses electrons: positive
 Test it | Bring two charged rods close. If they repel, both have the same charge. Repulsion is the only sure test. | l p5-charge 1
@@ -289,7 +289,7 @@ Make it larger | Move the magnet faster, use a stronger magnet, or put more turn
 Turning motion into electricity | A generator is a coil that turns in a magnetic field. The sides of the coil cut the field lines, and a voltage is induced. | m generator coi w=1.2
 Slip rings | Two slip rings turn with the coil. Brushes touch them and carry the current to the circuit. | m generator sli w=1.2
 Largest | When the coil is horizontal, its sides cut the field lines fastest. The voltage is a maximum. | m generator - w=0.6
-Zero | When the coil is vertical, its sides move along the field lines. They cut none, so the voltage is zero. | g time; voltage / V; 0,50 12,85 25,100 38,85 50,50 62,15 75,0 88,15 100,50; coil horizontal@25,100; coil vertical@50,50
+Zero | When the coil is vertical, its sides move along the field lines. They cut none, so the voltage is zero. | g time; voltage / V; 0,50 12,85 25,100 38,85 50,50 62,15 75,0 88,15 100,50; 0@y=50,100; coil horizontal@25,100; coil vertical@50,50
 Turn it faster | Turn the coil faster, and the peaks are higher and closer together. | m generator vol w=2
 Motor or generator? | A motor uses electricity to make movement. A generator uses movement to make electricity. | v Motor: electricity → movement; split ring // Generator: movement → electricity; slip rings
 @p7/tra The transformer
@@ -311,8 +311,8 @@ Fusion | In fusion, two small nuclei join and make a larger one. This happens in
 It is all around you | There is always some radiation around us. This is background radiation. | q b1
 Where from? | It comes from radon gas, rocks and buildings, food and drink, and cosmic rays from space. | i 🏠 Radon gas; 🪨 Rocks; 🍌 Food and drink; ☄️ Cosmic rays; 🏥 Medical
 Measure it | A detector connected to a counter measures the count rate, in counts per second or counts per minute. | l p8-abs 0
-Correct your results | First measure the background. Then subtract it from every reading. | e corrected count rate = measured rate − background rate
-Example | You measure 260 counts per minute. The background is 20. So the source gives 240. | e 260 − 20 = 240 counts/min
++Correct your results | First measure the background. Then subtract it from every reading. | e corrected count rate = measured rate − background rate
++Example | You measure 260 counts per minute. The background is 20. So the source gives 240. | e 260 − 20 = 240 counts/min
 @p8/emi Alpha, beta and gamma
 Three kinds of radiation | An unstable nucleus gives out radiation. There are three kinds. | m nucleus nuc w=all
 Alpha | An alpha particle is two protons and two neutrons. Its charge is plus two. It ionises strongly, but paper stops it. | m nucleus alp w=a
@@ -331,9 +331,9 @@ Gamma | Gamma emission changes neither number. The nucleus only loses energy. | 
 @p8/hal Half-life
 Half, and half again | Throw 100 dice and remove the sixes. The number left falls quickly at first, then more slowly. | l p8-dice 1
 The definition | The half-life is the time taken for half the nuclei of an isotope in any sample to decay. | k Half-life = the time taken for half the nuclei of that isotope in any sample to decay
-Read it from a graph | Start at 80. Find 40 on the curve and read the time. That is one half-life. The next half-life takes you to 20. | g time / days; count rate / counts per min; 0,100 12.5,71 25,50 37.5,35 50,25 62.5,18 75,12.5 100,6; 1 half-life@25,50; 2 half-lives@50,25; 3 half-lives@75,12.5
+Read it from a graph | Start at 80. Find 40 on the curve and read the time. That is one half-life. The next half-life takes you to 20. | g time / days; count rate; 0,100 12.5,71 25,50 37.5,35 50,25 62.5,18 75,12.5 100,6; 80@y=100,0; 40@y=50,25; 20@y=25,50; 1 half-life@25,50; 2 half-lives@50,25
 Example | The half-life is 8 days. The count rate is 800. After 24 days, three half-lives have passed: 400, 200, 100. | f 800 > 400 > 200 > 100
-Take away the background | Subtract the background count before you find the half-life. | e corrected = measured − background
++Take away the background | Subtract the background count before you find the half-life. | e corrected = measured − background
 @p8/use Uses and safety
 Dangerous and useful | Radiation can harm living cells. But we also use it to save lives. | i 🏥 Cancer treatment; 🚨 Smoke alarms; 🍓 Food; 🏭 Factories
 Choose the right one | The use depends on the type of radiation and on the half-life. | k Smoke alarm = alpha, long half-life; Paper thickness = beta, long half-life; Sterilising and cancer treatment = gamma
@@ -369,7 +369,7 @@ A massive star | A much larger star becomes a red supergiant, and then explodes 
 The end | A neutron star or a black hole is left. The gas from the explosion can form new stars with planets. | m star - m=b x=1
 Two paths | Learn both paths. | v Like the Sun: red giant; planetary nebula; white dwarf // Much larger: red supergiant; supernova; neutron star or black hole
 @p9/gal Galaxies and the Universe
-Billions of stars | A galaxy is a very large group of billions of stars. Ours is the Milky Way. | q g2 W=!100 000 light-years
+Billions of stars | A galaxy is a very large group of billions of stars. Ours is the Milky Way. | q g2 W=!100 000 light-years^0,-9
 How big? | The Milky Way is about 100 000 light-years across. It is only one of many billions of galaxies. | b Milky Way: 100 000 light-years; Billions of galaxies
 +Redshift | Light from distant galaxies has a longer wavelength when we receive it. It is shifted towards red. This is redshift. | k Redshift = an increase in the observed wavelength of light from galaxies that are moving away
 +What it means | The galaxies are moving away from us. The Universe is expanding. | f Redshift > Galaxies move away > The Universe is expanding

@@ -4,7 +4,7 @@ Solid | In a solid, the particles are close together in a regular pattern. They 
 Liquid | In a liquid, the particles are still close together, but with no pattern. They move past each other. So a liquid flows. | m states par E=50
 Gas | In a gas, the particles are far apart. They move quickly in all directions. So a gas fills its container, and you can squeeze it. | m states par E=96
 Changes of state | Melting, boiling and evaporation need energy. Condensing and freezing give out energy. | k Melting = solid → liquid; Boiling, evaporating = liquid → gas; Condensing = gas → liquid; Freezing = liquid → solid
-A heating curve | Heat ice, and the temperature rises. At the melting point it stays the same. The energy is used to overcome the forces between the particles, not to make them faster. | g time; temperature / °C; 0,-20 10,0 30,0 60,100 90,100 100,115; melting@20,0; boiling@75,100
+A heating curve | Heat ice, and the temperature rises. At the melting point it stays the same. The energy is used to overcome the forces between the particles, not to make them faster. | g time; temperature / °C; 0,-20 10,0 30,0 60,100 90,100 100,115; 0 °C@y=0,0; 100 °C@y=100,60; melting@20,0; boiling@75,100
 Gas pressure | Gas particles hit the walls. That makes pressure. If you heat a gas in a closed container, the particles hit the walls harder and more often, so the pressure increases. | m states par E=100
 @c1/diff Diffusion
 Mixing without stirring | Put a purple crystal in water and wait. The colour spreads by itself. | q d1
@@ -113,8 +113,8 @@ Measure it | Mix the solutions in a polystyrene cup with a lid, because it is a 
 Remember | Exo sounds like exit: energy goes out. En sounds like in: energy goes in. | v EXothermic: energy EXits // ENdothermic: energy goes IN
 @c5/path Reaction pathway diagrams
 Energy hills | A reaction pathway diagram shows the energy of the reactants and the products. | q p1
-Exothermic | In an exothermic reaction, the products have less energy than the reactants. The line ends lower than it starts. | g progress of reaction; energy; 0,60 18,60 35,95 55,25 72,20 100,20; reactants@8,60; products@88,20; Eₐ@35,95
-Endothermic | In an endothermic reaction, the products have more energy. The line ends higher. | g progress of reaction; energy; 0,25 18,25 40,92 60,66 75,62 100,62; reactants@8,25; products@88,62; Eₐ@40,92
+Exothermic | In an exothermic reaction, the products have less energy than the reactants. The line ends lower than it starts. | g progress of reaction; energy; 0,60 18,60 35,95 55,25 72,20 100,20; reactants@8,60; products@88,20; Eₐ@35,60~95
+Endothermic | In an endothermic reaction, the products have more energy. The line ends higher. | g progress of reaction; energy; 0,25 18,25 40,92 60,66 75,62 100,62; reactants@8,25; products@88,62; Eₐ@40,25~92
 Enthalpy change | The difference between the two levels is the enthalpy change, delta H. It is negative for exothermic and positive for endothermic reactions. | v Exothermic: ΔH is negative // Endothermic: ΔH is positive
 Activation energy | Activation energy is the minimum energy that colliding particles must have to react. It is the height of the hill, from the reactants to the top. | k Activation energy, Eₐ = the minimum energy that colliding particles must have to react
 Catalysts | A catalyst gives a path with a lower activation energy. The hill is lower, but the start and the end stay the same. | q p9
@@ -152,7 +152,7 @@ Litmus | Litmus is red in acid and blue in alkali. | v Acid: litmus is red // Al
 Methyl orange | Methyl orange is red in acid and yellow in alkali. | v Acid: methyl orange is red // Alkali: methyl orange is yellow
 The pH scale | The pH scale goes from 0 to 14. Below 7 is acidic, 7 is neutral, and above 7 is alkaline. | q i6
 Universal indicator | Universal indicator has many colours. Match the colour with the chart to find the pH. | l c7-ph 2
-Ions | Acids give hydrogen ions in water. Alkalis give hydroxide ions. The more hydrogen ions, the lower the pH. | v Acids: H⁺ ions // Alkalis: OH⁻ ions
++Ions | Acids give hydrogen ions in water. Alkalis give hydroxide ions. The more hydrogen ions, the lower the pH. | v Acids: H⁺ ions // Alkalis: OH⁻ ions
 +Neutralisation | Hydrogen ions and hydroxide ions make water. This is neutralisation. | e H⁺ + OH⁻ → H₂O
 @c7/acid Reactions of acids and bases
 Three reactions to know | Acids react with metals, with bases and with carbonates. Each reaction makes a salt. | b Acid + metal; Acid + base; Acid + carbonate
@@ -177,7 +177,7 @@ Filter and dry | Filter off the crystals and dry them between filter papers. | f
 Two solutions | If the base dissolves, you cannot see an excess. So use titration to find the exact volumes. | l c7-titr 3
 Repeat without the indicator | Then mix the same volumes again without the indicator, and make crystals in the same way. | f Titrate with indicator > Repeat without indicator > Crystallise
 @c7/ins Insoluble and hydrated salts
-A solid from two solutions | Mix two clear solutions, and a solid appears. This is a precipitate. | q p1
+A solid from two solutions | Mix two clear solutions, and a solid appears. This is a precipitate. | q p1 mixture=white solid: a precipitate
 Precipitation | To make an insoluble salt, mix two soluble salts. Then filter, wash and dry the solid. | f Mix two solutions > Filter > Wash with distilled water > Dry
 Example | Lead nitrate and sodium sulfate make solid lead sulfate. | e Pb²⁺(aq) + SO₄²⁻(aq) → PbSO₄(s)
 +Which salts dissolve? | All sodium, potassium and ammonium salts, and all nitrates, are soluble. Most chlorides dissolve, but not silver or lead. Most carbonates do not dissolve. | v Soluble: sodium, potassium, ammonium salts; nitrates; most chlorides and sulfates // Insoluble: silver and lead chloride; barium, calcium and lead sulfate; most carbonates
@@ -214,7 +214,7 @@ Compare with Group I | Group {I|one} metals are soft, light and very reactive. T
 Gases that do nothing | Helium, neon and argon are noble gases. They are very unreactive. | i 🎈 Helium; 💡 Argon; 🌃 Neon
 One atom at a time | They are monatomic: they go around as single atoms. | k Monatomic = made of single atoms, not molecules
 Why unreactive? | Their outer shell is full. They do not need to lose, gain or share electrons. | m atom she Z=10
-Uses | Helium has a very low density, so it fills balloons. Argon fills lamps, because the hot metal wire does not react with it. | k Helium = balloons: low density and does not burn; Argon = lamps: unreactive; Neon = bright signs
++Uses | Helium has a very low density, so it fills balloons. Argon fills lamps, because the hot metal wire does not react with it. | k Helium = balloons: low density and does not burn; Argon = lamps: unreactive; Neon = bright signs
 @c9/prop Properties of metals
 What makes a metal? | Metals are shiny, and they conduct heat and electricity well. | i ✨ Shiny; ⚡ Conducts electricity; 🔥 Conducts heat; 🔨 Malleable
 Malleable and ductile | Malleable means that you can hammer it into a different shape. Ductile means that you can pull it into a wire. | m metal - push=0.5
@@ -260,8 +260,8 @@ Aluminium | The main ore of aluminium is bauxite. Aluminium is above carbon, so 
 @c10/air Composition of air
 What are you breathing? | Air is a mixture of gases. | q a1 P=nitrogen; Q=oxygen; R=other gases
 The numbers | Clean, dry air is about 78 percent nitrogen and 21 percent oxygen. The rest is argon, carbon dioxide and other gases. | k Nitrogen = 78%; Oxygen = 21%; Argon, carbon dioxide and others = about 1%
-Measure the oxygen | Push air over hot copper. The oxygen reacts with the copper, so the volume becomes smaller. | l c10-oxy 2
-The result | From 100 cubic centimetres of air, about 79 are left. So about 21 percent was oxygen. | e 100 − 79 = 21 cm³ oxygen
++Measure the oxygen | Push air over hot copper. The oxygen reacts with the copper, so the volume becomes smaller. | l c10-oxy 2
++The result | From 100 cubic centimetres of air, about 79 are left. So about 21 percent was oxygen. | e 100 − 79 = 21 cm³ oxygen
 A common mistake | The most common gas in the air is nitrogen, not oxygen. And carbon dioxide is only about 0.04 percent. | b Nitrogen is the largest part; Carbon dioxide is only 0.04%
 @c10/pol Air pollutants
 What do we put in the air? | Burning fuels and other activities pollute the air. | i 🚗 Cars; 🏭 Factories; 🐄 Cattle; 🔥 Fires
@@ -271,10 +271,10 @@ Carbon dioxide and methane | Carbon dioxide comes from complete combustion. Meth
 Solutions | Use low-sulfur fuels, and remove sulfur dioxide from factory gases with calcium oxide. | b Low-sulfur fuels; Desulfurisation with calcium oxide; Fewer car journeys
 Catalytic converter | A catalytic converter changes carbon monoxide and nitrogen monoxide into carbon dioxide and nitrogen. | e 2CO + 2NO → 2CO₂ + N₂
 @c10/ghg Greenhouse gases and climate
-A blanket around the Earth | Some gases in the air keep the Earth warm. The main ones are carbon dioxide and methane. | q g1 A=from the Sun; B=lost to space; C=sent back
+A blanket around the Earth | Some gases in the air keep the Earth warm. The main ones are carbon dioxide and methane. | q g1 A=from the Sun^-34,16; B=lost to space^72,-86; C=sent back^42,10
 How it works | Energy from the Sun warms the Earth. The Earth emits thermal energy. Greenhouse gases absorb some of it, and less is lost to space. | f Sunlight warms the Earth > The Earth emits thermal energy > Greenhouse gases absorb it > Less energy is lost to space
 Too much | We burn more and more fossil fuels. So there is more carbon dioxide, and the Earth gets warmer. | f More fossil fuels > More carbon dioxide > Global warming > Climate change
-Effects | Ice melts, the sea level rises, and there are more storms, floods and droughts. | i 🧊 Ice melts; 🌊 Sea level rises; 🌪️ Storms; 🏜️ Droughts
++Effects | Ice melts, the sea level rises, and there are more storms, floods and droughts. | i 🧊 Ice melts; 🌊 Sea level rises; 🌪️ Storms; 🏜️ Droughts
 What can we do? | Plant trees, use wind and solar energy, use hydrogen fuel, and farm fewer cattle. | i 🌳 Plant trees; 💨 Wind power; ☀️ Solar power; 🚌 Public transport
 @c10/tst Testing for water
 Is it water? | Many liquids look like water. Two chemical tests can show that water is present. | l c10-water 0
@@ -283,7 +283,7 @@ Cobalt chloride | Anhydrous {cobalt(II) chloride|cobalt two chloride} paper is b
 Is it pure? | These tests show that water is there. They do not show that it is pure. For that, measure the boiling point. Pure water boils at 100 degrees Celsius. | l c10-water 3
 Remember | Copper sulfate: white to blue. Cobalt chloride: blue to pink. | k Copper(II) sulfate = white → blue; Cobalt(II) chloride = blue → pink; Pure water = boils at 100 °C, freezes at 0 °C
 @c10/trt Water treatment
-From the river to your glass | River water has mud, bad smells and microbes. Four steps make it safe. | q t1 1=settling; 2=filtering; 3=carbon; 4=chlorine
+From the river to your glass | River water has mud, bad smells and microbes. Four steps make it safe. | q t1 1=1. settling; 2=2. filtering; 3=3. carbon; 4=4. chlorine
 Sedimentation | First, the water stands in a tank. Large solids sink to the bottom. | l c10-clean 0
 Filtration | Then it goes through sand and gravel. This removes small insoluble solids. | l c10-clean 2
 Carbon | Carbon removes bad tastes and smells. | k Carbon = removes tastes and odours
@@ -330,9 +330,9 @@ Which fuel gives more energy? | You can compare fuels by heating the same mass o
 Very long molecules | Plastic bags, clothes and bottles are made of polymers. | i 🛍️ Bags; 👕 Clothes; 🍾 Bottles
 Monomers | A polymer is a large molecule built from many small molecules called monomers. | k Polymer = a large molecule built up from many smaller molecules called monomers
 Addition polymerisation | The double bonds of ethene open, and the molecules join in a long chain: {poly(ethene)|poly ethene}. Nothing else is made. | m organic - w=q go=1
-Condensation polymerisation | In condensation polymerisation, a small molecule such as water is made each time two monomers join. Nylon is made in this way. | q p6
+Condensation polymerisation | In condensation polymerisation, a small molecule such as water is made each time two monomers join. Nylon is made in this way. | x nylon
 Compare | Addition makes only the polymer. Condensation makes the polymer and a small molecule. | v Addition: monomer has C=C; only the polymer is made // Condensation: two kinds of monomer; polymer and water
-The problem | Most plastics do not decompose. They fill landfill sites, collect in the sea, and make toxic gases when they burn. | i 🗑️ Landfill; 🐢 Sea animals; ☁️ Toxic gases
++The problem | Most plastics do not decompose. They fill landfill sites, collect in the sea, and make toxic gases when they burn. | i 🗑️ Landfill; 🐢 Sea animals; ☁️ Toxic gases
 @c12/app Apparatus and terms
 The right tool | A good experiment starts with the right apparatus. | q e1
 Measuring volume | A measuring cylinder is quick. A burette and a volumetric pipette are much more accurate. | k Measuring cylinder = quick, less accurate; Volumetric pipette = one exact volume, such as 25.0 cm³; Burette = any volume, to 0.05 cm³; Gas syringe = volume of a gas
@@ -370,7 +370,7 @@ Chlorine | Chlorine bleaches damp litmus paper: it turns white. Chlorine is toxi
 Remember | Pop, relight, milky, blue and bleached. | k Hydrogen = lighted splint: pop; Oxygen = glowing splint: relights; Carbon dioxide = limewater: milky; Ammonia = damp red litmus: blue; Chlorine = damp litmus: bleached
 @c12/cat Tests for positive ions
 A clean wire and a flame | Some metal ions give a colour to a flame. | l c12-ions 0
-Flame colours | Lithium is red, sodium is yellow, potassium is lilac, calcium is orange-red, barium is light green, and copper is blue-green. | k Lithium = red; Sodium = yellow; Potassium = lilac; Calcium = orange-red; Barium = light green; Copper(II) = blue-green
+Flame colours | Lithium is red, sodium is yellow, potassium is lilac, calcium is orange-red, barium is light green, and copper is blue-green. | k Lithium = red; Sodium = yellow; Potassium = lilac; Calcium (Extra) = orange-red; Barium (Extra) = light green; Copper(II) = blue-green
 Sodium hydroxide | Add a few drops of aqueous sodium hydroxide. Many metal ions make a coloured precipitate. | l c12-ions 1
 Coloured precipitates | {Copper(II)|Copper two} is light blue. {Iron(II)|Iron two} is green. {Iron(III)|Iron three} is red-brown. | k Copper(II) = light blue precipitate; Iron(II) = green precipitate; Iron(III) = red-brown precipitate
 White precipitates | Zinc and calcium both give a white precipitate. Add more sodium hydroxide: the zinc one dissolves, but the calcium one stays. | v Zinc: white; dissolves in excess // Calcium: white; does not dissolve in excess

@@ -58,7 +58,7 @@ Water potential | Pure water has the highest water potential. Dissolved sugar ma
 A plant cell in pure water | Water goes in, and the vacuole swells and pushes on the cell wall. The cell is firm: it is turgid. This turgor pressure holds up young stems and leaves. | s OSMO w
 In a concentrated solution | Water leaves the cell. The cell becomes soft, or flaccid. Then the membrane pulls away from the wall: this is plasmolysis. | s OSMO c
 Potato strips | A potato strip in a concentrated sugar solution loses water, so it loses mass. In pure water it gains mass. | l b2-osm 4
-Find the concentration | Where the graph crosses zero, there is no change in mass. There, the solution has the same water potential as the potato cells. | g sucrose concentration; change in mass / %; 0,8 0.2,3 0.33,0 0.6,-6 1,-11; no change here@0.33,0
+Find the concentration | Where the graph crosses zero, there is no change in mass. There, the solution has the same water potential as the potato cells. | g sucrose concentration; change in mass / %; 0,8 0.2,3 0.33,0 0.6,-6 1,-11; 0@y=0,0; no change here@0.33,0
 @b2/act Active transport
 Against the gradient | Sometimes a cell needs particles that are already more concentrated inside it. Diffusion cannot help. | q a7
 The definition | Active transport is the movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration, using energy from respiration. | k Active transport = the movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration, using energy from respiration
@@ -109,7 +109,7 @@ In the exam | Write complementary shape, not the same shape. The active site and
 @b4/fac Temperature and pH
 Cold | At a low temperature, molecules have little kinetic energy. There are few collisions between enzyme and substrate, so the reaction is slow. | m enzyme - T=8
 Warm | Make it warmer. The molecules move faster, so there are more effective collisions, and the rate increases. | m enzyme - T=30
-Optimum | The temperature with the highest rate is the optimum. For human enzymes it is about 37 degrees Celsius. | g temperature / °C; rate of reaction; 5,8 20,30 30,62 37,95 42,86 48,45 54,14 60,1; optimum@37,95
+Optimum | The temperature with the highest rate is the optimum. For human enzymes it is about 37 degrees Celsius. | g temperature / °C; rate of reaction; 5,8 20,30 30,62 37,95 42,86 48,45 54,14 60,1; 37 °C@x=37,95; optimum@37,95
 Too hot | Above the optimum, the active site changes its shape. The substrate does not fit any more. The enzyme is denatured. Cooling does not repair it. | m enzyme - T=70
 Never say killed | An enzyme is a protein, not a living thing. So write that it is denatured, never that it is killed. | v Write: denatured; the active site changes shape // Do not write: killed; dead
 pH | Each enzyme has an optimum pH too. Most enzymes work best near pH 7. Protease in the stomach works best at about pH 2. The wrong pH also changes the shape of the active site. | q f5
@@ -147,7 +147,7 @@ Counting bubbles | Pondweed gives out bubbles of oxygen in the light. More bubbl
 Move the lamp | Move the lamp further away. Less light reaches the plant, and the number of bubbles falls. | l b5-light 3
 +Limiting factor | A limiting factor is something that is in short supply, so it limits the rate. | k Limiting factor = something present in the environment in such short supply that it restricts life processes
 +Read the graph | At first, more light gives a faster rate, so light is the limiting factor. Then the line becomes flat. Now something else is limiting: carbon dioxide or temperature. | g light intensity; rate of photosynthesis; 0,0 10,24 20,47 30,66 40,79 50,85 60,87 80,88 100,88; light is limiting@15,36; light is not limiting@75,88
-Temperature | A higher temperature makes the enzymes work faster. But above about 40 degrees Celsius they are denatured, and the rate falls. | g temperature / °C; rate of photosynthesis; 5,12 15,34 25,66 32,88 37,92 42,70 48,25 52,4; enzymes are denatured@48,25
+Temperature | A higher temperature makes the enzymes work faster. But above about 40 degrees Celsius they are denatured, and the rate falls. | g temperature / °C; rate of photosynthesis; 5,12 15,34 25,66 32,88 37,92 42,70 48,25 52,4; 40 °C@x=40,90; enzymes are denatured@48,25
 +In a glasshouse | Farmers use this. They add light, heat and extra carbon dioxide, so that their crops grow faster. | i 💡 Light; 🌡️ Heat; 🌬️ Extra carbon dioxide; 🍅 More crops
 @b6/diet Diet and nutrients
 You are what you eat | A balanced diet contains all the nutrients that you need, in the correct amounts. | q n1
@@ -227,7 +227,7 @@ Arteries | Arteries carry blood away from the heart, at high pressure. They have
 Veins | Veins carry blood back to the heart, at low pressure. They have a thin wall, a wide space, and valves. | b Towards the heart; Low pressure; Thin wall, wide lumen; Valves stop backflow
 Valves in a vein | When blood flows towards the heart, the valve opens. If it starts to flow back, the valve closes. | q v3
 Capillaries | Capillaries are tiny. Their wall is only one cell thick, so substances diffuse quickly between the blood and the cells. | m lungs cap w=a
-The names | A for artery, A for away. The pulmonary artery goes to the lungs. The hepatic vessels belong to the liver, and the renal vessels belong to the kidneys. | k Pulmonary = lungs; Hepatic = liver; Renal = kidneys; Coronary = heart muscle
+The names | A for artery, A for away. The pulmonary artery goes to the lungs. The hepatic vessels belong to the liver, and the renal vessels belong to the kidneys. | k Pulmonary = lungs; Hepatic (Extra) = liver; Renal (Extra) = kidneys; Coronary = heart muscle
 @b7/blood Blood
 What is in blood? | Blood looks like a red liquid. But it is a mixture of cells in a yellow liquid. | m vessel - v=0.6
 Red blood cells | Red blood cells transport oxygen. They contain haemoglobin. They have no nucleus, and their shape gives a large surface area. | m vessel rbc v=0.5
@@ -289,7 +289,7 @@ Test it | Carbon dioxide turns limewater cloudy. Breathe through this apparatus:
 A common mistake | We do not breathe out only carbon dioxide. Most of the air that you breathe out is still nitrogen, and it still has a lot of oxygen. | b 78% nitrogen; 16% oxygen; 4% carbon dioxide
 @b9/exe Exercise and breathing
 Run! | When you exercise, you breathe faster and deeper. | l b9-exer 3
-What we measure | At rest, a person takes about twelve breaths each minute. During exercise, there are more breaths, and each one is larger. | q s2
+What we measure | At rest, a person takes about twelve breaths each minute. During exercise, there are more breaths, and each one is larger. | g time / s; volume of air in the lungs / dm³; 0,2.000 0.25,2.012 0.5,2.048 0.75,2.103 1,2.173 1.25,2.250 1.5,2.327 1.75,2.397 2,2.452 2.25,2.488 2.5,2.500 2.75,2.488 3,2.452 3.25,2.397 3.5,2.327 3.75,2.250 4,2.173 4.25,2.103 4.5,2.048 4.75,2.012 5,2.000 5.25,2.012 5.5,2.048 5.75,2.103 6,2.173 6.25,2.250 6.5,2.327 6.75,2.397 7,2.452 7.25,2.488 7.5,2.500 7.75,2.488 8,2.452 8.25,2.397 8.5,2.327 8.75,2.250 9,2.173 9.25,2.103 9.5,2.048 9.75,2.012 10,2.000 10.25,2.012 10.5,2.048 10.75,2.103 11,2.173 11.25,2.250 11.5,2.327 11.75,2.397 12,2.452 12.25,2.488 12.5,2.500 12.75,2.488 13,2.452 13.25,2.397 13.5,2.327 13.75,2.250 14,2.173 14.25,2.103 14.5,2.048 14.75,2.012 15,2.000 15.25,2.012 15.5,2.048 15.75,2.103 16,2.173 16.25,2.250 16.5,2.327 16.75,2.397 17,2.452 17.25,2.488 17.5,2.500 17.75,2.488 18,2.452 18.25,2.397 18.5,2.327 18.75,2.250 19,2.173 19.25,2.103 19.5,2.048 19.75,2.012 20,2.000 / 0,1.000 0.25,1.293 0.5,2.000 0.75,2.707 1,3.000 1.25,2.707 1.5,2.000 1.75,1.293 2,1.000 2.25,1.293 2.5,2.000 2.75,2.707 3,3.000 3.25,2.707 3.5,2.000 3.75,1.293 4,1.000 4.25,1.293 4.5,2.000 4.75,2.707 5,3.000 5.25,2.707 5.5,2.000 5.75,1.293 6,1.000 6.25,1.293 6.5,2.000 6.75,2.707 7,3.000 7.25,2.707 7.5,2.000 7.75,1.293 8,1.000 8.25,1.293 8.5,2.000 8.75,2.707 9,3.000 9.25,2.707 9.5,2.000 9.75,1.293 10,1.000 10.25,1.293 10.5,2.000 10.75,2.707 11,3.000 11.25,2.707 11.5,2.000 11.75,1.293 12,1.000 12.25,1.293 12.5,2.000 12.75,2.707 13,3.000 13.25,2.707 13.5,2.000 13.75,1.293 14,1.000 14.25,1.293 14.5,2.000 14.75,2.707 15,3.000 15.25,2.707 15.5,2.000 15.75,1.293 16,1.000 16.25,1.293 16.5,2.000 16.75,2.707 17,3.000 17.25,2.707 17.5,2.000 17.75,1.293 18,1.000 18.25,1.293 18.5,2.000 18.75,2.707 19,3.000 19.25,2.707 19.5,2.000 19.75,1.293 20,1.000; at rest: 4 breaths in 20 s@12.5,2.5; exercise: 10 breaths in 20 s@9,1
 Why? | Muscles contract more, so they need more energy from respiration. They need more oxygen, and they make more carbon dioxide. | f Muscles work harder > Faster respiration > More carbon dioxide in the blood
 The brain | The brain detects the increase in carbon dioxide in the blood. It makes you breathe faster and deeper. | f More carbon dioxide > Brain detects it > Faster and deeper breathing
 After exercise | Your breathing stays fast for a few minutes. Then it slowly goes back to normal. | l b9-exer 4
@@ -354,7 +354,7 @@ Pollination | Pollination is the transfer of pollen grains from an anther to a s
 Fertilisation | Then a pollen tube grows down the style to an ovule. The pollen nucleus joins with the nucleus in the ovule. This is fertilisation. | m flower ovl x=0
 Not the same! | Pollination comes first, and it is only a transfer of pollen. Fertilisation comes later, when the two nuclei join. | f Pollination > Pollen tube grows > Fertilisation > Seed and fruit
 @b11/win Wind and insect pollination
-Two ways to travel | Pollen can travel on an insect, or in the wind. The two kinds of flower look very different. | q w1 X=wind-pollinated; Y=insect-pollinated
+Two ways to travel | Pollen can travel on an insect, or in the wind. The two kinds of flower look very different. | q w1 X=wind-pollinated^50,-18; Y=insect-pollinated^120,-18
 Insect-pollinated | These flowers have large, bright petals, a scent and nectar. Their pollen is sticky or spiky, and the anthers are inside the flower. | m flower pol x=0
 Wind-pollinated | These flowers have small green petals and no scent. The anthers hang outside, and they make a lot of light, smooth pollen. The stigmas are feathery, to catch it. | b Small, dull petals; No scent, no nectar; Anthers hang outside; Light, smooth pollen; Large, feathery stigmas
 Compare | In the exam, compare the same part in both: petals with petals, pollen with pollen, and stigma with stigma. | v Insect: bright petals; sticky pollen; stigma inside // Wind: dull petals; light pollen; feathery stigma outside
@@ -421,7 +421,7 @@ We are all different | Variation is the difference between individuals of the sa
 Continuous variation | Height can have any value between two extremes. This is continuous variation. Genes and the environment both affect it. | l b13-var 3
 Discontinuous variation | Blood group is A, B, {AB|A B} or O, with nothing in between. This is discontinuous variation. It is usually caused by genes only. | l b13-var 4
 Compare | A histogram with bars that touch shows continuous variation. Separate bars show discontinuous variation. | v Continuous: height, body mass; a range of values; genes and environment // Discontinuous: blood group; a few categories; genes only
-Mutation | A mutation is a genetic change. It is how new alleles are made. Ionising radiation and some chemicals increase the rate of mutation. | k Mutation = genetic change; It is faster with = ionising radiation and some chemicals
+Mutation | A mutation is a genetic change. It is how new alleles are made. Ionising radiation and some chemicals increase the rate of mutation. | k Mutation = genetic change; Extra: it is faster with = ionising radiation and some chemicals
 @b13/nat Natural selection
 The struggle to survive | Organisms have many offspring, but most of them die. Which ones survive? | l b13-hunt 1
 The steps | There is variation in a population. There is competition for food and other resources. The best adapted individuals survive, reproduce, and pass on their alleles. | f Variation > Many offspring > Competition > The best adapted survive > They reproduce > Their alleles pass on
@@ -436,7 +436,7 @@ Examples | Wheat with more grain, sheep with better wool, and crops that do not 
 Natural or artificial? | In natural selection, the environment chooses. In selective breeding, people choose, and it is faster. | v Natural selection: the environment selects; slow; better adapted // Selective breeding: humans select; faster; useful to humans
 @b13/drg Drugs and antibiotics
 What is a drug? | A drug is any substance taken into the body that changes chemical reactions in the body. | k Drug = any substance taken into the body that modifies or affects chemical reactions in the body
-Antibiotics | Antibiotics treat infections by bacteria. They kill bacteria, but they do not harm your cells. | q u1 P=; Q=; R=; S=; T=
+Antibiotics | Antibiotics treat infections by bacteria. They kill bacteria, but they do not harm your cells. | x discs
 Not for viruses | Antibiotics do not work on viruses. So they do not cure a cold or the flu. | v Antibiotics kill: bacteria // Antibiotics do not kill: viruses
 Resistance | Some bacteria are resistant, for example {MRSA|M R S A}. The more we use antibiotics, the more resistant bacteria survive. | q d9
 What can we do? | Use antibiotics only when they are essential, and finish the full course. | b Use them only when essential; Take the full course; Never for a virus
@@ -454,7 +454,7 @@ Food webs | A food web is a network of connected food chains. | l b14-web 3
 Take one away | Remove the rabbits. The foxes have less food, so their number falls. The grass increases, because fewer animals eat it. | l b14-web 4
 Why are chains short? | So much energy is lost at each step that there is not enough for more than about five trophic levels. | b Trophic level = the position in a food chain; About 90% is lost at each step; So usually fewer than five levels
 @b14/car The carbon cycle
-Carbon goes round | Carbon atoms are used again and again. This is the carbon cycle. | q c1 P=photosynthesis; Q=feeding; R=respiration; S=decomposition; T=combustion
+Carbon goes round | Carbon atoms are used again and again. This is the carbon cycle. | q c1 P=photosynthesis^-42,0; Q=feeding^0,-17; R=respiration^54,0; S=decomposition^66,72; T=combustion^38,0
 Out of the air | Only one process takes carbon dioxide out of the air: photosynthesis. | f Carbon dioxide in the air > Photosynthesis > Carbon in plants
 Through feeding | Animals get carbon when they eat plants or other animals. | f Carbon in plants > Feeding > Carbon in animals
 Back to the air | Respiration, decomposition and combustion put carbon dioxide back into the air. | i 🐄 Respiration; 🍂 Decomposition; 🔥 Combustion
