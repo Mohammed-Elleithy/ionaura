@@ -50,7 +50,7 @@ The definition | Diffusion is the net movement of particles from a region of hig
 Why net? | Particles move in all directions. But more of them move away from the crowded side than move back. We call this down the concentration gradient. It needs no energy from the cell. | p 🟣 1 1
 Diffusion in the body | In the lungs, oxygen diffuses from the air into the blood, and carbon dioxide diffuses the other way. | m lungs oxy w=a
 What makes it faster? | Diffusion is faster with a higher temperature, a steeper concentration gradient, a larger surface area and a shorter distance. | i 🌡️ Higher temperature; 📈 Steeper gradient; 📐 Larger surface area; 📏 Shorter distance
-Agar cubes | Put pink agar cubes in acid. The smallest cube loses its colour first. It has the largest surface area for its volume, and the acid has the shortest distance to go. | l b2-sa 3
+Agar cubes | Put pink agar cubes in acid. The smallest cube loses its colour first. It has the largest surface area for its volume, and the acid has the shortest distance to go. | l b2-sa 3,4
 @b2/osm Osmosis and water potential
 Water moves too | Osmosis is a special kind of diffusion. It is the diffusion of water through a partially permeable membrane. | m membrane mem s=r
 A membrane with tiny holes | Water molecules are small, so they fit through the holes. Sugar molecules are too large. | m membrane hole s=r
@@ -172,7 +172,7 @@ Chemical digestion | In chemical digestion, enzymes break large insoluble molecu
 The three enzymes | Amylase breaks starch into simple sugars. Protease breaks protein into amino acids. Lipase breaks fats and oils into fatty acids and glycerol. | k Amylase = starch → simple reducing sugars; Protease = protein → amino acids; Lipase = fats and oils → fatty acids and glycerol
 Stomach acid | Hydrochloric acid in the stomach kills harmful microorganisms. It also gives a low pH, which is the optimum for the protease there. | m gut sto
 Bile | Bile is not an enzyme. It breaks large drops of fat into many tiny drops: this is emulsification. It also neutralises the acid from the stomach. | q d2
-Amylase in the lab | Mix starch and amylase, and test a drop with iodine every thirty seconds. When it stays orange-brown, all the starch is gone. | l b6-amy 3
+Amylase in the lab | Mix starch and amylase, and test a drop with iodine every thirty seconds. When it stays orange-brown, all the starch is gone. | l b6-amy 3 ~ less starch=no starch
 @b6/abs Absorption and assimilation
 Into the blood | Absorption is the movement of small food molecules and ions through the wall of the intestine into the blood. | k Absorption = the movement of small food molecules and ions through the wall of the intestine into the blood
 Small intestine | Most food and water is absorbed in the small intestine. | m gut ile
@@ -362,7 +362,7 @@ Compare | In the exam, compare the same part in both: petals with petals, pollen
 A sleeping seed | A dry seed can wait for years. Then, in the right conditions, it germinates. | l b11-germ 5
 Three conditions | A seed needs water, oxygen and a suitable temperature. | i 💧 Water; 🌬️ Oxygen; 🌡️ Suitable temperature
 Why? | Water activates enzymes and lets the seed swell. Oxygen is needed for aerobic respiration. A warm temperature lets the enzymes work well. | k Water = activates enzymes; Oxygen = for aerobic respiration; Suitable temperature = for the enzymes
-What about light? | Most seeds do not need light to germinate. They are under the soil, in the dark. | l b11-germ 2
+What about light? | Most seeds do not need light to germinate. They are under the soil, in the dark. | v In the dark, under the soil: the seeds germinate // In the light: the seeds germinate too
 The experiment | Take away one condition at a time, and keep all the others the same. Only the seeds with all three conditions germinate. | l b11-germ 4
 @b11/hum Human reproductive systems
 The male system | The testes make sperm and the hormone testosterone. The scrotum holds them outside the body, where it is cooler. | k Testes = make sperm and testosterone; Scrotum = holds the testes outside the body; Sperm duct = carries sperm; Prostate gland = makes the fluid for sperm to swim in; Urethra = carries urine and semen
@@ -408,7 +408,7 @@ Predict the offspring | A Punnett square shows all the possible offspring of two
 Two heterozygous parents | Each parent makes two kinds of gamete. Write them along the top and down the side, then fill in the boxes. | t F,f;F,f;FF,Ff,Ff,ff
 Read the result | Three boxes have a dominant allele, so three are purple and one is white. The ratio is three to one. | e 3 purple : 1 white
 Another cross | Cross a heterozygous plant with a white one. Now half are purple and half are white: one to one. | t F,f;f,f;Ff,ff,Ff,ff
-It is only a chance | The ratio is what you expect. In a small family the real numbers can be different. In a large sample they are closer. | l b12-model 4
+It is only a chance | The ratio is what you expect. In a small family the real numbers can be different. In a large sample they are closer. | l b12-model 4 ~ >red<=>purple<; #d7263d=#8b5cf6
 In the exam | Always show the genotypes of the parents, the gametes, the genotypes of the offspring, and the phenotypes. | b 1. Parents' genotypes; 2. Gametes; 3. Offspring genotypes; 4. Offspring phenotypes and ratio
 @b12/ped Family trees
 Read the symbols | In a family tree, a square is a male and a circle is a female. A shaded shape has the condition. | q p1
@@ -419,11 +419,11 @@ The chance | For each child of these parents, the chance of having the condition
 @b13/var Variation and mutation
 We are all different | Variation is the difference between individuals of the same species. | k Variation = differences between individuals of the same species
 Continuous variation | Height can have any value between two extremes. This is continuous variation. Genes and the environment both affect it. | l b13-var 3
-Discontinuous variation | Blood group is A, B, {AB|A B} or O, with nothing in between. This is discontinuous variation. It is usually caused by genes only. | l b13-var 4
+Discontinuous variation | Blood group is A, B, {AB|A B} or O, with nothing in between. This is discontinuous variation. It is usually caused by genes only. | x bloodbars
 Compare | A histogram with bars that touch shows continuous variation. Separate bars show discontinuous variation. | v Continuous: height, body mass; a range of values; genes and environment // Discontinuous: blood group; a few categories; genes only
 Mutation | A mutation is a genetic change. It is how new alleles are made. Ionising radiation and some chemicals increase the rate of mutation. | k Mutation = genetic change; Extra: it is faster with = ionising radiation and some chemicals
 @b13/nat Natural selection
-The struggle to survive | Organisms have many offspring, but most of them die. Which ones survive? | l b13-hunt 1
+The struggle to survive | Organisms have many offspring, but most of them die. Which ones survive? | x offspring
 The steps | There is variation in a population. There is competition for food and other resources. The best adapted individuals survive, reproduce, and pass on their alleles. | f Variation > Many offspring > Competition > The best adapted survive > They reproduce > Their alleles pass on
 Moths | On dark trees, birds see the pale moths and eat them. Dark moths survive and have young. After some generations, most of the moths are dark. | l b13-hunt 4
 Resistant bacteria | An antibiotic kills most bacteria. A few have a mutation that makes them resistant. They survive and reproduce, and soon all of them are resistant. | q n6
@@ -451,14 +451,14 @@ Who eats whom? | A food chain shows the transfer of energy from one organism to 
 The arrows | The arrow means: gives energy to. So it points from the food to the animal that eats it. | f Grass > Rabbit > Fox
 The words | A producer makes its own food. A consumer gets energy by feeding on other organisms. A herbivore eats plants. A carnivore eats animals. A decomposer feeds on dead material. | k Producer = makes its own organic nutrients, usually by photosynthesis; Consumer = gets its energy by feeding on other organisms; Herbivore = gets its energy by eating plants; Carnivore = gets its energy by eating other animals; Decomposer = gets its energy from dead or waste organic material
 Food webs | A food web is a network of connected food chains. | l b14-web 3
-Take one away | Remove the rabbits. The foxes have less food, so their number falls. The grass increases, because fewer animals eat it. | l b14-web 4
+Take one away | Remove the rabbits. The foxes have less food, so their number falls. The grass increases, because fewer animals eat it. | x norabbit
 Why are chains short? | So much energy is lost at each step that there is not enough for more than about five trophic levels. | b Trophic level = the position in a food chain; About 90% is lost at each step; So usually fewer than five levels
 @b14/car The carbon cycle
 Carbon goes round | Carbon atoms are used again and again. This is the carbon cycle. | q c1 P=photosynthesis^-42,0; Q=feeding^0,-17; R=respiration^54,0; S=decomposition^66,72; T=combustion^38,0
 Out of the air | Only one process takes carbon dioxide out of the air: photosynthesis. | f Carbon dioxide in the air > Photosynthesis > Carbon in plants
 Through feeding | Animals get carbon when they eat plants or other animals. | f Carbon in plants > Feeding > Carbon in animals
 Back to the air | Respiration, decomposition and combustion put carbon dioxide back into the air. | i 🐄 Respiration; 🍂 Decomposition; 🔥 Combustion
-Decomposers | Bacteria and fungi break down dead plants and animals. They respire, and they release carbon dioxide. | l b14-litter 2
+Decomposers | Bacteria and fungi break down dead plants and animals. They respire, and they release carbon dioxide. | f Dead plants and animals > Bacteria and fungi break them down > They respire > Carbon dioxide in the air
 Fossil fuels | Some dead organisms did not decay. Over millions of years they became coal, oil and gas. When we burn them, that old carbon goes back into the air. | f Dead organisms > Millions of years > Fossil fuels > Combustion > Carbon dioxide
 @b15/bio Biodiversity and habitats
 Life everywhere | Biodiversity is the number of different species that live in an area. | k Biodiversity = the number of different species that live in an area

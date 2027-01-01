@@ -19,7 +19,7 @@ Elements | An element contains only one kind of atom. | k Element = a substance 
 Compounds | In a compound, two or more elements are chemically joined. A compound has its own properties. Water is not like hydrogen or oxygen. | m molecules - w=H2O
 Mixtures | In a mixture, substances are together but not chemically joined. So you can separate them again. | k Compound = two or more elements chemically combined; Mixture = two or more substances together, not chemically combined
 Filtration | To separate sand from salt water, use filtration. The sand stays on the paper: it is the residue. The salt water goes through: it is the filtrate. | l c2-salt 2
-Crystallisation | To get the salt from the water, heat the solution, then leave it to cool. Crystals form. | l c2-salt 4
+Crystallisation | To get the salt from the water, heat the solution, then leave it to cool. Crystals form. | l c2-salt 3,4
 Distillation | Simple distillation separates a liquid from a solution. Fractional distillation separates liquids with different boiling points. | l c12-dist 3
 Chromatography | Chromatography separates coloured substances. A pure dye gives only one spot. | l c2-chrom 4
 @c2/atom Atomic structure and the Periodic Table
@@ -105,7 +105,7 @@ Advantages | A car with a fuel cell makes no carbon dioxide while it drives. It 
 Disadvantages | Hydrogen is difficult to store, there are few filling stations, and most hydrogen is made from fossil fuels. | b Hard to store; Few filling stations; Often made from fossil fuels
 Compare with petrol | A petrol engine makes carbon dioxide and air pollutants. A fuel cell does not. | v Fuel cell: water only; needs hydrogen tanks // Petrol engine: carbon dioxide and pollutants; easy to store fuel
 @c5/exo Exothermic and endothermic reactions
-Hot or cold? | Some reactions make the surroundings hotter. Others make them colder. | l c5-temp 2
+Hot or cold? | Some reactions make the surroundings hotter. Others make them colder. | x hotcold
 Exothermic | An exothermic reaction transfers thermal energy to the surroundings. So the temperature of the surroundings increases. | k Exothermic = transfers thermal energy to the surroundings, leading to an increase in the temperature of the surroundings
 Endothermic | An endothermic reaction takes in thermal energy from the surroundings. So the temperature of the surroundings decreases. | k Endothermic = takes in thermal energy from the surroundings, leading to a decrease in the temperature of the surroundings
 Examples | Burning fuels and neutralisation are exothermic. The thermal decomposition of limestone is endothermic. | v Exothermic: combustion; neutralisation; hand warmers // Endothermic: thermal decomposition; cold packs
@@ -134,11 +134,11 @@ Which one? | Dissolving sugar and boiling water are physical changes. Rusting an
 @c6/rate Rate of reaction
 Fast and slow | An explosion takes less than a second. Rusting takes years. How can we change the rate of a reaction? | i 💥 Very fast; 🔩 Very slow
 Collision theory | Particles must collide to react. And they must collide with enough energy: at least the activation energy. | k Collision theory = particles must collide with at least the activation energy to react
-Concentration | A higher concentration means more particles in the same volume. So there are more collisions each second. | l c6-thio 3
+Concentration | A higher concentration means more particles in the same volume. So there are more collisions each second. | x conc
 Surface area | Small pieces have a larger surface area than one large piece. So more particles can collide each second. | l c6-marble 4
 Temperature | At a higher temperature, particles move faster. They collide more often, and more of the collisions have enough energy. | b More kinetic energy; More frequent collisions; More particles have at least Eₐ
 Catalyst | A catalyst increases the rate and is unchanged at the end. It lowers the activation energy. | l c6-cat 2
-Measure it | Collect the gas in a syringe and read the volume every ten seconds. | l c6-marble 3
+Measure it | Collect the gas in a syringe and read the volume every ten seconds. | l c6-marble 3 ~ every 20 s=every 10 s
 Read the graph | The steepest part is the fastest. When the line is flat, the reaction has finished, because one reactant is used up. | g time / s; volume of gas / cm³; 0,0 10,30 20,50 35,68 50,77 65,80 80,80 100,80 / 0,0 10,14 20,27 35,43 50,56 65,66 80,74 100,80; small chips@20,50; large chips@35,43
 @c6/redox Redox
 Two reactions at once | Reduction and oxidation always happen together. So we call it redox. | f Reduction + oxidation > Redox
@@ -181,7 +181,7 @@ A solid from two solutions | Mix two clear solutions, and a solid appears. This 
 Precipitation | To make an insoluble salt, mix two soluble salts. Then filter, wash and dry the solid. | f Mix two solutions > Filter > Wash with distilled water > Dry
 Example | Lead nitrate and sodium sulfate make solid lead sulfate. | e Pb²⁺(aq) + SO₄²⁻(aq) → PbSO₄(s)
 +Which salts dissolve? | All sodium, potassium and ammonium salts, and all nitrates, are soluble. Most chlorides dissolve, but not silver or lead. Most carbonates do not dissolve. | v Soluble: sodium, potassium, ammonium salts; nitrates; most chlorides and sulfates // Insoluble: silver and lead chloride; barium, calcium and lead sulfate; most carbonates
-Water in crystals | Blue {copper(II) sulfate|copper two sulfate} contains water. It is hydrated. Heat it and it becomes white and anhydrous. | l c10-water 1
+Water in crystals | Blue {copper(II) sulfate|copper two sulfate} contains water. It is hydrated. Heat it and it becomes white and anhydrous. | x hydrate
 Water of crystallisation | Hydrated means chemically combined with water. Anhydrous means containing no water. | e CuSO₄·5H₂O ⇌ CuSO₄ + 5H₂O
 @c8/arr The Periodic Table
 A map of the elements | The Periodic Table puts all the elements in order of proton number. | q a3 P=metals; Q=non-metals
@@ -314,7 +314,7 @@ Larger molecules | As the molecules get larger, the boiling point increases. | q
 @c11/ene Alkenes
 A double bond | Alkenes have a double bond between two carbon atoms. So they are unsaturated. | m organic dob w=y
 General formula | If there are n carbon atoms, there are two n hydrogen atoms. | e CₙH₂ₙ
-The bromine test | Aqueous bromine is orange. An alkene makes it colourless. An alkane does not: it stays orange. | l c11-brom 2
+The bromine test | Aqueous bromine is orange. An alkene makes it colourless. An alkane does not: it stays orange. | x bromine
 Why? | The double bond opens, and the bromine atoms join. This is an addition reaction: only one product is made. | e C₂H₄ + Br₂ → C₂H₄Br₂
 Cracking | We need more small molecules than petroleum gives us. So we crack large alkanes with heat and a catalyst. This makes smaller alkanes and alkenes, and sometimes hydrogen. | q e4 gas P=small molecules
 Example | Decane can make octane and ethene. | e C₁₀H₂₂ → C₈H₁₈ + C₂H₄
@@ -356,7 +356,7 @@ Example | The spot moved 4 centimetres and the solvent moved 8. The {Rf|R F} val
 @c12/sep Separation and purity
 Choose the method | How you separate a mixture depends on what is in it. | k Insoluble solid from a liquid = filtration; Soluble solid from a solution = crystallisation; Solvent from a solution = simple distillation; Two liquids = fractional distillation
 Filtration | Filter paper lets the liquid through but holds the insoluble solid. | l c2-salt 2
-Crystallisation | Heat the solution to remove some of the water. Then let it cool, and crystals form. | l c2-salt 4
+Crystallisation | Heat the solution to remove some of the water. Then let it cool, and crystals form. | l c2-salt 3,4
 Simple distillation | The liquid boils, the vapour goes into the condenser, and it becomes liquid again. The dissolved solid stays in the flask. | l c12-dist 3
 Fractional distillation | Ethanol boils at 78 degrees Celsius and water at 100. In a fractionating column, ethanol comes out first. | v Ethanol: boils at 78 °C; collected first // Water: boils at 100 °C; collected later
 Is it pure? | A pure substance has an exact melting point and boiling point. An impurity lowers the melting point and raises the boiling point. | v Pure: sharp melting point; one spot on a chromatogram // Impure: melts over a range; boils at a higher temperature
@@ -378,7 +378,7 @@ Ammonium | An ammonium salt gives no solid. Warm it with sodium hydroxide, and a
 @c12/ani Tests for negative ions
 The other half | Now find the negative ion. | b Carbonate; Chloride, bromide, iodide; Sulfate; Nitrate
 Carbonate | Add dilute acid. Bubbles of carbon dioxide turn limewater milky. | e CO₃²⁻ + 2H⁺ → CO₂ + H₂O
-Halides | Add dilute nitric acid, then aqueous silver nitrate. Chloride gives a white precipitate, bromide a cream one, and iodide a yellow one. | l c12-ions 3
+Halides | Add dilute nitric acid, then aqueous silver nitrate. Chloride gives a white precipitate, bromide a cream one, and iodide a yellow one. | x halides
 Sulfate | Add dilute nitric acid, then aqueous barium nitrate. Sulfate gives a white precipitate. | l c12-ions 4
 Nitrate | Add aqueous sodium hydroxide and aluminium foil, and warm gently. Ammonia gas shows nitrate. | k Nitrate = NaOH(aq) + aluminium foil, warm: ammonia is made
 Why the acid? | The nitric acid removes carbonate ions first, because they would also give a white precipitate. | v Chloride: white; Bromide: cream; Iodide: yellow // Sulfate: white with barium nitrate

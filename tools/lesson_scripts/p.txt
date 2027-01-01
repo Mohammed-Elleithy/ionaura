@@ -1,6 +1,6 @@
 @p1/meas Measurement, scalars and vectors
 Measure it well | Physics starts with measurement. Choose the right instrument, and read it carefully. | i 📏 Length: ruler; ⏱️ Time: stopwatch; 🧪 Volume: measuring cylinder; ⚖️ Mass: balance
-Volume | Read a measuring cylinder at eye level, at the bottom of the curved surface. | l p1-dens 1
+Volume | Read a measuring cylinder at eye level, at the bottom of the curved surface. | x meniscus
 Very small things | One sheet of paper is too thin to measure. So measure one hundred sheets and divide by one hundred. | e thickness of 1 sheet = thickness of 100 sheets ÷ 100
 A short time | One swing of a pendulum is too short to time well. So time ten swings and divide by ten. | l p1-pend 2
 Scalars | A scalar has only a size. Mass, time, speed, energy and temperature are scalars. | v Scalar (size only): distance; speed; time; mass; energy; temperature // Vector (size and direction): force; weight; velocity; acceleration; gravitational field strength
@@ -25,7 +25,7 @@ On the Moon | On the Moon, gravity is weaker. The mass is still 50 kilograms, bu
 @p1/den Density
 Heavy or dense? | A small piece of iron can be heavier than a large piece of wood. Iron is denser. | i 🔩 Iron: dense; 🪵 Wood: less dense
 The definition | Density is mass per unit volume. | e ρ = m ÷ V
-A regular shape | Measure the length, the width and the height. Multiply them to get the volume. Then measure the mass and divide. | l p1-dens 0
+A regular shape | Measure the length, the width and the height. Multiply them to get the volume. Then measure the mass and divide. | x block
 An irregular shape | Lower the stone into water. The water level rises. The difference is the volume of the stone. | l p1-dens 1
 A liquid | Find the mass of an empty cylinder, then the mass with the liquid. The difference is the mass of the liquid. | l p1-dens 2
 Example | A stone has a mass of 54 grams and a volume of 20 cubic centimetres. The density is 2.7 grams per cubic centimetre. | e 54 g ÷ 20 cm³ = 2.7 g/cm³
@@ -110,7 +110,7 @@ It cools | The fastest particles leave. So the average energy of the others is l
 Faster | Evaporation is faster with a higher temperature, a larger surface area and moving air. | i 🌡️ Higher temperature; 📐 Larger surface; 💨 Moving air
 Boiling or evaporation? | Boiling happens at one temperature, in all of the liquid. Evaporation happens at any temperature, only at the surface. | v Boiling: at the boiling point; bubbles in all the liquid // Evaporation: at any temperature; only at the surface
 @p3/con Conduction
-A hot spoon | Leave a metal spoon in hot soup, and the handle gets hot. Thermal energy moves along it: this is conduction. | l p3-cond 2
+A hot spoon | Leave a metal spoon in hot soup, and the handle gets hot. Thermal energy moves along it: this is conduction. | x spoon
 Race | Heat four rods with pins held on by wax. The pin on the copper rod falls first. | l p3-cond 3
 How it works | The hot particles vibrate more. They hit their neighbours and pass the energy on. | f Particles vibrate more > They push their neighbours > Energy moves along
 Why metals are best | Metals have free electrons. They move quickly through the metal and carry the energy. | m metal ele -
@@ -140,7 +140,7 @@ Longitudinal | In a longitudinal wave, the vibration is parallel to the directio
 Wavelength and amplitude | The wavelength is the distance from one crest to the next. The amplitude is from the middle to the crest. | m waves wav w=t f=0.3
 Frequency | The frequency is the number of waves that pass in one second. The unit is the hertz. | k Frequency = number of wavelengths that pass a point per unit time; unit: hertz (Hz)
 The wave equation | Speed equals frequency times wavelength. | e v = f × λ
-Reflection and refraction | In a ripple tank, waves bounce off a barrier: reflection. In shallow water they slow down and change direction: refraction. | s fix/p4-rip f
+Reflection and refraction | In a ripple tank, waves bounce off a barrier: reflection. In shallow water they slow down and change direction: refraction. | s fix/p4-rip r,f
 Diffraction | At a gap, waves spread out. This is diffraction. They spread out most when the gap is about as wide as one wavelength. | s fix/p4-rip d
 @p4/refl Reflection of light
 Bouncing light | Light bounces off a mirror in a very regular way. | q l1
@@ -149,20 +149,20 @@ The law | The angle of incidence equals the angle of reflection. | e i = r
 The image | The image in a plane mirror is the same size and upright. It is the same distance behind the mirror, and it is virtual. | b Same size; Same distance behind the mirror; Virtual; Left and right are swapped
 +A periscope | Two mirrors at 45 degrees let you see over a wall. | q y1
 @p4/refr Refraction and total internal reflection
-A bent straw | A straw in water looks bent, because light changes direction when it goes from water into air. | l p4-refr 1
+A bent straw | A straw in water looks bent, because light changes direction when it goes from water into air. | x straw
 Into glass | Light slows down in glass. It bends towards the normal. The angle of refraction is smaller than the angle of incidence. | q f1
 Out of glass | When it goes back into air, it speeds up and bends away from the normal. | v Air → glass: slows down; towards the normal // Glass → air: speeds up; away from the normal
 Refractive index | The refractive index is the speed of light in air divided by the speed in the material. You can also use the angles. | e n = sin i ÷ sin r
-Critical angle | Send light from glass into air and increase the angle. At the critical angle, the refracted ray goes along the surface. | l p4-refr 4
+Critical angle | Send light from glass into air and increase the angle. At the critical angle, the refracted ray goes along the surface. | x crit
 Total internal reflection | Above the critical angle, no light gets out. It is all reflected inside. | k Total internal reflection = the light goes from a denser to a less dense material, and the angle of incidence is larger than the critical angle
 Optical fibres | Light travels along a glass fibre in this way. We use fibres for fast internet, and doctors use them to look inside the body. | q f8 X=
 @p4/lens Converging lenses
-Bringing light together | A converging lens bends parallel rays so that they meet at one point: the principal focus. | l p4-lens 0
+Bringing light together | A converging lens bends parallel rays so that they meet at one point: the principal focus. | x lensF
 Words to know | The focal length is the distance from the centre of the lens to the principal focus. | k Principal focus, F = the point where parallel rays meet after the lens; Focal length = distance from the centre of the lens to F
 Draw two rays | Ray one goes parallel to the axis, then through the focus. Ray two goes straight through the centre of the lens. The image is where they cross. | q n1
 A real image | If the object is further away than the focus, the image is real and upside down. You can see it on a screen. | v Real image: rays meet; on a screen; upside down // Virtual image: rays only seem to meet; not on a screen; upright
 Move the object closer | When the object comes closer to the focus, the image gets larger and moves away from the lens. | s p4/LENSIM -
-Magnifying glass | Put the object between the lens and the focus. Now the image is virtual, upright and larger. This is a magnifying glass. | k Magnifying glass = object closer than F: virtual, upright, enlarged image
+Magnifying glass | Put the object between the lens and the focus. Now the image is virtual, upright and larger. This is a magnifying glass. | s p4/LENSIM m
 @p4/disp Dispersion of light
 A rainbow in glass | White light is a mixture of colours. A prism separates them. | q d1 X=red; Y=violet
 Why? | Each colour slows down by a different amount in glass. Violet bends the most, and red bends the least. | v Red: longest wavelength; bends least // Violet: shortest wavelength; bends most

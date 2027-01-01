@@ -154,7 +154,7 @@ const A={
  t=>tb(150,140,.35,'#a8d99b',R(138,L(150,86,c(t,0,.6)),24,L(0,64,c(t,0,.6)),'#fff','stroke="#cbd5e1"'))+op(c(t,.5,.8),RU(172,54,136,1))+SW(300,80,c(t,0,.6),'1 min',28)+op(c(t,.8,1),AR(240,150,240,88)+AR(240,88,240,150)+LB(290,150,'height')),
  vals(['pH 3','pH 5','pH 7','pH 9','pH 11'],(i,v,q)=>[0,1,2,3,4].map(k=>{const h=[6,30,60,46,12][k]*(k<i?1:k===i?q:0);return tb(56+k*62,120,.3,['#f59a8b','#f7c97a','#a8d99b','#8fc6e8','#a79be0'][k],R(44+k*62,150-h,24,h,'#fff','stroke="#cbd5e1"'));}).join(''))],
 'b5-starch':[
- t=>LF(180,110,1.6)+G(L(330,180,c(t,.1,.5)),110,1,R(-26,-40,40,80,'#cbd5e1',SK)+T(-6,4,'foil',12))+lamp(320,40,c(t,.6,.8))+T(80,40,'1–2 days in light',13),
+ t=>LF(180,110,1.6)+G(L(330,180,c(t,.1,.5)),110,1,R(-26,-40,40,80,'#1f2937',SK))+lamp(320,40,c(t,.6,.8))+T(80,40,'1–2 days in light',13),
  t=>LF(190,110,1.6,'#f6f3dc',P('M-24 0Q0-22 26 0Q0 22-24 0z',GN,'none',0))+lamp(330,60,c(t,.2,.6))+T(80,40,'white edge: no chlorophyll',12.5),
  t=>fk(90,.15,'#dcebf4',LF(90,162,.4))+fk(250,.15,W,LF(250,162,.4))+LB(90,30,'sodium hydroxide')+LB(250,30,'water')+op(c(t,.4,.8),T(90,70,'no CO₂',13,'middle',RD)+T(250,70,'CO₂',13,'middle','#15803d')),
  t=>tri(180)+bun(180)+bk(145,70,66,.75,'#d8eefa',LF(180,L(20,84,c(t,.1,.4)),.6,mix(GN,'#6b8f3c',t)),109)+stm(180,38,t)+SW(310,90,t,'30 s',28),
@@ -712,7 +712,7 @@ const NOTE={
 ['foam@150,110|ruler@180,100|potato discs and buffer@150,170','The foam is made of oxygen bubbles. More foam means a faster reaction.'],
 ['foam@180,100|buffer@180,170','The foam is highest at the optimum pH. Away from it, the enzyme works more slowly.']],
 'b5-starch':[
-['leaf@140,110|>foil: no light@190,90','The covered part gets no light, so it cannot make starch.'],
+['leaf@140,110|>black paper: no light@190,90','The covered part gets no light, so it cannot make starch.'],
 ['white part@240,108|green part@180,105','The green part has chlorophyll. The white part does not.'],
 ['sodium hydroxide@90,182|water@250,182|leaf@250,160','Sodium hydroxide absorbs carbon dioxide, so the first leaf cannot photosynthesise.'],
 ['boiling water@160,95|leaf@180,84|Bunsen burner@180,160','Boiling water kills the cells and softens the leaf, so iodine can get in later.'],

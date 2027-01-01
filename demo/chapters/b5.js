@@ -36,7 +36,7 @@ const PW={html:()=>`<svg id="pw" viewBox="0 0 320 220" role="img" aria-label="Po
 
 /* ---------- starch test simulator ---------- */
 const leafShape=(fill,inner)=>`<path d="M60 110 C60 40 150 10 260 30 C250 120 170 180 60 110Z" fill="${fill}" stroke="#2c4a1d" stroke-width="3"/>${inner||''}<path d="M60 110 L250 34" stroke="#2c4a1d" stroke-width="2"/><path d="M60 110 L30 140" stroke="#2c4a1d" stroke-width="4"/>`;
-const STARCH={html:()=>`<div class="seg" role="group" aria-label="Choose a leaf"><button type="button" data-lf="v" aria-pressed="true">Variegated leaf</button><button type="button" data-lf="f" aria-pressed="false">Leaf with foil strip</button><button type="button" data-lf="c" aria-pressed="false">Leaf in flask with sodium hydroxide</button><button type="button" data-lf="d" aria-pressed="false">Destarched leaf, kept in the dark</button></div>
+const STARCH={html:()=>`<div class="seg" role="group" aria-label="Choose a leaf"><button type="button" data-lf="v" aria-pressed="true">Variegated leaf</button><button type="button" data-lf="f" aria-pressed="false">Leaf with black paper strip</button><button type="button" data-lf="c" aria-pressed="false">Leaf in flask with sodium hydroxide</button><button type="button" data-lf="d" aria-pressed="false">Destarched leaf, kept in the dark</button></div>
 <svg id="sl" viewBox="0 0 320 170" role="img" aria-label="Leaf before and after the starch test"></svg><div class="seg"><button type="button" class="btn g sm" id="sb">Before test</button><button type="button" class="btn p sm" id="sa">Add iodine (after boiling and ethanol)</button></div><p id="sn" class="note" style="margin:4px 0 0"></p>`,
  setup:()=>{let lf='v',after=false;const BB='#1f2340',BR='#c98a2b';
   const draw=()=>{let s;const sl=$('sl');
