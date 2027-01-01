@@ -1,0 +1,1 @@
+cd /home/claude/ionaura; for i in ${@:-cell food enzyme root leaf gut blood immune lungs nerves repro genes evolution cycle nature water salt count ions energy rate acid table metals air carbon detective forces heat waves wire motor nucleus universe circuits work}; do timeout 150 python3 /tmp/tt/lay.py $i; done
