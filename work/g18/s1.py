@@ -1,0 +1,5 @@
+import sys;sys.path.insert(0,'/tmp');from gap import gap
+gap('g18','metals',[
+(6,"""{w:'tal',id:'x',rt:[0,[0,1],[0,7],[0,11],[0,16],[0,20]],title:'Five useful alloys',mu:'calm',at:'Alloys > Examples',hold:4,cj:[[0,.9,7.1,0,.9,0],[0,.9,7,0,.9,0]],say:'Here are some alloys, and what is in them. Brass is copper with zinc. It is used for musical instruments. Bronze is copper with tin. We make statues and bells from it. Mild steel is iron with a little carbon. It is used for cars. Stainless steel is used for cutlery. And solder is tin with lead. It melts easily, so it can join wires.'}"""),
+(7,"""{w:'alo',id:'x',ht:5,title:'A coat that protects itself',mu:'curious',at:'Uses of metals > Aluminium',hold:3,cj:[[-.8,.9,9.4,0,.5,0],[.4,.7,8.6,0,.5,0]],lab:[[[0,0,2],'aluminium',[-2.0,-.6,.5]],[[0,0,9],'aluminium oxide',[1.6,1.3,.5]]],say:'But wait. Aluminium is a reactive metal. So why does it not corrode? Its surface reacts with oxygen at once, and a thin layer of aluminium oxide forms. This layer sticks to the metal, and oxygen and water cannot get through. So the metal below is protected.'}"""),
+])

@@ -1,0 +1,5 @@
+import sys;sys.path.insert(0,'/tmp');from gap import gap
+gap('g17','table',[
+(1,"""{w:'men',id:'x',ht:9,title:'The man who left gaps',mu:'wonder',at:'The Periodic Table > History',hold:3,cj:[[-.8,.4,9.6,0,.1,0],[.4,.2,8.8,0,.1,0]],lab:[[[0,0,10],'not yet discovered',[-1.3,-.7,.6]]],say:'The idea for this map is from eighteen sixty-nine. The Russian chemist Dmitri Mendeleev put the known elements in order, and saw a pattern that comes again and again. Where no known element fitted, he left a gap. He said: this element exists, we only have not found it yet. And he was right.'}"""),
+(24,"""{w:'fe3',id:'x',ht:9,title:'One metal, two kinds of ions',mu:'focus',at:'Transition elements > Oxidation numbers',hold:2.8,cj:[[-.8,2.8,8.4,0,1.9,0],[.4,2.6,7.8,0,1.9,0]],say:'There is one more difference. A metal in Group one always makes ions with one plus. But many transition elements can make more than one kind of ion. Here is iron two, with two plus. Its solution is pale green. When it loses one more electron, it becomes iron three, with three plus. Its solution is orange-brown.'}"""),
+])

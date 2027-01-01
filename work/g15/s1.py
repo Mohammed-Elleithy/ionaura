@@ -1,0 +1,5 @@
+import sys;sys.path.insert(0,'/tmp');from gap import gap
+gap('g15','rate',[
+(14,"""{w:'irn',id:'x',ht:4.6,title:'Even iron can burn',mu:'epic',at:'Rate > Surface area',hold:2.6,cj:[[-1.2,3,8.6,0,2.4,0],[.5,2.8,7.6,0,2.4,0]],lab:[[[0,0,4],'iron dust',[1.55,3.85,.3]]],say:'Even a metal can burn in this way. A piece of iron does not burn in a flame. But this is very fine iron dust. Each tiny piece has a large surface for its size. So it reacts with the oxygen in less than a second, and you see bright sparks.'}"""),
+(20,"""{w:'cta',id:'x',title:'Catalysts in factories',mu:'drive',at:'Rate > Catalysts in industry',hold:3,cj:[[-1.2,.5,9.6,0,0,0],[.5,.3,8.8,0,0,0]],lab:[[[0,0,4],'iron, the catalyst',[-.9,1.6,.3]],[[0,0,6.4],'nitrogen and hydrogen',[-4.2,2.2,.9]],[[0,0,9],'ammonia',[4.2,2.0,.9]]],say:'Factories use catalysts, to save time and energy. In the Haber process, nitrogen and hydrogen flow over iron. They react on its surface, and make ammonia. The iron is in small pieces, so its surface is large. In the Contact process, which makes sulfuric acid, the catalyst is vanadium five oxide.'}"""),
+])
