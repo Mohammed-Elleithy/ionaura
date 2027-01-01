@@ -15,7 +15,7 @@ def defs(f):
 head=set(re.findall(r'(?:const |,)([A-Za-z0-9_$]+)=',open(f'/tmp/v{nn}h.js').read()))
 R='/home/claude/ionaura/'
 if os.path.exists(f'/tmp/v{nn}s.js'): head|=set(re.findall(r'(?:const |,)([A-Za-z0-9_$]+)=',''.join(l for l in open(f'/tmp/v{nn}s.js') if l.startswith('const '))))
-pool=sorted(glob.glob(d+'/w*.js'))+[p for p in ['/tmp/e13/w1.js','/tmp/e13/w2.js','/tmp/e13/w3.js','/tmp/e12/w1.js','/tmp/e12/w2.js','/tmp/e11/w1.js','/tmp/e11/w2.js','/tmp/e11/w3.js','/tmp/e10/w1.js','/tmp/e10/w2.js','/tmp/e10/w3.js','/tmp/e9/w1.js','/tmp/e9/w2.js','/tmp/e9/w5.js','/tmp/e9/w6.js','/tmp/e8/w1.js','/tmp/e8/w2.js','/tmp/e8/w3.js','/tmp/e8/w4.js','/tmp/e8/w5.js','/tmp/e8/w6.js','/tmp/e8/helpers.js','/tmp/e8/hp.js','/tmp/e8/hl.js','/tmp/e8/w0.js'] if os.path.dirname(p)!=d]+[R+f'film_v{i}.js' for i in (47,48,46,45,44,43,42)]
+pool=sorted(glob.glob(d+'/w*.js'))+[p for p in ['/tmp/e14/w1.js','/tmp/e14/w3.js','/tmp/e13/w1.js','/tmp/e13/w2.js','/tmp/e13/w3.js','/tmp/e12/w1.js','/tmp/e12/w2.js','/tmp/e11/w1.js','/tmp/e11/w2.js','/tmp/e11/w3.js','/tmp/e10/w1.js','/tmp/e10/w2.js','/tmp/e10/w3.js','/tmp/e9/w1.js','/tmp/e9/w2.js','/tmp/e9/w5.js','/tmp/e9/w6.js','/tmp/e8/w1.js','/tmp/e8/w2.js','/tmp/e8/w3.js','/tmp/e8/w4.js','/tmp/e8/w5.js','/tmp/e8/w6.js','/tmp/e8/helpers.js','/tmp/e8/hp.js','/tmp/e8/hl.js','/tmp/e8/w0.js'] if os.path.dirname(p)!=d]+[R+f'film_v{i}.js' for i in (47,48,46,45,44,43,42)]
 DD={};order=[];AL={}
 def names(b):
     d=0;o=[];i=0;t=b[6:]
