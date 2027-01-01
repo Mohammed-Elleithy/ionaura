@@ -95,6 +95,11 @@ def one(p):
 def say(t):
     f=f"{C}/{hashlib.md5((t+REF+str(TEMPO)+'3').encode()).hexdigest()}.wav"
     if os.path.exists(f):return sf.read(f,dtype='float32')[0]
+    # a piece made before 27 Dec: keep it when the voice says nothing two times (the same listening test as for a new piece)
+    g=f"{C}/{hashlib.md5((t+REF+str(TEMPO)+'2').encode()).hexdigest()}.wav"
+    if os.path.exists(g):
+        sys.path.insert(0,'/tmp/asr');import asr,shutil;b=sf.read(g,dtype='float32')[0]
+        if not any(twice(t,b[i:i+30*SR],asr) for i in range(0,len(b),30*SR)):shutil.copy(g,f);return b
     # pieces of one or two sentences, so that every word can be checked
     S=re.split(r'(?<=[.!?])\s+',t.strip());G=[]
     for s in S:
