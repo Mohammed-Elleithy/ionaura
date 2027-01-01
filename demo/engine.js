@@ -5,6 +5,13 @@ const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CW={Identify:'Name, select or recognise.',Define:'Give a precise meaning.',State:'Express in clear terms.',Describe:'State the points of a topic: give its characteristics and main features.',Explain:'Give purposes or reasons: say why and/or how, and support it with evidence.',Suggest:'Apply what you know to a new situation. More than one answer can be right.',Calculate:'Work out from the facts or figures given. Show your working.',Outline:'Set out the main points.',Predict:'Suggest what may happen based on the information given.',Compare:'Identify or comment on similarities and/or differences.',Give:'Produce an answer from a given source or from memory.',Evaluate:'Judge or calculate the quality, importance, amount or value of something.',Classify:'Put each item in the correct group.',Label:'Write the correct name on each part of the diagram.',Order:'Put the steps in the correct order.',Match:'Join each item to the one that goes with it.',Determine:'Find the answer from the information you have, such as a table or a graph.',Complete:'Fill in the missing parts.',Deduce:'Reach a conclusion from the information you have.',Construct:'Build or draw it from the information you have.',Discuss:'Write about the different sides of the question in an organised way.',Plot:'Mark each point on the grid as accurately as you can.',Name:'Give the correct word. No explanation is needed.',Draw:'Make a clear, simple drawing.',Select:'Choose the correct answer from the list.',Write:'Give your answer in words or symbols.'};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* On a phone, words in a picture that are too small become larger: never so large that they touch another word, leave their box or leave the picture. */
+const grow=svg=>{try{const vb=svg.viewBox.baseVal,W=svg.getBoundingClientRect().width;if(!vb||!vb.width||W<80)return;const k=W/vb.width,T=[...svg.querySelectorAll('text')].filter(t=>t.textContent.trim()&&!/rotate/.test(t.getAttribute('transform')||'')&&!t.querySelector('tspan'));if(!T.some(t=>parseFloat(getComputedStyle(t).fontSize)*k<10))return;
+ const bx=e=>{const r=e.getBoundingClientRect(),o=svg.getBoundingClientRect();return[(r.left-o.left)/k,(r.top-o.top)/k,(r.right-o.left)/k,(r.bottom-o.top)/k];},tight=b=>{const h=b[3]-b[1];return[b[0],b[1]+h*.17,b[2],b[3]-h*.2];};
+ const S=[...svg.querySelectorAll('rect,circle,ellipse,polygon')].filter(e=>e.getAttribute('fill')!=='none').map(bx),V=[...svg.querySelectorAll('text')].filter(t=>t.textContent.trim());let B=new Map(V.map(t=>[t,tight(bx(t))]));
+ for(const t of T){const f0=parseFloat(getComputedStyle(t).fontSize);if(f0*k>=10)continue;const b0=B.get(t),box=S.filter(s=>s[0]<=b0[0]+.5&&s[2]>=b0[2]-.5&&s[1]<=b0[1]+.5&&s[3]>=b0[3]-.5).sort((p,q)=>(p[2]-p[0])*(p[3]-p[1])-(q[2]-q[0])*(q[3]-q[1]))[0]||[0,0,vb.width,vb.height];
+  const hit=c=>c[0]<box[0]+1||c[2]>box[2]-1||c[1]<box[1]-.5||c[3]>box[3]+.5||V.some(u=>{if(u===t)return false;const d=B.get(u),x=Math.min(c[2],d[2])-Math.max(c[0],d[0]),y=Math.min(c[3],d[3])-Math.max(c[1],d[1]),g=Math.min(b0[2],d[2])-Math.max(b0[0],d[0])>0?0:2;return x>-g&&y>-.3;});
+  let f=Math.min(f0*1.45,10.5/k);for(let n=0;n<7;n++){t.style.fontSize=f.toFixed(2)+'px';const c=tight(bx(t));if(!hit(c)){B.set(t,c);f=0;break;}f=f0+(f-f0)*.7;}if(f)t.style.fontSize='';}}catch(e){}};
 
 /* ---------- sound: soft bell chimes made with Web Audio ---------- */
 let ac=null,soundOn=true;
@@ -144,6 +151,7 @@ const mount=(root,o)=>{
   <h3>${q.p}</h3>${ui(q)}<div class="acts"><button class="btn p" id="chk" ${q.ty==='quick'?'hidden':''}>${q.ty==='self'||q.ty==='draw'?'Show mark scheme':'Check'}</button>${q.ty==='self'&&window.IonMark&&!o.paper&&!CHL&&(mode==='p'||HW)&&q.scheme.some(p=>p[1].length)?'<button class="btn p" id="mka" type="button">🔎 Check my answer</button>':''}${hint?'<button class="btn g" id="hnt">Hint</button>':''}${window.HELPME&&!o.paper&&!CHL&&(mode==='p'||HW)?'<button class="btn g huh" id="huh" type="button" aria-expanded="false">🤔 I don\'t understand</button>':''}${i?'<button class="btn g" id="bk">Back</button>':''}<button class="btn g" id="skp">${HW?'Leave for now':'Skip'}</button></div><div id="kid" class="kid" hidden></div><div id="fb" role="status"></div></div></div>`;
   if(q.ty==='order')drawOrd(q);if(q.ty==='quick')drawQuick(q);if(q.ty==='plot')plotSetup(q);if(q.graph)readSetup(q);if(q.ty==='draw')padSetup();
   if(sp&&sp.setup)sp.setup(box,q);
+  box.querySelectorAll('.vis svg').forEach(grow);
   box.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{const p=b.dataset.vt==='p';box.querySelector('.vpic').hidden=!p;box.querySelector('.vdia').hidden=p;box.querySelectorAll('[data-vt]').forEach(x=>x.setAttribute('aria-pressed',x===b));play('tap');});
   if($('upf'))$('upf').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;$('upm').textContent='Uploading…';try{const blob=await shrink(f);const url=await o.onUpload(q,blob);o.images[q.id]=url;toast('Picture saved for this question');render(cur.retry);}catch(x){$('upm').textContent='Upload failed: '+x.message;}};
   if($('updel'))$('updel').onclick=async()=>{try{await o.onDeleteImage(q);delete o.images[q.id];toast('Picture removed');render(cur.retry);}catch(x){toast(x.message);}};
@@ -286,7 +294,7 @@ const mount=(root,o)=>{
   if(i>0)toast(HW?'Carrying on where you left off':'Welcome back: carrying on from question '+(i+1));})();
 
 };
-return{mount,N,right,play,setSound,isSoundOn:()=>soundOn,toast,confetti,esc,CW};
+return{grow,mount,N,right,play,setSound,isSoundOn:()=>soundOn,toast,confetti,esc,CW};
 })();
 
 /* speech-to-text for written answers: uses the browser's built-in speech recognition; no audio is stored, only the text typed into the box */

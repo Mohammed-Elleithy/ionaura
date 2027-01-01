@@ -119,7 +119,7 @@ const TRI=SV(520,320,'Results of three food tests on solutions X, Y, Z and disti
 const S2='A student tests three colourless solutions X, Y and Z, and distilled water W, with iodine solution, Benedict\'s solution and biuret solution. The diagram shows the colours at the end of each test.';
 /* emulsion test */
 const EMU=SV(420,220,'Ethanol emulsion test. Two test tubes of water after a few drops of ethanol mixture have been added. Tube A has a cloudy white layer. Tube B is clear',
- [[120,'#f1f5f9',.95,'A'],[260,'#dbeafe',.35,'B']].map(([x,c,o,l])=>`<path d="M${x} 40V160A20 20 0 0 0 ${x+40} 160V40" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M${x+2} 80H${x+38}V160A18 18 0 0 1 ${x+2} 160Z" fill="${c}" opacity="${o}"/>`+(l==='A'?[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${x+8+(i%3)*12}" cy="${92+Math.floor(i/3)*16}" r="4" fill="#fff" stroke="#cbd5e1"/>`).join(''):'')+T(x+20,205,l,16,'middle',B7)).join('')+
+ [[120,'#d3d9e2',1,'A'],[260,'#dbeafe',.35,'B']].map(([x,c,o,l])=>`<path d="M${x} 40V160A20 20 0 0 0 ${x+40} 160V40" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M${x+2} 80H${x+38}V160A18 18 0 0 1 ${x+2} 160Z" fill="${c}" opacity="${o}"/>`+(l==='A'?[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${x+8+(i%3)*12}" cy="${92+Math.floor(i/3)*16}" r="4" fill="#f4f6f9" stroke="#aab4c2"/>`).join(''):'')+T(x+20,205,l,16,'middle',B7)).join('')+
  LB(122,100,80,60,'cloudy white','end')+LB(298,110,340,60,'clear'));
 /* fat molecule */
 const tail=(x,y)=>`<path d="M${x} ${y}${Array.from({length:9},(_,i)=>`L${x+16+i*16} ${y+(i%2?0:-8)}`).join('')}" fill="none" stroke="#ca8a04" stroke-width="3"/>`;

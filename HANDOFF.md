@@ -163,3 +163,7 @@ GAPS FOUND BY THE FIGURE CHECK AND THE KEY-WORD CHECK: all done on 1 Jan 2027 (n
 - Side labels: class `rt` or `lt` as the fourth part of a label puts it to the right or to the left of its point; use it when two labels would touch (see B6, the organs).
 - Labels (`lab`) no longer touch each other: the second one gets a longer line by itself (`--u`), and it moves sideways so that it is never cut off at the edge, on phones too.
 - 3D lab (1 Jan 2027): the label columns stand next to the model on wide screens; on phones the numbers move apart by themselves. Check all models with `tt/m3.py 1700x900` and `tt/m3.py 390x800` (branch film-work).
+
+## Pictures in questions and practicals (checked on 1 Jan 2027)
+- `Engine.grow(svg)` makes words in a question picture larger on small screens (never so large that they touch something). It runs by itself for every question.
+- `OV` in labsteps.js holds other places for step labels whose lines crossed words. It is made by a program (branch film-work: `tt/ovopt.py`); after changing a step, set `OV` to `{}` and run it again. `tt/svgs.py` lists words that touch, are cut or are too small in all drawings; `tt/sheet.py` and `tt/lsheet.py` make sheets with all question pictures and all steps to look at.

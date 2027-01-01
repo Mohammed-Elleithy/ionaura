@@ -29,7 +29,7 @@ const TUBE={html:()=>`<svg id="tb" viewBox="0 0 340 150" role="img" aria-label="
 const box=(kind)=>{let c='';if(kind==='s'){for(let r=0;r<4;r++)for(let k=0;k<5;k++)c+=`<circle cx="${18+k*16}" cy="${78-r*16}" r="7.5" fill="#3d7bff"/>`;}
  else if(kind==='l'){[[18,78],[34,79],[51,77],[67,79],[83,78],[25,63],[42,62],[60,64],[77,63],[33,48],[52,49],[70,47]].forEach(([x,y])=>c+=`<circle cx="${x}" cy="${y}" r="7.5" fill="#3d7bff"/>`);}
  else{[[18,20],[70,30],[40,55],[82,72],[22,80],[55,15]].forEach(([x,y])=>c+=`<circle cx="${x}" cy="${y}" r="7.5" fill="#3d7bff"/>`);}return c;};
-const STATES=`<svg viewBox="0 0 330 120" role="img" aria-label="Three boxes of particles labelled A, B and C: A regular and touching, B touching but irregular, C far apart">${['s','l','g'].map((k,i)=>`<g transform="translate(${10+i*110} 10)"><rect x="0" y="0" width="100" height="90" fill="#f4f8ff" stroke="currentColor" stroke-width="2"/>${box(k)}<text x="50" y="106" text-anchor="middle" font-size="12" fill="currentColor">${'ABC'[i]}</text></g>`).join('')}</svg>`;
+const STATES=`<svg viewBox="0 0 332 120" role="img" aria-label="Three boxes of particles labelled A, B and C: A regular and touching, B touching but irregular, C far apart">${['s','l','g'].map((k,i)=>`<g transform="translate(${10+i*110} 10)"><rect x="0" y="0" width="100" height="90" fill="#f4f8ff" stroke="currentColor" stroke-width="2"/>${box(k)}<text x="50" y="106" text-anchor="middle" font-size="12" fill="currentColor">${'ABC'[i]}</text></g>`).join('')}</svg>`;
 const HC=[[0,-20],[2,0],[6,0],[11,100],[19,100],[21,120]];
 const STEM_HC=`A sample of ice at −20 °C is heated steadily. The graph shows how its temperature changes with time.`;
 const CC=[[0,90],[3,60],[5,48],[10,48],[13,30],[16,22]];
