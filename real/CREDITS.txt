@@ -13,3 +13,4 @@ saguaro.glb, cabbage.glb  PolyFlora by Henry Luo, MIT licence.   reef/seahorse.g
 zoo/b13.glb, zoo/b13-far.glb  Dogs, cattle, sheep, horses and great tit: animaJS by maxliebscher, MIT licence.
 zoo/b03.glb, zoo/b03-far.glb  Swallow and great tit: animaJS by maxliebscher, MIT licence.
 people/tongue1.glb, tongue2.glb  Microsoft Rocketbox Avatar Library, (c) Microsoft, MIT licence; the mouth was opened for Ionaura.
+earth.webp  Blue Marble, NASA Earth Observatory, public domain. Made smaller for Ionaura.
