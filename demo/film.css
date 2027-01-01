@@ -60,3 +60,4 @@
 .fbo p.an{font-size:1.08em}.fbo.gr{inset:0;padding:1% 1.5%;background:rgba(5,20,27,.34)}.fbo.gr .tk,.fbo.gr .an,.fbo.gr .gh{paint-order:stroke;stroke:rgba(4,14,20,.85);stroke-width:3.5px}
 .fwd{width:min(36%,400px);top:11%}.fwd div{background:linear-gradient(90deg,rgba(5,20,27,.42),rgba(5,20,27,.16));color:#fff;border-radius:12px;padding:8px 14px;box-shadow:inset 3px 0 0 #ffd23f;text-shadow:0 0 3px #000,0 0 3px #000,0 0 7px #000}.fwd b{color:#ffd23f;font-size:clamp(15px,1.55vw,23px)}.fwd span{font-size:clamp(12px,1.12vw,17px)}
 @media(max-width:700px){.fbd{width:auto;height:46%;top:34px}.fbo{font-size:15px;padding:6px 10px}.fwd{width:80%;top:34px}.fwd div{padding:5px 10px}}
+.fmn.rt b{left:42px;top:0;transform:translate(0,-50%)!important}.fmn.rt:before{left:4px;top:-.75px!important;width:38px;height:1.5px}.fmn.lt b{left:-42px;top:0;transform:translate(-100%,-50%)!important}.fmn.lt:before{left:-42px;top:-.75px!important;width:38px;height:1.5px}
