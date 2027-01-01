@@ -25,7 +25,7 @@ with sync_playwright() as p:
     lab('p7-motor');pg.wait_for_timeout(700);pg.screenshot(path=SH+'motor.png');d1=pg.inner_text('#mtd');pg.click('#mtR');assert pg.inner_text('#mtd')!=d1;pg.click('#mtM');assert pg.inner_text('#mtd')==d1
     lab('b12-model')
     for _ in range(10): pg.click('#bdN')
-    p1=int(pg.inner_text('#bdp'));print('purple of 200',p1);assert 120<=p1<=178;pg.screenshot(path=SH+'breed.png')
+    p1=int(pg.inner_text('#bdp'));w1=int(pg.inner_text('#bdw'));print('purple of 200',p1);assert p1+w1==200 and 120<=p1<=178,f'purple {p1} white {w1} parents '+pg.input_value('#bdA')+' '+pg.input_value('#bdB')+' '+pg.inner_text('#bdQ');pg.screenshot(path=SH+'breed.png')
     lab('c12-ions')
     for q in range(6):
         c,a=pg.evaluate("document.querySelector('[data-salt]').dataset.salt").split('|')

@@ -25,7 +25,7 @@ const PW={html:()=>`<svg id="pw" viewBox="0 0 320 220" role="img" aria-label="Po
 <div class="rate"><span>Bubbles per minute</span><div class="mbar"><i id="pr" class="hi"></i></div><b id="prv">0</b></div><p id="plf" class="note" style="margin:4px 0 0"></p>`,
  setup:()=>{let rate=0,acc=0,last=performance.now();const bub=[];
   const up=()=>{const d=+$('pd').value,T=+$('pt').value,c=+$('pc').value;$('dv').textContent=d;$('tv').textContent=T;$('cv').textContent=['very low','medium','high'][c];
-   $('lamp').setAttribute('transform',`translate(${(d-10)*2.2} 0)`);$('lmd').setAttribute('x',30+(d-10)*2.2+60);$('lmd').textContent='';
+   $('lamp').setAttribute('transform',`translate(${(14+(60-d)*1.9).toFixed(1)} 0)`);$('lmd').setAttribute('x',30+(d-10)*2.2+60);$('lmd').textContent='';
    const L=Math.min(1,Math.pow(10/d,2)*1.6),C=[0.15,0.55,1][c],Tf=T<=30?0.25+0.75*(T-5)/25:Math.max(0,1-(T-30)/18);
    const lim=Math.min(L,C);rate=Math.round(70*lim*Tf);const i=$('pr');i.style.width=Math.max(2,rate/70*100)+'%';i.className=rate<20?'lo':rate<45?'mid':'hi';$('prv').textContent=rate;
    $('plf').textContent=T>36?'Too hot: enzymes in the chloroplasts are being denatured.':L<C?'Light intensity is the limiting factor here.':C<L?'Carbon dioxide is the limiting factor here.':'Light and carbon dioxide are both limiting.';};

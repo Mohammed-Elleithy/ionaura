@@ -70,7 +70,7 @@ const POTO={html:()=>`${POTOART(true)}
 <div class="tw"><table class="dt" id="ptr"><tr><th>Temperature</th><th>Air</th><th>Humidity</th><th>Light</th><th>Distance in 5 min / mm</th><th>Rate / mm per min</th></tr></table></div>`,
  setup:()=>{let pos=0,busy=false;const B=$('ptb'),X=d=>218+Math.min(d,100);
   const show=()=>{$('ptt').textContent=$('ptT').value+' °C';$('ptfan').setAttribute('opacity',$('ptW').value==='1'?1:0);$('ptsun').setAttribute('opacity',$('ptL').value==='1'?1:.15);};
-  ['ptT','ptW','ptH','ptL'].forEach(k=>$(k).onchange=show);show();
+  ['ptT','ptW','ptH','ptL'].forEach(k=>$(k).onchange=()=>{show();if(!busy)$('pti').innerHTML='New conditions. Press <b>Run 5 minutes</b>.';});show();
   $('ptre').onclick=()=>{if(busy)return;pos=0;B.setAttribute('x',X(0));$('pti').innerHTML='The tap on the reservoir was opened: water pushed the bubble back to <b>0 mm</b>.';};
   $('ptgo').onclick=()=>{if(busy)return;const T=+$('ptT').value,W=$('ptW').value==='1',H=+$('ptH').value,L=+$('ptL').value;
    const rate=Math.round(2.2*({15:.6,25:1,35:1.6})[T]*(W?1.8:1)*H*L*10)/10,d=Math.round(rate*5);
