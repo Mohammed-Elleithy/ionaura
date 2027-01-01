@@ -45,7 +45,7 @@ const STARCH={html:()=>`<div class="seg" role="group" aria-label="Choose a leaf"
    else if(lf==='c')s=after?leafShape(BR):leafShape('#3c9a3c');
    else s=after?leafShape(BR):leafShape('#3c9a3c');
    sl.innerHTML=`<defs><clipPath id="lc"><path d="M60 110 C60 40 150 10 260 30 C250 120 170 180 60 110Z"/></clipPath></defs>${s}`;
-   $('sn').textContent=!after?{v:'Green parts have chlorophyll; white/yellow parts have none.',f:'The strip of foil stops light reaching part of the leaf.',c:'Sodium hydroxide absorbs carbon dioxide from the air in the flask.',d:'This plant was kept in the dark for 48 hours first, then left in the dark.'}[lf]:
+   $('sn').textContent=!after?{v:'Green parts have chlorophyll; white/yellow parts have none.',f:'The strip of black paper stops light reaching part of the leaf.',c:'Sodium hydroxide absorbs carbon dioxide from the air in the flask.',d:'This plant was kept in the dark for 48 hours first, then left in the dark.'}[lf]:
     {v:'Blue-black only where the leaf was green: chlorophyll is needed for photosynthesis.',f:'The covered strip stays orange-brown: light is needed for photosynthesis.',c:'Whole leaf orange-brown: no starch, so carbon dioxide is needed for photosynthesis.',d:'Orange-brown: destarching worked, so any starch found in a test leaf must have been made during the experiment.'}[lf];};
   document.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{lf=b.dataset.lf;after=false;document.querySelectorAll('[data-lf]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
   $('sb').onclick=()=>{after=false;draw();};$('sa').onclick=()=>{after=true;draw();};draw();}};
