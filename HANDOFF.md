@@ -156,3 +156,7 @@ GAPS FOUND BY THE FIGURE CHECK AND THE KEY-WORD CHECK: all done on 1 Jan 2027 (n
 ## Large schools (1 Jan 2027)
 - Access rules on big tables (attempts, submissions) use `user_id in (select visible_students())` (migration v137), worked out once for each query. NEVER call a function such as teaches_student(user_id) in a rule on a table that can hold many rows: it runs for every row. Measured with 600,000 answers: 1.5 s before, 8 ms after.
 - The website never gets more than 1000 rows in one reply. Use `all(()=>query.order(...))` with a complete order (end with `id`). Class answers come from `attOf` (loaded once, then only new ones). Test: `node tests/rows.js`.
+
+## Film player: labels, cards and cameras (1 Jan 2027)
+- `film.js` now places the yellow word card itself: it goes to the corner where it covers no label. Only one card is shown at a time. Small words in the picture grow (at most 1.8 times, never so far that they touch); `ts:0` in a shot switches this off. A label never lies behind a board. The line in the top right corner disappears while a label is there.
+- `film_p.js` holds closer cameras for scenes of Chemistry, Physics and B13 whose things were small (not used on phones), and `IonFilm.Q`, small corrections made by hand. It finds a scene by its number AND its first 18 letters: after adding scenes to a film, make it again (branch film-work: `fitall.sh`, `verify.py`, `mkp.py`; `tt/lay.py` lists labels that touch, are cut or are too small).
