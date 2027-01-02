@@ -80,6 +80,7 @@ Start a new chapter file with the shared drawing helpers in `tools/chapter_head.
 
 **3D lab (23 Dec 2026)**
 - Files: m3d.js (viewer, list, quizzes, pages), m3d_b.js / m3d_c.js / m3d_p.js (models), m3d.css, vendor/three.js (three 0.188, MIT, own bundle: only the exported names exist), img/3d/<id>.webp (thumbnails). Loaded only when a model opens. New files must also be listed in tools/build_demo.py.
+- 3D models, labels: after a change look at EVERY choice of a model (not only the first one): names must not cover letters such as N, S, + and −. Ions in the electrolysis model push each other apart and their charges add up to zero (MIX in m3d_c.js). `K.text()` puts the sign into the scene by itself: remove it if only its picture is needed.
 - Mo's rule from the osmosis practical: a picture must show the reason for the correct answer (water arrows, size at the start, mass on a balance) and must use the same substance, numbers and apparatus as the question. labfix.js holds the pictures made for that.
 
 **Narrated lessons (23 Dec 2026)**
