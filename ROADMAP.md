@@ -234,6 +234,8 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 
 61. ✅ C5 top-up, 50 → 60 questions (1 Jan 23:35): a Paper 4 set on hydrogen burning in a rocket engine with the pathway drawn on a 0–1000 kJ grid (why the spark is needed, Ea = 200 kJ, ΔH = −480 kJ with its sign, bond breaking and making (Supplement), hot exhaust gases = exothermic), a Paper 6 set on an instant cold pack (ammonium nitrate in a polystyrene cup; read a thermometer close-up at 12.0 °C, largest fall 11.0 °C, why the temperature rises again after 120 s, one improvement with a reason), and a catalyst question. New energy simulator ENSIM (choose one of five reactions, mix, watch the thermometer, arrows of thermal energy out or in and the pathway diagram being drawn; hydrogen peroxide hardly reacts until manganese(IV) oxide lowers the hump, with the same ΔH). Two diagrams drawn in code, 3 flashcards, 1 worked example. t178. SQL: migration_v138.sql.
 
+WIP: B8 top-up 49 → 60 (2 Jan 2027 02:40)
+
 ## Waiting to run live (SQL)
 - migration_v138.sql: question_bank rows for the 10 new C5 questions (v1-v10). Until it runs, these answers are saved but not mark-capped.
 - migration_v137.sql: IMPORTANT before launch. Without it class pages become very slow and then fail when a school has many answers. Same access as before (tested).
