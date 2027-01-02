@@ -33,7 +33,7 @@ Status: ✅ done (40+ questions, all subtopics) · 🟡 exists but thin or a sub
 | C3 Stoichiometry | C3.01 Chemical formulae and equations · C3.02 Relative masses of atoms and molecules · C3.03 The mole and the Avogadro constant | ✅ 80 |
 | C4 Electrochemistry | C4.01 Electrolysis · C4.02 Hydrogen–oxygen fuel cells | ✅ 60 |
 | C5 Chemical energetics | C5.01 Exothermic and endothermic reactions | ✅ 60 (1 Jan: hydrogen rocket pathway set on an energy scale, instant cold pack data set, catalyst and ΔH, ENSIM) |
-| C6 Chemical reactions | C6.01 Physical and chemical changes · C6.02 Rate of reaction · C6.03 Redox reactions | ✅ 57 |
+| C6 Chemical reactions | C6.01 Physical and chemical changes · C6.02 Rate of reaction · C6.03 Redox reactions | ✅ 69 (2 Jan: burning candle set, magnesium and acid with a gas syringe, RATESIM) |
 | C7 Acids, bases and salts | C7.01 Characteristic properties of acids and bases · C7.02 Oxides · C7.03 Preparation of salts | ✅ 60 |
 | C8 The Periodic Table | C8.01 Arrangement of elements · C8.02 Group I properties · C8.03 Group VII properties · C8.04 Transition elements · C8.05 The noble gases | ✅ 60 (1 Jan: Period 3 and ion charges set, iron(II) and iron(III), Group I timed on water, IONSIM) |
 | C9 Metals | C9.01 Properties of metals · C9.02 Uses of metals · C9.03 Alloys and their properties · C9.04 Reactivity series · C9.05 Corrosion of metals · C9.06 Extraction of metals | ✅ 60 |
