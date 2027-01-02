@@ -147,7 +147,7 @@ Bouncing light | Light bounces off a mirror in a very regular way. | q l1
 The normal | Draw a line at right angles to the mirror. This is the normal. Always measure the angles from the normal. | k Normal = a line at right angles to the surface; Angle of incidence = between the incident ray and the normal; Angle of reflection = between the reflected ray and the normal
 The law | The angle of incidence equals the angle of reflection. | e i = r
 The image | The image in a plane mirror is the same size and upright. It is the same distance behind the mirror, and it is virtual. | b Same size; Same distance behind the mirror; Virtual; Left and right are swapped
-+A periscope | Two mirrors at 45 degrees let you see over a wall. | q y1
+A periscope | Two mirrors at 45 degrees let you see over a wall. | q y1
 @p4/refr Refraction and total internal reflection
 A bent straw | A straw in water looks bent, because light changes direction when it goes from water into air. | x straw
 Into glass | Light slows down in glass. It bends towards the normal. The angle of refraction is smaller than the angle of incidence. | q f1
