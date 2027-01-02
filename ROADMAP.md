@@ -236,6 +236,8 @@ Rule: one finished, tested, pushed chapter (or feature) per session. Read HANDOF
 
 62. ✅ B8 top-up, 49 → 60 questions (2 Jan 02:40): a Paper 4 set on a thorn cut through the skin with the tissue drawn (which defence was broken, name the phagocyte J, bacterium K and lymphocyte L (Supplement), antibodies bind to antigens and destroy or mark the bacteria (Supplement), memory cells after a second cut (Supplement)), a Paper 6 set on hand washing with four sealed agar plates drawn (count the 11 colonies on plate C, 71.1 % decrease, why tape and 25 °C not 37 °C, which method is best and how washing stops the spread), nose hairs, boiling water after a flood, and a simulator question. New hand-washing simulator HWSIM (choose how the hands are cleaned, touch the plate, watch colonies grow for three days, repeats and means in a table; refuses to incubate without tape or at 37 °C). 2 flashcards, 1 worked example. t179. SQL: migration_v139.sql.
 
+WIP: C6 top-up 2 Jan 04:40
+
 ## Waiting to run live (SQL)
 - migration_v139.sql: question_bank rows for the 11 new B8 questions (w1-w11). Until it runs, these answers are saved but not mark-capped.
 - migration_v138.sql: question_bank rows for the 10 new C5 questions (v1-v10). Until it runs, these answers are saved but not mark-capped.
