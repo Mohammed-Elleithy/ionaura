@@ -294,8 +294,8 @@ Reaction pathway diagram|diagrama de energia da reação|diagrama de energía de
 Enthalpy change, ΔH|variação de entalpia|variación de entalpía
 Activation energy, Ea|energia de ativação|energía de activación
 @c6
-Physical change|mudança física|cambio físico
-Chemical change|mudança química|cambio químico
+Physical change|transformação física|cambio físico
+Chemical change|transformação química|cambio químico
 Rate of reaction|velocidade da reação|velocidad de reacción
 Collision theory|teoria das colisões|teoría de las colisiones
 Surface area|área de superfície|superficie
@@ -308,7 +308,7 @@ Methyl orange|alaranjado de metilo|naranja de metilo
 pH scale|escala de pH|escala de pH
 Universal indicator|indicador universal|indicador universal
 Base|base|base
-Alkali|alcali|álcali
+Alkali|álcali|álcali
 Neutralisation|neutralização|neutralización
 Salt|sal|sal
 Acidic oxides|óxidos ácidos|óxidos ácidos
