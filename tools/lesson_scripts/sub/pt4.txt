@@ -22,18 +22,18 @@ Um vetor tem tamanho e direção. Força, peso, velocidade e aceleração são v
 Uma força de 40 newtons para leste e outra de 30 newtons para norte atuam juntas. Desenhe um retângulo: a diagonal é a resultante. São 50 newtons.
 @p1/mot
 Rapidez é a distância percorrida numa unidade de tempo.
-Um corredor faz 100 metros em 12.5 segundos. A rapidez é de 8 metros por segundo.
+Um corredor faz 100 metros em 12,5 segundos. A rapidez é de 8 metros por segundo.
 Velocidade é a rapidez numa dada direção.
 O declive de um gráfico distância-tempo é a rapidez. Uma linha mais inclinada é mais rápida. Uma linha plana significa que o objeto está parado.
 Aceleração é a variação da velocidade por unidade de tempo.
 Num gráfico rapidez-tempo, o declive é a aceleração. A área sob a linha é a distância.
-Sem resistência do ar, todos os objetos perto da Terra caem com a mesma aceleração: cerca de 9.8 metros por segundo ao quadrado.
+Sem resistência do ar, todos os objetos perto da Terra caem com a mesma aceleração: cerca de 9,8 metros por segundo ao quadrado.
 Um paraquedista cai cada vez mais depressa. A resistência do ar cresce até igualar o peso. Então a rapidez é constante: é a velocidade terminal.
 @p1/mw
 No dia a dia confundimo-los. Em física, massa e peso são diferentes.
 Massa é uma medida da quantidade de matéria num objeto em repouso.
 Peso é uma força gravitacional sobre um objeto com massa.
-O peso é a massa vezes a intensidade do campo gravítico. Na Terra, g é 9.8 newtons por quilograma.
+O peso é a massa vezes a intensidade do campo gravítico. Na Terra, g é 9,8 newtons por quilograma.
 Um aluno tem uma massa de 50 quilogramas. O peso é de 490 newtons.
 Na Lua a gravidade é mais fraca. A massa continua a ser 50 quilogramas, mas o peso é só cerca de 80 newtons.
 @p1/den
@@ -42,7 +42,7 @@ Densidade é a massa por unidade de volume.
 Meça o comprimento, a largura e a altura. Multiplique para obter o volume. Depois meça a massa e divida.
 Baixe a pedra para dentro de água. O nível sobe. A diferença é o volume da pedra.
 Meça a massa de uma proveta vazia e depois com o líquido. A diferença é a massa do líquido.
-Uma pedra tem 54 gramas de massa e 20 centímetros cúbicos de volume. A densidade é de 2.7 gramas por centímetro cúbico.
+Uma pedra tem 54 gramas de massa e 20 centímetros cúbicos de volume. A densidade é de 2,7 gramas por centímetro cúbico.
 A água tem densidade de 1 grama por centímetro cúbico. Um objeto com menor densidade flutua. Um com maior densidade afunda.
 @p1/force
 Uma força pode mudar o tamanho, a forma ou o movimento de um objeto.
@@ -58,10 +58,10 @@ Um objeto é mais estável se o centro de gravidade for baixo e a base for larga
 @p1/press
 O mesmo peso numa área maior afunda menos. A pressão é menor.
 Pressão é a força por unidade de área.
-Uma caixa pesa 600 newtons e assenta em 0.5 metros quadrados. A pressão é de 1200 pascais.
+Uma caixa pesa 600 newtons e assenta em 0,5 metros quadrados. A pressão é de 1200 pascais.
 Num líquido, a pressão aumenta com a profundidade e com a densidade do líquido.
 A variação de pressão é a densidade, vezes g, vezes a variação de profundidade.
-Um mergulhador desce 10 metros. Mil vezes 9.8 vezes 10 são 98 000 pascais.
+Um mergulhador desce 10 metros. Mil vezes 9,8 vezes 10 são 98 000 pascais.
 @p2/stores
 A energia pode ser armazenada de várias formas.
 A energia passa entre armazenamentos por forças, correntes elétricas, aquecimento e ondas.
@@ -72,9 +72,9 @@ Numa central hidroelétrica, a água cai, uma turbina roda e um gerador produz e
 @p2/calc
 Um objeto em movimento tem energia cinética. É metade da massa vezes a rapidez ao quadrado.
 Se a rapidez duplica, a energia cinética fica quatro vezes maior. Por isso os carros rápidos são tão perigosos.
-Uma bola de 0.5 quilogramas move-se a 6 metros por segundo. Metade vezes 0.5 vezes 36 são 9 joules.
+Uma bola de 0,5 quilogramas move-se a 6 metros por segundo. Metade vezes 0,5 vezes 36 são 9 joules.
 Levante um objeto e ele ganha energia potencial gravítica: massa, vezes g, vezes a variação de altura.
-Levante 2 quilogramas a 3 metros. 2 vezes 9.8 vezes 3 são cerca de 59 joules.
+Levante 2 quilogramas a 3 metros. 2 vezes 9,8 vezes 3 são cerca de 59 joules.
 Uma montanha-russa desce. A energia potencial gravítica passa a energia cinética.
 A eficiência diz que parte da energia é útil.
 @p2/res
@@ -228,7 +228,7 @@ O filamento de uma lâmpada aquece, por isso a resistência aumenta. A linha cur
 @p5/pow
 Todos os aparelhos têm a potência na etiqueta.
 A potência é a corrente vezes a tensão.
-Uma lâmpada usa 0.5 amperes a 12 volts. A potência é de 6 watts.
+Uma lâmpada usa 0,5 amperes a 12 volts. A potência é de 6 watts.
 A energia é a corrente, vezes a tensão, vezes o tempo em segundos.
 Na conta da luz, a energia está em quilowatts-hora. É a potência em quilowatts vezes o tempo em horas.
 Um aquecedor de 2 quilowatts funciona 3 horas. São 6 quilowatts-hora. A 20 cêntimos cada, custa um euro e vinte.
@@ -252,7 +252,7 @@ Num circuito em série, há só um caminho para a corrente.
 A corrente é igual em todos os pontos.
 As tensões nos componentes somadas dão a tensão da fonte.
 A resistência total é a soma de todas as resistências.
-Uma resistência de 4 ohms e uma de 8 em série dão 12 ohms. Com uma pilha de 6 volts, a corrente é de 0.5 amperes.
+Uma resistência de 4 ohms e uma de 8 em série dão 12 ohms. Com uma pilha de 6 volts, a corrente é de 0,5 amperes.
 Se uma lâmpada se funde, o caminho quebra-se e todas se apagam.
 @p6/par
 Num circuito em paralelo, a corrente tem mais de um caminho.
@@ -271,7 +271,7 @@ Demasiadas fichas numa tomada puxam corrente a mais. É a sobrecarga.
 Um cabo da rede tem três fios: fase, neutro e terra.
 O interruptor tem de estar no fio de fase. Assim o aparelho é seguro quando está desligado.
 Um fusível é um fio fino. Se a corrente for grande demais, derrete e corta o circuito.
-O fusível deve ser um pouco maior do que a corrente normal. Se um aparelho usa 2.6 amperes, escolha um fusível de 3 amperes.
+O fusível deve ser um pouco maior do que a corrente normal. Se um aparelho usa 2,6 amperes, escolha um fusível de 3 amperes.
 Um disjuntor faz o mesmo, mas é mais rápido e pode voltar a ligar-se.
 Se o fio de fase toca na caixa de metal, passa uma grande corrente pelo fio de terra. O fusível derrete e ninguém apanha choque.
 Uma caixa de plástico não conduz. Por isso o aparelho não precisa de fio de terra.
@@ -312,7 +312,7 @@ Uma corrente alternada na bobina primária cria um campo magnético variável no
 Não funciona com corrente contínua, porque o campo não mudaria.
 Mais voltas na bobina secundária: a tensão sobe. Menos voltas: desce.
 A razão entre as tensões é igual à razão entre as voltas.
-230 volts, 1000 voltas na primária e 50 na secundária. A saída é de 11.5 volts.
+230 volts, 1000 voltas na primária e 50 na secundária. A saída é de 11,5 volts.
 Enviamos a eletricidade a uma tensão muito alta. Assim a corrente é pequena e perde-se menos energia como calor nos cabos.
 @p8/atm
 Um átomo tem um núcleo minúsculo e positivo. Eletrões negativos movem-se à volta.

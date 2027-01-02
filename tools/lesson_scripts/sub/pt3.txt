@@ -35,7 +35,7 @@ O carbono tem sempre seis protões. Mas nem todos os átomos de carbono têm a m
 Isótopos são átomos do mesmo elemento com o mesmo número de protões mas números diferentes de neutrões.
 O carbono 12 tem seis neutrões. O carbono 14 tem oito.
 Os isótopos reagem da mesma forma, porque têm o mesmo número de eletrões e a mesma distribuição eletrónica.
-A massa atómica relativa é uma média de todos os isótopos. Para o cloro é 35.5, porque há mais cloro 35 do que cloro 37.
+A massa atómica relativa é uma média de todos os isótopos. Para o cloro é 35,5, porque há mais cloro 35 do que cloro 37.
 @c2/ion
 Os átomos são mais estáveis com a camada exterior completa. Os metais perdem eletrões para a obter. Os não metais ganham eletrões.
 O sódio perde um eletrão. Fica com onze protões e dez eletrões, por isso a carga é mais um.
@@ -80,7 +80,7 @@ Para o carbonato de cálcio, some quarenta, doze e três vezes dezasseis. A resp
 Numa reação, a massa total dos produtos é igual à massa total dos reagentes.
 Aqueça magnésio ao ar e a massa aumenta. Átomos de oxigénio do ar juntam-se a ele.
 @c3/mole
-Uma dúzia são doze. Uma mole são 6.02 × 10²³ partículas. É a constante de Avogadro.
+Uma dúzia são doze. Uma mole são 6,02 × 10²³ partículas. É a constante de Avogadro.
 Divida a massa em gramas pela massa molar.
 Quantas moles há em 36 gramas de água? Uma mole são 18 gramas. Por isso 36 a dividir por 18 são duas moles.
 Uma mole de qualquer gás ocupa 24 decímetros cúbicos à temperatura e pressão ambiente.
@@ -148,11 +148,11 @@ Aqueça óxido de cobre(II) preto com carbono. Obtém cobre castanho-rosado.
 Também podemos usar eletrões. Oxidação é perder eletrões. Redução é ganhar eletrões. Em inglês, lembre-se de «OIL RIG».
 @c7/ind
 O sumo de limão é um ácido. O sabão é alcalino. Um indicador mostra qual é pela cor.
-O tornesol é vermelho em ácido e azul em alcali.
-O alaranjado de metilo é vermelho em ácido e amarelo em alcali.
+O tornesol é vermelho em ácido e azul em álcali.
+O alaranjado de metilo é vermelho em ácido e amarelo em álcali.
 A escala de pH vai de 0 a 14. Abaixo de 7 é ácido, 7 é neutro e acima de 7 é alcalino.
 O indicador universal tem muitas cores. Compare a cor com a tabela para saber o pH.
-Os ácidos dão iões hidrogénio em água. Os alcalis dão iões hidróxido. Quanto mais iões hidrogénio, mais baixo o pH.
+Os ácidos dão iões hidrogénio em água. Os álcalis dão iões hidróxido. Quanto mais iões hidrogénio, mais baixo o pH.
 Os iões hidrogénio e os iões hidróxido formam água. É a neutralização.
 @c7/acid
 Os ácidos reagem com metais, com bases e com carbonatos. Cada reação forma um sal.
@@ -160,12 +160,12 @@ Um ácido e um metal formam um sal e hidrogénio.
 Um ácido e uma base formam um sal e água. Uma base é um óxido ou hidróxido de um metal.
 Um ácido e um carbonato formam um sal, água e dióxido de carbono. Vê bolhas, e o gás turva a água de cal.
 O ácido clorídrico forma cloretos. O ácido sulfúrico forma sulfatos. O ácido nítrico forma nitratos.
-Um alcali é uma base que se dissolve em água. Aqueça-o com um sal de amónio e obtém amoníaco.
+Um álcali é uma base que se dissolve em água. Aqueça-o com um sal de amónio e obtém amoníaco.
 Um ácido é um dador de protões. Uma base é um aceitador de protões.
 @c7/ox
 Queime um elemento em oxigénio e obtém um óxido. É ácido ou básico?
 Os óxidos dos metais são básicos. O óxido de cobre e o óxido de cálcio neutralizam ácidos.
-Os óxidos dos não metais são ácidos. O dióxido de enxofre e o dióxido de carbono neutralizam alcalis.
+Os óxidos dos não metais são ácidos. O dióxido de enxofre e o dióxido de carbono neutralizam álcalis.
 Alguns óxidos reagem com ácidos e com bases. São anfotéricos. O óxido de alumínio e o óxido de zinco são exemplos.
 Olhe para o elemento. Metal: básico. Não metal: ácido.
 @c7/salt
@@ -192,7 +192,7 @@ Se souber o grupo, pode prever a carga do ião. O Grupo I forma mais um. O Grupo
 @c8/g1
 O lítio, o sódio e o potássio são metais, mas cortam-se com uma faca.
 Ponha sódio em água. Flutua, derrete numa bola, move-se e efervesce.
-Forma hidróxido de sódio, que é um alcali, e hidrogénio gasoso.
+Forma hidróxido de sódio, que é um álcali, e hidrogénio gasoso.
 Ao descer no grupo, o ponto de fusão diminui, a densidade aumenta e a reatividade aumenta.
 O eletrão exterior está mais longe do núcleo, por isso é mais fácil de perder. O potássio reage tão depressa que arde com chama lilás.
 Guardamos estes metais em óleo, para não reagirem com o ar e a água.
@@ -262,7 +262,7 @@ O ar é uma mistura de gases.
 O ar limpo e seco tem cerca de 78 por cento de azoto e 21 por cento de oxigénio. O resto é árgon, dióxido de carbono e outros gases.
 Faça passar ar sobre cobre quente. O oxigénio reage com o cobre e o volume diminui.
 De 100 centímetros cúbicos de ar, restam cerca de 79. Logo, cerca de 21 por cento era oxigénio.
-O gás mais comum no ar é o azoto, não o oxigénio. E o dióxido de carbono é só cerca de 0.04 por cento.
+O gás mais comum no ar é o azoto, não o oxigénio. E o dióxido de carbono é só cerca de 0,04 por cento.
 @c10/pol
 Queimar combustíveis e outras atividades poluem o ar.
 Queime um combustível com pouco oxigénio e obtém monóxido de carbono e partículas. O monóxido de carbono é um gás tóxico sem cheiro.
@@ -340,19 +340,19 @@ Um soluto dissolve-se num solvente e forma uma solução. Uma solução saturada
 Depois da filtração, o resíduo fica no papel e o filtrado passa.
 Repita as medições e calcule a média. Deixe de fora resultados muito diferentes.
 @c12/tit
-Uma titulação encontra o volume exato de ácido que neutraliza um alcali.
+Uma titulação encontra o volume exato de ácido que neutraliza um álcali.
 Lave a bureta com o ácido e depois encha-a. Leia a escala no fundo da curva, ao nível dos olhos.
-Use uma pipeta para pôr exatamente 25 centímetros cúbicos de alcali no balão.
+Use uma pipeta para pôr exatamente 25 centímetros cúbicos de álcali no balão.
 Junte umas gotas de alaranjado de metilo. A solução fica amarela. Ponha um azulejo branco por baixo para ver melhor a cor.
 Perto do fim, junte o ácido gota a gota. Pare quando a cor acaba de passar a laranja. É o ponto final.
-Repita até dois resultados estarem muito próximos, a menos de 0.1 centímetros cúbicos. Use só esses para a média.
+Repita até dois resultados estarem muito próximos, a menos de 0,1 centímetros cúbicos. Use só esses para a média.
 @c12/chr
 A tinta preta é muitas vezes uma mistura de cores. A cromatografia separa-as.
 Desenhe a linha de partida a lápis, porque a tinta dissolvia-se. Ponha nela pequenas manchas.
 O solvente tem de estar abaixo da linha. Se não, as manchas dissolvem-se no copo.
 Uma mancha significa uma substância pura. Várias manchas significam uma mistura. Manchas à mesma altura podem ser a mesma substância.
 Divida a distância percorrida pela substância pela distância percorrida pelo solvente. A resposta é sempre menor do que um.
-A mancha andou 4 centímetros e o solvente andou 8. O valor de Rf é 0.5.
+A mancha andou 4 centímetros e o solvente andou 8. O valor de Rf é 0,5.
 @c12/sep
 A forma de separar uma mistura depende do que ela contém.
 O papel de filtro deixa passar o líquido, mas retém o sólido insolúvel.

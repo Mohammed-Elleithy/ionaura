@@ -171,7 +171,7 @@ La digestión física hace trozos más pequeños, pero no cambia las moléculas.
 En la digestión química, las enzimas descomponen moléculas grandes insolubles en moléculas pequeñas solubles.
 La amilasa convierte el almidón en azúcares simples. La proteasa convierte las proteínas en aminoácidos. La lipasa convierte grasas y aceites en ácidos grasos y glicerol.
 El ácido clorhídrico del estómago mata microorganismos dañinos. También da un pH bajo, que es el óptimo para la proteasa de allí.
-La bilis no es una enzima. Divide las gotas grandes de grasa en muchas gotitas: es la emulsión. También neutraliza el ácido del estómago.
+La bilis no es una enzima. Divide las gotas grandes de grasa en muchas gotitas: es la emulsificación. También neutraliza el ácido del estómago.
 Mezcle almidón y amilasa y pruebe una gota con yodo cada treinta segundos. Cuando el color queda naranja-marrón, ya no hay almidón.
 @b6/abs
 Absorción es el movimiento de pequeñas moléculas de alimento e iones a través de la pared del intestino a la sangre.

@@ -246,7 +246,7 @@ El ácido sulfúrico diluido da hidrógeno en el cátodo y oxígeno en el ánodo
 Con electrodos de carbono, se forma cobre en el cátodo y oxígeno en el ánodo, y el color azul se va perdiendo.
 Con electrodos de cobre, el ánodo se disuelve y pierde masa, y el cátodo gana la misma masa. Así se refina el cobre.
 En el cátodo, los iones positivos ganan electrones: reducción. En el ánodo, los negativos pierden electrones: oxidación.
-Para cubrir una cuchara de plata, haga de la cuchara el cátodo y use un ánodo de plata.
+Para cubrir una cuchara con plata, haga de la cuchara el cátodo y use un ánodo de plata.
 @c4/fuel
 Una pila de combustible de hidrógeno y oxígeno usa hidrógeno y oxígeno para producir electricidad. El único producto químico es agua.
 Hidrógeno más oxígeno produce agua.
